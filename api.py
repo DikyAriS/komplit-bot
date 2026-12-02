@@ -195,6 +195,27 @@ from modules.pdf.service import (
     op_protect_pdf as pdf_op_protect,
 )
 
+# Modul SHEDAPKARTU (Flashcard & Kuis Pintar SRS Multi-Pelajaran)
+from modules.kartu.constants import STARTER_PACKS as kartu_starter_packs
+from modules.kartu.service import (
+    list_decks as kartu_list_decks,
+    get_stats as kartu_get_stats,
+    get_deck as kartu_get_deck,
+    create_deck as kartu_create_deck,
+    update_deck as kartu_update_deck,
+    delete_deck as kartu_delete_deck,
+    install_starter_pack as kartu_install_starter,
+    list_cards as kartu_list_cards,
+    create_card as kartu_create_card,
+    bulk_create_cards as kartu_bulk_create_cards,
+    update_card as kartu_update_card,
+    delete_card as kartu_delete_card,
+    get_due_cards as kartu_get_due_cards,
+    review_card as kartu_review_card,
+    generate_quiz as kartu_generate_quiz,
+    log_quiz_session as kartu_log_quiz_session,
+)
+
 # Konfigurasi Logging
 logging.basicConfig(
     format="%(asctime)s - [ShedapAPI] - %(levelname)s - %(message)s",
@@ -3800,6 +3821,329 @@ def api_pdf_send_telegram():
     except Exception as e:
         logger.error(f"[PDF] Error send-telegram: {e}", exc_info=True)
         return _pdf_json({"status": "error", "error": str(e)}, 500)
+
+
+# ==============================================================================
+# 6E. SHEDAPKARTU REST API (Flashcard 3D SM-2, Kuis Pilihan Ganda & Streak)
+# ==============================================================================
+def _resolve_kartu_user_id(data: dict = None) -> str:
+    raw = data.get("user_id") if isinstance(data, dict) else None
+    if not raw:
+        raw = request.args.get("user_id")
+    if raw is not None and str(raw).strip() and str(raw).strip() != "default":
+        return str(raw).strip()
+    active_cid = dompet_get_active_chat_id()
+    if active_cid:
+        return str(active_cid)
+    return "default"
+
+
+def _kartu_json(payload: dict, status_code: int = 200):
+    resp = make_response(jsonify(payload), status_code)
+    resp.headers["Cache-Control"] = "no-store, no-cache, must-revalidate, max-age=0"
+    resp.headers["Pragma"] = "no-cache"
+    return resp
+
+
+@app.route("/api/kartu/overview", methods=["GET"])
+def api_kartu_overview():
+    """Mengambil semua dek, statistik belajar, serta daftar paket pemula."""
+    try:
+        uid = _resolve_kartu_user_id()
+        decks = kartu_list_decks(uid)
+        stats = kartu_get_stats(uid)
+        packs = [
+            {
+                "id": p["id"],
+                "title": p["title"],
+                "category": p["category"],
+                "color": p["color"],
+                "description": p["description"],
+                "card_count": len(p["cards"]),
+            }
+            for p in kartu_starter_packs
+        ]
+        return _kartu_json({"status": "ok", "decks": decks, "stats": stats, "starter_packs": packs})
+    except Exception as e:
+        logger.error(f"[Kartu] Error overview: {e}", exc_info=True)
+        return _kartu_json({"status": "error", "error": str(e)}, 500)
+
+
+@app.route("/api/kartu/decks", methods=["POST"])
+def api_kartu_create_deck():
+    """Membuat dek flashcard baru."""
+    data = request.get_json(silent=True) or {}
+    uid = _resolve_kartu_user_id(data)
+    try:
+        deck = kartu_create_deck(uid, data)
+        stats = kartu_get_stats(uid)
+        return _kartu_json({"status": "ok", "deck": deck, "stats": stats}, 201)
+    except ValueError as ve:
+        return _kartu_json({"status": "error", "error": str(ve)}, 400)
+    except Exception as e:
+        logger.error(f"[Kartu] Error create deck: {e}", exc_info=True)
+        return _kartu_json({"status": "error", "error": str(e)}, 500)
+
+
+@app.route("/api/kartu/decks/<int:deck_id>", methods=["PUT"])
+def api_kartu_update_deck(deck_id: int):
+    """Memperbarui metadata dek."""
+    data = request.get_json(silent=True) or {}
+    uid = _resolve_kartu_user_id(data)
+    try:
+        deck = kartu_update_deck(uid, deck_id, data)
+        if not deck:
+            return _kartu_json({"status": "error", "error": "Dek tidak ditemukan."}, 404)
+        return _kartu_json({"status": "ok", "deck": deck})
+    except ValueError as ve:
+        return _kartu_json({"status": "error", "error": str(ve)}, 400)
+    except Exception as e:
+        logger.error(f"[Kartu] Error update deck: {e}", exc_info=True)
+        return _kartu_json({"status": "error", "error": str(e)}, 500)
+
+
+@app.route("/api/kartu/decks/<int:deck_id>", methods=["DELETE"])
+def api_kartu_delete_deck(deck_id: int):
+    """Menghapus dek beserta seluruh kartunya."""
+    uid = _resolve_kartu_user_id()
+    try:
+        deleted = kartu_delete_deck(uid, deck_id)
+        if not deleted:
+            return _kartu_json({"status": "error", "error": "Dek tidak ditemukan."}, 404)
+        stats = kartu_get_stats(uid)
+        return _kartu_json({"status": "ok", "deleted_id": deck_id, "stats": stats})
+    except Exception as e:
+        logger.error(f"[Kartu] Error delete deck: {e}", exc_info=True)
+        return _kartu_json({"status": "error", "error": str(e)}, 500)
+
+
+@app.route("/api/kartu/starter/<pack_id>", methods=["POST"])
+def api_kartu_install_starter(pack_id: str):
+    """Memasang paket pemula siap belajar ke koleksi dek pengguna."""
+    data = request.get_json(silent=True) or {}
+    uid = _resolve_kartu_user_id(data)
+    try:
+        deck = kartu_install_starter(uid, pack_id)
+        stats = kartu_get_stats(uid)
+        return _kartu_json({"status": "ok", "deck": deck, "stats": stats}, 201)
+    except ValueError as ve:
+        return _kartu_json({"status": "error", "error": str(ve)}, 400)
+    except Exception as e:
+        logger.error(f"[Kartu] Error install starter: {e}", exc_info=True)
+        return _kartu_json({"status": "error", "error": str(e)}, 500)
+
+
+@app.route("/api/kartu/decks/<int:deck_id>/cards", methods=["GET"])
+def api_kartu_list_cards(deck_id: int):
+    """Mengambil daftar kartu pada dek tertentu."""
+    uid = _resolve_kartu_user_id()
+    deck = kartu_get_deck(uid, deck_id)
+    if not deck:
+        return _kartu_json({"status": "error", "error": "Dek tidak ditemukan."}, 404)
+    search = request.args.get("search")
+    limit = int(request.args.get("limit") or 200)
+    cards = kartu_list_cards(uid, deck_id, search=search, limit=limit)
+    return _kartu_json({"status": "ok", "deck": deck, "cards": cards})
+
+
+@app.route("/api/kartu/decks/<int:deck_id>/cards", methods=["POST"])
+def api_kartu_create_card(deck_id: int):
+    """Menambah 1 kartu baru ke dek."""
+    data = request.get_json(silent=True) or {}
+    uid = _resolve_kartu_user_id(data)
+    try:
+        card = kartu_create_card(uid, deck_id, data)
+        stats = kartu_get_stats(uid)
+        return _kartu_json({"status": "ok", "card": card, "stats": stats}, 201)
+    except ValueError as ve:
+        return _kartu_json({"status": "error", "error": str(ve)}, 400)
+    except Exception as e:
+        logger.error(f"[Kartu] Error create card: {e}", exc_info=True)
+        return _kartu_json({"status": "error", "error": str(e)}, 500)
+
+
+@app.route("/api/kartu/decks/<int:deck_id>/cards/bulk", methods=["POST"])
+def api_kartu_bulk_cards(deck_id: int):
+    """Mengimpor banyak kartu sekaligus dari teks (Pertanyaan | Jawaban)."""
+    data = request.get_json(silent=True) or {}
+    uid = _resolve_kartu_user_id(data)
+    raw_text = data.get("text") or data.get("raw_text") or ""
+    try:
+        cards = kartu_bulk_create_cards(uid, deck_id, raw_text)
+        stats = kartu_get_stats(uid)
+        return _kartu_json({"status": "ok", "imported_count": len(cards), "cards": cards, "stats": stats}, 201)
+    except ValueError as ve:
+        return _kartu_json({"status": "error", "error": str(ve)}, 400)
+    except Exception as e:
+        logger.error(f"[Kartu] Error bulk cards: {e}", exc_info=True)
+        return _kartu_json({"status": "error", "error": str(e)}, 500)
+
+
+@app.route("/api/kartu/cards/<int:card_id>", methods=["PUT"])
+def api_kartu_update_card(card_id: int):
+    """Memperbarui isi kartu."""
+    data = request.get_json(silent=True) or {}
+    uid = _resolve_kartu_user_id(data)
+    try:
+        card = kartu_update_card(uid, card_id, data)
+        if not card:
+            return _kartu_json({"status": "error", "error": "Kartu tidak ditemukan."}, 404)
+        return _kartu_json({"status": "ok", "card": card})
+    except ValueError as ve:
+        return _kartu_json({"status": "error", "error": str(ve)}, 400)
+    except Exception as e:
+        logger.error(f"[Kartu] Error update card: {e}", exc_info=True)
+        return _kartu_json({"status": "error", "error": str(e)}, 500)
+
+
+@app.route("/api/kartu/cards/<int:card_id>", methods=["DELETE"])
+def api_kartu_delete_card(card_id: int):
+    """Menghapus 1 kartu."""
+    uid = _resolve_kartu_user_id()
+    try:
+        deleted = kartu_delete_card(uid, card_id)
+        if not deleted:
+            return _kartu_json({"status": "error", "error": "Kartu tidak ditemukan."}, 404)
+        stats = kartu_get_stats(uid)
+        return _kartu_json({"status": "ok", "deleted_id": card_id, "stats": stats})
+    except Exception as e:
+        logger.error(f"[Kartu] Error delete card: {e}", exc_info=True)
+        return _kartu_json({"status": "error", "error": str(e)}, 500)
+
+
+@app.route("/api/kartu/study/due", methods=["GET"])
+def api_kartu_study_due():
+    """Mengambil kartu yang siap diulas (SM-2) atau mode latihan bebas."""
+    try:
+        uid = _resolve_kartu_user_id()
+        deck_raw = request.args.get("deck_id")
+        deck_id = int(deck_raw) if (deck_raw and str(deck_raw).isdigit()) else None
+        limit = int(request.args.get("limit") or 30)
+        practice = str(request.args.get("practice") or "").strip().lower() in ("1", "true", "yes")
+        cards = kartu_get_due_cards(uid, deck_id=deck_id, limit=limit, include_practice=practice)
+        return _kartu_json({"status": "ok", "cards": cards, "total_due": len(cards)})
+    except Exception as e:
+        logger.error(f"[Kartu] Error study due: {e}", exc_info=True)
+        return _kartu_json({"status": "error", "error": str(e)}, 500)
+
+
+@app.route("/api/kartu/study/review", methods=["POST"])
+def api_kartu_study_review():
+    """Mencatat hasil ulas 1 kartu berdasarkan kualitas SM-2 (1, 3, 4, 5)."""
+    data = request.get_json(silent=True) or {}
+    uid = _resolve_kartu_user_id(data)
+    try:
+        card_id = int(data.get("card_id") or 0)
+        quality = int(data.get("quality") or 0)
+        card = kartu_review_card(uid, card_id, quality)
+        stats = kartu_get_stats(uid)
+        return _kartu_json({"status": "ok", "card": card, "stats": stats})
+    except ValueError as ve:
+        return _kartu_json({"status": "error", "error": str(ve)}, 400)
+    except Exception as e:
+        logger.error(f"[Kartu] Error study review: {e}", exc_info=True)
+        return _kartu_json({"status": "error", "error": str(e)}, 500)
+
+
+@app.route("/api/kartu/quiz", methods=["GET"])
+def api_kartu_quiz():
+    """Membuat sesi kuis pilihan ganda 4 opsi dari kartu pengguna."""
+    try:
+        uid = _resolve_kartu_user_id()
+        deck_raw = request.args.get("deck_id")
+        deck_id = int(deck_raw) if (deck_raw and str(deck_raw).isdigit()) else None
+        count = int(request.args.get("count") or 10)
+        questions = kartu_generate_quiz(uid, deck_id=deck_id, count=count)
+        return _kartu_json({"status": "ok", "questions": questions})
+    except ValueError as ve:
+        return _kartu_json({"status": "error", "error": str(ve)}, 400)
+    except Exception as e:
+        logger.error(f"[Kartu] Error quiz: {e}", exc_info=True)
+        return _kartu_json({"status": "error", "error": str(e)}, 500)
+
+
+@app.route("/api/kartu/quiz/finish", methods=["POST"])
+def api_kartu_quiz_finish():
+    """Menyimpan log skor kuis harian dan mengembalikan statistik terbaru."""
+    data = request.get_json(silent=True) or {}
+    uid = _resolve_kartu_user_id(data)
+    try:
+        deck_raw = data.get("deck_id")
+        deck_id = int(deck_raw) if (deck_raw and str(deck_raw).isdigit()) else None
+        total = int(data.get("total") or 0)
+        correct = int(data.get("correct") or 0)
+        stats = kartu_log_quiz_session(uid, deck_id=deck_id, total=total, correct=correct)
+        return _kartu_json({"status": "ok", "stats": stats})
+    except Exception as e:
+        logger.error(f"[Kartu] Error quiz finish: {e}", exc_info=True)
+        return _kartu_json({"status": "error", "error": str(e)}, 500)
+
+
+@app.route("/api/kartu/send-telegram", methods=["POST"])
+def api_kartu_send_telegram():
+    """Mengirim ringkasan dek (cheat-sheet hingga 15 kartu) atau progres belajar ke chat Telegram."""
+    data = request.get_json(silent=True) or {}
+    uid = _resolve_kartu_user_id(data)
+    if uid.lstrip("-").isdigit():
+        chat_id = int(uid)
+    else:
+        chat_id = dompet_get_active_chat_id()
+
+    if not chat_id:
+        return _kartu_json({
+            "status": "error",
+            "error": "Chat Telegram belum terdeteksi. Ketik /start dulu di bot Telegram Anda.",
+        }, 400)
+
+    try:
+        from config import BOT_TOKEN
+        deck_raw = data.get("deck_id")
+        deck_id = int(deck_raw) if (deck_raw and str(deck_raw).isdigit()) else None
+
+        if deck_id:
+            deck = kartu_get_deck(uid, deck_id)
+            if not deck:
+                return _kartu_json({"status": "error", "error": "Dek tidak ditemukan."}, 404)
+            cards = kartu_list_cards(uid, deck_id, limit=15)
+            lines = [
+                f"🗂️ <b>Cheat-Sheet Dek: {html_lib.escape(str(deck['title']))}</b>",
+                f"🏷️ Kategori: <i>{html_lib.escape(str(deck['category']))}</i> • "
+                f"<code>{int(deck['card_count'])}</code> kartu (Dikuasai: <code>{int(deck['mastered_count'])}</code>)",
+                "",
+            ]
+            for idx, c in enumerate(cards, 1):
+                f_txt = html_lib.escape(str(c["front"])[:120])
+                b_txt = html_lib.escape(str(c["back"])[:160])
+                lines.append(f"<b>{idx}. {f_txt}</b>\n   ↳ {b_txt}")
+            if not cards:
+                lines.append("<i>(Dek ini belum memiliki kartu.)</i>")
+            lines.append("\n<i>Dikirim dari ShedapKartu</i>")
+            text = "\n".join(lines)[:4000]
+        else:
+            stats = kartu_get_stats(uid)
+            text = (
+                f"📊 <b>Progres Belajar ShedapKartu</b>\n\n"
+                f"📚 Total Dek: <code>{int(stats['total_decks'])}</code>\n"
+                f"🗂️ Total Kartu: <code>{int(stats['total_cards'])}</code>\n"
+                f"✅ Dikuasai: <code>{int(stats['mastered_cards'])}</code>\n"
+                f"⏳ Siap Diulas: <code>{int(stats['due_today'])}</code>\n"
+                f"🔥 Streak Belajar: <code>{int(stats['streak_days'])} hari</code>\n\n"
+                f"<i>Dikirim dari ShedapKartu</i>"
+            )
+
+        url = f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage"
+        resp = requests.post(
+            url,
+            json={"chat_id": chat_id, "text": text, "parse_mode": "HTML"},
+            timeout=25,
+        )
+        res_json = resp.json()
+        if res_json.get("ok"):
+            return _kartu_json({"status": "ok"})
+        return _kartu_json({"status": "error", "error": res_json.get("description", "Gagal mengirim ke Telegram.")}, 500)
+    except Exception as e:
+        logger.error(f"[Kartu] Error send-telegram: {e}", exc_info=True)
+        return _kartu_json({"status": "error", "error": str(e)}, 500)
 
 
 # ==============================================================================

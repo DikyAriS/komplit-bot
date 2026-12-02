@@ -33,6 +33,7 @@ SECTIONS = [
     SRC_DIR / "apps" / "invoice" / "invoice.html",
     SRC_DIR / "apps" / "cv" / "cv.html",
     SRC_DIR / "apps" / "pdf" / "pdf.html",
+    SRC_DIR / "apps" / "kartu" / "kartu.html",
 
     # 3. Modals & Sheet Overlays Global
     SRC_DIR / "core" / "modals.html",
@@ -54,6 +55,7 @@ SECTIONS = [
     SRC_DIR / "apps" / "invoice" / "invoice.js",
     SRC_DIR / "apps" / "cv" / "cv.js",
     SRC_DIR / "apps" / "pdf" / "pdf.js",
+    SRC_DIR / "apps" / "kartu" / "kartu.js",
     SRC_DIR / "core" / "app.js",
 
     # 6. Penutup Tag Script & HTML

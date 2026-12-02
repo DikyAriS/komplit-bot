@@ -114,6 +114,8 @@
           openApp('cv');
         } else if (appToOpen === 'pdf') {
           openApp('pdf');
+        } else if (appToOpen === 'kartu') {
+          openApp('kartu');
         } else {
           goHome();
         }

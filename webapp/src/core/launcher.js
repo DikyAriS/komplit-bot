@@ -254,7 +254,7 @@
 
       // 4. Adaptasi Tema Solid (Tanpa Transparansi)
       const isSpotify = document.body.classList.contains('spotify-mode');
-      const isLightScreen = (typeof currentActiveApp !== 'undefined' && (currentActiveApp === 'transcribe' || currentActiveApp === 'converter' || currentActiveApp === 'qr' || currentActiveApp === 'invoice' || currentActiveApp === 'cv' || currentActiveApp === 'pdf'));
+      const isLightScreen = (typeof currentActiveApp !== 'undefined' && (currentActiveApp === 'transcribe' || currentActiveApp === 'converter' || currentActiveApp === 'qr' || currentActiveApp === 'invoice' || currentActiveApp === 'cv' || currentActiveApp === 'pdf' || currentActiveApp === 'kartu'));
 
       if (toastBody) {
         if (isLightScreen && !isSpotify) {
@@ -429,6 +429,7 @@
       const screenInvoice = document.getElementById('screen-invoice');
       const screenCv = document.getElementById('screen-cv');
       const screenPdf = document.getElementById('screen-pdf');
+      const screenKartu = document.getElementById('screen-kartu');
 
       if (appName !== 'qr' && window.ShedapQR && window.ShedapQR.stopCamera) {
         window.ShedapQR.stopCamera();
@@ -456,6 +457,7 @@
         if (screenInvoice) screenInvoice.classList.add('hidden');
         if (screenCv) screenCv.classList.add('hidden');
         if (screenPdf) screenPdf.classList.add('hidden');
+        if (screenKartu) screenKartu.classList.add('hidden');
         if (screenMusic) screenMusic.classList.remove('hidden');
 
         switchMusicTab(activeMusicTab || 'home');
@@ -485,6 +487,7 @@
         if (screenInvoice) screenInvoice.classList.add('hidden');
         if (screenCv) screenCv.classList.add('hidden');
         if (screenPdf) screenPdf.classList.add('hidden');
+        if (screenKartu) screenKartu.classList.add('hidden');
         if (screenConv) screenConv.classList.remove('hidden');
         renderFormatChips();
         if (typeof updateFlowIndicator === 'function') updateFlowIndicator();
@@ -510,6 +513,7 @@
         if (screenInvoice) screenInvoice.classList.add('hidden');
         if (screenCv) screenCv.classList.add('hidden');
         if (screenPdf) screenPdf.classList.add('hidden');
+        if (screenKartu) screenKartu.classList.add('hidden');
         if (screenKomp) screenKomp.classList.remove('hidden');
       } else if (appName === 'english') {
         currentActiveApp = 'english';
@@ -536,6 +540,7 @@
         if (screenInvoice) screenInvoice.classList.add('hidden');
         if (screenCv) screenCv.classList.add('hidden');
         if (screenPdf) screenPdf.classList.add('hidden');
+        if (screenKartu) screenKartu.classList.add('hidden');
         if (screenEng) screenEng.classList.remove('hidden');
         if (typeof initEnglishApp === 'function') initEnglishApp();
       } else if (appName === 'downloader') {
@@ -560,6 +565,7 @@
         if (screenInvoice) screenInvoice.classList.add('hidden');
         if (screenCv) screenCv.classList.add('hidden');
         if (screenPdf) screenPdf.classList.add('hidden');
+        if (screenKartu) screenKartu.classList.add('hidden');
         if (screenDown) screenDown.classList.remove('hidden');
         if (typeof initDownloaderApp === 'function') initDownloaderApp();
       } else if (appName === 'transcribe') {
@@ -585,6 +591,7 @@
         if (screenInvoice) screenInvoice.classList.add('hidden');
         if (screenCv) screenCv.classList.add('hidden');
         if (screenPdf) screenPdf.classList.add('hidden');
+        if (screenKartu) screenKartu.classList.add('hidden');
         if (typeof trInitApp === 'function') trInitApp();
       } else if (appName === 'shedapbackground') {
         currentActiveApp = 'shedapbackground';
@@ -609,6 +616,7 @@
         if (screenInvoice) screenInvoice.classList.add('hidden');
         if (screenCv) screenCv.classList.add('hidden');
         if (screenPdf) screenPdf.classList.add('hidden');
+        if (screenKartu) screenKartu.classList.add('hidden');
         if (typeof sdbInitApp === 'function') sdbInitApp();
       } else if (appName === 'dompet') {
         currentActiveApp = 'dompet';
@@ -633,6 +641,7 @@
         if (screenInvoice) screenInvoice.classList.add('hidden');
         if (screenCv) screenCv.classList.add('hidden');
         if (screenPdf) screenPdf.classList.add('hidden');
+        if (screenKartu) screenKartu.classList.add('hidden');
         if (typeof dmInitApp === 'function') dmInitApp();
       } else if (appName === 'qr') {
         currentActiveApp = 'qr';
@@ -657,6 +666,7 @@
         if (screenInvoice) screenInvoice.classList.add('hidden');
         if (screenCv) screenCv.classList.add('hidden');
         if (screenPdf) screenPdf.classList.add('hidden');
+        if (screenKartu) screenKartu.classList.add('hidden');
         if (typeof qrInitApp === 'function') qrInitApp();
       } else if (appName === 'invoice') {
         currentActiveApp = 'invoice';
@@ -681,6 +691,7 @@
         if (screenInvoice) screenInvoice.classList.remove('hidden');
         if (screenCv) screenCv.classList.add('hidden');
         if (screenPdf) screenPdf.classList.add('hidden');
+        if (screenKartu) screenKartu.classList.add('hidden');
         if (typeof invInitApp === 'function') invInitApp();
       } else if (appName === 'cv') {
         currentActiveApp = 'cv';
@@ -705,6 +716,7 @@
         if (screenInvoice) screenInvoice.classList.add('hidden');
         if (screenCv) screenCv.classList.remove('hidden');
         if (screenPdf) screenPdf.classList.add('hidden');
+        if (screenKartu) screenKartu.classList.add('hidden');
         if (typeof cvInitApp === 'function') cvInitApp();
       } else if (appName === 'pdf') {
         currentActiveApp = 'pdf';
@@ -729,7 +741,33 @@
         if (screenInvoice) screenInvoice.classList.add('hidden');
         if (screenCv) screenCv.classList.add('hidden');
         if (screenPdf) screenPdf.classList.remove('hidden');
+        if (screenKartu) screenKartu.classList.add('hidden');
         if (typeof pdfInitApp === 'function') pdfInitApp();
+      } else if (appName === 'kartu') {
+        currentActiveApp = 'kartu';
+        document.title = 'ShedapKartu — Flashcard & Kuis Pintar SRS';
+        document.body.classList.remove('spotify-mode');
+        document.body.style.backgroundColor = '#F4F3FA';
+        document.body.style.color = '#1E1B3A';
+        if (tg) {
+          if (tg.setHeaderColor) tg.setHeaderColor('#F4F3FA');
+          if (tg.setBackgroundColor) tg.setBackgroundColor('#F4F3FA');
+        }
+        if (screenHome) screenHome.classList.add('hidden');
+        if (screenMusic) screenMusic.classList.add('hidden');
+        if (screenConv) screenConv.classList.add('hidden');
+        if (screenEng) screenEng.classList.add('hidden');
+        if (screenKomp) screenKomp.classList.add('hidden');
+        if (screenDown) screenDown.classList.add('hidden');
+        if (screenTrans) screenTrans.classList.add('hidden');
+        if (screenSdb) screenSdb.classList.add('hidden');
+        if (screenDompet) screenDompet.classList.add('hidden');
+        if (screenQr) screenQr.classList.add('hidden');
+        if (screenInvoice) screenInvoice.classList.add('hidden');
+        if (screenCv) screenCv.classList.add('hidden');
+        if (screenPdf) screenPdf.classList.add('hidden');
+        if (screenKartu) screenKartu.classList.remove('hidden');
+        if (typeof kartuInitApp === 'function') kartuInitApp();
       }
 
       updateHomeMiniBar();
@@ -762,6 +800,7 @@
       const screenInvoice = document.getElementById('screen-invoice');
       const screenCv = document.getElementById('screen-cv');
       const screenPdf = document.getElementById('screen-pdf');
+      const screenKartu = document.getElementById('screen-kartu');
 
       if (window.ShedapQR && window.ShedapQR.stopCamera) {
         window.ShedapQR.stopCamera();
@@ -779,6 +818,7 @@
       if (screenInvoice) screenInvoice.classList.add('hidden');
       if (screenCv) screenCv.classList.add('hidden');
       if (screenPdf) screenPdf.classList.add('hidden');
+      if (screenKartu) screenKartu.classList.add('hidden');
       if (typeof DuoLeaderboard !== 'undefined' && DuoLeaderboard.stopLiveSync) {
         DuoLeaderboard.stopLiveSync();
       }
