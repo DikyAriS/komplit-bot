@@ -63,6 +63,7 @@ from modules.invoice.handlers import invoice_command
 from modules.cv.handlers import cv_command
 from modules.pdf.handlers import pdf_command
 from modules.kartu.handlers import kartu_command
+from modules.pasfoto.handlers import pasfoto_command
 
 # Konfigurasi Logging
 logging.basicConfig(
@@ -87,6 +88,7 @@ async def post_init(application):
         BotCommand("cv", "📄 Buat CV ATS & Surat Lamaran (ShedapCV)"),
         BotCommand("pdf", "📕 Studio PDF: Gabung, Pisah, Watermark & Kunci (ShedapPDF)"),
         BotCommand("kartu", "🗂️ Flashcard & Kuis Pintar SRS (ShedapKartu)"),
+        BotCommand("pasfoto", "🪪 Studio Pas Foto 2x3, 3x4, 4x6 & Cetak 4R/A4 (ShedapPasFoto)"),
         BotCommand("status", "🛠️ Status Server & Sistem"),
         BotCommand("help", "📖 Panduan Penggunaan"),
     ]
@@ -314,6 +316,7 @@ def main():
     app.add_handler(CommandHandler(["cv", "resume", "lamaran"], cv_command))
     app.add_handler(CommandHandler(["pdf", "pdfstudio", "gabungpdf"], pdf_command))
     app.add_handler(CommandHandler(["kartu", "flashcard", "kuis"], kartu_command))
+    app.add_handler(CommandHandler(["pasfoto", "foto"], pasfoto_command))
     app.add_handler(CommandHandler(["batal", "cancel"], cancel_music_search))
 
     # --- 2. CALLBACK QUERY HANDLERS (PEMUTAR MUSIK & NAVIGASI) ---

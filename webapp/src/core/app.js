@@ -116,6 +116,8 @@
           openApp('pdf');
         } else if (appToOpen === 'kartu') {
           openApp('kartu');
+        } else if (appToOpen === 'pasfoto') {
+          openApp('pasfoto');
         } else {
           goHome();
         }

@@ -501,6 +501,23 @@
             </span>
           </button>
 
+          <!-- App 14: ShedapPasFoto -->
+          <button data-app-id="pasfoto" onclick="openApp('pasfoto')" class="app-icon-btn group flex flex-col items-center w-[76px] sm:w-[82px] cursor-pointer focus:outline-none">
+            <div class="app-icon-box relative w-[64px] h-[64px] sm:w-[70px] sm:h-[70px] rounded-full bg-gradient-to-b from-[#139BB0] via-[#0B7A8A] to-[#064450] shadow-[0_12px_26px_rgba(11,122,138,0.5),inset_0_1.5px_1.5px_rgba(255,255,255,0.3)] border border-white/25 flex items-center justify-center overflow-hidden">
+              <div class="absolute inset-0 bg-[radial-gradient(circle_at_30%_22%,rgba(255,255,255,0.24),transparent_60%)]"></div>
+              <svg viewBox="0 0 64 64" class="relative z-10 w-[34px] h-[34px] drop-shadow-[0_2px_4px_rgba(0,0,0,0.35)]" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="14" y="12" width="36" height="40" rx="5" fill="#EFF3F6"/>
+                <rect x="18" y="16" width="28" height="32" rx="3" fill="#CC1B2B"/>
+                <circle cx="32" cy="27" r="5.5" fill="#EFF3F6"/>
+                <path d="M22 45C23 38.5 27 35.5 32 35.5C37 35.5 41 38.5 42 45" fill="#EFF3F6"/>
+                <circle cx="44" cy="19" r="4.5" fill="#E04F33" stroke="#FFFFFF" stroke-width="1.6"/>
+              </svg>
+            </div>
+            <span class="text-[12.5px] sm:text-[13px] font-medium text-white/95 text-center truncate mt-2 tracking-normal w-full drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)] group-hover:text-white transition-colors">
+              ShedapPasFoto
+            </span>
+          </button>
+
         </div>
 
       </div>
@@ -549,6 +566,7 @@
           "Cari nama aplikasi... (contoh: ShedapCV)",
           "Cari nama aplikasi... (contoh: ShedapPDF)",
           "Cari nama aplikasi... (contoh: ShedapKartu)",
+          "Cari nama aplikasi... (contoh: PasFoto)",
           "Tempel tautan video/audio apa saja...",
           "Ketik nama aplikasi lalu tekan Enter ↵"
         ];
@@ -800,6 +818,25 @@
                   <rect x="21" y="13" width="27" height="34" rx="4.5" fill="#F4F3FA"/>
                   <rect x="26" y="21" width="15" height="3" rx="1.5" fill="#5B46E8"/>
                   <circle cx="43" cy="41" r="6.5" fill="#0F9D7A"/>
+                </svg>
+              </div>
+            `
+          },
+          {
+            id: 'pasfoto',
+            name: 'ShedapPasFoto',
+            badge: 'STUDIO',
+            subtitle: 'Pas Foto 2x3, 3x4, 4x6, Ganti Latar AI & Lembar Cetak 4R/A4',
+            action: () => openApp('pasfoto'),
+            keywords: ['pasfoto', 'pas foto', 'foto', '3x4', '4x6', '2x3', '4r', 'a4', 'ktp', 'visa', 'paspor', 'cetak'],
+            iconHtml: `
+              <div class="w-11 h-11 rounded-full bg-gradient-to-b from-[#139BB0] via-[#0B7A8A] to-[#064450] shadow-md border border-white/25 flex items-center justify-center shrink-0 overflow-hidden">
+                <svg viewBox="0 0 64 64" class="w-6 h-6" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="14" y="12" width="36" height="40" rx="5" fill="#EFF3F6"/>
+                  <rect x="18" y="16" width="28" height="32" rx="3" fill="#CC1B2B"/>
+                  <circle cx="32" cy="27" r="5" fill="#EFF3F6"/>
+                  <path d="M22 45C23 39 27 36 32 36C37 36 41 39 42 45" fill="#EFF3F6"/>
+                  <circle cx="44" cy="19" r="4" fill="#E04F33"/>
                 </svg>
               </div>
             `

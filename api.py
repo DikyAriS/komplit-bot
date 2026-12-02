@@ -216,6 +216,23 @@ from modules.kartu.service import (
     log_quiz_session as kartu_log_quiz_session,
 )
 
+# Modul SHEDAPPASFOTO (Studio Pas Foto 2x3, 3x4, 4x6, Paspor & Visa 300 DPI)
+from modules.pasfoto.constants import (
+    PASFOTO_SIZES,
+    BG_PRESETS,
+    SHEET_PRESETS,
+    format_bytes as pf_format_bytes,
+)
+from modules.pasfoto.service import (
+    process_pasfoto as pf_process,
+    save_pasfoto_item as pf_save_item,
+    list_items as pf_list_items,
+    get_item as pf_get_item,
+    get_file_bytes as pf_get_file_bytes,
+    delete_item as pf_delete_item,
+    get_stats as pf_get_stats,
+)
+
 # Konfigurasi Logging
 logging.basicConfig(
     format="%(asctime)s - [ShedapAPI] - %(levelname)s - %(message)s",
@@ -4144,6 +4161,193 @@ def api_kartu_send_telegram():
     except Exception as e:
         logger.error(f"[Kartu] Error send-telegram: {e}", exc_info=True)
         return _kartu_json({"status": "error", "error": str(e)}, 500)
+
+
+# ==============================================================================
+# 6F. SHEDAPPASFOTO REST API (Pas Foto 300 DPI, AI Background & Lembar 4R/A4)
+# ==============================================================================
+def _resolve_pf_user_id(data: dict = None) -> str:
+    raw = request.form.get("user_id")
+    if not raw and isinstance(data, dict):
+        raw = data.get("user_id")
+    if not raw:
+        raw = request.args.get("user_id")
+    if raw is not None and str(raw).strip() and str(raw).strip() != "default":
+        return str(raw).strip()
+    active_cid = dompet_get_active_chat_id()
+    if active_cid:
+        return str(active_cid)
+    return "default"
+
+
+def _pf_json(payload: dict, status_code: int = 200):
+    resp = make_response(jsonify(payload), status_code)
+    resp.headers["Cache-Control"] = "no-store, no-cache, must-revalidate, max-age=0"
+    resp.headers["Pragma"] = "no-cache"
+    return resp
+
+
+def _pf_send_file(raw_bytes: bytes, filename: str, mimetype: str, as_attachment: bool = False):
+    resp = make_response(
+        send_file(
+            io.BytesIO(raw_bytes),
+            as_attachment=as_attachment,
+            download_name=filename,
+            mimetype=mimetype,
+        )
+    )
+    resp.headers["Cache-Control"] = "no-store, no-cache, must-revalidate, max-age=0"
+    resp.headers["Pragma"] = "no-cache"
+    return resp
+
+
+@app.route("/api/pasfoto/items", methods=["GET"])
+def api_pasfoto_list_items():
+    """Mengambil riwayat pas foto, statistik, serta preset ukuran, latar & kertas."""
+    try:
+        uid = _resolve_pf_user_id()
+        limit = int(request.args.get("limit") or 40)
+        items = pf_list_items(uid, limit=limit)
+        stats = pf_get_stats(uid)
+        return _pf_json({
+            "status": "ok",
+            "items": items,
+            "stats": stats,
+            "sizes": list(PASFOTO_SIZES.values()),
+            "backgrounds": list(BG_PRESETS.values()),
+            "sheets": list(SHEET_PRESETS.values()),
+        })
+    except Exception as e:
+        logger.error(f"[PasFoto] Error list items: {e}", exc_info=True)
+        return _pf_json({"status": "error", "error": str(e)}, 500)
+
+
+@app.route("/api/pasfoto/generate", methods=["POST"])
+def api_pasfoto_generate():
+    """Memproses foto sumber menjadi pas foto 300 DPI satuan + lembar cetak 4R/A4."""
+    uid = _resolve_pf_user_id()
+    f = request.files.get("file")
+    if not f:
+        return _pf_json({"status": "error", "error": "Unggah foto terlebih dahulu."}, 400)
+
+    try:
+        size_key = request.form.get("size_key") or "3x4"
+        bg_key = request.form.get("bg_key") or "red"
+        custom_bg_hex = request.form.get("custom_bg_hex") or ""
+        zoom = float(request.form.get("zoom") or 1.0)
+        offset_x = float(request.form.get("offset_x") or 0.0)
+        offset_y = float(request.form.get("offset_y") or 0.0)
+        brightness = float(request.form.get("brightness") or 1.0)
+        contrast = float(request.form.get("contrast") or 1.0)
+        sheet_key = request.form.get("sheet_key") or "4r"
+        copies = int(request.form.get("copies") or 0)
+        cut_raw = str(request.form.get("add_cut_lines") or "1").strip().lower()
+        add_cut_lines = cut_raw in ("1", "true", "yes", "on")
+        title = request.form.get("title") or ""
+
+        res = pf_process(
+            f.read(),
+            size_key=size_key,
+            bg_key=bg_key,
+            custom_bg_hex=custom_bg_hex,
+            zoom=zoom,
+            offset_x=offset_x,
+            offset_y=offset_y,
+            brightness=brightness,
+            contrast=contrast,
+            sheet_key=sheet_key,
+            copies=copies,
+            add_cut_lines=add_cut_lines,
+        )
+        item = pf_save_item(uid, title=title, result=res)
+        stats = pf_get_stats(uid)
+        return _pf_json({"status": "ok", "item": item, "stats": stats}, 201)
+    except ValueError as ve:
+        return _pf_json({"status": "error", "error": str(ve)}, 400)
+    except Exception as e:
+        logger.error(f"[PasFoto] Error generate: {e}", exc_info=True)
+        return _pf_json({"status": "error", "error": str(e)}, 500)
+
+
+@app.route("/api/pasfoto/items/<int:item_id>/file/<variant>", methods=["GET"])
+def api_pasfoto_get_file(item_id: int, variant: str):
+    """Menyajikan gambar pas foto satuan, lembar cetak 4R/A4, atau PDF siap cetak."""
+    uid = _resolve_pf_user_id()
+    loaded = pf_get_file_bytes(uid, item_id, variant=variant)
+    if not loaded:
+        return _pf_json({"status": "error", "error": "Berkas pas foto tidak ditemukan."}, 404)
+    raw_bytes, filename, mime, _item = loaded
+    dl = str(request.args.get("download") or "").strip() in ("1", "true")
+    return _pf_send_file(raw_bytes, filename, mime, as_attachment=dl)
+
+
+@app.route("/api/pasfoto/items/<int:item_id>", methods=["DELETE"])
+def api_pasfoto_delete_item(item_id: int):
+    """Menghapus proyek pas foto beserta file gambar di disk."""
+    uid = _resolve_pf_user_id()
+    try:
+        deleted = pf_delete_item(uid, item_id)
+        if not deleted:
+            return _pf_json({"status": "error", "error": "Data pas foto tidak ditemukan."}, 404)
+        stats = pf_get_stats(uid)
+        return _pf_json({"status": "ok", "deleted_id": item_id, "stats": stats})
+    except Exception as e:
+        logger.error(f"[PasFoto] Error delete: {e}", exc_info=True)
+        return _pf_json({"status": "error", "error": str(e)}, 500)
+
+
+@app.route("/api/pasfoto/send-telegram", methods=["POST"])
+def api_pasfoto_send_telegram():
+    """Mengirim pas foto (satuan, lembar 4R/A4, atau PDF cetak) sebagai dokumen tanpa kompresi."""
+    data = request.get_json(silent=True) or {}
+    uid = _resolve_pf_user_id(data)
+    item_id = data.get("item_id")
+    variant = str(data.get("variant") or "sheet").strip().lower()
+    if variant not in ("single", "sheet", "pdf"):
+        variant = "sheet"
+    if not item_id:
+        return _pf_json({"status": "error", "error": "ID item pas foto wajib dikirim."}, 400)
+
+    loaded = pf_get_file_bytes(uid, int(item_id), variant=variant)
+    if not loaded:
+        return _pf_json({"status": "error", "error": "Berkas pas foto tidak ditemukan."}, 404)
+
+    raw_bytes, filename, mime, item = loaded
+    if uid.lstrip("-").isdigit():
+        chat_id = int(uid)
+    else:
+        chat_id = dompet_get_active_chat_id()
+
+    if not chat_id:
+        return _pf_json({
+            "status": "error",
+            "error": "Chat Telegram belum terdeteksi. Ketik /start dulu di bot Telegram Anda.",
+        }, 400)
+
+    try:
+        from config import BOT_TOKEN
+        var_label = "Lembar Cetak PDF" if variant == "pdf" else ("Lembar Cetak" if variant == "sheet" else "Pas Foto Satuan")
+        caption = (
+            f"🪪 <b>{html_lib.escape(str(item.get('title') or 'Pas Foto'))}</b>\n"
+            f"📐 <b>Ukuran:</b> <code>{html_lib.escape(str(item.get('size_label') or '-'))}</code> "
+            f"({int(item.get('width_px') or 0)}x{int(item.get('height_px') or 0)} px, 300 DPI)\n"
+            f"📄 <b>Format:</b> {html_lib.escape(var_label)} ({html_lib.escape(pf_format_bytes(len(raw_bytes)))})\n"
+            f"<i>Dikirim tanpa kompresi oleh ShedapPasFoto</i>"
+        )
+        url = f"https://api.telegram.org/bot{BOT_TOKEN}/sendDocument"
+        resp = requests.post(
+            url,
+            data={"chat_id": chat_id, "caption": caption, "parse_mode": "HTML"},
+            files={"document": (filename, raw_bytes, mime)},
+            timeout=40,
+        )
+        res_json = resp.json()
+        if res_json.get("ok"):
+            return _pf_json({"status": "ok", "filename": filename})
+        return _pf_json({"status": "error", "error": res_json.get("description", "Gagal mengirim ke Telegram.")}, 500)
+    except Exception as e:
+        logger.error(f"[PasFoto] Error send-telegram: {e}", exc_info=True)
+        return _pf_json({"status": "error", "error": str(e)}, 500)
 
 
 # ==============================================================================
