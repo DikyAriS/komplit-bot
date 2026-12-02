@@ -1,0 +1,741 @@
+<!-- ========================================================================
+     APP 12: SHEDAPPDF (SWISS PRINTSHOP & VERMILION PRESS PDF STUDIO)
+     ======================================================================== -->
+<div id="screen-pdf" class="hidden min-h-[100dvh] w-full pb-24">
+  <style>
+    #screen-pdf {
+      --pdf-canvas: #F7F5F0;
+      --pdf-surface: #FFFFFF;
+      --pdf-ink: #18181B;
+      --pdf-muted: #64615A;
+      --pdf-vermilion: #C8232C;
+      --pdf-vermilion-dark: #9B1820;
+      --pdf-amber: #B45309;
+      --pdf-border: #E5E1D8;
+      --pdf-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+      --pdf-ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+      background-color: var(--pdf-canvas);
+      color: var(--pdf-ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: contain;
+    }
+
+    #screen-pdf .pdf-press {
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+      transition: transform 160ms var(--pdf-ease-out), background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+    }
+
+    #screen-pdf .pdf-press:active {
+      transform: scale(0.97);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      #screen-pdf .pdf-hover-surface:hover {
+        background-color: #F2EFE8;
+        border-color: #D2CDC0;
+      }
+      #screen-pdf .pdf-hover-crimson:hover {
+        background-color: var(--pdf-vermilion-dark);
+      }
+      #screen-pdf .pdf-hover-ink:hover {
+        background-color: #27272A;
+      }
+    }
+
+    #screen-pdf .pdf-paper-card {
+      background-color: var(--pdf-surface);
+      border: 1px solid var(--pdf-border);
+      box-shadow: 0 2px 10px rgba(24, 24, 27, 0.04), 0 1px 0 rgba(255, 255, 255, 0.9) inset;
+    }
+
+    #screen-pdf .pdf-tool-rail {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      touch-action: pan-x;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      padding-bottom: 2px;
+    }
+    #screen-pdf .pdf-tool-rail::-webkit-scrollbar {
+      display: none;
+    }
+
+    #screen-pdf .pdf-tool-pill {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 13px;
+      border-radius: 13px;
+      border: 1px solid var(--pdf-border);
+      background-color: var(--pdf-surface);
+      color: var(--pdf-ink);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    #screen-pdf .pdf-tool-pill.is-active {
+      background-color: var(--pdf-ink);
+      border-color: var(--pdf-ink);
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(24, 24, 27, 0.16);
+    }
+
+    #screen-pdf .pdf-dropzone {
+      border: 1.5px dashed #C7C2B6;
+      background-color: #FAF8F4;
+      border-radius: 16px;
+      transition: border-color 180ms ease, background-color 180ms ease;
+      cursor: pointer;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      #screen-pdf .pdf-dropzone:hover {
+        border-color: var(--pdf-vermilion);
+        background-color: #FFF7F7;
+      }
+    }
+
+    #screen-pdf .pdf-input {
+      width: 100%;
+      background-color: #FAF9F6;
+      border: 1px solid var(--pdf-border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13.5px;
+      color: var(--pdf-ink);
+      outline: none;
+      transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+    }
+    #screen-pdf .pdf-input:focus {
+      background-color: #FFFFFF;
+      border-color: var(--pdf-vermilion);
+      box-shadow: 0 0 0 3px rgba(200, 35, 44, 0.12);
+    }
+
+    @media (pointer: coarse) {
+      #screen-pdf .pdf-input {
+        font-size: 16px;
+      }
+    }
+
+    #screen-pdf .pdf-primary-btn {
+      background: linear-gradient(180deg, #DC2C36 0%, #C8232C 100%);
+      color: #FFFFFF;
+      border: 1px solid #9B1820;
+      box-shadow: 0 8px 20px rgba(200, 35, 44, 0.24), 0 1px 0 rgba(255, 255, 255, 0.22) inset;
+    }
+
+    #screen-pdf .pdf-sheet-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    #screen-pdf .pdf-sheet-modal.pdf-open {
+      display: flex;
+    }
+    #screen-pdf .pdf-sheet-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(24, 24, 27, 0.48);
+      opacity: 0;
+      transition: opacity 220ms var(--pdf-ease-out);
+    }
+    #screen-pdf .pdf-sheet-modal.pdf-visible .pdf-sheet-backdrop {
+      opacity: 1;
+    }
+    #screen-pdf .pdf-sheet-panel {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 560px;
+      max-height: 88dvh;
+      background-color: var(--pdf-canvas);
+      border-top-left-radius: 24px;
+      border-top-right-radius: 24px;
+      border-top: 1px solid var(--pdf-border);
+      box-shadow: 0 -16px 40px rgba(24, 24, 27, 0.18);
+      transform: translateY(100%);
+      transition: transform 280ms var(--pdf-ease-drawer);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    #screen-pdf .pdf-sheet-modal.pdf-visible .pdf-sheet-panel {
+      transform: translateY(0);
+    }
+
+    #screen-pdf .pdf-wm-preview-box {
+      position: relative;
+      height: 118px;
+      background: #FFFFFF;
+      border: 1px solid var(--pdf-border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #screen-pdf input[type="range"] {
+      accent-color: var(--pdf-vermilion);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #screen-pdf *,
+      #screen-pdf *::before,
+      #screen-pdf *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+
+  <!-- Sticky Swiss Printshop Header -->
+  <header class="sticky top-0 z-30 border-b border-[#E5E1D8] bg-[#F7F5F0]/95 backdrop-blur-sm px-4 pt-3 pb-3">
+    <div class="max-w-xl mx-auto flex items-center justify-between gap-2.5">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <button type="button" onclick="goHome()" aria-label="Kembali ke Beranda" class="pdf-press pdf-hover-surface w-9 h-9 rounded-xl bg-white border border-[#E5E1D8] flex items-center justify-center shrink-0">
+          <svg viewBox="0 0 24 24" class="w-4 h-4 text-[#18181B]" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 18l-6-6 6-6"/>
+          </svg>
+        </button>
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-b from-[#DF2F39] to-[#A61720] border border-[#8E121A] shadow-sm flex items-center justify-center shrink-0">
+          <svg viewBox="0 0 36 36" class="w-5 h-5" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M10 7.5H21.5L26.5 12.5V27.5C26.5 28.3 25.8 29 25 29H10C9.2 29 8.5 28.3 8.5 27.5V9C8.5 8.2 9.2 7.5 10 7.5Z" fill="#FFFFFF"/>
+            <path d="M21.5 7.5V12.5H26.5" fill="#F3D2D4"/>
+            <rect x="12" y="16" width="11" height="2" rx="1" fill="#18181B"/>
+            <rect x="12" y="20.5" width="8.5" height="2" rx="1" fill="#C8232C"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-[16px] font-extrabold tracking-tight text-[#18181B] leading-tight truncate">ShedapPDF</h1>
+          <p class="text-[11px] font-medium text-[#64615A] truncate">Studio Dokumen &amp; Bindery</p>
+        </div>
+      </div>
+
+      <button id="pdf-open-history-btn" type="button" onclick="pdfStudio.openHistorySheet()" class="pdf-press pdf-hover-surface inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white border border-[#E5E1D8] text-[12px] font-bold text-[#18181B] shrink-0">
+        <svg viewBox="0 0 24 24" class="w-4 h-4 text-[#C8232C]" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 8v4l2.5 2.5"/>
+          <path d="M3.05 11a9 9 0 1 1 .5 4m-.5 5v-5h5"/>
+        </svg>
+        <span>Riwayat</span>
+        <span id="pdf-history-badge" class="min-w-[20px] h-5 px-1.5 rounded-full bg-[#18181B] text-white text-[10.5px] font-extrabold inline-flex items-center justify-center">0</span>
+      </button>
+    </div>
+
+    <!-- 6-Tool Horizontal Instrument Strip -->
+    <div class="max-w-xl mx-auto mt-3">
+      <div id="pdf-tool-rail" class="pdf-tool-rail" role="tablist" aria-label="Pilih alat PDF">
+        <button id="pdf-rail-merge" type="button" role="tab" onclick="pdfStudio.switchTool('merge')" class="pdf-press pdf-tool-pill is-active">
+          <svg viewBox="0 0 20 20" class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="6" height="8" rx="1.2"/>
+            <rect x="11" y="9" width="6" height="8" rx="1.2"/>
+            <path d="M11 6h2.5M12.5 4.5 14 6l-1.5 1.5"/>
+          </svg>
+          <span>Gabung PDF</span>
+        </button>
+
+        <button id="pdf-rail-split" type="button" role="tab" onclick="pdfStudio.switchTool('split')" class="pdf-press pdf-tool-pill">
+          <svg viewBox="0 0 20 20" class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 4h5v12H4zM11 4h5v12h-5z"/>
+            <path d="M10 2v16" stroke-dasharray="2 2"/>
+          </svg>
+          <span>Pisah Halaman</span>
+        </button>
+
+        <button id="pdf-rail-reorder" type="button" role="tab" onclick="pdfStudio.switchTool('reorder')" class="pdf-press pdf-tool-pill">
+          <svg viewBox="0 0 20 20" class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3.5" y="4" width="13" height="12" rx="1.8"/>
+            <path d="M8 9.5A2.8 2.8 0 1 1 9.5 13"/>
+            <path d="M7 8v2.2h2.2"/>
+          </svg>
+          <span>Atur &amp; Putar</span>
+        </button>
+
+        <button id="pdf-rail-img2pdf" type="button" role="tab" onclick="pdfStudio.switchTool('img2pdf')" class="pdf-press pdf-tool-pill">
+          <svg viewBox="0 0 20 20" class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="14" height="12" rx="2"/>
+            <circle cx="7.5" cy="8.5" r="1.2"/>
+            <path d="m4.5 14 3.5-3.2 2.5 2.2 2.5-2.8 2.5 3.8"/>
+          </svg>
+          <span>Foto ke PDF</span>
+        </button>
+
+        <button id="pdf-rail-watermark" type="button" role="tab" onclick="pdfStudio.switchTool('watermark')" class="pdf-press pdf-tool-pill">
+          <svg viewBox="0 0 20 20" class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 15 15 5"/>
+            <rect x="3.5" y="3.5" width="13" height="13" rx="2"/>
+            <path d="M6.5 10h7"/>
+          </svg>
+          <span>Watermark</span>
+        </button>
+
+        <button id="pdf-rail-protect" type="button" role="tab" onclick="pdfStudio.switchTool('protect')" class="pdf-press pdf-tool-pill">
+          <svg viewBox="0 0 20 20" class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4.5" y="9" width="11" height="7.5" rx="1.8"/>
+            <path d="M7 9V6.8a3 3 0 0 1 6 0V9"/>
+          </svg>
+          <span>Kunci / Buka</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Printshop Workbench -->
+  <main class="max-w-xl mx-auto px-4 pt-4 space-y-4">
+    <section id="pdf-workbench" class="pdf-paper-card rounded-2xl p-4 sm:p-5">
+
+      <!-- PANEL 1: MERGE -->
+      <div id="pdf-panel-merge" class="space-y-4">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <h2 class="text-[15px] font-extrabold text-[#18181B]">Gabung Banyak PDF</h2>
+            <p class="text-[12px] text-[#64615A]">Urutkan berkas dari atas ke bawah sebelum disatukan.</p>
+          </div>
+          <span class="px-2 py-0.5 rounded-md bg-[#F2EFE8] text-[#B45309] text-[10.5px] font-extrabold">MAKS 20 FILE</span>
+        </div>
+
+        <input id="pdf-merge-input" type="file" accept=".pdf,application/pdf" multiple class="hidden" onchange="pdfStudio.onMergeFilesPicked(this.files); this.value='';"/>
+        <button type="button" onclick="document.getElementById('pdf-merge-input').click()" class="pdf-press pdf-dropzone w-full py-5 px-4 flex flex-col items-center justify-center text-center gap-1.5">
+          <div class="w-10 h-10 rounded-xl bg-white border border-[#E5E1D8] flex items-center justify-center text-[#C8232C]">
+            <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 5v14M5 12h14"/>
+            </svg>
+          </div>
+          <span class="text-[13px] font-bold text-[#18181B]">Pilih atau Tambah File PDF</span>
+          <span class="text-[11px] text-[#64615A]">Minimal 2 dokumen PDF (maks 30 MB per berkas)</span>
+        </button>
+
+        <div id="pdf-merge-list" class="space-y-2"></div>
+
+        <div>
+          <label for="pdf-merge-outname" class="block text-[11.5px] font-bold text-[#18181B] mb-1">Nama File Hasil</label>
+          <input id="pdf-merge-outname" type="text" class="pdf-input" value="Gabungan_Dokumen.pdf" placeholder="Contoh: Berkas_Lamaran_Lengkap.pdf"/>
+        </div>
+
+        <button id="pdf-btn-merge" type="button" onclick="pdfStudio.submitMerge()" class="pdf-press pdf-primary-btn pdf-hover-crimson w-full py-3 px-4 rounded-xl text-[13.5px] font-extrabold flex items-center justify-center gap-2">
+          <svg viewBox="0 0 20 20" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 6h5v8H4zM11 6h5v8h-5z"/>
+          </svg>
+          <span>Gabung PDF Sekarang</span>
+        </button>
+      </div>
+
+      <!-- PANEL 2: SPLIT -->
+      <div id="pdf-panel-split" class="hidden space-y-4">
+        <div>
+          <h2 class="text-[15px] font-extrabold text-[#18181B]">Pisah &amp; Ekstrak Halaman</h2>
+          <p class="text-[12px] text-[#64615A]">Ambil halaman tertentu dari satu berkas PDF secara presisi.</p>
+        </div>
+
+        <input id="pdf-split-input" type="file" accept=".pdf,application/pdf" class="hidden" onchange="pdfStudio.onSingleFilePicked('split', this.files); this.value='';"/>
+        <button type="button" onclick="document.getElementById('pdf-split-input').click()" class="pdf-press pdf-dropzone w-full py-4 px-4 flex items-center gap-3 text-left">
+          <div class="w-10 h-10 rounded-xl bg-white border border-[#E5E1D8] flex items-center justify-center text-[#C8232C] shrink-0">
+            <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <path d="M14 2v6h6"/>
+            </svg>
+          </div>
+          <div class="min-w-0 flex-1">
+            <p id="pdf-split-filename" class="text-[13px] font-bold text-[#18181B] truncate">Pilih 1 File PDF...</p>
+            <p id="pdf-split-meta" class="text-[11.5px] text-[#64615A] truncate">Ketuk untuk unggah dokumen sumber</p>
+          </div>
+        </button>
+
+        <div>
+          <span class="block text-[11.5px] font-bold text-[#18181B] mb-1.5">Preset Cepat</span>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" onclick="pdfStudio.setSplitPreset('1-3')" class="pdf-press pdf-hover-surface px-2.5 py-1.5 rounded-lg bg-[#F7F5F0] border border-[#E5E1D8] text-[11.5px] font-bold text-[#18181B]">Hal 1-3</button>
+            <button type="button" onclick="pdfStudio.setSplitPreset('ganjil')" class="pdf-press pdf-hover-surface px-2.5 py-1.5 rounded-lg bg-[#F7F5F0] border border-[#E5E1D8] text-[11.5px] font-bold text-[#18181B]">Ganjil</button>
+            <button type="button" onclick="pdfStudio.setSplitPreset('genap')" class="pdf-press pdf-hover-surface px-2.5 py-1.5 rounded-lg bg-[#F7F5F0] border border-[#E5E1D8] text-[11.5px] font-bold text-[#18181B]">Genap</button>
+            <button type="button" onclick="pdfStudio.setSplitPreset('balik')" class="pdf-press pdf-hover-surface px-2.5 py-1.5 rounded-lg bg-[#F7F5F0] border border-[#E5E1D8] text-[11.5px] font-bold text-[#18181B]">Balik Urutan</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="pdf-split-spec" class="block text-[11.5px] font-bold text-[#18181B] mb-1">Rentang Halaman</label>
+            <input id="pdf-split-spec" type="text" class="pdf-input" value="1" placeholder="Contoh: 1-3, 5, 8"/>
+          </div>
+          <div>
+            <label for="pdf-split-outname" class="block text-[11.5px] font-bold text-[#18181B] mb-1">Nama File Hasil</label>
+            <input id="pdf-split-outname" type="text" class="pdf-input" placeholder="Otomatis jika kosong"/>
+          </div>
+        </div>
+
+        <div>
+          <label for="pdf-split-password" class="block text-[11.5px] font-bold text-[#64615A] mb-1">Password PDF (Opsional, jika file terkunci)</label>
+          <input id="pdf-split-password" type="password" class="pdf-input" placeholder="Kosongkan jika PDF tidak dikunci" onchange="pdfStudio.reInspectWithPassword('split', this.value)"/>
+        </div>
+
+        <button id="pdf-btn-split" type="button" onclick="pdfStudio.submitSplit()" class="pdf-press pdf-primary-btn pdf-hover-crimson w-full py-3 px-4 rounded-xl text-[13.5px] font-extrabold flex items-center justify-center gap-2">
+          <span>Pisah Halaman PDF</span>
+        </button>
+      </div>
+
+      <!-- PANEL 3: REORDER & ROTATE -->
+      <div id="pdf-panel-reorder" class="hidden space-y-4">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <h2 class="text-[15px] font-extrabold text-[#18181B]">Atur Urutan &amp; Putar Halaman</h2>
+            <p class="text-[12px] text-[#64615A]">Geser posisi, putar 90 derajat, atau hapus halaman yang tidak perlu.</p>
+          </div>
+          <button type="button" onclick="pdfStudio.resetPages()" class="pdf-press pdf-hover-surface px-2.5 py-1.5 rounded-lg bg-[#F7F5F0] border border-[#E5E1D8] text-[11px] font-bold text-[#18181B] shrink-0">Reset</button>
+        </div>
+
+        <input id="pdf-reorder-input" type="file" accept=".pdf,application/pdf" class="hidden" onchange="pdfStudio.onSingleFilePicked('reorder', this.files); this.value='';"/>
+        <button type="button" onclick="document.getElementById('pdf-reorder-input').click()" class="pdf-press pdf-dropzone w-full py-4 px-4 flex items-center gap-3 text-left">
+          <div class="w-10 h-10 rounded-xl bg-white border border-[#E5E1D8] flex items-center justify-center text-[#C8232C] shrink-0">
+            <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="16" rx="2"/>
+              <path d="M9 12a3 3 0 1 1 3 3"/>
+            </svg>
+          </div>
+          <div class="min-w-0 flex-1">
+            <p id="pdf-reorder-filename" class="text-[13px] font-bold text-[#18181B] truncate">Pilih 1 File PDF...</p>
+            <p id="pdf-reorder-meta" class="text-[11.5px] text-[#64615A] truncate">Memuat daftar kartu halaman secara otomatis</p>
+          </div>
+        </button>
+
+        <div>
+          <label for="pdf-reorder-password" class="block text-[11.5px] font-bold text-[#64615A] mb-1">Password PDF (jika file terkunci)</label>
+          <input id="pdf-reorder-password" type="password" class="pdf-input" placeholder="Kosongkan jika PDF tidak dikunci" onchange="pdfStudio.reInspectWithPassword('reorder', this.value)"/>
+        </div>
+
+        <div id="pdf-reorder-deck" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+
+        <div>
+          <label for="pdf-reorder-outname" class="block text-[11.5px] font-bold text-[#18181B] mb-1">Nama File Hasil</label>
+          <input id="pdf-reorder-outname" type="text" class="pdf-input" placeholder="Otomatis jika kosong"/>
+        </div>
+
+        <button id="pdf-btn-reorder" type="button" onclick="pdfStudio.submitReorder()" class="pdf-press pdf-primary-btn pdf-hover-crimson w-full py-3 px-4 rounded-xl text-[13.5px] font-extrabold flex items-center justify-center gap-2">
+          <span>Simpan Susunan Halaman</span>
+        </button>
+      </div>
+
+      <!-- PANEL 4: IMAGES TO PDF -->
+      <div id="pdf-panel-img2pdf" class="hidden space-y-4">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <h2 class="text-[15px] font-extrabold text-[#18181B]">Foto ke PDF</h2>
+            <p class="text-[12px] text-[#64615A]">Gabungkan foto scan dokumen atau KTP/sertifikat menjadi 1 PDF.</p>
+          </div>
+          <span class="px-2 py-0.5 rounded-md bg-[#F2EFE8] text-[#B45309] text-[10.5px] font-extrabold">JPG / PNG</span>
+        </div>
+
+        <input id="pdf-img-input" type="file" accept="image/*" multiple class="hidden" onchange="pdfStudio.onImagesPicked(this.files); this.value='';"/>
+        <button type="button" onclick="document.getElementById('pdf-img-input').click()" class="pdf-press pdf-dropzone w-full py-5 px-4 flex flex-col items-center justify-center text-center gap-1.5">
+          <div class="w-10 h-10 rounded-xl bg-white border border-[#E5E1D8] flex items-center justify-center text-[#C8232C]">
+            <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="3"/>
+              <circle cx="8.5" cy="8.5" r="1.5"/>
+              <path d="m21 15-5-5L5 21"/>
+            </svg>
+          </div>
+          <span class="text-[13px] font-bold text-[#18181B]">Pilih atau Tambah Foto</span>
+          <span class="text-[11px] text-[#64615A]">Hingga 20 foto sekaligus, orientasi otomatis rapi</span>
+        </button>
+
+        <div id="pdf-img-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
+
+        <div class="grid grid-cols-3 gap-2">
+          <div>
+            <label for="pdf-img-size" class="block text-[11px] font-bold text-[#18181B] mb-1">Ukuran Kertas</label>
+            <select id="pdf-img-size" class="pdf-input">
+              <option value="a4">A4</option>
+              <option value="letter">Letter</option>
+              <option value="fit">Pas Gambar</option>
+            </select>
+          </div>
+          <div>
+            <label for="pdf-img-orient" class="block text-[11px] font-bold text-[#18181B] mb-1">Orientasi</label>
+            <select id="pdf-img-orient" class="pdf-input">
+              <option value="auto">Otomatis</option>
+              <option value="portrait">Potret</option>
+              <option value="landscape">Lanskap</option>
+            </select>
+          </div>
+          <div>
+            <label for="pdf-img-margin" class="block text-[11px] font-bold text-[#18181B] mb-1">Margin</label>
+            <select id="pdf-img-margin" class="pdf-input">
+              <option value="0">0 mm</option>
+              <option value="10" selected>10 mm</option>
+              <option value="18">18 mm</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="pdf-img-outname" class="block text-[11.5px] font-bold text-[#18181B] mb-1">Nama File Hasil</label>
+          <input id="pdf-img-outname" type="text" class="pdf-input" value="Scan_Foto.pdf"/>
+        </div>
+
+        <button id="pdf-btn-img2pdf" type="button" onclick="pdfStudio.submitImg2Pdf()" class="pdf-press pdf-primary-btn pdf-hover-crimson w-full py-3 px-4 rounded-xl text-[13.5px] font-extrabold flex items-center justify-center gap-2">
+          <span>Buat PDF dari Foto</span>
+        </button>
+      </div>
+
+      <!-- PANEL 5: WATERMARK -->
+      <div id="pdf-panel-watermark" class="hidden space-y-4">
+        <div>
+          <h2 class="text-[15px] font-extrabold text-[#18181B]">Watermark Dokumen</h2>
+          <p class="text-[12px] text-[#64615A]">Beri cap hak cipta, tanggal, atau teks rahasia pada seluruh halaman.</p>
+        </div>
+
+        <input id="pdf-wm-input" type="file" accept=".pdf,application/pdf" class="hidden" onchange="pdfStudio.onSingleFilePicked('watermark', this.files); this.value='';"/>
+        <button type="button" onclick="document.getElementById('pdf-wm-input').click()" class="pdf-press pdf-dropzone w-full py-4 px-4 flex items-center gap-3 text-left">
+          <div class="w-10 h-10 rounded-xl bg-white border border-[#E5E1D8] flex items-center justify-center text-[#C8232C] shrink-0">
+            <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 20h9"/>
+              <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>
+            </svg>
+          </div>
+          <div class="min-w-0 flex-1">
+            <p id="pdf-watermark-filename" class="text-[13px] font-bold text-[#18181B] truncate">Pilih 1 File PDF...</p>
+            <p id="pdf-watermark-meta" class="text-[11.5px] text-[#64615A] truncate">Ketuk untuk memilih dokumen PDF</p>
+          </div>
+        </button>
+
+        <div class="pdf-wm-preview-box">
+          <div class="absolute inset-x-6 top-4 space-y-2 opacity-20 pointer-events-none">
+            <div class="h-2 bg-[#18181B] rounded w-3/4"></div>
+            <div class="h-2 bg-[#18181B] rounded w-full"></div>
+            <div class="h-2 bg-[#18181B] rounded w-5/6"></div>
+            <div class="h-2 bg-[#18181B] rounded w-2/3"></div>
+          </div>
+          <div id="pdf-wm-preview" class="relative z-10 px-4 text-center font-extrabold tracking-widest select-none pointer-events-none">CONFIDENTIAL</div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="pdf-wm-text" class="block text-[11.5px] font-bold text-[#18181B] mb-1">Teks Watermark</label>
+            <input id="pdf-wm-text" type="text" class="pdf-input" value="CONFIDENTIAL" maxlength="80" oninput="pdfStudio.updateWatermarkPreview()"/>
+          </div>
+          <div>
+            <label for="pdf-wm-pos" class="block text-[11.5px] font-bold text-[#18181B] mb-1">Posisi Cap</label>
+            <select id="pdf-wm-pos" class="pdf-input" onchange="pdfStudio.updateWatermarkPreview()">
+              <option value="diagonal">Diagonal Tengah</option>
+              <option value="center">Datar Tengah</option>
+              <option value="tile">Pola Grid (3x3)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-center">
+          <div>
+            <span class="block text-[11.5px] font-bold text-[#18181B] mb-1.5">Warna Tinta</span>
+            <div class="flex items-center gap-2">
+              <button type="button" data-wm-color="#C8232C" onclick="pdfStudio.setWatermarkColor('#C8232C')" class="pdf-press pdf-wm-swatch w-7 h-7 rounded-full bg-[#C8232C] ring-2 ring-offset-2 ring-[#18181B]" aria-label="Merah Vermilion"></button>
+              <button type="button" data-wm-color="#18181B" onclick="pdfStudio.setWatermarkColor('#18181B')" class="pdf-press pdf-wm-swatch w-7 h-7 rounded-full bg-[#18181B]" aria-label="Hitam Tinta"></button>
+              <button type="button" data-wm-color="#1D4ED8" onclick="pdfStudio.setWatermarkColor('#1D4ED8')" class="pdf-press pdf-wm-swatch w-7 h-7 rounded-full bg-[#1D4ED8]" aria-label="Biru Kobalt"></button>
+              <button type="button" data-wm-color="#475569" onclick="pdfStudio.setWatermarkColor('#475569')" class="pdf-press pdf-wm-swatch w-7 h-7 rounded-full bg-[#475569]" aria-label="Abu Batu"></button>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex justify-between text-[11px] font-bold text-[#18181B] mb-1">
+              <span>Opasitas</span>
+              <span id="pdf-wm-opacity-val">22%</span>
+            </div>
+            <input id="pdf-wm-opacity" type="range" min="10" max="70" value="22" class="w-full" oninput="pdfStudio.updateWatermarkPreview()"/>
+          </div>
+
+          <div>
+            <div class="flex justify-between text-[11px] font-bold text-[#18181B] mb-1">
+              <span>Ukuran Font</span>
+              <span id="pdf-wm-size-val">40 pt</span>
+            </div>
+            <input id="pdf-wm-size" type="range" min="18" max="72" value="40" class="w-full" oninput="pdfStudio.updateWatermarkPreview()"/>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="pdf-watermark-password" class="block text-[11.5px] font-bold text-[#64615A] mb-1">Password PDF (Opsional)</label>
+            <input id="pdf-watermark-password" type="password" class="pdf-input" placeholder="Jika PDF sumber dikunci"/>
+          </div>
+          <div>
+            <label for="pdf-wm-outname" class="block text-[11.5px] font-bold text-[#18181B] mb-1">Nama File Hasil</label>
+            <input id="pdf-wm-outname" type="text" class="pdf-input" placeholder="Otomatis jika kosong"/>
+          </div>
+        </div>
+
+        <button id="pdf-btn-watermark" type="button" onclick="pdfStudio.submitWatermark()" class="pdf-press pdf-primary-btn pdf-hover-crimson w-full py-3 px-4 rounded-xl text-[13.5px] font-extrabold flex items-center justify-center gap-2">
+          <span>Tempel Watermark ke PDF</span>
+        </button>
+      </div>
+
+      <!-- PANEL 6: PROTECT / UNLOCK -->
+      <div id="pdf-panel-protect" class="hidden space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-[15px] font-extrabold text-[#18181B]">Kunci &amp; Buka Password</h2>
+            <p class="text-[12px] text-[#64615A]">Enkripsi dokumen penting atau hapus kunci sandi yang sudah diketahui.</p>
+          </div>
+          <div class="inline-flex p-1 rounded-xl bg-[#F2EFE8] border border-[#E5E1D8]">
+            <button id="pdf-protect-mode-lock" type="button" onclick="pdfStudio.setProtectMode('lock')" class="pdf-press px-3 py-1.5 rounded-lg text-[11.5px] font-extrabold bg-[#18181B] text-white">Kunci PDF</button>
+            <button id="pdf-protect-mode-unlock" type="button" onclick="pdfStudio.setProtectMode('unlock')" class="pdf-press px-3 py-1.5 rounded-lg text-[11.5px] font-bold text-[#64615A]">Buka Kunci</button>
+          </div>
+        </div>
+
+        <input id="pdf-protect-input" type="file" accept=".pdf,application/pdf" class="hidden" onchange="pdfStudio.onSingleFilePicked('protect', this.files); this.value='';"/>
+        <button type="button" onclick="document.getElementById('pdf-protect-input').click()" class="pdf-press pdf-dropzone w-full py-4 px-4 flex items-center gap-3 text-left">
+          <div class="w-10 h-10 rounded-xl bg-white border border-[#E5E1D8] flex items-center justify-center text-[#C8232C] shrink-0">
+            <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="11" width="16" height="10" rx="2"/>
+              <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+            </svg>
+          </div>
+          <div class="min-w-0 flex-1">
+            <p id="pdf-protect-filename" class="text-[13px] font-bold text-[#18181B] truncate">Pilih 1 File PDF...</p>
+            <p id="pdf-protect-meta" class="text-[11.5px] text-[#64615A] truncate">Status kunci dideteksi otomatis saat dipilih</p>
+          </div>
+        </button>
+
+        <div>
+          <label id="pdf-protect-pwd-label" for="pdf-protect-pwd" class="block text-[11.5px] font-bold text-[#18181B] mb-1">Password Baru</label>
+          <div class="relative">
+            <input id="pdf-protect-pwd" type="password" class="pdf-input pr-11" placeholder="Masukkan kata sandi rahasia"/>
+            <button type="button" onclick="pdfStudio.togglePasswordVisibility()" aria-label="Tampilkan atau sembunyikan password" class="pdf-press absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-lg flex items-center justify-center text-[#64615A]">
+              <svg id="pdf-eye-icon" viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div id="pdf-protect-current-wrap">
+          <label for="pdf-protect-current" class="block text-[11.5px] font-bold text-[#64615A] mb-1">Password Lama (jika PDF sudah terkunci sebelumnya)</label>
+          <input id="pdf-protect-current" type="password" class="pdf-input" placeholder="Kosongkan jika PDF saat ini tidak dikunci"/>
+        </div>
+
+        <div>
+          <label for="pdf-protect-outname" class="block text-[11.5px] font-bold text-[#18181B] mb-1">Nama File Hasil</label>
+          <input id="pdf-protect-outname" type="text" class="pdf-input" placeholder="Otomatis jika kosong"/>
+        </div>
+
+        <button id="pdf-btn-protect" type="button" onclick="pdfStudio.submitProtect()" class="pdf-press pdf-primary-btn pdf-hover-crimson w-full py-3 px-4 rounded-xl text-[13.5px] font-extrabold flex items-center justify-center gap-2">
+          <span id="pdf-protect-btn-label">Kunci PDF dengan Password</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- OUTPUT READY RESULT CARD -->
+    <section id="pdf-result-card" class="hidden pdf-paper-card rounded-2xl p-4 sm:p-5 border-l-4 border-l-[#C8232C]">
+      <div class="flex items-start justify-between gap-3">
+        <div class="min-w-0">
+          <div class="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-[#B45309] uppercase tracking-wider">
+            <svg viewBox="0 0 20 20" class="w-3.5 h-3.5 text-[#15803D]" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4.5 10.5 8.2 14.2 15.5 6.5"/>
+            </svg>
+            <span>Dokumen Siap Digunakan</span>
+          </div>
+          <h3 id="pdf-result-filename" class="text-[14.5px] font-extrabold text-[#18181B] truncate mt-0.5">-</h3>
+          <p id="pdf-result-meta" class="text-[12px] text-[#64615A] mt-0.5">-</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-3 gap-2 mt-3.5">
+        <button type="button" onclick="pdfStudio.downloadCurrentResult()" class="pdf-press pdf-hover-ink py-2.5 px-3 rounded-xl bg-[#18181B] text-white text-[12px] font-bold flex items-center justify-center gap-1.5">
+          <svg viewBox="0 0 20 20" class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10 3v10m0 0-3.5-3.5M10 13l3.5-3.5M4 16.5h12"/>
+          </svg>
+          <span>Unduh PDF</span>
+        </button>
+        <button type="button" onclick="pdfStudio.sendCurrentTelegram()" class="pdf-press pdf-hover-surface py-2.5 px-3 rounded-xl bg-[#F7F5F0] border border-[#E5E1D8] text-[#18181B] text-[12px] font-bold flex items-center justify-center gap-1.5">
+          <svg viewBox="0 0 20 20" class="w-4 h-4 text-[#C8232C] shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m17 3-7 14-2.5-5.5L2 9 17 3Z"/>
+          </svg>
+          <span>Telegram</span>
+        </button>
+        <button type="button" onclick="pdfStudio.openHistorySheet()" class="pdf-press pdf-hover-surface py-2.5 px-3 rounded-xl bg-white border border-[#E5E1D8] text-[#18181B] text-[12px] font-bold flex items-center justify-center gap-1.5">
+          <span>Riwayat</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- HISTORY BOTTOM SHEET -->
+  <div id="pdf-history-sheet" class="pdf-sheet-modal" role="dialog" aria-modal="true" aria-label="Riwayat Dokumen ShedapPDF">
+    <div class="pdf-sheet-backdrop" onclick="pdfStudio.closeHistorySheet()"></div>
+    <div class="pdf-sheet-panel">
+      <div id="pdf-history-drag-handle" class="pt-2.5 pb-2 px-5 flex flex-col items-center cursor-grab active:cursor-grabbing border-b border-[#E5E1D8] bg-[#F7F5F0]">
+        <div class="w-10 h-1 rounded-full bg-[#C7C2B6] mb-2.5"></div>
+        <div class="w-full flex items-center justify-between">
+          <div>
+            <h3 class="text-[15px] font-extrabold text-[#18181B]">Riwayat Studio PDF</h3>
+            <p class="text-[11px] text-[#64615A]">Simpanan lokal siap unduh atau kirim ulang ke Telegram</p>
+          </div>
+          <button type="button" onclick="pdfStudio.closeHistorySheet()" class="pdf-press pdf-hover-surface w-8 h-8 rounded-xl bg-white border border-[#E5E1D8] flex items-center justify-center text-[#18181B]">
+            <svg viewBox="0 0 20 20" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <path d="M5 5l10 10M15 5L5 15"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="w-full grid grid-cols-3 gap-2 mt-3">
+          <div class="bg-white border border-[#E5E1D8] rounded-xl px-2.5 py-2 text-center">
+            <div id="pdf-stat-docs" class="text-[14px] font-extrabold text-[#18181B]">0</div>
+            <div class="text-[10.5px] font-semibold text-[#64615A]">Dokumen</div>
+          </div>
+          <div class="bg-white border border-[#E5E1D8] rounded-xl px-2.5 py-2 text-center">
+            <div id="pdf-stat-pages" class="text-[14px] font-extrabold text-[#C8232C]">0</div>
+            <div class="text-[10.5px] font-semibold text-[#64615A]">Halaman</div>
+          </div>
+          <div class="bg-white border border-[#E5E1D8] rounded-xl px-2.5 py-2 text-center">
+            <div id="pdf-stat-size" class="text-[14px] font-extrabold text-[#B45309]">0 B</div>
+            <div class="text-[10.5px] font-semibold text-[#64615A]">Penyimpanan</div>
+          </div>
+        </div>
+
+        <div class="w-full mt-2.5">
+          <input id="pdf-history-search" type="search" class="pdf-input" placeholder="Cari nama file atau jenis proses..." oninput="pdfStudio.setHistorySearch(this.value)"/>
+        </div>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-4 space-y-2.5">
+        <div id="pdf-history-list" class="space-y-2.5"></div>
+        <div id="pdf-history-empty" class="hidden py-10 text-center">
+          <div class="w-11 h-11 mx-auto rounded-2xl bg-white border border-[#E5E1D8] flex items-center justify-center text-[#C8232C] mb-2">
+            <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <path d="M14 2v6h6"/>
+            </svg>
+          </div>
+          <p class="text-[13px] font-bold text-[#18181B]">Belum ada riwayat PDF</p>
+          <p class="text-[11.5px] text-[#64615A] mt-0.5">Hasil gabung, pisah, atau foto ke PDF akan tersimpan di sini.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NATIVE DELETE CONFIRMATION MODAL -->
+  <div id="pdf-delete-modal" class="fixed inset-0 z-[90] hidden items-center justify-center p-4" role="alertdialog" aria-modal="true" aria-label="Konfirmasi Hapus PDF">
+    <div class="fixed inset-0 bg-[#18181B]/50" onclick="pdfStudio.closeDeleteConfirm()"></div>
+    <div class="relative z-10 w-full max-w-sm rounded-2xl bg-white border border-[#E5E1D8] p-5 shadow-2xl">
+      <div class="w-10 h-10 rounded-xl bg-[#FEF2F2] text-[#C8232C] flex items-center justify-center mb-3">
+        <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 6h18"/>
+          <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/>
+          <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+        </svg>
+      </div>
+      <h4 class="text-[15px] font-extrabold text-[#18181B]">Hapus Dokumen Ini?</h4>
+      <p id="pdf-delete-desc" class="text-[12.5px] text-[#64615A] mt-1 leading-relaxed">Berkas PDF akan dihapus permanen dari riwayat Anda.</p>
+      <div class="grid grid-cols-2 gap-2.5 mt-4">
+        <button type="button" onclick="pdfStudio.closeDeleteConfirm()" class="pdf-press pdf-hover-surface py-2.5 px-3 rounded-xl bg-[#F7F5F0] border border-[#E5E1D8] text-[12.5px] font-bold text-[#18181B]">Tidak, Batal</button>
+        <button type="button" onclick="pdfStudio.confirmDeleteItem()" class="pdf-press pdf-hover-crimson py-2.5 px-3 rounded-xl bg-[#C8232C] text-white text-[12.5px] font-extrabold">Ya, Hapus</button>
+      </div>
+    </div>
+  </div>
+</div>

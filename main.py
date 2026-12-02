@@ -61,6 +61,7 @@ from modules.dompet.handlers import (
 from modules.qr.handlers import qr_command
 from modules.invoice.handlers import invoice_command
 from modules.cv.handlers import cv_command
+from modules.pdf.handlers import pdf_command
 
 # Konfigurasi Logging
 logging.basicConfig(
@@ -83,6 +84,7 @@ async def post_init(application):
         BotCommand("qr", "🔳 Buat & Pindai QR Code (ShedapQR)"),
         BotCommand("invoice", "🧾 Buat Invoice, Nota & Kwitansi (ShedapInvoice)"),
         BotCommand("cv", "📄 Buat CV ATS & Surat Lamaran (ShedapCV)"),
+        BotCommand("pdf", "📕 Studio PDF: Gabung, Pisah, Watermark & Kunci (ShedapPDF)"),
         BotCommand("status", "🛠️ Status Server & Sistem"),
         BotCommand("help", "📖 Panduan Penggunaan"),
     ]
@@ -308,6 +310,7 @@ def main():
     app.add_handler(CommandHandler(["qr", "qrcode"], qr_command))
     app.add_handler(CommandHandler(["invoice", "nota", "kwitansi"], invoice_command))
     app.add_handler(CommandHandler(["cv", "resume", "lamaran"], cv_command))
+    app.add_handler(CommandHandler(["pdf", "pdfstudio", "gabungpdf"], pdf_command))
     app.add_handler(CommandHandler(["batal", "cancel"], cancel_music_search))
 
     # --- 2. CALLBACK QUERY HANDLERS (PEMUTAR MUSIK & NAVIGASI) ---

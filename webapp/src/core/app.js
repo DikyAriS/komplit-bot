@@ -112,6 +112,8 @@
           openApp('invoice');
         } else if (appToOpen === 'cv') {
           openApp('cv');
+        } else if (appToOpen === 'pdf') {
+          openApp('pdf');
         } else {
           goHome();
         }
