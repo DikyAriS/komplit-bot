@@ -1,0 +1,1236 @@
+  <!-- ============================================================================== -->
+  <!-- SCREEN: SHEDAPQR (CHAMPAGNE TITANIUM & WARM ALABASTER ATELIER)                 -->
+  <!-- ============================================================================== -->
+  <div id="screen-qr" class="w-full max-w-2xl mx-auto flex-1 flex flex-col min-h-[100dvh] pb-36 hidden font-sans antialiased relative select-none">
+
+    <style>
+      #screen-qr {
+        --qr-canvas: #EFECE6;
+        --qr-paper: #FAF9F6;
+        --qr-groove: #E4DFD6;
+        --qr-titanium: #171614;
+        --qr-titanium-soft: #262420;
+        --qr-gold: #C69C4B;
+        --qr-gold-light: #E2C584;
+        --qr-gold-deep: #9A7126;
+        --qr-teal: #0D7A6F;
+        --qr-crimson: #C82838;
+        --qr-ink: #171614;
+        --qr-muted: #6B655D;
+        --qr-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+        --qr-ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+        background-color: var(--qr-canvas) !important;
+        background-image:
+          radial-gradient(circle at 50% -14%, rgba(198, 156, 75, 0.14) 0%, transparent 52%),
+          radial-gradient(circle at 88% 18%, rgba(23, 22, 20, 0.04) 0%, transparent 45%);
+        color: var(--qr-ink);
+        overscroll-behavior-y: contain;
+      }
+
+      #screen-qr button,
+      #screen-qr label[role="button"],
+      #screen-qr [role="button"],
+      #screen-qr .qr-drag-handle {
+        touch-action: manipulation;
+        user-select: none;
+        -webkit-user-select: none;
+        -webkit-touch-callout: none;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      #screen-qr .qr-num {
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* Warm Alabaster Glass Header */
+      #screen-qr .qr-glass-header {
+        padding-top: calc(0.75rem + env(safe-area-inset-top, 0px));
+        background: rgba(239, 236, 230, 0.88);
+        backdrop-filter: blur(22px) saturate(160%);
+        -webkit-backdrop-filter: blur(22px) saturate(160%);
+        border-bottom: 1px solid rgba(23, 22, 20, 0.09);
+      }
+
+      /* Soft Ivory Atelier Paper Surface */
+      #screen-qr .qr-atelier-card {
+        background: var(--qr-paper);
+        border: 1px solid #DCD6CC;
+        border-radius: 1.625rem;
+        box-shadow:
+          0 1px 2px rgba(23, 22, 20, 0.04),
+          0 16px 36px -20px rgba(42, 34, 22, 0.16),
+          inset 0 1px 0 rgba(255, 255, 255, 0.92);
+      }
+
+      /* Sculpted Matte Titanium Hardware Pass Plate */
+      #screen-qr .qr-pass-plate {
+        background: linear-gradient(165deg, #211F1C 0%, #171614 55%, #11100E 100%);
+        background-image:
+          radial-gradient(circle at 50% 0%, rgba(198, 156, 75, 0.14) 0%, transparent 58%),
+          radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+        background-size: 100% 100%, 14px 14px;
+        border: 1px solid rgba(255, 255, 255, 0.10);
+        border-radius: 1.85rem;
+        box-shadow:
+          0 24px 48px -18px rgba(23, 22, 20, 0.45),
+          0 4px 14px rgba(23, 22, 20, 0.14),
+          inset 0 1px 0 rgba(255, 255, 255, 0.16),
+          inset 0 -1px 0 rgba(0, 0, 0, 0.45);
+        color: #FAF9F6;
+      }
+
+      /* Sculpted Titanium Brand Crest */
+      #screen-qr .qr-brand-crest {
+        background: linear-gradient(145deg, #272521 0%, #171614 65%, #0D0C0B 100%);
+        border: 1px solid rgba(226, 197, 132, 0.35);
+        box-shadow:
+          inset 0 1px 1px rgba(255, 255, 255, 0.25),
+          inset 0 -1px 2px rgba(0, 0, 0, 0.5),
+          0 8px 18px -6px rgba(23, 22, 20, 0.42);
+      }
+
+      #screen-qr .qr-icon-tile {
+        background: linear-gradient(180deg, #FFFFFF 0%, #F1ECE3 100%);
+        border: 1px solid #D9D2C5;
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.95),
+          0 2px 6px -2px rgba(23, 22, 20, 0.09);
+      }
+
+      /* 5 Machined Hardware Keycap Button Styles */
+      #screen-qr .qr-btn-gold {
+        background: linear-gradient(180deg, #E2C584 0%, #C69C4B 48%, #9E7428 100%);
+        color: #14120F;
+        border: 1px solid rgba(255, 240, 205, 0.45);
+        box-shadow:
+          inset 0 1px 0 rgba(255, 251, 235, 0.65),
+          inset 0 -1px 0 rgba(90, 62, 14, 0.35),
+          0 8px 20px -5px rgba(154, 113, 38, 0.48);
+        transition: transform 110ms var(--qr-ease-out), filter 150ms ease, box-shadow 150ms ease;
+      }
+      #screen-qr .qr-btn-gold:active {
+        transform: translateY(1px) scale(0.97);
+      }
+
+      #screen-qr .qr-btn-titanium {
+        background: linear-gradient(180deg, #2A2824 0%, #171614 100%);
+        color: #FAF9F6;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.18),
+          inset 0 -1px 0 rgba(0, 0, 0, 0.45),
+          0 6px 16px -6px rgba(15, 14, 12, 0.42);
+        transition: transform 110ms var(--qr-ease-out), filter 150ms ease, background-color 150ms ease;
+      }
+      #screen-qr .qr-btn-titanium:active {
+        transform: translateY(1px) scale(0.97);
+      }
+
+      #screen-qr .qr-btn-ivory {
+        background: linear-gradient(180deg, #FFFFFF 0%, #F2EDE4 100%);
+        border: 1px solid #D9D2C5;
+        color: #171614;
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.98),
+          inset 0 -1px 0 rgba(23, 22, 20, 0.06),
+          0 3px 8px -3px rgba(23, 22, 20, 0.10);
+        transition: transform 110ms var(--qr-ease-out), background-color 140ms ease, border-color 140ms ease;
+      }
+      #screen-qr .qr-btn-ivory:active {
+        transform: translateY(1px) scale(0.97);
+      }
+
+      #screen-qr .qr-btn-teal {
+        background: linear-gradient(180deg, #139688 0%, #0D7A6F 100%);
+        color: #FFFFFF;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.28),
+          inset 0 -1px 0 rgba(0, 0, 0, 0.18),
+          0 6px 16px -4px rgba(13, 122, 111, 0.42);
+        transition: transform 110ms var(--qr-ease-out), filter 150ms ease;
+      }
+      #screen-qr .qr-btn-teal:active {
+        transform: translateY(1px) scale(0.97);
+      }
+
+      #screen-qr .qr-btn-crimson {
+        background: linear-gradient(180deg, #DC3444 0%, #B51E2E 100%);
+        color: #FFFFFF;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.25),
+          inset 0 -1px 0 rgba(0, 0, 0, 0.20),
+          0 6px 16px -4px rgba(181, 30, 46, 0.40);
+        transition: transform 110ms var(--qr-ease-out), filter 150ms ease;
+      }
+      #screen-qr .qr-btn-crimson:active {
+        transform: translateY(1px) scale(0.97);
+      }
+
+      /* Pass dark glass mini action buttons */
+      #screen-qr .qr-pass-key {
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.13);
+        color: #F5F2EB;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+        transition: transform 110ms var(--qr-ease-out), background-color 140ms ease, border-color 140ms ease;
+      }
+      #screen-qr .qr-pass-key:active {
+        transform: scale(0.96);
+        background: rgba(255, 255, 255, 0.14);
+      }
+
+      #screen-qr .qr-press {
+        transition: transform 110ms var(--qr-ease-out), background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+      }
+      #screen-qr .qr-press:active {
+        transform: scale(0.965);
+      }
+
+      /* Tactile Atelier Inputs */
+      #screen-qr .qr-input {
+        background: #F4F1EA;
+        border: 1px solid #D5CEC2;
+        color: #171614;
+        border-radius: 0.9rem;
+        transition: border-color 160ms var(--qr-ease-out), box-shadow 160ms var(--qr-ease-out), background-color 160ms var(--qr-ease-out);
+        user-select: text;
+        -webkit-user-select: text;
+      }
+      #screen-qr .qr-input:focus {
+        outline: none;
+        background: #FFFFFF;
+        border-color: var(--qr-gold);
+        box-shadow: 0 0 0 3px rgba(198, 156, 75, 0.22);
+      }
+      #screen-qr .qr-input::placeholder {
+        color: #938C82;
+      }
+
+      @media (pointer: coarse) {
+        #screen-qr .qr-input {
+          font-size: 16px;
+        }
+      }
+
+      /* Recessed Sliding Segmented Control */
+      #screen-qr #qr-subtab-track {
+        background: var(--qr-groove);
+        border: 1px solid #D2CCC1;
+        box-shadow: inset 0 2px 5px rgba(23, 22, 20, 0.08);
+      }
+      #screen-qr #qr-subtab-thumb {
+        width: calc((100% - 8px) / 3);
+        background: linear-gradient(180deg, #FFFFFF 0%, #FAF8F4 100%);
+        border: 1px solid rgba(23, 22, 20, 0.08);
+        box-shadow:
+          0 2px 6px -1px rgba(23, 22, 20, 0.12),
+          inset 0 1px 0 rgba(255, 255, 255, 0.98);
+        transition: transform 240ms var(--qr-ease-out);
+        will-change: transform;
+      }
+
+      /* Horizontal Scroll-Snap Type Carousel */
+      #screen-qr .qr-type-carousel {
+        scroll-snap-type: x mandatory;
+        touch-action: pan-x pan-y;
+      }
+      #screen-qr .qr-type-carousel > button {
+        scroll-snap-align: start;
+      }
+
+      /* Keycap Option Tiles & Engraving Plates */
+      #screen-qr .qr-chip {
+        background: #EDE8DE;
+        border: 1px solid #D5CEC2;
+        color: #49443D;
+        transition: transform 110ms var(--qr-ease-out), background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+      }
+      #screen-qr .qr-chip:active { transform: scale(0.95); }
+      #screen-qr .qr-chip-active {
+        background: #171614 !important;
+        border-color: #171614 !important;
+        color: #E8CF96 !important;
+        box-shadow: 0 4px 10px -3px rgba(23, 22, 20, 0.35);
+      }
+
+      #screen-qr .qr-tile-option {
+        background: linear-gradient(180deg, #FFFFFF 0%, #F4F0E8 100%);
+        border: 1.5px solid #DBD4C7;
+        border-radius: 1rem;
+        color: #57524A;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 1px 3px rgba(23, 22, 20, 0.05);
+        transition: transform 110ms var(--qr-ease-out), background-color 140ms ease, border-color 140ms ease, box-shadow 140ms ease, color 140ms ease;
+      }
+      #screen-qr .qr-tile-option:active { transform: scale(0.95); }
+      #screen-qr .qr-tile-option-active {
+        background: linear-gradient(165deg, #252320 0%, #171614 100%) !important;
+        border-color: #C69C4B !important;
+        color: #F5E6C4 !important;
+        box-shadow: 0 8px 18px -6px rgba(23, 22, 20, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      }
+
+      /* Optical Titanium Bottom Dock */
+      #screen-qr #qr-bottom-dock {
+        bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));
+      }
+      #screen-qr .qr-titanium-dock {
+        background: linear-gradient(180deg, rgba(31, 29, 26, 0.95) 0%, rgba(19, 18, 16, 0.98) 100%);
+        backdrop-filter: blur(22px) saturate(180%);
+        -webkit-backdrop-filter: blur(22px) saturate(180%);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        box-shadow:
+          0 20px 44px -10px rgba(23, 22, 20, 0.48),
+          inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      }
+      #screen-qr .qr-dock-btn {
+        color: #A8A196;
+        transition: transform 110ms var(--qr-ease-out), color 150ms ease, background-color 150ms ease;
+      }
+      #screen-qr .qr-dock-btn .qr-dock-dot {
+        width: 14px;
+        height: 2.5px;
+        border-radius: 9999px;
+        background: transparent;
+        transition: background-color 160ms ease, transform 160ms var(--qr-ease-out);
+        transform: scaleX(0.4);
+      }
+      #screen-qr .qr-dock-btn.qr-dock-active {
+        color: #E8CF96;
+      }
+      #screen-qr .qr-dock-btn.qr-dock-active .qr-dock-dot {
+        background: linear-gradient(90deg, #E2C584, #C69C4B);
+        transform: scaleX(1);
+      }
+      /* Center Shutter Dial on Dock */
+      #screen-qr #qr-dock-scan {
+        background: linear-gradient(145deg, #2C2924 0%, #191815 100%);
+        border: 1.5px solid rgba(198, 156, 75, 0.45);
+        color: #E8CF96;
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.2),
+          0 6px 16px -4px rgba(0, 0, 0, 0.55);
+      }
+      #screen-qr #qr-dock-scan.qr-dock-active {
+        background: linear-gradient(160deg, #E2C584 0%, #C69C4B 55%, #9E7428 100%);
+        border-color: #FFF3D1;
+        color: #171614;
+        box-shadow:
+          inset 0 1px 0 rgba(255, 251, 235, 0.7),
+          0 8px 22px -4px rgba(198, 156, 75, 0.55);
+      }
+
+      /* Machined Camera Shutter Button inside Scan Tab */
+      #screen-qr .qr-shutter-ring {
+        padding: 4px;
+        border-radius: 9999px;
+        background: conic-gradient(from 45deg, #9A7126, #E2C584, #C69C4B, #7E5A1B, #E2C584, #9A7126);
+        box-shadow: 0 10px 26px -6px rgba(0, 0, 0, 0.65);
+        transition: transform 110ms var(--qr-ease-out);
+      }
+      #screen-qr .qr-shutter-ring:active {
+        transform: scale(0.94);
+      }
+
+      @media (hover: hover) and (pointer: fine) {
+        #screen-qr .qr-btn-gold:hover,
+        #screen-qr .qr-btn-teal:hover,
+        #screen-qr .qr-btn-crimson:hover { filter: brightness(1.06); }
+        #screen-qr .qr-btn-titanium:hover { filter: brightness(1.12); }
+        #screen-qr .qr-btn-ivory:hover { border-color: #BDB4A4; }
+        #screen-qr .qr-pass-key:hover { background: rgba(255, 255, 255, 0.14); }
+        #screen-qr .qr-chip:hover { background: #E3DDD0; }
+        #screen-qr .qr-tile-option:hover { border-color: #C2B9A8; }
+      }
+
+      /* Bottom Sheet Modal + 1:1 Gesture Surface */
+      #screen-qr .qr-sheet-modal {
+        opacity: 0;
+        transition: opacity 180ms var(--qr-ease-out);
+      }
+      #screen-qr .qr-sheet-modal.qr-open {
+        opacity: 1;
+      }
+      #screen-qr .qr-sheet-backdrop {
+        background: rgba(23, 22, 20, 0.52);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        transition: opacity 180ms var(--qr-ease-out);
+      }
+      #screen-qr .qr-sheet-panel {
+        background: var(--qr-paper);
+        border-top: 1px solid #DCD6CC;
+        box-shadow: 0 -24px 60px rgba(23, 22, 20, 0.28);
+        padding-bottom: calc(1.75rem + env(safe-area-inset-bottom, 0px));
+        overscroll-behavior: contain;
+        transform: translateY(28px);
+        transition: transform 260ms var(--qr-ease-drawer);
+      }
+      #screen-qr .qr-sheet-modal.qr-open .qr-sheet-panel {
+        transform: translateY(0);
+      }
+
+      @keyframes qrScanBeam {
+        0% { transform: translateY(0); opacity: 0.3; }
+        50% { transform: translateY(196px); opacity: 0.98; }
+        100% { transform: translateY(0); opacity: 0.3; }
+      }
+      #screen-qr .qr-scan-beam {
+        animation: qrScanBeam 2.4s ease-in-out infinite;
+      }
+
+      @keyframes qrViewEnter {
+        from { opacity: 0; transform: translateY(6px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      #screen-qr .qr-view-enter {
+        animation: qrViewEnter 190ms var(--qr-ease-out) both;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        #screen-qr .qr-scan-beam,
+        #screen-qr .qr-view-enter {
+          animation: none !important;
+        }
+        #screen-qr .qr-press,
+        #screen-qr .qr-btn-gold,
+        #screen-qr .qr-btn-titanium,
+        #screen-qr .qr-btn-ivory,
+        #screen-qr .qr-btn-teal,
+        #screen-qr .qr-btn-crimson,
+        #screen-qr #qr-subtab-thumb,
+        #screen-qr .qr-sheet-panel {
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+
+    <!-- ========================================================== -->
+    <!-- TOP STICKY ARCHITECTURAL ATELIER HEADER                    -->
+    <!-- ========================================================== -->
+    <header class="qr-glass-header sticky top-0 z-30 px-4 pb-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <button
+          type="button"
+          onclick="hapticFeedback('light'); goHome()"
+          aria-label="Kembali ke Beranda"
+          class="qr-btn-ivory w-10 h-10 rounded-full flex items-center justify-center text-stone-800 shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 18l-6-6 6-6"/>
+          </svg>
+        </button>
+
+        <div class="flex items-center gap-2.5 min-w-0">
+          <!-- Optical Aperture & Champagne Brass Crest -->
+          <div class="qr-brand-crest w-10 h-10 rounded-2xl flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="3" y="3" width="6.5" height="6.5" rx="1.6" stroke="#E2C584" stroke-width="1.8"/>
+              <rect x="5" y="5" width="2.5" height="2.5" rx="0.6" fill="#E2C584"/>
+              <rect x="14.5" y="3" width="6.5" height="6.5" rx="1.6" stroke="#E2C584" stroke-width="1.8"/>
+              <rect x="16.5" y="5" width="2.5" height="2.5" rx="0.6" fill="#E2C584"/>
+              <rect x="3" y="14.5" width="6.5" height="6.5" rx="1.6" stroke="#E2C584" stroke-width="1.8"/>
+              <rect x="5" y="16.5" width="2.5" height="2.5" rx="0.6" fill="#E2C584"/>
+              <circle cx="17.75" cy="17.75" r="3.1" stroke="#FAF9F6" stroke-width="1.7"/>
+              <circle cx="17.75" cy="17.75" r="1.2" fill="#C69C4B"/>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <h1 class="text-[15.5px] font-extrabold tracking-tight text-stone-900 leading-tight truncate">ShedapQR</h1>
+            <p class="text-[11px] font-semibold text-stone-500 leading-tight truncate">Atelier &amp; Pemindai Optik</p>
+          </div>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        onclick="qr.switchTab('scan'); qr.startSmartScan();"
+        class="qr-btn-gold px-3.5 py-2 rounded-full flex items-center gap-1.5 text-xs font-extrabold shrink-0">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 7V5a2 2 0 0 1 2-2h2"/>
+          <path d="M16 3h2a2 2 0 0 1 2 2v2"/>
+          <path d="M20 17v2a2 2 0 0 1-2 2h-2"/>
+          <path d="M8 21H6a2 2 0 0 1-2-2v-2"/>
+          <circle cx="12" cy="12" r="2.2" fill="currentColor"/>
+        </svg>
+        <span>Pindai</span>
+      </button>
+    </header>
+
+    <!-- ========================================================== -->
+    <!-- MAIN BODY CONTENT                                          -->
+    <!-- ========================================================== -->
+    <main class="flex-1 px-4 pt-4 space-y-4">
+
+      <!-- ======================================================== -->
+      <!-- TAB 1: COLLECTOR QR PASS STUDIO                          -->
+      <!-- ======================================================== -->
+      <section id="qr-tab-studio" class="space-y-4 qr-view-enter">
+
+        <!-- Matte Titanium Pass Plate Stage -->
+        <div class="qr-pass-plate p-4 sm:p-5 space-y-4">
+          <!-- Top Optical Instrument Telemetry Row -->
+          <div class="flex items-center justify-between gap-2">
+            <div id="qr-contrast-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-[11px] font-bold">
+              <span id="qr-contrast-dot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              <span id="qr-contrast-text">Siap Dipindai</span>
+            </div>
+
+            <div class="flex items-center gap-1.5">
+              <button
+                type="button"
+                onclick="qr.openFullscreenSheet()"
+                class="qr-pass-key px-2.5 py-1.5 rounded-xl text-[11px] font-bold flex items-center gap-1.5">
+                <svg class="w-3.5 h-3.5 text-[#E2C584]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                </svg>
+                <span>Perbesar</span>
+              </button>
+              <button
+                type="button"
+                onclick="qr.resetStudio()"
+                title="Reset Desain"
+                class="qr-pass-key px-2.5 py-1.5 rounded-xl text-[11px] font-bold flex items-center gap-1">
+                <svg class="w-3.5 h-3.5 text-stone-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>
+                </svg>
+                <span>Reset</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Floating Optical Specimen Plate with Gold Calibration Brackets -->
+          <div class="relative rounded-2xl bg-[#100F0D]/80 border border-white/10 p-4 sm:p-5 flex flex-col items-center justify-center min-h-[246px]">
+            <!-- Corner Calibration Brackets -->
+            <span class="pointer-events-none absolute top-3 left-3 w-4 h-4 border-t-2 border-l-2 border-[#C69C4B]/70 rounded-tl-md"></span>
+            <span class="pointer-events-none absolute top-3 right-3 w-4 h-4 border-t-2 border-r-2 border-[#C69C4B]/70 rounded-tr-md"></span>
+            <span class="pointer-events-none absolute bottom-3 left-3 w-4 h-4 border-b-2 border-l-2 border-[#C69C4B]/70 rounded-bl-md"></span>
+            <span class="pointer-events-none absolute bottom-3 right-3 w-4 h-4 border-b-2 border-r-2 border-[#C69C4B]/70 rounded-br-md"></span>
+
+            <div class="relative flex items-center justify-center">
+              <canvas
+                id="qr-preview-canvas"
+                width="640"
+                height="640"
+                onclick="qr.openFullscreenSheet()"
+                class="w-[212px] sm:w-[230px] h-auto rounded-2xl shadow-[0_18px_40px_-8px_rgba(0,0,0,0.75)] ring-1 ring-white/15 cursor-pointer transition-transform active:scale-[0.98]"
+              ></canvas>
+
+              <div id="qr-preview-empty" class="hidden w-[212px] h-[212px] rounded-2xl bg-[#1C1A17] border border-dashed border-[#C69C4B]/40 flex flex-col items-center justify-center text-center p-4 gap-2">
+                <div class="w-11 h-11 rounded-2xl bg-[#C69C4B]/15 text-[#E2C584] border border-[#C69C4B]/30 flex items-center justify-center">
+                  <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+                    <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+                    <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+                    <circle cx="17.5" cy="17.5" r="3"/>
+                  </svg>
+                </div>
+                <p class="text-xs font-extrabold text-[#FAF9F6]">Isi Konten di Bawah</p>
+                <p class="text-[11px] text-stone-400 leading-snug">Pratinjau QR presisi akan terukir secara instan.</p>
+              </div>
+            </div>
+
+            <p id="qr-preview-meta" class="mt-3 text-[11px] font-bold text-stone-400 text-center qr-num tracking-tight">
+              Siap dibuat secara instan
+            </p>
+          </div>
+
+          <!-- Integrated Hardware Export Rail -->
+          <div class="space-y-2">
+            <button
+              type="button"
+              onclick="qr.downloadPng()"
+              class="qr-btn-gold w-full py-3 px-4 rounded-2xl text-xs sm:text-[13px] font-extrabold flex items-center justify-center gap-2">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              <span>Unduh PNG Resolusi Tinggi</span>
+            </button>
+
+            <div class="grid grid-cols-3 gap-2">
+              <button
+                type="button"
+                onclick="qr.downloadSvg()"
+                class="qr-pass-key py-2.5 px-2 rounded-xl text-[11.5px] font-bold flex items-center justify-center gap-1.5">
+                <svg class="w-3.5 h-3.5 text-[#E2C584] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 19l7-7 3 3-7 7-3-3z"/>
+                  <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/>
+                </svg>
+                <span>SVG Vektor</span>
+              </button>
+
+              <button
+                type="button"
+                onclick="qr.sendToTelegram()"
+                class="qr-pass-key py-2.5 px-2 rounded-xl text-[11.5px] font-bold flex items-center justify-center gap-1.5">
+                <svg class="w-3.5 h-3.5 text-[#E2C584] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="22" y1="2" x2="11" y2="13"/>
+                  <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                </svg>
+                <span>Kirim Bot</span>
+              </button>
+
+              <button
+                type="button"
+                onclick="qr.saveCurrentQr()"
+                class="qr-btn-teal py-2.5 px-2 rounded-xl text-[11.5px] font-extrabold flex items-center justify-center gap-1.5">
+                <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" fill="currentColor" fill-opacity="0.22"/>
+                </svg>
+                <span id="qr-save-btn-label">Simpan</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recessed Sliding Segmented Control -->
+        <div id="qr-subtab-track" class="relative rounded-2xl p-1 grid grid-cols-3">
+          <div id="qr-subtab-thumb" class="absolute top-1 bottom-1 left-1 rounded-xl pointer-events-none" style="transform: translateX(0%);"></div>
+
+          <button
+            type="button"
+            id="qr-subtab-btn-content"
+            onclick="qr.switchSubTab('content')"
+            class="qr-press relative z-10 py-2.5 px-2 rounded-xl text-xs font-extrabold text-stone-900 flex items-center justify-center gap-1.5">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="8" y1="13" x2="16" y2="13"/>
+            </svg>
+            <span>Konten</span>
+          </button>
+
+          <button
+            type="button"
+            id="qr-subtab-btn-style"
+            onclick="qr.switchSubTab('style')"
+            class="qr-press relative z-10 py-2.5 px-2 rounded-xl text-xs font-bold text-stone-600 flex items-center justify-center gap-1.5">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"/>
+              <circle cx="12" cy="12" r="3.5"/>
+            </svg>
+            <span>Estetika</span>
+          </button>
+
+          <button
+            type="button"
+            id="qr-subtab-btn-brand"
+            onclick="qr.switchSubTab('brand')"
+            class="qr-press relative z-10 py-2.5 px-2 rounded-xl text-xs font-bold text-stone-600 flex items-center justify-center gap-1.5">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="4"/>
+              <rect x="8" y="8" width="8" height="8" rx="1.5"/>
+            </svg>
+            <span>Logo &amp; Bingkai</span>
+          </button>
+        </div>
+
+        <!-- SUB-PANEL 1: KONTEN & TEMPLATE -->
+        <div id="qr-panel-content" class="qr-atelier-card p-4 space-y-4">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold text-stone-900">Jenis Konten QR</span>
+              <span id="qr-active-type-pill" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#171614] text-[#E2C584]">Tautan</span>
+            </div>
+            <div id="qr-type-grid" class="qr-type-carousel flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+          </div>
+
+          <div class="border-t border-stone-200/80 pt-3.5 space-y-3">
+            <!-- Dynamic Form: URL -->
+            <div id="qr-form-url" class="space-y-2.5">
+              <label class="block text-[11px] font-bold text-stone-600">Alamat Website / Tautan</label>
+              <input
+                id="qr-val-url"
+                type="url"
+                inputmode="url"
+                oninput="qr.onFieldChange()"
+                placeholder="https://shedap.id atau github.com/username"
+                class="qr-input w-full px-3.5 py-2.5 text-xs font-semibold"
+              />
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" onclick="qr.applyUrlPrefix('https://')" class="qr-chip px-2.5 py-1 rounded-lg text-[11px] font-bold">https://</button>
+                <button type="button" onclick="qr.applyUrlPrefix('https://instagram.com/')" class="qr-chip px-2.5 py-1 rounded-lg text-[11px] font-bold">Instagram</button>
+                <button type="button" onclick="qr.applyUrlPrefix('https://github.com/')" class="qr-chip px-2.5 py-1 rounded-lg text-[11px] font-bold">GitHub</button>
+              </div>
+            </div>
+
+            <!-- Dynamic Form: Wi-Fi -->
+            <div id="qr-form-wifi" class="hidden space-y-2.5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div class="space-y-1">
+                  <label class="block text-[11px] font-bold text-stone-600">Nama Wi-Fi (SSID)</label>
+                  <input id="qr-val-wifi-ssid" type="text" oninput="qr.onFieldChange()" placeholder="Contoh: WiFi Ruang Tamu" class="qr-input w-full px-3.5 py-2.5 text-xs font-semibold" />
+                </div>
+                <div class="space-y-1">
+                  <label class="block text-[11px] font-bold text-stone-600">Keamanan</label>
+                  <select id="qr-val-wifi-sec" onchange="qr.onWifiSecChange(); qr.onFieldChange();" class="qr-input w-full px-3.5 py-2.5 text-xs font-bold">
+                    <option value="WPA">WPA / WPA2 / WPA3</option>
+                    <option value="WEP">WEP</option>
+                    <option value="nopass">Tanpa Kata Sandi (Terbuka)</option>
+                  </select>
+                </div>
+              </div>
+              <div id="qr-wifi-pass-wrap" class="space-y-1">
+                <label class="block text-[11px] font-bold text-stone-600">Kata Sandi Wi-Fi</label>
+                <div class="relative">
+                  <input id="qr-val-wifi-pass" type="password" oninput="qr.onFieldChange()" placeholder="Masukkan sandi Wi-Fi" class="qr-input w-full pl-3.5 pr-11 py-2.5 text-xs font-semibold" />
+                  <button type="button" onclick="qr.toggleWifiPassword()" aria-label="Tampilkan Sandi" class="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 text-stone-400">
+                    <svg id="qr-wifi-eye-icon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+              <label class="inline-flex items-center gap-2 text-xs font-semibold text-stone-600 cursor-pointer pt-0.5">
+                <input id="qr-val-wifi-hidden" type="checkbox" onchange="qr.onFieldChange()" class="w-4 h-4 rounded border-stone-300 text-amber-700 focus:ring-amber-600" />
+                <span>Jaringan Wi-Fi tersembunyi (Hidden SSID)</span>
+              </label>
+            </div>
+
+            <!-- Dynamic Form: WhatsApp -->
+            <div id="qr-form-whatsapp" class="hidden space-y-2.5">
+              <div class="space-y-1">
+                <label class="block text-[11px] font-bold text-stone-600">Nomor WhatsApp</label>
+                <input id="qr-val-wa-phone" type="tel" inputmode="tel" oninput="qr.onFieldChange()" placeholder="081234567890 atau 6281234567890" class="qr-input w-full px-3.5 py-2.5 text-xs font-semibold qr-num" />
+                <p class="text-[10px] text-stone-500">Otomatis diubah ke format internasional 62 jika diawali 0.</p>
+              </div>
+              <div class="space-y-1">
+                <label class="block text-[11px] font-bold text-stone-600">Pesan Otomatis (Opsional)</label>
+                <textarea id="qr-val-wa-msg" rows="2" oninput="qr.onFieldChange()" placeholder="Halo, saya ingin bertanya tentang..." class="qr-input w-full px-3.5 py-2.5 text-xs font-medium resize-none"></textarea>
+              </div>
+            </div>
+
+            <!-- Dynamic Form: vCard Kontak -->
+            <div id="qr-form-vcard" class="hidden space-y-2.5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div class="space-y-1">
+                  <label class="block text-[11px] font-bold text-stone-600">Nama Lengkap</label>
+                  <input id="qr-val-vc-name" type="text" oninput="qr.onFieldChange()" placeholder="Budi Santoso" class="qr-input w-full px-3.5 py-2.5 text-xs font-semibold" />
+                </div>
+                <div class="space-y-1">
+                  <label class="block text-[11px] font-bold text-stone-600">Nomor HP / Telepon</label>
+                  <input id="qr-val-vc-phone" type="tel" inputmode="tel" oninput="qr.onFieldChange()" placeholder="+628123456789" class="qr-input w-full px-3.5 py-2.5 text-xs font-semibold qr-num" />
+                </div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div class="space-y-1">
+                  <label class="block text-[11px] font-bold text-stone-600">Perusahaan / Jabatan</label>
+                  <input id="qr-val-vc-org" type="text" oninput="qr.onFieldChange()" placeholder="Studio Kreatif / Desainer" class="qr-input w-full px-3.5 py-2.5 text-xs font-medium" />
+                </div>
+                <div class="space-y-1">
+                  <label class="block text-[11px] font-bold text-stone-600">Email</label>
+                  <input id="qr-val-vc-email" type="email" inputmode="email" oninput="qr.onFieldChange()" placeholder="budi@email.com" class="qr-input w-full px-3.5 py-2.5 text-xs font-medium" />
+                </div>
+              </div>
+              <div class="space-y-1">
+                <label class="block text-[11px] font-bold text-stone-600">Website / Portofolio (Opsional)</label>
+                <input id="qr-val-vc-url" type="url" inputmode="url" oninput="qr.onFieldChange()" placeholder="https://budi.id" class="qr-input w-full px-3.5 py-2.5 text-xs font-medium" />
+              </div>
+            </div>
+
+            <!-- Dynamic Form: Teks Bebas -->
+            <div id="qr-form-text" class="hidden space-y-2">
+              <div class="flex items-center justify-between">
+                <label class="block text-[11px] font-bold text-stone-600">Teks atau Catatan QR</label>
+                <span id="qr-text-count" class="text-[10px] font-bold text-stone-500 qr-num">0 karakter</span>
+              </div>
+              <textarea id="qr-val-text" rows="3" oninput="qr.onFieldChange()" placeholder="Tulis pesan rahasia, kode kupon, catatan, atau teks apa saja..." class="qr-input w-full px-3.5 py-2.5 text-xs font-medium resize-none"></textarea>
+            </div>
+
+            <!-- Dynamic Form: Email -->
+            <div id="qr-form-email" class="hidden space-y-2.5">
+              <div class="space-y-1">
+                <label class="block text-[11px] font-bold text-stone-600">Alamat Email Tujuan</label>
+                <input id="qr-val-em-addr" type="email" inputmode="email" oninput="qr.onFieldChange()" placeholder="kontak@perusahaan.id" class="qr-input w-full px-3.5 py-2.5 text-xs font-semibold" />
+              </div>
+              <div class="space-y-1">
+                <label class="block text-[11px] font-bold text-stone-600">Subjek (Opsional)</label>
+                <input id="qr-val-em-subj" type="text" oninput="qr.onFieldChange()" placeholder="Kerja Sama Proyek" class="qr-input w-full px-3.5 py-2.5 text-xs font-medium" />
+              </div>
+              <div class="space-y-1">
+                <label class="block text-[11px] font-bold text-stone-600">Isi Pesan (Opsional)</label>
+                <textarea id="qr-val-em-body" rows="2" oninput="qr.onFieldChange()" placeholder="Halo tim..." class="qr-input w-full px-3.5 py-2.5 text-xs font-medium resize-none"></textarea>
+              </div>
+            </div>
+
+            <!-- Dynamic Form: Telepon -->
+            <div id="qr-form-phone" class="hidden space-y-2">
+              <label class="block text-[11px] font-bold text-stone-600">Nomor Telepon Panggilan Cepat</label>
+              <input id="qr-val-phone" type="tel" inputmode="tel" oninput="qr.onFieldChange()" placeholder="+6281234567890" class="qr-input w-full px-3.5 py-2.5 text-xs font-semibold qr-num" />
+            </div>
+
+            <!-- Dynamic Form: Lokasi -->
+            <div id="qr-form-location" class="hidden space-y-2.5">
+              <div class="grid grid-cols-2 gap-2.5">
+                <div class="space-y-1">
+                  <label class="block text-[11px] font-bold text-stone-600">Latitude</label>
+                  <input id="qr-val-loc-lat" type="text" inputmode="decimal" oninput="qr.onFieldChange()" placeholder="-6.200000" class="qr-input w-full px-3.5 py-2.5 text-xs font-semibold qr-num" />
+                </div>
+                <div class="space-y-1">
+                  <label class="block text-[11px] font-bold text-stone-600">Longitude</label>
+                  <input id="qr-val-loc-lng" type="text" inputmode="decimal" oninput="qr.onFieldChange()" placeholder="106.816666" class="qr-input w-full px-3.5 py-2.5 text-xs font-semibold qr-num" />
+                </div>
+              </div>
+              <p class="text-[10px] text-stone-500">Contoh Monas Jakarta: -6.175392, 106.827153</p>
+            </div>
+
+            <!-- Optional Save Title -->
+            <div class="pt-1 space-y-1">
+              <label class="block text-[11px] font-bold text-stone-500">Judul / Label Arsip (Opsional)</label>
+              <input id="qr-input-label" type="text" maxlength="120" oninput="qr.onLabelChange(this.value)" placeholder="Contoh: Wi-Fi Tamu Rumah, Portofolio Pribadi..." class="qr-input w-full px-3.5 py-2 text-xs font-medium" />
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-PANEL 2: ESTETIKA (INK DISCS, MODUL & SUDUT) -->
+        <div id="qr-panel-style" class="hidden qr-atelier-card p-4 space-y-4">
+          <div class="space-y-2.5">
+            <span class="block text-xs font-extrabold text-stone-900">Koleksi Tinta Studio</span>
+            <div id="qr-preset-grid" class="grid grid-cols-3 gap-2"></div>
+          </div>
+
+          <div class="border-t border-stone-200/80 pt-3.5 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold text-stone-900">Racik Warna Sendiri</span>
+              <button type="button" onclick="qr.swapColors()" class="qr-chip px-2.5 py-1 rounded-lg text-[11px] font-bold flex items-center gap-1">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/>
+                  <path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>
+                </svg>
+                <span>Tukar Warna</span>
+              </button>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div class="bg-[#F1EDE5] border border-[#D8D1C5] rounded-2xl p-2.5 flex items-center gap-2.5">
+                <input id="qr-fg-color" type="color" value="#0F172A" oninput="qr.setColor('fgColor', this.value)" class="w-9 h-9 rounded-xl border-0 bg-transparent cursor-pointer p-0 shrink-0" />
+                <div class="min-w-0">
+                  <div class="text-[10px] font-bold text-stone-500">Tinta QR</div>
+                  <div id="qr-fg-hex" class="text-xs font-extrabold text-stone-900 qr-num uppercase">#0F172A</div>
+                </div>
+              </div>
+              <div class="bg-[#F1EDE5] border border-[#D8D1C5] rounded-2xl p-2.5 flex items-center gap-2.5">
+                <input id="qr-bg-color" type="color" value="#FFFFFF" oninput="qr.setColor('bgColor', this.value)" class="w-9 h-9 rounded-xl border border-stone-300 bg-transparent cursor-pointer p-0 shrink-0" />
+                <div class="min-w-0">
+                  <div class="text-[10px] font-bold text-stone-500">Kertas Latar</div>
+                  <div id="qr-bg-hex" class="text-xs font-extrabold text-stone-900 qr-num uppercase">#FFFFFF</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="border-t border-stone-200/80 pt-3.5 space-y-2">
+            <span class="block text-xs font-extrabold text-stone-900">Pola Ukiran Modul</span>
+            <div id="qr-dot-grid" class="grid grid-cols-4 gap-2"></div>
+          </div>
+
+          <div class="border-t border-stone-200/80 pt-3.5 space-y-2">
+            <span class="block text-xs font-extrabold text-stone-900">Bentuk Sudut Penanda</span>
+            <div id="qr-eye-grid" class="grid grid-cols-3 gap-2"></div>
+          </div>
+
+          <div class="border-t border-stone-200/80 pt-3.5 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold text-stone-900">Ketahanan Gores (ECC)</span>
+              <span id="qr-ecc-logo-note" class="hidden text-[10px] font-bold text-[#9A7126] bg-[#C69C4B]/15 px-2.5 py-0.5 rounded-full border border-[#C69C4B]/30">Otomatis H (30%) saat logo aktif</span>
+            </div>
+            <div id="qr-ecc-grid" class="grid grid-cols-4 gap-2"></div>
+          </div>
+        </div>
+
+        <!-- SUB-PANEL 3: LOGO & BINGKAI -->
+        <div id="qr-panel-brand" class="hidden qr-atelier-card p-4 space-y-4">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold text-stone-900">Emblem di Tengah QR</span>
+              <label for="qr-logo-upload" role="button" class="qr-btn-titanium px-3 py-1.5 rounded-xl text-[11px] font-extrabold cursor-pointer flex items-center gap-1.5">
+                <svg class="w-3.5 h-3.5 text-[#E2C584]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                  <polyline points="17 8 12 3 7 8"/>
+                  <line x1="12" y1="3" x2="12" y2="15"/>
+                </svg>
+                <span>Upload Logo</span>
+              </label>
+              <input id="qr-logo-upload" type="file" accept="image/*" class="hidden" onchange="qr.handleLogoUpload(this)" />
+            </div>
+
+            <div id="qr-logo-custom-bar" class="hidden bg-[#F1EDE5] border border-[#C69C4B]/50 rounded-2xl p-2.5 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <img id="qr-logo-custom-thumb" src="" alt="Logo kustom" class="w-9 h-9 rounded-xl object-contain bg-white border border-stone-200 p-0.5 shrink-0" />
+                <div class="min-w-0">
+                  <div class="text-xs font-extrabold text-stone-900 truncate">Logo Kustom Aktif</div>
+                  <div class="text-[10px] font-semibold text-[#9A7126]">ECC otomatis ditingkatkan agar aman dipindai</div>
+                </div>
+              </div>
+              <button type="button" onclick="qr.clearCustomLogo()" class="qr-btn-ivory px-2.5 py-1.5 rounded-xl text-[11px] font-bold text-rose-700 shrink-0">Hapus</button>
+            </div>
+
+            <div id="qr-logo-preset-grid" class="grid grid-cols-4 gap-2"></div>
+          </div>
+
+          <div class="border-t border-stone-200/80 pt-3.5 space-y-2.5">
+            <span class="block text-xs font-extrabold text-stone-900">Gaya Bingkai &amp; Label</span>
+            <div id="qr-frame-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+
+            <div id="qr-frame-text-wrap" class="hidden pt-1 space-y-1">
+              <label class="block text-[11px] font-bold text-stone-600">Teks Label Bingkai</label>
+              <input
+                id="qr-frame-text"
+                type="text"
+                maxlength="24"
+                value="SCAN ME"
+                oninput="qr.setFrameText(this.value)"
+                placeholder="SCAN ME"
+                class="qr-input w-full px-3.5 py-2 text-xs font-extrabold uppercase tracking-wider"
+              />
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ======================================================== -->
+      <!-- TAB 2: PRO OPTICAL VIEWFINDER SCANNER                    -->
+      <!-- ======================================================== -->
+      <section id="qr-tab-scan" class="hidden space-y-4 qr-view-enter">
+        <!-- Matte Titanium Optical Camera Instrument Card -->
+        <div class="qr-pass-plate p-5 space-y-5">
+          <div class="flex items-start justify-between gap-3">
+            <div class="space-y-1">
+              <h2 class="text-base font-extrabold text-[#FAF9F6]">Pemindai Optik Pintar</h2>
+              <p class="text-xs text-stone-400 leading-relaxed">Deteksi otomatis tautan web, sandi Wi-Fi, kartu kontak, WhatsApp, hingga QRIS pembayaran.</p>
+            </div>
+            <div class="w-11 h-11 rounded-2xl bg-[#25231F] border border-[#C69C4B]/40 text-[#E2C584] flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 7V5a2 2 0 0 1 2-2h2"/><path d="M16 3h2a2 2 0 0 1 2 2v2"/>
+                <path d="M20 17v2a2 2 0 0 1-2 2h-2"/><path d="M8 21H6a2 2 0 0 1-2-2v-2"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Centerpiece Camera Shutter Action -->
+          <div class="py-2 flex items-center justify-around gap-3">
+            <button
+              type="button"
+              onclick="qr.startWebCamera()"
+              class="qr-pass-key flex-1 py-3 px-2.5 rounded-2xl flex flex-col items-center gap-1.5 text-center">
+              <svg class="w-5 h-5 text-[#E2C584]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="23 7 16 12 23 17 23 7"/>
+                <rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
+              </svg>
+              <span class="text-[11px] font-bold">Kamera Web</span>
+            </button>
+
+            <button
+              type="button"
+              onclick="qr.startSmartScan()"
+              aria-label="Mulai Pindai QR"
+              class="qr-shutter-ring shrink-0 focus:outline-none">
+              <div class="w-20 h-20 rounded-full bg-[#171614] border border-white/15 flex flex-col items-center justify-center gap-1 text-[#FAF9F6] shadow-inner">
+                <svg class="w-6 h-6 text-[#E2C584]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                  <circle cx="12" cy="13" r="4"/>
+                </svg>
+                <span class="text-[10px] font-extrabold tracking-wide text-[#E2C584]">PINDAI</span>
+              </div>
+            </button>
+
+            <label
+              for="qr-scan-file"
+              role="button"
+              class="qr-pass-key flex-1 py-3 px-2.5 rounded-2xl flex flex-col items-center gap-1.5 text-center cursor-pointer">
+              <svg class="w-5 h-5 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="3"/>
+                <circle cx="8.5" cy="8.5" r="1.5"/>
+                <polyline points="21 15 16 10 5 21"/>
+              </svg>
+              <span class="text-[11px] font-bold">Pilih Galeri</span>
+            </label>
+            <input id="qr-scan-file" type="file" accept="image/*" class="hidden" onchange="qr.scanFromFile(this)" />
+          </div>
+        </div>
+
+        <!-- Live Camera Viewfinder -->
+        <div id="qr-cam-box" class="hidden qr-pass-plate p-4 space-y-3">
+          <div class="relative rounded-2xl overflow-hidden bg-black aspect-square max-h-[340px] mx-auto flex items-center justify-center border border-[#C69C4B]/30">
+            <video id="qr-cam-video" playsinline muted autoplay class="w-full h-full object-cover"></video>
+            <div class="pointer-events-none absolute inset-0 flex items-center justify-center">
+              <div class="relative w-52 h-52">
+                <span class="absolute top-0 left-0 w-7 h-7 border-t-4 border-l-4 border-[#E2C584] rounded-tl-xl"></span>
+                <span class="absolute top-0 right-0 w-7 h-7 border-t-4 border-r-4 border-[#E2C584] rounded-tr-xl"></span>
+                <span class="absolute bottom-0 left-0 w-7 h-7 border-b-4 border-l-4 border-[#E2C584] rounded-bl-xl"></span>
+                <span class="absolute bottom-0 right-0 w-7 h-7 border-b-4 border-r-4 border-[#E2C584] rounded-br-xl"></span>
+                <div class="qr-scan-beam absolute inset-x-2 top-2 h-0.5 bg-gradient-to-r from-transparent via-[#E2C584] to-transparent shadow-[0_0_14px_#E2C584]"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-2">
+            <span id="qr-cam-status" class="text-xs font-bold text-stone-300">Arahkan kamera ke kode QR...</span>
+            <div class="flex items-center gap-2">
+              <button
+                id="qr-cam-torch-btn"
+                type="button"
+                onclick="qr.toggleTorch()"
+                class="hidden qr-btn-gold px-3 py-1.5 rounded-xl text-xs font-extrabold">
+                Senter
+              </button>
+              <button
+                type="button"
+                onclick="qr.stopCamera()"
+                class="qr-btn-crimson px-3 py-1.5 rounded-xl text-xs font-extrabold">
+                Tutup
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Smart Scan Result Pass -->
+        <div id="qr-scan-result-card" class="hidden qr-atelier-card p-4 space-y-3.5 qr-view-enter">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div id="qr-scan-type-icon" class="qr-icon-tile w-10 h-10 rounded-xl text-stone-900 flex items-center justify-center shrink-0"></div>
+              <div class="min-w-0">
+                <span id="qr-scan-type-badge" class="inline-block text-[10px] font-extrabold text-[#9A7126] bg-[#C69C4B]/15 border border-[#C69C4B]/30 px-2 py-0.5 rounded-full">Terdeteksi</span>
+                <h3 id="qr-scan-title" class="text-sm font-extrabold text-stone-900 truncate mt-0.5">Hasil Pindai</h3>
+              </div>
+            </div>
+            <span class="text-[10px] font-bold text-[#0D7A6F] bg-[#0D7A6F]/10 border border-[#0D7A6F]/25 px-2.5 py-0.5 rounded-full shrink-0">Tersimpan</span>
+          </div>
+
+          <div id="qr-scan-structured" class="hidden bg-[#F1EDE5] border border-[#DBD4C7] rounded-2xl p-3 space-y-2"></div>
+
+          <div class="bg-[#F1EDE5] border border-[#DBD4C7] rounded-2xl p-3">
+            <div class="text-[10px] font-bold text-stone-500 mb-1">Isi Mentah QR</div>
+            <p id="qr-scan-raw" class="text-xs font-mono text-stone-800 break-all whitespace-pre-wrap select-text" style="user-select:text;-webkit-user-select:text;"></p>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <button
+              id="qr-scan-primary-action"
+              type="button"
+              onclick="qr.executeScanAction()"
+              class="hidden qr-btn-gold flex-1 min-w-[140px] py-2.5 px-3 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5">
+              <span id="qr-scan-primary-label">Buka</span>
+            </button>
+            <button
+              type="button"
+              onclick="qr.copyScanResult()"
+              class="qr-btn-ivory flex-1 min-w-[110px] py-2.5 px-3 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5">
+              <svg class="w-3.5 h-3.5 text-[#9A7126]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+              </svg>
+              <span>Salin Teks</span>
+            </button>
+            <button
+              type="button"
+              onclick="qr.loadScanIntoStudio()"
+              class="qr-btn-titanium flex-1 min-w-[125px] py-2.5 px-3 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5">
+              <svg class="w-3.5 h-3.5 text-[#E2C584]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+              </svg>
+              <span>Edit di Studio</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================== -->
+      <!-- TAB 3: COLLECTOR PASS DECK (ARSIP & TERSIMPAN)           -->
+      <!-- ======================================================== -->
+      <section id="qr-tab-history" class="hidden space-y-4 qr-view-enter">
+        <!-- Unified Architectural Metric Ledger Bar -->
+        <div class="qr-atelier-card py-3.5 px-2 grid grid-cols-3 divide-x divide-stone-200/90">
+          <div class="text-center px-2">
+            <div class="text-[11px] font-bold text-stone-500">Dibuat</div>
+            <div id="qr-stat-created" class="text-xl font-black text-stone-900 qr-num mt-0.5">0</div>
+          </div>
+          <div class="text-center px-2">
+            <div class="text-[11px] font-bold text-stone-500">Dipindai</div>
+            <div id="qr-stat-scanned" class="text-xl font-black text-[#0D7A6F] qr-num mt-0.5">0</div>
+          </div>
+          <div class="text-center px-2">
+            <div class="text-[11px] font-bold text-stone-500">Disematkan</div>
+            <div id="qr-stat-pinned" class="text-xl font-black text-[#9A7126] qr-num mt-0.5">0</div>
+          </div>
+        </div>
+
+        <!-- Search & Filter Strip -->
+        <div class="qr-atelier-card p-3.5 space-y-3">
+          <div class="relative">
+            <svg class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/>
+            </svg>
+            <input
+              id="qr-history-search"
+              type="search"
+              oninput="qr.setHistorySearch(this.value)"
+              placeholder="Cari label, link, Wi-Fi, atau isi QR..."
+              class="qr-input w-full pl-10 pr-3.5 py-2.5 text-xs font-medium"
+            />
+          </div>
+
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+            <button type="button" id="qr-filter-all" onclick="qr.setHistoryFilter('all')" class="qr-chip qr-chip-active px-3.5 py-1.5 rounded-full text-xs font-extrabold shrink-0">Semua</button>
+            <button type="button" id="qr-filter-created" onclick="qr.setHistoryFilter('created')" class="qr-chip px-3.5 py-1.5 rounded-full text-xs font-extrabold shrink-0">Dibuat</button>
+            <button type="button" id="qr-filter-scanned" onclick="qr.setHistoryFilter('scanned')" class="qr-chip px-3.5 py-1.5 rounded-full text-xs font-extrabold shrink-0">Dipindai</button>
+            <button type="button" id="qr-filter-pinned" onclick="qr.setHistoryFilter('pinned')" class="qr-chip px-3.5 py-1.5 rounded-full text-xs font-extrabold shrink-0">Disematkan</button>
+          </div>
+        </div>
+
+        <div id="qr-history-list" class="space-y-2.5"></div>
+
+        <div id="qr-history-empty" class="hidden qr-atelier-card p-8 text-center space-y-3.5">
+          <div class="qr-brand-crest w-14 h-14 rounded-2xl flex items-center justify-center mx-auto">
+            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="#E2C584" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+              <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+              <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+              <circle cx="17.5" cy="17.5" r="3"/>
+            </svg>
+          </div>
+          <div class="space-y-1">
+            <h3 class="text-sm font-extrabold text-stone-900">Arsip QR Masih Kosong</h3>
+            <p class="text-xs text-stone-500 max-w-xs mx-auto">Simpan pass QR buatan Anda di Studio atau pindai kode lewat kamera optik.</p>
+          </div>
+          <div class="flex items-center justify-center gap-2 pt-1">
+            <button type="button" onclick="qr.switchTab('studio')" class="qr-btn-gold px-4 py-2 rounded-xl text-xs font-extrabold">Buat QR Baru</button>
+            <button type="button" onclick="qr.switchTab('scan')" class="qr-btn-ivory px-4 py-2 rounded-xl text-xs font-extrabold">Buka Pemindai</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ========================================================== -->
+    <!-- SCULPTED MATTE TITANIUM OPTICAL BOTTOM DOCK                -->
+    <!-- ========================================================== -->
+    <nav id="qr-bottom-dock" class="fixed left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] max-w-md z-40">
+      <div class="qr-titanium-dock rounded-[26px] px-2.5 py-1.5 grid grid-cols-3 items-center gap-1.5">
+        <button
+          type="button"
+          id="qr-dock-studio"
+          onclick="qr.switchTab('studio')"
+          class="qr-dock-btn qr-dock-active py-2 rounded-2xl flex flex-col items-center justify-center gap-1">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1.5" fill="currentColor" fill-opacity="0.18"/>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+            <circle cx="17.5" cy="17.5" r="2.8"/>
+          </svg>
+          <span class="text-[11px] font-extrabold leading-none">Studio</span>
+          <span class="qr-dock-dot"></span>
+        </button>
+
+        <button
+          type="button"
+          id="qr-dock-scan"
+          onclick="qr.switchTab('scan')"
+          class="qr-dock-btn -mt-4 py-2.5 px-3 rounded-full flex flex-col items-center justify-center gap-0.5">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 7V5a2 2 0 0 1 2-2h2"/>
+            <path d="M16 3h2a2 2 0 0 1 2 2v2"/>
+            <path d="M20 17v2a2 2 0 0 1-2 2h-2"/>
+            <path d="M8 21H6a2 2 0 0 1-2-2v-2"/>
+            <circle cx="12" cy="12" r="2.4" fill="currentColor"/>
+          </svg>
+          <span class="text-[10.5px] font-extrabold leading-none">Pindai</span>
+        </button>
+
+        <button
+          type="button"
+          id="qr-dock-history"
+          onclick="qr.switchTab('history')"
+          class="qr-dock-btn py-2 rounded-2xl flex flex-col items-center justify-center gap-1">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="5" width="18" height="14" rx="3" fill="currentColor" fill-opacity="0.14"/>
+            <path d="M3 10h18"/>
+            <path d="M7 15h4"/>
+          </svg>
+          <span class="text-[11px] font-extrabold leading-none">Arsip</span>
+          <span class="qr-dock-dot"></span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- ========================================================== -->
+    <!-- BOTTOM SHEET: FULLSCREEN COLLECTOR QR PASS                 -->
+    <!-- ========================================================== -->
+    <div id="qr-fullscreen-sheet" class="qr-sheet-modal fixed inset-0 z-50 hidden flex items-end sm:items-center justify-center">
+      <div onclick="qr.closeFullscreenSheet()" class="qr-sheet-backdrop absolute inset-0"></div>
+      <div class="qr-sheet-panel relative w-full max-w-md rounded-t-[28px] sm:rounded-3xl p-5 space-y-4">
+        <div id="qr-fullscreen-drag-handle" class="qr-drag-handle py-2 -mt-2 cursor-grab touch-none sm:hidden">
+          <div class="w-10 h-1.5 bg-stone-300 rounded-full mx-auto"></div>
+        </div>
+
+        <div class="flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <h3 id="qr-fullscreen-title" class="text-base font-extrabold text-stone-900 truncate">Tampilan QR Penuh</h3>
+            <p id="qr-fullscreen-subtitle" class="text-[11px] font-semibold text-stone-500 truncate">Arahkan kamera pemindai ke kode di bawah</p>
+          </div>
+          <button type="button" onclick="qr.closeFullscreenSheet()" aria-label="Tutup" class="qr-btn-ivory w-8 h-8 rounded-full flex items-center justify-center text-stone-700 shrink-0">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 6L6 18M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="bg-[#171614] border border-white/10 rounded-3xl p-5 flex flex-col items-center justify-center shadow-inner">
+          <canvas id="qr-fullscreen-canvas" width="900" height="900" class="w-full max-w-[272px] h-auto rounded-2xl shadow-lg bg-white"></canvas>
+          <p id="qr-fullscreen-payload" class="mt-3 text-[11px] font-mono text-stone-400 text-center break-all line-clamp-2"></p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" onclick="qr.downloadFullscreenPng()" class="qr-btn-gold py-2.5 px-3 rounded-xl text-xs font-extrabold">Unduh PNG HD</button>
+          <button type="button" onclick="qr.sendFullscreenToTelegram()" class="qr-btn-titanium py-2.5 px-3 rounded-xl text-xs font-extrabold">Kirim Telegram</button>
+          <button type="button" onclick="qr.editFullscreenInStudio()" class="qr-btn-ivory py-2.5 px-3 rounded-xl text-xs font-extrabold">Edit di Studio</button>
+          <button type="button" onclick="qr.copyFullscreenPayload()" class="qr-btn-ivory py-2.5 px-3 rounded-xl text-xs font-extrabold">Salin Isi</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================================== -->
+    <!-- DIALOG KONFIRMASI HAPUS NATIVE (YA / TIDAK)                -->
+    <!-- ========================================================== -->
+    <div id="qr-delete-confirm-modal" role="dialog" aria-modal="true" aria-labelledby="qr-delete-confirm-title" class="qr-sheet-modal fixed inset-0 z-[60] hidden flex items-center justify-center px-4">
+      <div onclick="qr.closeDeleteConfirm()" class="qr-sheet-backdrop absolute inset-0"></div>
+      <div class="qr-sheet-panel relative w-full max-w-sm rounded-3xl p-5 space-y-4 text-center" style="padding-bottom:1.25rem;">
+        <div class="w-12 h-12 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 flex items-center justify-center mx-auto">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 6h14l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6Z" fill="currentColor" fill-opacity="0.16"/>
+            <polyline points="3 6 5 6 21 6"/>
+            <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+            <path d="M10 11v6M14 11v6"/>
+            <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>
+          </svg>
+        </div>
+
+        <div class="space-y-1.5">
+          <h3 id="qr-delete-confirm-title" class="text-base font-extrabold text-stone-900">Hapus QR dari Arsip?</h3>
+          <p id="qr-delete-confirm-desc" class="text-xs text-stone-500 leading-relaxed">
+            Data QR ini akan dihapus secara permanen dan tidak bisa dikembalikan.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5 pt-1">
+          <button
+            type="button"
+            onclick="qr.closeDeleteConfirm()"
+            class="qr-btn-ivory py-2.5 px-3 rounded-xl text-xs font-extrabold">
+            Tidak, Batal
+          </button>
+          <button
+            id="qr-delete-confirm-yes-btn"
+            type="button"
+            onclick="qr.confirmDeleteItem()"
+            class="qr-btn-crimson py-2.5 px-3 rounded-xl text-xs font-extrabold">
+            Ya, Hapus
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>

@@ -58,6 +58,7 @@ from modules.dompet.handlers import (
     catat_command,
     dompet_undo_callback,
 )
+from modules.qr.handlers import qr_command
 
 # Konfigurasi Logging
 logging.basicConfig(
@@ -77,6 +78,7 @@ async def post_init(application):
         BotCommand("transcribe", "🎙️ Buka Shedap Transkrip"),
         BotCommand("dompet", "💸 Buka ShedapDompet & Ringkasan"),
         BotCommand("catat", "⚡ Catat Pengeluaran/Pemasukan Kilat"),
+        BotCommand("qr", "🔳 Buat & Pindai QR Code (ShedapQR)"),
         BotCommand("status", "🛠️ Status Server & Sistem"),
         BotCommand("help", "📖 Panduan Penggunaan"),
     ]
@@ -299,6 +301,7 @@ def main():
     app.add_handler(MessageHandler(filters.CaptionRegex(r"^/(transcribe|transkrip|stt)"), transcribe_command))
     app.add_handler(CommandHandler(["dompet", "wallet", "keuangan"], dompet_command))
     app.add_handler(CommandHandler(["catat", "log"], catat_command))
+    app.add_handler(CommandHandler(["qr", "qrcode"], qr_command))
     app.add_handler(CommandHandler(["batal", "cancel"], cancel_music_search))
 
     # --- 2. CALLBACK QUERY HANDLERS (PEMUTAR MUSIK & NAVIGASI) ---

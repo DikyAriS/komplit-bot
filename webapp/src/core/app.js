@@ -106,6 +106,8 @@
           openApp('transcribe');
         } else if (appToOpen === 'dompet') {
           openApp('dompet');
+        } else if (appToOpen === 'qr') {
+          openApp('qr');
         } else {
           goHome();
         }

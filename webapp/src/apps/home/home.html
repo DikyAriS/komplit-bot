@@ -388,6 +388,30 @@
             </span>
           </button>
 
+          <!-- App 9: ShedapQR (Champagne Titanium Optical QR Emblem) -->
+          <button
+            type="button"
+            data-app-id="qr"
+            data-keywords="qr qrcode barcode scan pindai wifi vcard link buat qr studio scanner"
+            onclick="hapticFeedback('light'); openApp('qr')"
+            class="home-desktop-app flex flex-col items-center w-full max-w-[88px] group focus:outline-none select-none transition-all duration-200">
+            <div class="relative w-[68px] h-[68px] sm:w-[72px] sm:h-[72px] rounded-full bg-gradient-to-b from-[#2B2823] via-[#171614] to-[#0B0A09] shadow-[0_8px_20px_rgba(0,0,0,0.6),0_2px_6px_rgba(0,0,0,0.4),inset_0_1px_1px_rgba(255,255,255,0.22)] border border-[#C69C4B]/45 flex items-center justify-center android-icon overflow-hidden transition-all duration-150 group-hover:scale-105 active:scale-90">
+              <svg viewBox="0 0 64 64" class="w-10 h-10 select-none" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="13" y="13" width="16" height="16" rx="4" stroke="#E2C584" stroke-width="3.2"/>
+                <rect x="18" y="18" width="6" height="6" rx="1.5" fill="#E2C584"/>
+                <rect x="35" y="13" width="16" height="16" rx="4" stroke="#E2C584" stroke-width="3.2"/>
+                <rect x="40" y="18" width="6" height="6" rx="1.5" fill="#E2C584"/>
+                <rect x="13" y="35" width="16" height="16" rx="4" stroke="#E2C584" stroke-width="3.2"/>
+                <rect x="18" y="40" width="6" height="6" rx="1.5" fill="#E2C584"/>
+                <circle cx="43" cy="43" r="7.5" stroke="#FAF9F6" stroke-width="2.8"/>
+                <circle cx="43" cy="43" r="2.8" fill="#C69C4B"/>
+              </svg>
+            </div>
+            <span class="text-[12.5px] sm:text-[13px] font-medium text-white/95 text-center truncate mt-2 tracking-normal w-full drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)] group-hover:text-white transition-colors">
+              ShedapQR
+            </span>
+          </button>
+
         </div>
 
       </div>
@@ -431,6 +455,7 @@
           "Cari nama aplikasi... (contoh: Downloader)",
           "Cari nama aplikasi... (contoh: Konversi)",
           "Cari nama aplikasi... (contoh: Kompresi)",
+          "Cari nama aplikasi... (contoh: ShedapQR)",
           "Tempel tautan video/audio apa saja...",
           "Ketik nama aplikasi lalu tekan Enter ↵"
         ];
@@ -588,6 +613,25 @@
                   <rect x="13" y="18" width="38" height="28" rx="7" fill="#FFFFFF"/>
                   <rect x="36" y="28" width="17" height="10" rx="5" fill="#059669"/>
                   <circle cx="41" cy="33" r="2.2" fill="#FFFFFF"/>
+                </svg>
+              </div>
+            `
+          },
+          {
+            id: 'qr',
+            name: 'ShedapQR',
+            badge: 'ATELIER',
+            subtitle: 'Buat QR Code Custom, Wi-Fi, vCard & Pemindai Optik',
+            action: () => openApp('qr'),
+            keywords: ['qr', 'qrcode', 'barcode', 'scan', 'pindai', 'wifi', 'vcard', 'link', 'buat qr', 'studio', 'scanner'],
+            iconHtml: `
+              <div class="w-11 h-11 rounded-full bg-gradient-to-b from-[#2B2823] via-[#171614] to-[#0B0A09] shadow-md border border-[#C69C4B]/45 flex items-center justify-center shrink-0 overflow-hidden">
+                <svg viewBox="0 0 64 64" class="w-6 h-6" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="13" y="13" width="16" height="16" rx="4" stroke="#E2C584" stroke-width="3.6"/>
+                  <rect x="35" y="13" width="16" height="16" rx="4" stroke="#E2C584" stroke-width="3.6"/>
+                  <rect x="13" y="35" width="16" height="16" rx="4" stroke="#E2C584" stroke-width="3.6"/>
+                  <circle cx="43" cy="43" r="7" stroke="#FAF9F6" stroke-width="3"/>
+                  <circle cx="43" cy="43" r="2.6" fill="#C69C4B"/>
                 </svg>
               </div>
             `

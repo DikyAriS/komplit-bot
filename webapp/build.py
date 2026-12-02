@@ -29,6 +29,7 @@ SECTIONS = [
     SRC_DIR / "apps" / "transcribe" / "transcribe.html",
     SRC_DIR / "apps" / "shedapbackground" / "shedapbackground.html",
     SRC_DIR / "apps" / "dompet" / "dompet.html",
+    SRC_DIR / "apps" / "qr" / "qr.html",
 
     # 3. Modals & Sheet Overlays Global
     SRC_DIR / "core" / "modals.html",
@@ -46,6 +47,7 @@ SECTIONS = [
     SRC_DIR / "apps" / "transcribe" / "transcribe.js",
     SRC_DIR / "apps" / "shedapbackground" / "shedapbackground.js",
     SRC_DIR / "apps" / "dompet" / "dompet.js",
+    SRC_DIR / "apps" / "qr" / "qr.js",
     SRC_DIR / "core" / "app.js",
 
     # 6. Penutup Tag Script & HTML
