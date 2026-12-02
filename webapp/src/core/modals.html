@@ -1,0 +1,359 @@
+  <div id="now-playing-modal" class="fixed inset-0 z-50 bg-[#121212] flex flex-col justify-between p-6 transition-transform duration-300 translate-y-full select-none overflow-y-auto no-scrollbar text-white">
+    
+    <!-- Top Header -->
+    <div class="flex items-center justify-between pt-2 shrink-0">
+      <button onclick="closeNowPlayingModal()" class="w-9 h-9 rounded-full hover:bg-white/10 flex items-center justify-center text-white text-lg transition active:scale-90">
+        <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M19.707 9.293a1 1 0 0 0-1.414 0L12 15.586 5.707 9.293a1 1 0 0 0-1.414 1.414l7 7a1 1 0 0 0 1.414 0l7-7a1 1 0 0 0 0-1.414z"/></svg>
+      </button>
+      <div class="text-center">
+        <p class="text-[10px] uppercase font-bold tracking-widest text-[#b3b3b3]">MEMUTAR DARI PLAYLIST</p>
+        <p id="full-playlist-name" class="text-xs font-bold text-white truncate max-w-[200px]">Top Hits Indonesia</p>
+      </div>
+      <button onclick="openCurrentTrackMenu()" class="w-9 h-9 rounded-full hover:bg-white/10 flex items-center justify-center text-white transition active:scale-90">
+        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M4.5 10.5c-.825 0-1.5.675-1.5 1.5s.675 1.5 1.5 1.5S6 12.825 6 12s-.675-1.5-1.5-1.5zm7.5 0c-.825 0-1.5.675-1.5 1.5s.675 1.5 1.5 1.5 1.5-.675 1.5-1.5-.675-1.5-1.5-1.5zm7.5 0c-.825 0-1.5.675-1.5 1.5s.675 1.5 1.5 1.5 1.5-.675 1.5-1.5-.675-1.5-1.5-1.5z"/></svg>
+      </button>
+    </div>
+
+    <!-- Center Album Art Cover -->
+    <div class="my-auto py-4 flex flex-col items-center">
+      <div class="w-72 h-72 sm:w-80 sm:h-80 rounded-md overflow-hidden shadow-[0_16px_36px_rgba(0,0,0,0.7)] bg-[#181818] relative group">
+        <img id="full-cover" src="" class="w-full h-full object-cover" alt="Album Cover" />
+      </div>
+    </div>
+
+    <!-- Bottom Controls & Scrubber -->
+    <div class="space-y-4 pb-2 shrink-0">
+      
+      <!-- Track Title & Artist & Like -->
+      <div class="flex items-center justify-between">
+        <div class="min-w-0 flex-1 pr-3">
+          <div class="flex items-center space-x-2">
+            <h2 id="full-title" class="text-xl sm:text-2xl font-bold text-white truncate tracking-tight">Judul Lagu</h2>
+            <span id="full-status-badge" class="px-2 py-0.5 rounded-full border border-[#1DB954]/30 text-[10px] font-bold text-[#1DB954] shrink-0">ONLINE STREAM</span>
+          </div>
+          <p id="full-artist" onclick="openArtistFromCurrent()" class="text-sm font-medium text-[#b3b3b3] truncate mt-0.5 hover:underline cursor-pointer">Nama Artis</p>
+        </div>
+        <button id="full-btn-like" onclick="toggleLikeCurrentSong()" class="p-2 text-[#b3b3b3] hover:text-white transition-colors active:scale-125">
+          <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        </button>
+      </div>
+
+      <!-- Scrubber Slider & Times -->
+      <div class="space-y-1">
+        <div class="spotify-slider-wrap py-1 cursor-pointer">
+          <input 
+            type="range" 
+            id="spotify-seek-slider" 
+            class="spotify-slider" 
+            min="0" 
+            max="100" 
+            value="0" 
+            step="0.1" 
+          />
+        </div>
+        <div class="flex items-center justify-between text-[11px] font-semibold text-[#b3b3b3]">
+          <span id="full-current-time">0:00</span>
+          <span id="full-total-duration" onclick="toggleDurationDisplayMode()" class="cursor-pointer hover:text-white transition-colors" title="Klik untuk beralih sisa durasi">0:00</span>
+        </div>
+      </div>
+
+      <!-- Main Spotify Controls -->
+      <div class="flex items-center justify-between px-2 pt-1">
+        <!-- Shuffle -->
+        <button id="btn-shuffle" onclick="toggleShuffle()" class="p-2 text-[#b3b3b3] hover:text-white transition-colors relative">
+          <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M13.151 15.589l1.414 1.414-4.642 4.643a2.761 2.761 0 01-1.954.81H2.414v-2h5.555c.203 0 .398-.08.54-.224l4.642-4.643zm6.435-5.635V14.1l4.95-4.146-4.95-4.147v4.147H17.42a2.76 2.76 0 00-1.954.81l-3.327 3.327 1.414 1.414 3.327-3.327c.143-.143.338-.224.54-.224h2.166zM2.414 3.556v2h5.555c.732 0 1.435.291 1.954.81l8.037 8.037c.142.143.337.224.54.224h1.086V10.48l4.95 4.147-4.95 4.146v-4.146H18.5a2.76 2.76 0 01-1.954-.81L8.51 5.78a2.76 2.76 0 00-1.954-.81H2.414z"/></svg>
+          <span id="shuffle-dot" class="absolute bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-[#1DB954] hidden"></span>
+        </button>
+
+        <!-- Prev -->
+        <button onclick="playPrev()" class="p-2 text-[#b3b3b3] hover:text-white active:scale-90 transition-all">
+          <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M6.3 3a.7.7 0 01.7.7v6.804l10.71-7.196a.7.7 0 011.04.606v16.172a.7.7 0 01-1.04.606L7 13.496V20.3a.7.7 0 01-.7.7H3.7a.7.7 0 01-.7-.7V3.7a.7.7 0 01.7-.7h2.6z"/></svg>
+        </button>
+
+        <!-- Big White Circular Play/Pause (56x56) -->
+        <button id="full-btn-play" onclick="togglePlayPause()" class="w-14 h-14 rounded-full bg-white flex items-center justify-center text-black hover:scale-105 active:scale-95 transition-all shadow-xl shadow-white/10">
+          <svg class="w-7 h-7 fill-black ml-0.5" viewBox="0 0 24 24"><path d="M7.05 3.606l13.49 7.788a.7.7 0 010 1.212L7.05 20.394A.7.7 0 016 19.788V4.212a.7.7 0 011.05-.606z"/></svg>
+        </button>
+
+        <!-- Next -->
+        <button onclick="playNext()" class="p-2 text-[#b3b3b3] hover:text-white active:scale-90 transition-all">
+          <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M17.7 3a.7.7 0 00-.7.7v6.804L6.29 3.308a.7.7 0 00-1.04.606v16.172a.7.7 0 001.04.606L17 13.496V20.3a.7.7 0 00.7.7h2.6a.7.7 0 00.7-.7V3.7a.7.7 0 00-.7-.7h-2.6z"/></svg>
+        </button>
+
+        <!-- Repeat -->
+        <button id="btn-repeat" onclick="toggleRepeat()" class="p-2 text-[#b3b3b3] hover:text-white transition-colors relative">
+          <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M0 4.75A3.75 3.75 0 013.75 1h14.5A3.75 3.75 0 0122 4.75v5a.75.75 0 01-1.5 0v-5a2.25 2.25 0 00-2.25-2.25H3.75A2.25 2.25 0 001.5 4.75v10.5A2.25 2.25 0 003.75 17.5h10.5a.75.75 0 010 1.5H3.75A3.75 3.75 0 010 15.25v-10.5zM19.97 12.03a.75.75 0 011.06 0l3 3a.75.75 0 010 1.06l-3 3a.75.75 0 01-1.06-1.06l1.72-1.72H16.25a.75.75 0 010-1.5h4.44l-1.72-1.72a.75.75 0 010-1.06z"/></svg>
+          <span id="repeat-dot" class="absolute bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-[#1DB954] hidden"></span>
+          <span id="repeat-one-badge" class="absolute -top-1 -right-1 text-[8px] font-black bg-[#1DB954] text-black px-1 rounded-full hidden">1</span>
+        </button>
+      </div>
+
+      <!-- Bottom Utility Bar (Spotify Connect Device & Share & Queue) -->
+      <div class="flex items-center justify-between pt-2 px-2 text-xs text-[#b3b3b3]">
+        <div class="flex items-center space-x-2 text-[#1DB954]">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M6 2a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H6zm0 2h12v11H6V4zm2 14h8v2H8v-2z"/></svg>
+          <span class="text-[11px] font-bold">Perangkat Ini</span>
+        </div>
+        <div class="flex items-center space-x-4">
+          <button onclick="shareCurrentSong()" class="text-[#b3b3b3] hover:text-white transition-colors" title="Bagikan">
+            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"/></svg>
+          </button>
+          <button onclick="openQueueModal()" class="text-[#b3b3b3] hover:text-white transition-colors" title="Antrean Pemutaran">
+            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M15 15H3v2h12v-2zm0-8H3v2h12V7zM3 13h18v-2H3v2zm0 8h18v-2H3v2zM3 3v2h18V3H3z"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Spotify Live Lyrics Card in Now Playing Modal (100% Authentic Expanded Card) -->
+      <div onclick="openLyricsSheet()" class="p-4 rounded-2xl bg-[#242424]/85 hover:bg-[#282828] border border-white/5 cursor-pointer transition-all space-y-2 shadow-xl group">
+        <div class="flex items-center justify-between text-xs font-bold text-white">
+          <span>Lirik</span>
+          <span class="px-3 py-1 rounded-full bg-white/10 group-hover:bg-white/20 text-white text-[11px] font-bold tracking-wider uppercase transition">Buka</span>
+        </div>
+        <div class="space-y-1">
+          <p id="preview-lyrics-line" class="text-base sm:text-lg font-black text-white truncate transition-all duration-200">Menyiapkan lirik...</p>
+          <p id="preview-lyrics-next" class="text-xs sm:text-sm font-semibold text-white/50 truncate transition-all duration-200"></p>
+        </div>
+      </div>
+
+    </div>
+
+  </div> <!-- /#now-playing-modal -->
+
+
+  <!-- ==================== SYNCHRONIZED LYRICS SHEET (SPOTIFY NATIVE) ==================== -->
+  <div id="lyrics-sheet" class="fixed inset-0 z-50 bg-[#121212] flex flex-col justify-between p-4 sm:p-6 transition-transform duration-300 translate-y-full select-none text-white">
+    <!-- Top Header Bar (100% Authentic Spotify Mobile Header) -->
+    <div class="flex items-center justify-between pb-3 border-b border-white/10 shrink-0">
+      <button onclick="closeLyricsSheet()" class="w-9 h-9 rounded-full bg-black/30 hover:bg-black/50 flex items-center justify-center text-white transition active:scale-90" title="Tutup">
+        <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M19.707 9.293a1 1 0 0 0-1.414 0L12 15.586 5.707 9.293a1 1 0 0 0-1.414 1.414l7 7a1 1 0 0 0 1.414 0l7-7a1 1 0 0 0 0-1.414z"/></svg>
+      </button>
+      <div class="min-w-0 flex-1 px-3 text-center">
+        <h3 id="lyrics-song-title" class="text-sm sm:text-base font-bold text-white truncate">Judul Lagu</h3>
+        <p id="lyrics-song-artist" class="text-xs text-[#b3b3b3] truncate mt-0.5">Artis</p>
+      </div>
+      <button onclick="shareCurrentSong()" class="w-9 h-9 rounded-full bg-black/30 hover:bg-black/50 flex items-center justify-center text-white transition active:scale-90" title="Bagikan">
+        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"/></svg>
+      </button>
+    </div>
+
+    <!-- Scrollable Lyrics Container with Floating Re-sync Pill -->
+    <div class="flex-1 relative overflow-hidden flex flex-col min-h-0">
+      <div id="lyrics-scroll-container" class="flex-1 overflow-y-auto no-scrollbar scroll-smooth">
+        <!-- Injected via renderLyrics() or renderPlainLyrics() -->
+      </div>
+      <!-- Floating Re-sync to Playback Button -->
+      <button 
+        id="lyrics-resync-btn" 
+        onclick="resyncLyricsScroll()" 
+        class="hidden absolute bottom-4 left-1/2 -translate-x-1/2 px-4 py-2 rounded-full bg-white text-black text-xs font-extrabold shadow-2xl flex items-center gap-1.5 active:scale-95 transition-all z-20">
+        <span class="w-2 h-2 rounded-full bg-[#1DB954] animate-ping"></span>
+        <span>Sinkronkan Lirik</span>
+      </button>
+    </div>
+
+    <!-- Bottom Info Footer (100% Authentic Spotify Musixmatch Tag & Share) -->
+    <div class="pt-3 pb-1 border-t border-white/10 flex items-center justify-between text-[11px] text-[#b3b3b3] shrink-0">
+      <div class="flex items-center space-x-2 min-w-0 pr-2">
+        <span class="truncate">Lirik Sinkron</span>
+        <div class="flex items-center space-x-1">
+          <button onclick="adjustLyricsOffset(-0.25)" class="px-2 py-0.5 bg-white/10 hover:bg-white/20 rounded text-[10px] text-white active:scale-95" title="Mundurkan lirik 0.25 detik">-0.25s</button>
+          <span id="lyrics-offset-label" onclick="resetLyricsOffset()" class="text-[11px] text-[#1DB954] font-mono font-bold cursor-pointer hover:underline" title="Klik untuk reset offset">0.00s</span>
+          <button onclick="adjustLyricsOffset(0.25)" class="px-2 py-0.5 bg-white/10 hover:bg-white/20 rounded text-[10px] text-white active:scale-95" title="Majukan lirik 0.25 detik">+0.25s</button>
+        </div>
+      </div>
+      <button onclick="shareCurrentSong()" class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold text-xs flex items-center gap-1.5 transition active:scale-95">
+        <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"/></svg>
+        <span>Bagikan</span>
+      </button>
+    </div>
+  </div>
+
+
+  <!-- ==================== QUEUE / ANTREAN MODAL ==================== -->
+  <div id="queue-modal" class="fixed inset-0 z-50 bg-[#121212] flex flex-col justify-between p-6 transition-transform duration-300 translate-y-full select-none text-white">
+    <div class="flex items-center justify-between pb-3 border-b border-white/10 shrink-0">
+      <h3 class="text-base font-bold text-white">Antrean Pemutaran</h3>
+      <button onclick="closeQueueModal()" class="w-9 h-9 rounded-full bg-[#242424] hover:bg-[#2e2e2e] flex items-center justify-center text-white text-sm">✕</button>
+    </div>
+
+    <div class="flex items-center justify-between py-2 border-b border-white/5 shrink-0">
+      <div>
+        <p class="text-xs font-bold text-white">Spotify Radio Autoplay</p>
+        <p class="text-[10px] text-[#b3b3b3]">Lanjutkan musik serupa tanpa batas saat lagu habis</p>
+      </div>
+      <label class="relative inline-flex items-center cursor-pointer">
+        <input type="checkbox" id="autoplay-toggle" class="sr-only peer" onchange="toggleAutoplay(this.checked)" checked>
+        <div class="w-9 h-5 bg-[#333] peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-[#1DB954]"></div>
+      </label>
+    </div>
+
+    <div class="space-y-1.5 py-2 shrink-0">
+      <p class="text-[11px] font-bold text-[#b3b3b3] uppercase tracking-wider">Sedang Diputar</p>
+      <div id="queue-current-card" class="p-2.5 rounded-lg bg-[#242424] flex items-center space-x-3">
+        <!-- Injected via renderQueue() -->
+      </div>
+    </div>
+
+    <div class="space-y-1.5 flex-1 overflow-y-auto no-scrollbar">
+      <div class="flex items-center justify-between">
+        <p class="text-[11px] font-bold text-[#b3b3b3] uppercase tracking-wider">Berikutnya dari Antrean</p>
+        <button onclick="clearQueue()" class="text-[10px] text-neutral-400 hover:text-white font-bold">Kosongkan</button>
+      </div>
+      <div id="queue-items-list" class="space-y-1">
+        <!-- Injected via renderQueue() -->
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ==================== TRACK ACTION CONTEXT MENU (SPOTIFY NATIVE) ==================== -->
+  <div id="track-menu-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end justify-center hidden" onclick="closeTrackMenu()">
+    <div class="bg-[#242424] border-t border-white/10 rounded-t-2xl max-w-md w-full p-4 pb-8 space-y-3 text-white" onclick="event.stopPropagation()">
+      <div class="flex items-center space-x-3 pb-3 border-b border-white/10">
+        <div class="w-12 h-12 rounded-md bg-[#181818] shrink-0 overflow-hidden shadow">
+          <img id="menu-thumb" src="" class="w-full h-full object-cover" alt="Art" />
+        </div>
+        <div class="min-w-0 flex-1">
+          <h4 id="menu-title" class="text-sm font-bold text-white truncate">Judul Lagu</h4>
+          <p id="menu-artist" class="text-xs text-[#b3b3b3] truncate mt-0.5">Nama Artis</p>
+        </div>
+        <button onclick="closeTrackMenu()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-xs text-[#b3b3b3] hover:text-white transition">✕</button>
+      </div>
+
+      <div class="space-y-0.5 text-sm font-medium">
+        <button onclick="trackMenuAction('like')" class="w-full text-left py-2.5 px-3 rounded-lg hover:bg-white/10 flex items-center space-x-3.5 transition-colors">
+          <svg class="w-5 h-5 fill-current text-[#1DB954]" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          <span id="menu-like-text">Sukai</span>
+        </button>
+        <button onclick="trackMenuAction('add_queue')" class="w-full text-left py-2.5 px-3 rounded-lg hover:bg-white/10 flex items-center space-x-3.5 transition-colors">
+          <svg class="w-5 h-5 fill-current text-[#b3b3b3]" viewBox="0 0 24 24"><path d="M15 15H3v2h12v-2zm0-8H3v2h12V7zM3 13h18v-2H3v2zm0 8h18v-2H3v2zM3 3v2h18V3H3z"/></svg>
+          <span>Tambahkan ke antrean</span>
+        </button>
+        <button onclick="trackMenuAction('play_next')" class="w-full text-left py-2.5 px-3 rounded-lg hover:bg-white/10 flex items-center space-x-3.5 transition-colors">
+          <svg class="w-5 h-5 fill-current text-[#b3b3b3]" viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+          <span>Putar berikutnya</span>
+        </button>
+        <button onclick="trackMenuAction('add_to_playlist')" class="w-full text-left py-2.5 px-3 rounded-lg hover:bg-white/10 flex items-center space-x-3.5 transition-colors">
+          <svg class="w-5 h-5 fill-current text-[#b3b3b3]" viewBox="0 0 24 24"><path d="M14 10H2v2h12v-2zm0-4H2v2h12V6zm4 8v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM2 16h8v-2H2v2z"/></svg>
+          <span>Tambahkan ke playlist</span>
+        </button>
+        <button onclick="trackMenuAction('open_artist')" class="w-full text-left py-2.5 px-3 rounded-lg hover:bg-white/10 flex items-center space-x-3.5 transition-colors">
+          <svg class="w-5 h-5 fill-current text-[#b3b3b3]" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+          <span>Buka artis</span>
+        </button>
+        <button onclick="trackMenuAction('lyrics')" class="w-full text-left py-2.5 px-3 rounded-lg hover:bg-white/10 flex items-center space-x-3.5 transition-colors">
+          <svg class="w-5 h-5 fill-current text-[#b3b3b3]" viewBox="0 0 24 24"><path d="M12 14c1.66 0 2.99-1.34 2.99-3L15 5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z"/></svg>
+          <span>Lihat lirik</span>
+        </button>
+        <button id="menu-download-btn" onclick="trackMenuAction('download')" class="w-full text-left py-2.5 px-3 rounded-lg hover:bg-white/10 flex items-center space-x-3.5 transition-colors">
+          <span id="menu-download-icon">
+            <svg class="w-5 h-5 fill-current text-[#b3b3b3]" viewBox="0 0 24 24"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM17 13l-5 5-5-5h3V9h4v4h3z"/></svg>
+          </span>
+          <span id="menu-download-text">Unduh</span>
+        </button>
+        <button onclick="trackMenuAction('share')" class="w-full text-left py-2.5 px-3 rounded-lg hover:bg-white/10 flex items-center space-x-3.5 transition-colors">
+          <svg class="w-5 h-5 fill-current text-[#b3b3b3]" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"/></svg>
+          <span>Bagikan</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SPOTIFY PROFILE & SETTINGS MODAL ==================== -->
+  <div id="spotify-account-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 hidden" onclick="closeAccountModal()">
+    <div class="bg-[#242424] border border-white/10 rounded-2xl max-w-sm w-full p-5 space-y-4 text-white shadow-2xl" onclick="event.stopPropagation()">
+      <div class="flex items-center space-x-3.5 pb-3 border-b border-white/10">
+        <div id="account-modal-avatar" class="w-12 h-12 rounded-full bg-gradient-to-tr from-[#1DB954] to-[#1ed760] flex items-center justify-center text-black font-black text-xl shadow-lg">
+          S
+        </div>
+        <div class="min-w-0 flex-1">
+          <h3 id="account-modal-user" class="text-base font-bold text-white truncate">Spotify User</h3>
+          <div class="flex items-center space-x-1.5 mt-0.5">
+            <span class="inline-block px-2 py-0.5 rounded-full bg-[#1DB954]/20 text-[#1DB954] text-[10px] font-bold">PREMIUM INDIVIDUAL</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="space-y-2.5 text-xs">
+        <div class="flex items-center justify-between py-1.5 border-b border-white/5">
+          <span class="text-[#b3b3b3]">Kualitas Streaming</span>
+          <span class="font-bold text-white">Sangat Tinggi (320 kbit/s)</span>
+        </div>
+        <div class="flex items-center justify-between py-1.5 border-b border-white/5">
+          <span class="text-[#b3b3b3]">Normalisasi Volume</span>
+          <span class="font-bold text-[#1DB954]">Aktif (Standar)</span>
+        </div>
+        <div class="flex items-center justify-between py-1.5 border-b border-white/5">
+          <span class="text-[#b3b3b3]">Putar Otomatis (Autoplay)</span>
+          <span class="font-bold text-[#1DB954]">Aktif</span>
+        </div>
+        <div class="flex items-center justify-between py-1.5 border-b border-white/5">
+          <span class="text-[#b3b3b3]">Lirik Real-Time</span>
+          <span class="font-bold text-[#1DB954]">Aktif (Musixmatch)</span>
+        </div>
+        <div class="flex items-center justify-between py-1.5 border-b border-white/5">
+          <span class="text-[#b3b3b3]">Lagu yang Disukai</span>
+          <span id="account-liked-count" class="font-bold text-white">0 lagu</span>
+        </div>
+        <div class="flex items-center justify-between py-1.5 border-b border-white/5">
+          <span class="text-[#b3b3b3]">Penyimpanan Offline</span>
+          <button onclick="setLibraryFilter('downloaded'); switchMusicTab('library'); closeAccountModal();" class="text-[#1DB954] font-bold hover:underline">Kelola Unduhan</button>
+        </div>
+        <div class="flex items-center justify-between py-1 text-[11px] text-[#b3b3b3]">
+          <span>Versi Aplikasi</span>
+          <span>8.9.74.568 Mobile</span>
+        </div>
+      </div>
+
+      <!-- Action Button -->
+      <div class="pt-2 space-y-2">
+        <button onclick="closeAccountModal(); goHome();" class="w-full py-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold text-xs transition active:scale-95 flex items-center justify-center space-x-2">
+          <span>🏠</span>
+          <span>Kembali ke Beranda</span>
+        </button>
+        <button onclick="closeAccountModal()" class="w-full py-2.5 rounded-full bg-[#1DB954] hover:bg-[#1ed760] text-black font-extrabold text-xs transition active:scale-95 shadow-lg">
+          Tutup
+        </button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ==================== BUAT PLAYLIST MODAL ==================== -->
+  <div id="create-playlist-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 hidden" onclick="closeCreatePlaylistModal()">
+    <div class="bg-[#242424] border border-white/10 rounded-2xl max-w-sm w-full p-5 space-y-4 text-white shadow-2xl" onclick="event.stopPropagation()">
+      <h3 class="text-base font-bold text-white text-center">Beri Nama Playlist Kamu</h3>
+      <input 
+        type="text" 
+        id="new-playlist-input" 
+        placeholder="Nama Playlist Baru..." 
+        class="w-full bg-[#181818] border border-white/10 rounded-lg p-3 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#1DB954]"
+      />
+      <div class="flex items-center space-x-3 pt-2">
+        <button onclick="closeCreatePlaylistModal()" class="flex-1 py-2.5 rounded-full bg-[#333] hover:bg-[#444] text-xs font-bold text-white transition-colors">Batal</button>
+        <button onclick="saveNewPlaylist()" class="flex-1 py-2.5 rounded-full bg-[#1DB954] hover:bg-[#1ed760] text-xs font-bold text-black transition-colors">Buat</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ==================== SELECT PLAYLIST MODAL ==================== -->
+  <div id="select-playlist-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end justify-center hidden" onclick="closeSelectPlaylistModal()">
+    <div class="bg-[#1e1e1e] border-t border-white/10 rounded-t-2xl max-w-md w-full p-4 space-y-3 text-white max-h-[70vh] flex flex-col" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between pb-2 border-b border-white/10">
+        <h4 class="text-sm font-bold text-white">Tambahkan ke Playlist</h4>
+        <button onclick="closeSelectPlaylistModal()" class="text-xs text-[#b3b3b3]">✕</button>
+      </div>
+      <div id="select-playlist-items" class="space-y-1 overflow-y-auto no-scrollbar flex-1">
+        <!-- Injected via renderSelectPlaylistItems() -->
+      </div>
+    </div>
+  </div>
+
+
+
+
+  <!-- ============================================================================== -->
+  <!-- JAVASCRIPT LOGIC & STATE MANAGEMENT                                            -->
+  <!-- ============================================================================== -->

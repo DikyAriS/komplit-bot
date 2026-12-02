@@ -1,0 +1,214 @@
+/* ============================================================================== */
+/* SHEDAPBACKGROUND — PHOTOROOM EXACT REPLICA STYLING                              */
+/* Clean, Light, Professional, Human-Designed SaaS Studio Aesthetic                */
+/* Scoped strictly with #screen-shedapbackground and .pr-* / .sdb-* namespace     */
+/* ============================================================================== */
+
+#screen-shedapbackground {
+  background-color: #FFFFFF !important;
+  color: #111827 !important;
+  min-height: 100dvh;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Photoroom Light Checkerboard Pattern */
+.pr-checkerboard {
+  background-color: #FFFFFF;
+  background-image: 
+    linear-gradient(45deg, #F0F2F5 25%, transparent 25%), 
+    linear-gradient(-45deg, #F0F2F5 25%, transparent 25%), 
+    linear-gradient(45deg, transparent 75%, #F0F2F5 75%), 
+    linear-gradient(-45deg, transparent 75%, #F0F2F5 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0px;
+}
+
+/* Card Drop Shadow & Border (Persis Photoroom) */
+.pr-card-shadow {
+  box-shadow: 0 16px 40px -8px rgba(0, 0, 0, 0.08), 0 4px 16px -2px rgba(0, 0, 0, 0.04);
+}
+
+.pr-dropzone-card {
+  border: 1.5px solid #E5E7EB;
+  border-radius: 28px;
+  box-shadow: 0 16px 40px -8px rgba(0, 0, 0, 0.07), 0 4px 16px -2px rgba(0, 0, 0, 0.03);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pr-dropzone-card:hover, .pr-dropzone-card.sdb-dragover {
+  border-color: #4D44F7 !important;
+  box-shadow: 0 20px 48px -6px rgba(77, 68, 247, 0.16) !important;
+}
+
+/* Primary Vibrant Photoroom Blurple Upload Button */
+.pr-btn-primary {
+  background-color: #4D44F7;
+  color: #FFFFFF;
+  border-radius: 14px;
+  font-weight: 600;
+  transition: all 0.15s ease;
+  box-shadow: 0 6px 20px rgba(77, 68, 247, 0.32);
+}
+
+.pr-btn-primary:hover {
+  background-color: #3E35EA;
+  box-shadow: 0 8px 24px rgba(77, 68, 247, 0.42);
+}
+
+.pr-btn-primary:active {
+  transform: scale(0.97);
+}
+
+/* Toolbar Action Buttons (5 Tombol Vertikal Persis potoroom-0.png) */
+.pr-btn-action-primary {
+  background-color: #4D44F7;
+  color: #FFFFFF;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  min-width: 0;
+  height: 68px;
+  transition: all 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 14px rgba(77, 68, 247, 0.28);
+  cursor: pointer;
+  user-select: none;
+}
+
+.pr-btn-action-primary:hover {
+  background-color: #3E35EA;
+  box-shadow: 0 6px 18px rgba(77, 68, 247, 0.38);
+}
+
+.pr-btn-action-primary:active {
+  transform: scale(0.97);
+}
+
+.pr-btn-action-secondary {
+  background-color: #ECEFF2;
+  color: #111827;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  min-width: 0;
+  height: 68px;
+  transition: all 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+  user-select: none;
+}
+
+.pr-btn-action-secondary:hover {
+  background-color: #E2E6EA;
+}
+
+.pr-btn-action-secondary:active {
+  transform: scale(0.97);
+}
+
+@media (max-width: 640px) {
+  .pr-btn-action-primary, .pr-btn-action-secondary {
+    height: 62px;
+    border-radius: 14px;
+    padding: 4px 1px;
+  }
+}
+
+/* Color Swatches (Persis potoroom-0.png) */
+.pr-swatch-circle {
+  width: 38px;
+  height: 38px;
+  border-radius: 9999px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.pr-swatch-circle:hover {
+  transform: scale(1.08);
+}
+
+.pr-swatch-active {
+  box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 4.5px #111827 !important;
+  transform: scale(1.05);
+}
+
+.pr-swatch-rainbow {
+  background: conic-gradient(from 180deg at 50% 50%, #FF0000 0deg, #FF9900 60deg, #FFFF00 120deg, #00FF00 180deg, #00FFFF 240deg, #0000FF 300deg, #FF00FF 360deg);
+}
+
+/* Segmented Toggle (Sebelum | Sesudah) */
+.pr-toggle-container {
+  background-color: #ECEFF2;
+  border-radius: 9999px;
+  padding: 3px;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.pr-toggle-btn {
+  padding: 6px 16px;
+  border-radius: 9999px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #4B5563;
+  transition: all 0.15s ease;
+  cursor: pointer;
+  user-select: none;
+}
+
+.pr-toggle-btn:hover {
+  color: #111827;
+}
+
+.pr-toggle-btn.pr-toggle-active {
+  background-color: #FFFFFF;
+  color: #111827;
+  font-weight: 600;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+/* Interactive Split Slider */
+.pr-slider-divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background-color: #FFFFFF;
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.35);
+  cursor: ew-resize;
+  z-index: 30;
+}
+
+.pr-slider-handle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 28px;
+  height: 28px;
+  background-color: #FFFFFF;
+  color: #1F2937;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  cursor: ew-resize;
+}
+
+/* Floating Showcase Cards */
+.pr-floating-card {
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), filter 0.3s ease;
+}
+
+.pr-floating-card:hover {
+  transform: scale(1.04) rotate(0deg) !important;
+}

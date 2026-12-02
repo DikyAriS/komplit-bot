@@ -1,0 +1,431 @@
+  <div id="screen-music" class="w-full max-w-md mx-auto flex-1 flex flex-col justify-start text-white min-h-[95vh] relative select-none pb-32 hidden sm:border-x sm:border-white/[0.06]">
+
+    <!-- Top Sticky Header (100% Spotify Mobile & Web Standard) -->
+    <header class="sticky top-0 z-30 bg-[#121212]/95 backdrop-blur-md px-4 py-3 border-b border-white/5 flex items-center justify-between">
+      <div class="flex items-center space-x-3">
+        <!-- Profile Avatar (Click for Account Settings) -->
+        <button 
+          onclick="openAccountModal()" 
+          class="w-8 h-8 rounded-full bg-gradient-to-tr from-[#1DB954] to-[#1ed760] hover:scale-105 active:scale-95 border border-white/10 flex items-center justify-center text-black font-extrabold text-xs shadow-md transition"
+          title="Profil & Pengaturan">
+          <span id="header-avatar-initial">S</span>
+        </button>
+
+        <!-- Official Spotify Wordmark & Logo -->
+        <div class="flex items-center space-x-1.5 cursor-pointer" onclick="switchMusicTab('home')">
+          <svg class="w-6 h-6 fill-[#1DB954]" viewBox="0 0 24 24">
+            <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/>
+          </svg>
+          <span class="text-base font-extrabold tracking-tight text-white">Spotify</span>
+        </div>
+      </div>
+      
+      <div class="flex items-center space-x-1.5">
+        <!-- History Icon (Baru Saja Diputar) -->
+        <button 
+          onclick="openPlaylistView('history')" 
+          class="w-8 h-8 rounded-full hover:bg-white/10 flex items-center justify-center text-[#b3b3b3] hover:text-white transition active:scale-90"
+          title="Baru Saja Diputar">
+          <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M13 3a9 9 0 0 0-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.954 8.954 0 0 0 13 21a9 9 0 0 0 0-18zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/></svg>
+        </button>
+
+        <!-- Settings Gear Icon -->
+        <button 
+          onclick="openAccountModal()" 
+          class="w-8 h-8 rounded-full hover:bg-white/10 flex items-center justify-center text-[#b3b3b3] hover:text-white transition active:scale-90"
+          title="Pengaturan">
+          <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+        </button>
+
+        <!-- Tombol Tanda Keluar Kecil ke Beranda Shedap OS -->
+        <button 
+          onclick="goHome()" 
+          class="w-8 h-8 rounded-full hover:bg-white/10 flex items-center justify-center text-[#b3b3b3] hover:text-white transition active:scale-90"
+          title="Kembali ke Beranda">
+          <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+            <path d="M10.09 15.59L11.5 17l5-5-5-5-1.41 1.41L12.67 11H3v2h9.67l-2.58 2.59zM19 3H5c-1.11 0-2 .9-2 2v4h2V5h14v14H5v-4H3v4c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Horizontal Category Filter Pills (100% Authentic Spotify Mobile Pills) -->
+    <div class="px-4 pt-3 pb-1 overflow-x-auto no-scrollbar flex items-center space-x-2">
+      <button onclick="filterCategory('all')" id="pill-all" class="spotify-pill active">Semua</button>
+      <button onclick="filterCategory('music')" id="pill-music" class="spotify-pill">Musik</button>
+      <button onclick="filterCategory('podcast')" id="pill-podcast" class="spotify-pill">Podcast</button>
+    </div>
+
+    <!-- TAB 1: HOME (BERANDA SPOTIFY) -->
+    <div id="spotify-tab-home" class="px-4 py-3 space-y-6">
+      
+      <!-- Greeting Header -->
+      <div class="flex items-center justify-between">
+        <h2 id="home-greeting" class="text-xl font-bold tracking-tight text-white">Selamat Datang</h2>
+      </div>
+
+      <!-- Quick Mix 6-Card Grid (Sering Didengarkan - 2x3 Grid) -->
+      <div id="quick-mix-grid" class="grid grid-cols-2 gap-2.5">
+        <!-- Injected via renderQuickMix() -->
+      </div>
+
+      <!-- Dibuat Untuk Kamu -->
+      <div class="space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-base font-bold text-white tracking-tight">Dibuat Untuk Kamu</h3>
+          <span class="text-xs text-[#b3b3b3] font-medium cursor-pointer hover:underline" onclick="switchMusicTab('search')">Tampilkan Semua</span>
+        </div>
+        <div id="curated-playlists-container" class="grid grid-cols-2 gap-3">
+          <!-- Injected via renderCuratedPlaylists() -->
+        </div>
+      </div>
+
+      <!-- Artis Terpopuler Carousel -->
+      <div class="space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-base font-bold text-white tracking-tight">Artis Terpopuler</h3>
+          <span class="text-xs text-[#b3b3b3] font-medium">Jelajahi Profil</span>
+        </div>
+        <div id="popular-artists-container" class="flex items-center space-x-4 overflow-x-auto no-scrollbar pb-1">
+          <!-- Injected via renderPopularArtists() -->
+        </div>
+      </div>
+
+      <!-- Baru Saja Diputar Section -->
+      <div id="home-recent-section" class="space-y-3 hidden">
+        <div class="flex items-center justify-between">
+          <h3 class="text-base font-bold text-white tracking-tight">Baru Saja Diputar</h3>
+          <span class="text-xs text-[#b3b3b3] font-medium cursor-pointer hover:underline" onclick="openPlaylistView('history')">Lihat Semua</span>
+        </div>
+        <div id="home-recent-container" class="flex items-center space-x-3 overflow-x-auto no-scrollbar pb-1">
+          <!-- Injected via renderHomeRecents() -->
+        </div>
+      </div>
+
+    </div>
+
+    <!-- TAB 2: SEARCH (CARI & JELAJAHI SPOTIFY) -->
+    <div id="spotify-tab-search" class="px-4 py-3 space-y-4 hidden">
+      
+      <h2 class="text-2xl font-bold text-white tracking-tight">Cari</h2>
+
+      <!-- Search Bar -->
+      <div class="relative">
+        <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#b3b3b3]">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M10.533 1.278a9.255 9.255 0 1 0 5.719 16.534l4.743 4.745a1 1 0 0 0 1.414-1.414l-4.742-4.745a9.255 9.255 0 0 0-7.134-15.12zm0 2a7.255 7.255 0 1 1 0 14.51 7.255 7.255 0 0 1 0-14.51z"/></svg>
+        </div>
+        <input 
+          type="text" 
+          id="spotify-search-input" 
+          placeholder="Apa yang ingin kamu dengarkan?" 
+          class="w-full bg-[#242424] hover:bg-[#2a2a2a] focus:bg-[#2a2a2a] text-white text-xs font-semibold rounded-full pl-10 pr-10 py-3 focus:outline-none focus:ring-2 focus:ring-[#1DB954] transition-all placeholder-[#b3b3b3]"
+          oninput="handleSearchInput(this.value)"
+        />
+        <button 
+          id="btn-clear-search" 
+          onclick="clearSearchInput()" 
+          class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-[#b3b3b3] hover:text-white hidden">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 10.586l4.95-4.95a1 1 0 1 1 1.414 1.414l-4.95 4.95 4.95 4.95a1 1 0 0 1-1.414 1.414l-4.95-4.95-4.95 4.95a1 1 0 0 1-1.414-1.414l4.95-4.95-4.95-4.95a1 1 0 0 1 1.414-1.414l4.95 4.95z"/></svg>
+        </button>
+      </div>
+
+      <!-- Search Results Section with Top Result & Song List -->
+      <div id="search-results-section" class="space-y-4 hidden">
+        <div class="flex items-center justify-between pb-1">
+          <span id="search-results-label" class="text-xs font-bold text-[#b3b3b3]">Hasil Teratas &amp; Lagu</span>
+          <span id="search-spinner" class="text-[10px] text-[#1DB954] hidden animate-pulse font-bold">Mencari...</span>
+        </div>
+
+        <!-- Top Result Card (Authentic Spotify Search Feature) -->
+        <div id="search-top-result-box" class="hidden">
+          <!-- Injected dynamically -->
+        </div>
+
+        <div id="search-results-list" class="space-y-1">
+          <!-- Injected via renderSearchResults() -->
+        </div>
+
+        <!-- Load More Pagination Button -->
+        <div id="search-load-more-box" class="pt-2 pb-4 text-center hidden">
+          <button 
+            onclick="loadMoreSearchResults()" 
+            class="px-5 py-2.5 rounded-full bg-[#242424] hover:bg-[#2e2e2e] text-white text-xs font-bold border border-white/10 active:scale-95 transition-all">
+            Muat 25 Lagu Lainnya
+          </button>
+        </div>
+      </div>
+
+      <!-- Jelajahi Semua Genre (Browse All - Authentic Angled Cover Cards) -->
+      <div id="browse-genres-section" class="space-y-3">
+        <h3 class="text-base font-bold text-white tracking-tight">Jelajahi Semua</h3>
+        <div class="grid grid-cols-2 gap-3">
+          <div onclick="searchGenre('Top Pop Indonesia')" class="spotify-genre-card bg-[#8d67ab]">
+            <span class="text-sm font-black text-white leading-tight">Pop</span>
+            <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=150&auto=format&fit=crop&q=80" alt="Pop" />
+          </div>
+          <div onclick="searchGenre('Dangdut Koplo Viral')" class="spotify-genre-card bg-[#e91429]">
+            <span class="text-sm font-black text-white leading-tight">Dangdut Koplo</span>
+            <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=150&auto=format&fit=crop&q=80" alt="Dangdut" />
+          </div>
+          <div onclick="searchGenre('Rock Indonesia Terbaik')" class="spotify-genre-card bg-[#bc5900]">
+            <span class="text-sm font-black text-white leading-tight">Rock</span>
+            <img src="https://images.unsplash.com/photo-1464375117522-1311d6a5b81f?w=150&auto=format&fit=crop&q=80" alt="Rock" />
+          </div>
+          <div onclick="searchGenre('Lofi Chill Beats')" class="spotify-genre-card bg-[#1e3264]">
+            <span class="text-sm font-black text-white leading-tight">Chill &amp; Lofi</span>
+            <img src="https://images.unsplash.com/photo-1518609878373-06d740f60d8b?w=150&auto=format&fit=crop&q=80" alt="Chill" />
+          </div>
+          <div onclick="searchGenre('Indie Folk Indonesia')" class="spotify-genre-card bg-[#608108]">
+            <span class="text-sm font-black text-white leading-tight">Indie</span>
+            <img src="https://images.unsplash.com/photo-1465847899084-d164df4dedc6?w=150&auto=format&fit=crop&q=80" alt="Indie" />
+          </div>
+          <div onclick="searchGenre('Lagu Romantis Indonesia')" class="spotify-genre-card bg-[#e1118c]">
+            <span class="text-sm font-black text-white leading-tight">Romantis</span>
+            <img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=150&auto=format&fit=crop&q=80" alt="Romantis" />
+          </div>
+          <div onclick="searchGenre('K-Pop Hits')" class="spotify-genre-card bg-[#148a08]">
+            <span class="text-sm font-black text-white leading-tight">K-Pop</span>
+            <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=150&auto=format&fit=crop&q=80" alt="K-Pop" />
+          </div>
+          <div onclick="searchGenre('Hip-Hop Indonesia')" class="spotify-genre-card bg-[#ba5d07]">
+            <span class="text-sm font-black text-white leading-tight">Hip-Hop</span>
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80" alt="Hip-Hop" />
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- TAB 3: LIBRARY (KOLEKSI KAMU SPOTIFY) -->
+    <div id="spotify-tab-library" class="px-4 py-3 space-y-4 hidden">
+      
+      <div class="flex items-center justify-between">
+        <h2 class="text-2xl font-bold text-white tracking-tight">Koleksi Kamu</h2>
+        <button 
+          onclick="openCreatePlaylistModal()" 
+          class="w-8 h-8 rounded-full hover:bg-white/10 flex items-center justify-center text-white text-lg transition active:scale-95"
+          title="Buat Playlist">
+          <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+        </button>
+      </div>
+
+      <!-- Sub-Filter Pills (100% Authentic Spotify Mobile Library Pills) -->
+      <div class="flex items-center space-x-2 overflow-x-auto no-scrollbar pb-1">
+        <button onclick="setLibraryFilter('playlists')" id="lib-filter-playlists" class="spotify-pill active">Playlist</button>
+        <button onclick="setLibraryFilter('artists')" id="lib-filter-artists" class="spotify-pill">Artis</button>
+        <button onclick="setLibraryFilter('downloaded')" id="lib-filter-downloaded" class="spotify-pill">Diunduh</button>
+      </div>
+
+      <!-- Section 1: Playlists (Pinned Liked Songs card + Custom Playlists) -->
+      <div id="lib-section-playlists" class="space-y-3">
+        <div onclick="openPlaylistView('liked')" class="p-3.5 rounded-lg bg-gradient-to-br from-[#450af5] to-[#8e8ee5] flex items-center justify-between cursor-pointer hover:opacity-95 active:scale-98 transition-all shadow-lg">
+          <div class="flex items-center space-x-3.5">
+            <div class="w-12 h-12 rounded bg-white/20 flex items-center justify-center text-white text-xl shadow shrink-0">
+              <svg class="w-6 h-6 fill-white" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            </div>
+            <div class="min-w-0">
+              <h4 class="text-sm font-bold text-white truncate">Lagu yang Disukai</h4>
+              <p id="liked-count-label" class="text-xs text-white/80">0 lagu tersimpan</p>
+            </div>
+          </div>
+          <button class="w-10 h-10 rounded-full bg-[#1DB954] flex items-center justify-center text-black shadow-lg hover:scale-105 active:scale-95 transition shrink-0" onclick="event.stopPropagation(); playLikedSongsPlaylist();">
+            <svg class="w-5 h-5 fill-black ml-0.5" viewBox="0 0 24 24"><path d="M7.05 3.606l13.49 7.788a.7.7 0 010 1.212L7.05 20.394A.7.7 0 016 19.788V4.212a.7.7 0 011.05-.606z"/></svg>
+          </button>
+        </div>
+
+        <div id="custom-playlists-container" class="space-y-2">
+          <!-- Injected via renderCustomPlaylists() -->
+        </div>
+      </div>
+
+      <!-- Section 2: Artis yang Diikuti -->
+      <div id="lib-section-artists" class="space-y-2 hidden">
+        <div id="followed-artists-container" class="space-y-1">
+          <!-- Injected via renderFollowedArtistsList() -->
+        </div>
+      </div>
+
+      <!-- Section 3: Diunduh (Lagu yang benar-benar diunduh oleh pengguna) -->
+      <div id="lib-section-downloaded" class="space-y-2 hidden">
+        <div class="flex items-center justify-between pb-1">
+          <span id="downloaded-count-label" class="text-xs text-[#b3b3b3] font-bold">Musik yang Diunduh</span>
+          <button onclick="fetchOfflineSongs()" class="text-xs text-[#1DB954] hover:underline font-bold">Sinkronkan</button>
+        </div>
+        <div id="downloaded-songs-list" class="space-y-1">
+          <!-- Injected via renderDownloadedSongsList() -->
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ==================== NEW DEDICATED PLAYLIST DETAIL VIEW ==================== -->
+    <div id="spotify-view-playlist" class="px-4 py-3 space-y-4 hidden pb-12">
+      <!-- Back Navigation Header -->
+      <div class="flex items-center justify-between">
+        <button onclick="closePlaylistView()" class="w-9 h-9 rounded-full bg-black/40 hover:bg-black/60 flex items-center justify-center text-white text-lg transition active:scale-95">
+          <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+        </button>
+        <span class="text-xs font-bold text-[#b3b3b3] uppercase tracking-wider">Playlist</span>
+        <div class="w-9"></div>
+      </div>
+
+      <!-- Playlist Hero -->
+      <div class="flex flex-col items-center text-center space-y-3 pt-2">
+        <div class="w-44 h-44 rounded-lg overflow-hidden shadow-2xl shadow-black/80 bg-[#181818]">
+          <img id="playlist-view-cover" src="" class="w-full h-full object-cover" alt="Playlist Cover" />
+        </div>
+        <div>
+          <h2 id="playlist-view-title" class="text-xl font-black text-white tracking-tight">Nama Playlist</h2>
+          <p id="playlist-view-desc" class="text-xs text-[#b3b3b3] mt-1 line-clamp-2">Deskripsi playlist</p>
+          <div class="flex items-center justify-center space-x-2 text-[11px] text-[#b3b3b3] mt-2">
+            <span class="font-bold text-white flex items-center gap-1">
+              <svg class="w-3.5 h-3.5 fill-[#1DB954]" viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+              <span>Spotify</span>
+            </span>
+            <span>•</span>
+            <span id="playlist-view-count">0 lagu</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Row (100% Authentic Spotify Action Bar) -->
+      <div class="flex items-center justify-between py-2 border-b border-white/5">
+        <div class="flex items-center space-x-5">
+          <!-- Save to Library (Heart) -->
+          <button id="playlist-view-like-btn" onclick="toggleSaveCurrentPlaylist()" class="text-[#b3b3b3] hover:text-[#1DB954] transition active:scale-90" title="Simpan ke Koleksi">
+            <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          </button>
+
+          <!-- Download Circle Button -->
+          <button onclick="downloadCurrentPlaylist()" class="w-6 h-6 rounded-full border border-[#b3b3b3] text-[#b3b3b3] hover:border-white hover:text-white flex items-center justify-center transition active:scale-90" title="Unduh">
+            <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+          </button>
+
+          <!-- 3-Dots Menu -->
+          <button onclick="openPlaylistOptionsMenu()" class="text-[#b3b3b3] hover:text-white transition active:scale-90" title="Opsi Lainnya">
+            <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M4.5 10.5c-.825 0-1.5.675-1.5 1.5s.675 1.5 1.5 1.5S6 12.825 6 12s-.675-1.5-1.5-1.5zm7.5 0c-.825 0-1.5.675-1.5 1.5s.675 1.5 1.5 1.5 1.5-.675 1.5-1.5-.675-1.5-1.5-1.5zm7.5 0c-.825 0-1.5.675-1.5 1.5s.675 1.5 1.5 1.5 1.5-.675 1.5-1.5-.675-1.5-1.5-1.5z"/></svg>
+          </button>
+        </div>
+
+        <div class="flex items-center space-x-4">
+          <!-- Shuffle Toggle -->
+          <button id="playlist-view-shuffle-btn" onclick="toggleShuffle()" class="text-[#b3b3b3] hover:text-white transition active:scale-90" title="Acak">
+            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M13.151 15.589l1.414 1.414-4.642 4.643a2.761 2.761 0 01-1.954.81H2.414v-2h5.555c.203 0 .398-.08.54-.224l4.642-4.643zm6.435-5.635V14.1l4.95-4.146-4.95-4.147v4.147H17.42a2.76 2.76 0 00-1.954.81l-3.327 3.327 1.414 1.414 3.327-3.327c.143-.143.338-.224.54-.224h2.166zM2.414 3.556v2h5.555c.732 0 1.435.291 1.954.81l8.037 8.037c.142.143.337.224.54.224h1.086V10.48l4.95 4.147-4.95 4.146v-4.146H18.5a2.76 2.76 0 01-1.954-.81L8.51 5.78a2.76 2.76 0 00-1.954-.81H2.414z"/></svg>
+          </button>
+
+          <!-- 56x56 Big Green Play Button -->
+          <button id="playlist-view-play-btn" onclick="playActivePlaylistView()" class="w-14 h-14 rounded-full bg-[#1DB954] hover:bg-[#1ed760] flex items-center justify-center text-black shadow-xl hover:scale-105 active:scale-95 transition-all">
+            <svg class="w-7 h-7 fill-black ml-0.5" viewBox="0 0 24 24"><path d="M7.05 3.606l13.49 7.788a.7.7 0 010 1.212L7.05 20.394A.7.7 0 016 19.788V4.212a.7.7 0 011.05-.606z"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Track List Table -->
+      <div id="playlist-view-tracks-container" class="space-y-1">
+        <!-- Injected via renderPlaylistViewTracks() -->
+      </div>
+    </div>
+
+    <!-- ==================== NEW DEDICATED ARTIST DETAIL VIEW ==================== -->
+    <div id="spotify-view-artist" class="px-4 py-3 space-y-4 hidden pb-12">
+      <!-- Back Navigation Header -->
+      <div class="flex items-center justify-between">
+        <button onclick="closeArtistView()" class="w-9 h-9 rounded-full bg-black/40 hover:bg-black/60 flex items-center justify-center text-white text-lg transition active:scale-95">
+          <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+        </button>
+        <span class="text-xs font-bold text-[#b3b3b3] uppercase tracking-wider">Artis</span>
+        <div class="w-9"></div>
+      </div>
+
+      <!-- Artist Hero Banner -->
+      <div class="relative rounded-xl overflow-hidden bg-gradient-to-t from-[#121212] via-[#242424]/60 to-transparent p-4 min-h-[180px] flex flex-col justify-end space-y-1.5 shadow-2xl">
+        <img id="artist-view-banner-bg" src="" class="absolute inset-0 w-full h-full object-cover -z-10 opacity-70" alt="Artist Banner" />
+        <div class="flex items-center space-x-1.5 text-xs font-bold text-[#1DB954]">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+          <span class="text-white text-[11px] font-bold">Artis Terverifikasi</span>
+        </div>
+        <h1 id="artist-view-name" class="text-2xl sm:text-3xl font-black text-white tracking-tight leading-none">Nama Artis</h1>
+        <p id="artist-view-listeners" class="text-xs text-[#b3b3b3]">12.450.800 pendengar bulanan</p>
+      </div>
+
+      <!-- Artist Actions (Follow button, Green Play Button) -->
+      <div class="flex items-center justify-between py-2 border-b border-white/5">
+        <div class="flex items-center space-x-3">
+          <button id="artist-view-follow-btn" onclick="toggleFollowArtist()" class="px-4 py-1.5 rounded-full border border-white/30 hover:border-white text-xs font-bold text-white transition active:scale-95">
+            Mengikuti
+          </button>
+        </div>
+        <button id="artist-view-play-btn" onclick="playActiveArtistView()" class="w-12 h-12 rounded-full bg-[#1DB954] hover:bg-[#1ed760] flex items-center justify-center text-black shadow-xl hover:scale-105 active:scale-95 transition-all">
+          <svg class="w-6 h-6 fill-black ml-0.5" viewBox="0 0 24 24"><path d="M7.05 3.606l13.49 7.788a.7.7 0 010 1.212L7.05 20.394A.7.7 0 016 19.788V4.212a.7.7 0 011.05-.606z"/></svg>
+        </button>
+      </div>
+
+      <!-- Top Tracks Section -->
+      <div class="space-y-2">
+        <h3 class="text-base font-bold text-white tracking-tight">Populer</h3>
+        <div id="artist-view-tracks-container" class="space-y-1">
+          <!-- Injected via renderArtistViewTracks() -->
+        </div>
+      </div>
+    </div>
+
+    <!-- SPOTIFY MINI PLAYER (FLOATING BOTTOM - 100% NATIVE REFINED) -->
+    <div id="spotify-mini-player" class="fixed bottom-[60px] left-0 right-0 z-40 max-w-md mx-auto px-2.5 hidden">
+      <div 
+        onclick="handleMiniPlayerClick(event)" 
+        class="bg-[#212121] hover:bg-[#282828] border border-white/10 rounded-md p-2 shadow-2xl flex items-center justify-between cursor-pointer transition-all relative overflow-hidden backdrop-blur-md">
+        
+        <!-- Mini Progress Bar along bottom border (Authentic Spotify Mobile) -->
+        <div class="absolute bottom-0 left-0 right-0 h-[2px] bg-white/10">
+          <div id="mini-progress-bar" class="h-full bg-white transition-all duration-150" style="width: 0%;"></div>
+        </div>
+
+        <!-- Left: Track info -->
+        <div class="flex items-center space-x-2.5 min-w-0 flex-1 pr-2">
+          <div class="w-10 h-10 rounded bg-[#282828] overflow-hidden shrink-0 shadow">
+            <img id="mini-cover" src="" class="w-full h-full object-cover" alt="Art" />
+          </div>
+          <div class="min-w-0 flex-1">
+            <h4 id="mini-title" class="text-xs font-bold text-white truncate">Judul Lagu</h4>
+            <p id="mini-artist" class="text-[11px] text-[#b3b3b3] truncate mt-0.5">Nama Artis</p>
+          </div>
+        </div>
+
+        <!-- Right: Quick Controls -->
+        <div class="flex items-center space-x-1 shrink-0" onclick="event.stopPropagation()">
+          <button id="mini-btn-like" onclick="toggleLikeCurrentSong()" class="p-2 text-[#b3b3b3] hover:text-white transition-colors">
+            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          </button>
+          <button id="mini-btn-play" onclick="togglePlayPause()" class="p-2 text-white hover:scale-110 active:scale-95 transition-all">
+            <svg class="w-6 h-6 fill-white ml-0.5" viewBox="0 0 24 24"><path d="M7.05 3.606l13.49 7.788a.7.7 0 010 1.212L7.05 20.394A.7.7 0 016 19.788V4.212a.7.7 0 011.05-.606z"/></svg>
+          </button>
+          <button onclick="playNext()" class="p-2 text-[#b3b3b3] hover:text-white transition-colors">
+            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M17.7 3a.7.7 0 00-.7.7v6.804L6.29 3.308a.7.7 0 00-1.04.606v16.172a.7.7 0 001.04.606L17 13.496V20.3a.7.7 0 00.7.7h2.6a.7.7 0 00.7-.7V3.7a.7.7 0 00-.7-.7h-2.6z"/></svg>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- SPOTIFY BOTTOM NAVIGATION BAR -->
+    <nav class="fixed bottom-0 left-0 right-0 z-40 bg-[#121212]/95 backdrop-blur-md border-t border-white/5 py-2 px-8 flex items-center justify-around max-w-md mx-auto">
+      <button onclick="switchMusicTab('home')" id="nav-btn-home" class="flex flex-col items-center space-y-1 text-white transition-colors">
+        <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M12.5 3.247a1 1 0 0 0-1 0L4 7.577V20h5v-6a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v6h5V7.577l-7.5-4.33z"/></svg>
+        <span class="text-[10px] font-bold tracking-tight">Beranda</span>
+      </button>
+      <button onclick="switchMusicTab('search')" id="nav-btn-search" class="flex flex-col items-center space-y-1 text-[#b3b3b3] hover:text-white transition-colors">
+        <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M10.533 1.278a9.255 9.255 0 1 0 5.719 16.534l4.743 4.745a1 1 0 0 0 1.414-1.414l-4.742-4.745a9.255 9.255 0 0 0-7.134-15.12zm0 2a7.255 7.255 0 1 1 0 14.51 7.255 7.255 0 0 1 0-14.51z"/></svg>
+        <span class="text-[10px] font-bold tracking-tight">Cari</span>
+      </button>
+      <button onclick="switchMusicTab('library')" id="nav-btn-library" class="flex flex-col items-center space-y-1 text-[#b3b3b3] hover:text-white transition-colors">
+        <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M14.5 2.134a1 1 0 0 1 1 0l6 3.464a1 1 0 0 1 .5.866V18a1 1 0 0 1-.5.866l-6 3.464a1 1 0 0 1-1 0l-6-3.464A1 1 0 0 1 8 18V6.464a1 1 0 0 1 .5-.866l6-3.464zM3 7a1 1 0 0 1 1-1h1v12H4a1 1 0 0 1-1-1V7z"/></svg>
+        <span class="text-[10px] font-bold tracking-tight">Koleksi Kamu</span>
+      </button>
+    </nav>
+
+  </div> <!-- /#screen-music -->
+
+
+  <!-- ============================================================================== -->
+  <!-- SCREEN 3: SHEDAP CONVERT (SHADCN / RADIX MINIMALIST UI)                         -->
+  <!-- ============================================================================== -->

@@ -1,0 +1,416 @@
+  <!-- ============================================================================== -->
+  <!-- SCREEN: SHEDAP KOMPRESS (REFINED UTILITY CONSOLE)                                -->
+  <!-- ============================================================================== -->
+  <style>
+    #screen-kompress {
+      background-color: #0C0E14;
+      background-image: radial-gradient(ellipse 80% 35% at 50% 0%, rgba(245, 158, 11, 0.07) 0%, transparent 70%);
+    }
+
+    .kompress-card {
+      background: #131722;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    }
+
+    .kompress-well {
+      background: #0E111A;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    /* Custom Checkbox Toggle */
+    .kompress-check {
+      accent-color: #F59E0B;
+    }
+  </style>
+
+  <div id="screen-kompress" class="w-full max-w-lg mx-auto flex-1 flex flex-col justify-start space-y-3.5 p-3.5 sm:p-5 min-h-screen pb-24 hidden text-zinc-100 font-sans antialiased sm:border-x sm:border-white/[0.06] relative select-none">
+
+    <!-- Top Navigation Bar -->
+    <header class="flex items-center justify-between pb-3 border-b border-white/[0.08]">
+      <div class="flex items-center gap-3">
+        <button 
+          type="button"
+          onclick="goHome()" 
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-white/10 bg-white/[0.04] hover:bg-white/[0.08] hover:border-white/20 text-zinc-300 hover:text-white text-xs font-medium transition-all active:scale-95 cursor-pointer shadow-sm">
+          <svg class="w-3.5 h-3.5 text-zinc-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 12H5M12 19l-7-7 7-7"/>
+          </svg>
+          <span>Beranda</span>
+        </button>
+        <div class="h-4 w-px bg-white/10"></div>
+        <div>
+          <h1 class="text-xs font-bold tracking-tight text-white leading-none">Shedap Kompres</h1>
+          <p class="text-[10px] text-zinc-400 mt-0.5">Pengurang Ukuran Media &amp; Berkas</p>
+        </div>
+      </div>
+
+      <span id="compress-status-badge" class="text-[11px] font-medium bg-white/[0.04] text-zinc-400 border border-white/[0.08] px-2.5 py-1 rounded-full flex items-center gap-1.5 shadow-sm">
+        <span class="w-1.5 h-1.5 rounded-full bg-zinc-500"></span>
+        <span>Siap Menerima</span>
+      </span>
+    </header>
+
+    <!-- Hidden Native File Input -->
+    <input type="file" id="compress-file-upload" class="hidden" onchange="handleCompressFileSelected(event)">
+
+    <!-- Ingestion & File Inspector Bay -->
+    <section class="space-y-3">
+      <!-- Drag & Drop Zone -->
+      <div 
+        id="compress-dropzone"
+        onclick="const inp = document.getElementById('compress-file-upload'); if (inp) { inp.value = ''; inp.click(); }"
+        ondragover="handleCompressDragOver(event)"
+        ondragleave="handleCompressDragLeave(event)"
+        ondrop="handleCompressDrop(event)"
+        class="border border-dashed border-zinc-700/80 hover:border-amber-500/70 bg-zinc-900/40 hover:bg-zinc-900/70 rounded-2xl p-6 sm:p-7 text-center cursor-pointer transition-all duration-150 group">
+        
+        <div class="flex flex-col items-center justify-center gap-2.5 pointer-events-none">
+          <div class="w-11 h-11 rounded-xl bg-zinc-800/80 border border-zinc-700/60 flex items-center justify-center text-zinc-300 group-hover:text-amber-400 group-hover:border-amber-500/40 transition-colors">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/>
+              <path d="M12 12v9"/>
+              <path d="m8 16 4-4 4 4"/>
+            </svg>
+          </div>
+
+          <div>
+            <p id="compress-btn-file-label" class="text-sm font-semibold text-white group-hover:text-amber-300 transition-colors tracking-tight">
+              Pilih atau Tarik Berkas ke Sini
+            </p>
+            <p class="text-xs text-zinc-400 mt-0.5">
+              Maksimal 2 GB • Mendukung seluruh format utama
+            </p>
+          </div>
+
+          <!-- Supported Format Badges -->
+          <div class="flex flex-wrap items-center justify-center gap-1.5 pt-1.5">
+            <span class="text-[10px] font-mono font-medium px-2 py-0.5 rounded-md bg-zinc-800/70 text-zinc-300 border border-zinc-700/50">PDF</span>
+            <span class="text-[10px] font-mono font-medium px-2 py-0.5 rounded-md bg-zinc-800/70 text-zinc-300 border border-zinc-700/50">JPG / PNG</span>
+            <span class="text-[10px] font-mono font-medium px-2 py-0.5 rounded-md bg-zinc-800/70 text-zinc-300 border border-zinc-700/50">WEBP</span>
+            <span class="text-[10px] font-mono font-medium px-2 py-0.5 rounded-md bg-zinc-800/70 text-zinc-300 border border-zinc-700/50">MP4 / MKV</span>
+            <span class="text-[10px] font-mono font-medium px-2 py-0.5 rounded-md bg-zinc-800/70 text-zinc-300 border border-zinc-700/50">MP3 / WAV</span>
+            <span class="text-[10px] font-mono font-medium px-2 py-0.5 rounded-md bg-zinc-800/70 text-zinc-300 border border-zinc-700/50">ZIP / ARSIP</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- File Preview & Live Estimation Card (Visible When File Selected) -->
+      <div id="compress-file-preview-card" class="hidden kompress-card rounded-2xl p-4 sm:p-5 space-y-3.5 transition-all animate-fadeIn">
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <div id="compress-file-icon-box" class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center font-mono font-bold text-xs text-amber-300 shrink-0 shadow-sm">
+              DOC
+            </div>
+            <div class="min-w-0">
+              <p id="compress-file-name-display" class="text-xs sm:text-sm font-semibold text-white truncate" title="Nama Berkas">
+                nama_berkas.ext
+              </p>
+              <div class="flex items-center gap-2 mt-0.5">
+                <span id="compress-file-size-display" class="text-xs font-mono font-bold text-zinc-300">
+                  0 KB
+                </span>
+                <span class="text-zinc-600 text-[10px]">•</span>
+                <span id="compress-file-type-pill" class="text-[10px] font-mono uppercase px-2 py-0.5 rounded-md bg-white/[0.06] text-zinc-300 border border-white/10 font-medium">
+                  BERKAS ASLI
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <button 
+            type="button" 
+            onclick="event.stopPropagation(); clearCompressFile()" 
+            class="px-2.5 py-1.5 rounded-lg bg-zinc-800 hover:bg-rose-500/10 text-zinc-400 hover:text-rose-400 border border-zinc-700/80 hover:border-rose-500/30 text-xs font-medium shrink-0 transition-all cursor-pointer active:scale-95"
+            title="Ganti berkas">
+            ✕ Hapus
+          </button>
+        </div>
+
+        <!-- Live Size Estimation Bar -->
+        <div class="pt-3 border-t border-white/[0.08] space-y-2">
+          <div class="flex items-center justify-between text-xs">
+            <span class="text-zinc-400 text-[11px] font-medium">Estimasi Ukuran Setelah Kompresi:</span>
+            <span id="compress-estimation-text" class="font-mono font-bold text-emerald-400 text-xs sm:text-sm tracking-tight">
+              ~0 KB (-0%)
+            </span>
+          </div>
+
+          <!-- Progress Gauge -->
+          <div class="w-full h-2 rounded-full bg-zinc-950 border border-zinc-800 overflow-hidden p-0.5 flex">
+            <div id="compress-est-bar" class="h-full bg-gradient-to-r from-amber-500 to-emerald-400 rounded-full transition-all duration-300" style="width: 45%;"></div>
+          </div>
+
+          <div class="flex items-center justify-between text-[11px] text-zinc-400">
+            <span class="flex items-center gap-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-zinc-500"></span>
+              <span>Kapasitas Asli</span>
+            </span>
+            <span id="compress-est-savings-label" class="text-emerald-400 font-medium flex items-center gap-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+              <span>Estimasi Penghematan</span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Compression Level Stepper Deck -->
+    <section class="kompress-card rounded-2xl p-4 sm:p-5 space-y-3">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <svg class="w-4 h-4 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <polyline points="12 6 12 12 16 14"/>
+          </svg>
+          <span class="text-xs font-semibold uppercase tracking-wider text-zinc-300">
+            Tingkat Kompresi
+          </span>
+        </div>
+        <span id="compress-level-badge" class="font-mono text-[11px] font-semibold text-amber-400 bg-amber-500/10 border border-amber-500/30 px-2.5 py-0.5 rounded-full">
+          Seimbang · Rekomendasi (~50-65%)
+        </span>
+      </div>
+
+      <!-- 5-Level Segmented Stepper Buttons -->
+      <div class="grid grid-cols-5 gap-1.5 sm:gap-2">
+        <!-- L1: Lossless -->
+        <button 
+          type="button" 
+          id="btn-level-lossless"
+          onclick="selectCompressionLevel('lossless')"
+          class="py-2.5 px-1 rounded-xl border border-white/[0.07] bg-white/[0.02] hover:bg-white/[0.05] hover:border-white/15 text-zinc-400 hover:text-zinc-200 transition-all text-center cursor-pointer active:scale-95">
+          <div class="text-[9px] font-mono text-zinc-500 font-medium">L1</div>
+          <div class="text-[11px] font-medium truncate text-zinc-400">Murni</div>
+          <div class="text-[9px] font-mono text-zinc-500 mt-0.5">~15%</div>
+        </button>
+
+        <!-- L2: Low -->
+        <button 
+          type="button" 
+          id="btn-level-low"
+          onclick="selectCompressionLevel('low')"
+          class="py-2.5 px-1 rounded-xl border border-white/[0.07] bg-white/[0.02] hover:bg-white/[0.05] hover:border-white/15 text-zinc-400 hover:text-zinc-200 transition-all text-center cursor-pointer active:scale-95">
+          <div class="text-[9px] font-mono text-zinc-500 font-medium">L2</div>
+          <div class="text-[11px] font-medium truncate text-zinc-400">Ringan</div>
+          <div class="text-[9px] font-mono text-zinc-500 mt-0.5">~35%</div>
+        </button>
+
+        <!-- L3: Medium (Default Active) -->
+        <button 
+          type="button" 
+          id="btn-level-medium"
+          onclick="selectCompressionLevel('medium')"
+          class="py-2.5 px-1 rounded-xl border border-amber-500/60 bg-amber-500/15 text-white transition-all text-center cursor-pointer shadow-sm relative active:scale-95">
+          <div class="text-[9px] font-mono text-amber-400 font-bold tracking-wider">L3</div>
+          <div class="text-[11px] font-semibold truncate text-white">Seimbang</div>
+          <div class="text-[9px] font-mono text-amber-300 font-medium mt-0.5">~60%</div>
+        </button>
+
+        <!-- L4: High -->
+        <button 
+          type="button" 
+          id="btn-level-high"
+          onclick="selectCompressionLevel('high')"
+          class="py-2.5 px-1 rounded-xl border border-white/[0.07] bg-white/[0.02] hover:bg-white/[0.05] hover:border-white/15 text-zinc-400 hover:text-zinc-200 transition-all text-center cursor-pointer active:scale-95">
+          <div class="text-[9px] font-mono text-zinc-500 font-medium">L4</div>
+          <div class="text-[11px] font-medium truncate text-zinc-400">Kuat</div>
+          <div class="text-[9px] font-mono text-zinc-500 mt-0.5">~75%</div>
+        </button>
+
+        <!-- L5: Extreme -->
+        <button 
+          type="button" 
+          id="btn-level-extreme"
+          onclick="selectCompressionLevel('extreme')"
+          class="py-2.5 px-1 rounded-xl border border-white/[0.07] bg-white/[0.02] hover:bg-white/[0.05] hover:border-white/15 text-zinc-400 hover:text-zinc-200 transition-all text-center cursor-pointer active:scale-95">
+          <div class="text-[9px] font-mono text-zinc-500 font-medium">L5</div>
+          <div class="text-[11px] font-medium truncate text-zinc-400">Maksimal</div>
+          <div class="text-[9px] font-mono text-zinc-500 mt-0.5">~90%</div>
+        </button>
+      </div>
+    </section>
+
+    <!-- Context-Aware Media Parameters (Auto-Detected Drawer) -->
+    <section id="compress-contextual-box" class="hidden kompress-card rounded-2xl p-4 sm:p-5 space-y-3.5 transition-all">
+      <div class="flex items-center justify-between pb-2.5 border-b border-white/[0.08]">
+        <div class="flex items-center gap-2">
+          <svg class="w-4 h-4 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="4" y1="21" x2="4" y2="14"/>
+            <line x1="4" y1="10" x2="4" y2="3"/>
+            <line x1="12" y1="21" x2="12" y2="12"/>
+            <line x1="12" y1="8" x2="12" y2="3"/>
+            <line x1="20" y1="21" x2="20" y2="16"/>
+            <line x1="20" y1="12" x2="20" y2="3"/>
+            <line x1="1" y1="14" x2="7" y2="14"/>
+            <line x1="9" y1="8" x2="15" y2="8"/>
+            <line x1="17" y1="16" x2="23" y2="16"/>
+          </svg>
+          <span class="text-xs font-semibold uppercase tracking-wider text-zinc-300">
+            Pengaturan Media
+          </span>
+        </div>
+        <span id="compress-media-tag" class="text-[10px] font-mono font-semibold uppercase px-2.5 py-0.5 rounded-full bg-amber-500/10 text-amber-300 border border-amber-500/30">
+          DETEKSI OTOMATIS
+        </span>
+      </div>
+
+      <!-- Image Parameters -->
+      <div id="compress-opts-image" class="hidden">
+        <label class="flex items-center justify-between p-3 rounded-xl border border-white/[0.07] bg-white/[0.02] hover:bg-white/[0.04] cursor-pointer transition-colors group">
+          <div class="space-y-0.5 pr-3">
+            <p class="text-xs font-semibold text-white group-hover:text-amber-300 transition-colors">Konversi ke format WebP</p>
+            <p class="text-[11px] text-zinc-400">Pangkas ukuran berkas ekstra 30% dengan preservasi ketajaman visual</p>
+          </div>
+          <input type="checkbox" id="compress-check-webp" onchange="toggleOptionWebP(this.checked)" class="kompress-check w-4 h-4 rounded cursor-pointer">
+        </label>
+      </div>
+
+      <!-- Video Parameters -->
+      <div id="compress-opts-video" class="hidden space-y-3">
+        <label class="flex items-center justify-between p-3 rounded-xl border border-white/[0.07] bg-white/[0.02] hover:bg-white/[0.04] cursor-pointer transition-colors group">
+          <div class="space-y-0.5 pr-3">
+            <p class="text-xs font-semibold text-white group-hover:text-amber-300 transition-colors">Bisukan audio (Mute Video)</p>
+            <p class="text-[11px] text-zinc-400">Pangkas ukuran video secara signifikan dengan menghilangkan trek suara</p>
+          </div>
+          <input type="checkbox" id="compress-check-mute" onchange="toggleOptionMute(this.checked)" class="kompress-check w-4 h-4 rounded cursor-pointer">
+        </label>
+
+        <div class="space-y-1.5">
+          <p class="text-[11px] font-medium text-zinc-400">Batas Resolusi Maksimum:</p>
+          <div class="grid grid-cols-4 gap-1.5 text-center text-[11px] font-mono">
+            <button type="button" onclick="setTargetResolution('')" id="btn-res-auto" class="py-2 px-2 rounded-lg border border-amber-500/60 bg-amber-500/15 font-mono font-semibold text-amber-300 shadow-sm cursor-pointer transition-all">Auto</button>
+            <button type="button" onclick="setTargetResolution('1080p')" id="btn-res-1080p" class="py-2 px-2 rounded-lg border border-white/[0.07] bg-white/[0.02] font-mono font-medium text-zinc-400 hover:bg-white/[0.05] hover:text-zinc-200 cursor-pointer transition-all">1080p</button>
+            <button type="button" onclick="setTargetResolution('720p')" id="btn-res-720p" class="py-2 px-2 rounded-lg border border-white/[0.07] bg-white/[0.02] font-mono font-medium text-zinc-400 hover:bg-white/[0.05] hover:text-zinc-200 cursor-pointer transition-all">720p</button>
+            <button type="button" onclick="setTargetResolution('480p')" id="btn-res-480p" class="py-2 px-2 rounded-lg border border-white/[0.07] bg-white/[0.02] font-mono font-medium text-zinc-400 hover:bg-white/[0.05] hover:text-zinc-200 cursor-pointer transition-all">480p</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Audio Parameters -->
+      <div id="compress-opts-audio" class="hidden space-y-3">
+        <label class="flex items-center justify-between p-3 rounded-xl border border-white/[0.07] bg-white/[0.02] hover:bg-white/[0.04] cursor-pointer transition-colors group">
+          <div class="space-y-0.5 pr-3">
+            <p class="text-xs font-semibold text-white group-hover:text-amber-300 transition-colors">Downmix ke Mode Mono</p>
+            <p class="text-[11px] text-zinc-400">Satukan kanal stereo untuk penghematan bitrate audio ekstra 15%</p>
+          </div>
+          <input type="checkbox" id="compress-check-mono" onchange="toggleOptionMono(this.checked)" class="kompress-check w-4 h-4 rounded cursor-pointer">
+        </label>
+
+        <div class="space-y-1.5">
+          <p class="text-[11px] font-medium text-zinc-400">Target Bitrate Audio:</p>
+          <div class="grid grid-cols-4 gap-1.5 text-center text-[11px] font-mono">
+            <button type="button" onclick="setTargetBitrate('')" id="btn-br-auto" class="py-2 px-2 rounded-lg border border-amber-500/60 bg-amber-500/15 font-mono font-semibold text-amber-300 shadow-sm cursor-pointer transition-all">Auto</button>
+            <button type="button" onclick="setTargetBitrate('192k')" id="btn-br-192k" class="py-2 px-2 rounded-lg border border-white/[0.07] bg-white/[0.02] font-mono font-medium text-zinc-400 hover:bg-white/[0.05] hover:text-zinc-200 cursor-pointer transition-all">192k</button>
+            <button type="button" onclick="setTargetBitrate('128k')" id="btn-br-128k" class="py-2 px-2 rounded-lg border border-white/[0.07] bg-white/[0.02] font-mono font-medium text-zinc-400 hover:bg-white/[0.05] hover:text-zinc-200 cursor-pointer transition-all">128k</button>
+            <button type="button" onclick="setTargetBitrate('96k')" id="btn-br-96k" class="py-2 px-2 rounded-lg border border-white/[0.07] bg-white/[0.02] font-mono font-medium text-zinc-400 hover:bg-white/[0.05] hover:text-zinc-200 cursor-pointer transition-all">96k</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- PDF Parameters -->
+      <div id="compress-opts-pdf" class="hidden space-y-2">
+        <div class="p-3 rounded-xl border border-white/[0.07] bg-white/[0.02] space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-white">Profil Dokumen PDF</span>
+            <span id="compress-pdf-mode-pill" class="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">
+              150 DPI · E-Book &amp; Web
+            </span>
+          </div>
+          <p id="compress-pdf-mode-desc" class="text-xs text-zinc-400 leading-relaxed">
+            Standar terbaik untuk dokumen kerja, bacaan digital, dan lampiran email.
+          </p>
+        </div>
+      </div>
+
+      <!-- Other / Archive Parameters -->
+      <div id="compress-opts-other" class="hidden">
+        <div class="p-3 rounded-xl border border-white/[0.07] bg-white/[0.02] space-y-1">
+          <p id="compress-other-title" class="text-xs font-semibold text-white">Kompresi Kemas Arsip ZIP</p>
+          <p id="compress-other-desc" class="text-xs text-zinc-400 leading-relaxed">
+            Berkas akan dikemas ke dalam arsip ZIP dengan algoritma kompresi Deflate yang efisien.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Execution Console Bay -->
+    <section class="space-y-3 pt-1">
+      <button 
+        id="btn-start-compress"
+        type="button"
+        onclick="startCompression()" 
+        class="w-full py-3.5 px-5 rounded-xl bg-amber-500 hover:bg-amber-400 active:bg-amber-600 text-zinc-950 font-bold text-xs sm:text-sm tracking-wide transition-all flex items-center justify-center space-x-2 cursor-pointer shadow-sm active:scale-[0.99] border-0">
+        <svg class="w-4 h-4 text-zinc-950 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+        </svg>
+        <span id="btn-compress-label">Mulai Kompresi</span>
+      </button>
+
+      <!-- Compression Result Receipt Card -->
+      <div id="compress-result-card" class="hidden kompress-card rounded-2xl p-4 sm:p-5 space-y-4 transition-all animate-fadeIn border border-emerald-500/30">
+        <div class="flex items-center justify-between pb-3 border-b border-white/[0.08]">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+            <div class="min-w-0">
+              <p class="text-xs font-bold text-white uppercase font-mono tracking-wider">Kompresi Selesai</p>
+              <p id="compress-result-filename" class="text-[11px] font-mono text-zinc-400 truncate mt-0.5">berkas_terkompresi.ext</p>
+            </div>
+          </div>
+          <span id="compress-saved-badge" class="px-2.5 py-0.5 rounded-full font-mono font-bold text-[11px] bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 shrink-0">
+            Hemat 65%
+          </span>
+        </div>
+
+        <!-- Telemetry Data Grid (Before / After / Efficiency) -->
+        <div class="grid grid-cols-3 gap-2 text-center font-mono">
+          <div class="bg-zinc-950/70 border border-white/10 rounded-xl p-2.5">
+            <p class="text-[10px] font-medium text-zinc-400 uppercase tracking-wider">Awal</p>
+            <p id="compress-orig-size-metric" class="text-xs sm:text-sm font-bold text-zinc-400 line-through mt-0.5">0 KB</p>
+          </div>
+          <div class="bg-zinc-950/70 border border-emerald-500/30 rounded-xl p-2.5">
+            <p class="text-[10px] font-semibold text-emerald-400 uppercase tracking-wider">Hasil</p>
+            <p id="compress-new-size-metric" class="text-xs sm:text-sm font-bold text-emerald-300 mt-0.5">0 KB</p>
+          </div>
+          <div class="bg-zinc-950/70 border border-amber-500/30 rounded-xl p-2.5">
+            <p class="text-[10px] font-semibold text-amber-400 uppercase tracking-wider">Efisiensi</p>
+            <p id="compress-efficiency-metric" class="text-xs sm:text-sm font-bold text-amber-300 mt-0.5">0%</p>
+          </div>
+        </div>
+
+        <!-- Accuracy Readout -->
+        <div id="compress-accuracy-badge" class="hidden text-center text-xs text-zinc-400 bg-zinc-950/50 border border-white/[0.06] py-2 px-3 rounded-xl items-center justify-center gap-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+          <span id="compress-accuracy-text">Presisi tinggi sesuai perkiraan</span>
+        </div>
+
+        <!-- Download & Copy Actions -->
+        <div class="space-y-2 pt-1">
+          <a 
+            id="btn-manual-compress-download" 
+            href="#" 
+            download 
+            target="_blank"
+            class="flex items-center justify-center gap-2 w-full text-center py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 active:bg-emerald-600 text-zinc-950 font-bold text-xs uppercase tracking-wider transition-all active:scale-[0.99] cursor-pointer shadow-sm">
+            <svg class="w-4 h-4 text-zinc-950 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            <span>Unduh Berkas Hasil Kompresi</span>
+          </a>
+          <button 
+            type="button"
+            onclick="copyCompressDownloadLink()" 
+            class="flex items-center justify-center gap-2 w-full text-center py-2.5 px-3 rounded-xl border border-white/10 bg-white/[0.03] hover:bg-white/[0.08] hover:border-white/20 text-zinc-300 hover:text-white font-medium text-xs transition-all active:scale-[0.99] cursor-pointer">
+            <svg class="w-3.5 h-3.5 text-zinc-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+            </svg>
+            <span>Salin Tautan Unduhan</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </div> <!-- /#screen-kompress -->

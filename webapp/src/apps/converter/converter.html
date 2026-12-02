@@ -1,0 +1,190 @@
+  <div id="screen-converter" class="w-full max-w-md mx-auto flex-1 flex flex-col justify-start space-y-3.5 p-4 min-h-[95vh] hidden bg-neutral-50/60 text-zinc-900 font-sans antialiased sm:border-x sm:border-zinc-200">
+
+    <!-- Top Navigation Bar -->
+    <div class="flex items-center justify-between">
+      <button 
+        onclick="goHome()" 
+        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-zinc-200 bg-white hover:bg-zinc-100 text-zinc-700 text-xs font-medium transition-colors shadow-2xs active:scale-95">
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 12H5M12 19l-7-7 7-7"/>
+        </svg>
+        <span>Beranda</span>
+      </button>
+    </div>
+
+    <!-- Minimalist Header Card -->
+    <div class="bg-white border border-zinc-200 rounded-xl p-4 shadow-2xs flex items-center justify-between">
+      <div class="space-y-0.5">
+        <h1 class="text-base font-semibold tracking-tight text-zinc-900">Shedap Convert</h1>
+        <p class="text-xs text-zinc-500">Ubah format dokumen, gambar, audio, dan video.</p>
+      </div>
+      <div class="w-9 h-9 rounded-lg border border-zinc-200 bg-zinc-50 flex items-center justify-center text-zinc-700 shrink-0">
+        <svg class="w-4 h-4 text-zinc-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+          <polyline points="7.5 4.21 12 6.81 16.5 4.21"/>
+          <polyline points="7.5 19.79 7.5 14.6 3 12"/>
+          <polyline points="21 12 16.5 14.6 16.5 19.79"/>
+          <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+          <line x1="12" y1="22.08" x2="12" y2="12"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Native Hidden File Input -->
+    <input type="file" id="file-upload" class="hidden" onclick="this.value=null;" onchange="handleFileSelected(event)">
+
+    <!-- STEP 1: Berkas Sumber (Shadcn Clean Card & Dropzone) -->
+    <div class="bg-white border border-zinc-200 rounded-xl p-4 shadow-2xs space-y-3">
+      <div class="flex items-center justify-between pb-2 border-b border-zinc-100">
+        <span class="text-xs font-semibold uppercase tracking-wider text-zinc-900 flex items-center gap-2">
+          <span class="w-5 h-5 rounded-md bg-zinc-900 text-white flex items-center justify-center text-[10px] font-mono font-medium">1</span>
+          Berkas Sumber
+        </span>
+        <span id="file-status-badge" class="text-[11px] font-mono font-medium bg-zinc-100 text-zinc-500 border border-zinc-200 px-2 py-0.5 rounded-md">
+          BELUM ADA BERKAS
+        </span>
+      </div>
+
+      <!-- Dropzone Click Box -->
+      <div 
+        id="converter-dropzone"
+        onclick="document.getElementById('file-upload').click()"
+        ondragover="handleConvDragOver(event)"
+        ondragleave="handleConvDragLeave(event)"
+        ondrop="handleConvFileDrop(event)"
+        class="border border-dashed border-zinc-300 hover:border-zinc-500 bg-zinc-50/50 hover:bg-zinc-50 rounded-lg p-5 text-center cursor-pointer transition-colors duration-150 group">
+        
+        <div class="w-10 h-10 mx-auto rounded-lg bg-white border border-zinc-200 text-zinc-700 flex items-center justify-center mb-2.5 shadow-2xs group-hover:bg-zinc-100 transition-colors">
+          <svg class="w-5 h-5 text-zinc-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="17 8 12 3 7 8"/>
+            <line x1="12" y1="3" x2="12" y2="15"/>
+          </svg>
+        </div>
+        
+        <p id="btn-file-label" class="text-xs font-semibold text-zinc-900 group-hover:text-black transition-colors">
+          Pilih Berkas Dari Perangkat
+        </p>
+        <p class="text-[11px] text-zinc-500 mt-0.5">
+          Klik untuk memilih atau seret berkas ke sini
+        </p>
+
+        <!-- Format Supported Micro Badges (PDF, DOCX, MP3, WEBP) -->
+        <div class="flex flex-wrap items-center justify-center gap-1.5 mt-3 pt-3 border-t border-zinc-200/70">
+          <span class="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded border border-zinc-200 bg-white text-zinc-700 shadow-2xs">PDF</span>
+          <span class="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded border border-zinc-200 bg-white text-zinc-700 shadow-2xs">DOCX</span>
+          <span class="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded border border-zinc-200 bg-white text-zinc-700 shadow-2xs">XLSX</span>
+          <span class="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded border border-zinc-200 bg-white text-zinc-700 shadow-2xs">PPTX</span>
+          <span class="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded border border-zinc-200 bg-white text-zinc-700 shadow-2xs">JPG</span>
+          <span class="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded border border-zinc-200 bg-white text-zinc-700 shadow-2xs">PNG</span>
+          <span class="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded border border-zinc-200 bg-white text-zinc-700 shadow-2xs">WEBP</span>
+          <span class="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded border border-zinc-200 bg-white text-zinc-700 shadow-2xs">MP3</span>
+          <span class="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded border border-zinc-200 bg-white text-zinc-700 shadow-2xs">WAV</span>
+          <span class="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded border border-zinc-200 bg-white text-zinc-700 shadow-2xs">MP4</span>
+        </div>
+      </div>
+
+      <!-- Preview Berkas Terpilih (Clean Minimalist Card) -->
+      <div id="file-preview-card" class="hidden p-3 bg-zinc-50 border border-zinc-200 rounded-lg flex items-center justify-between shadow-2xs">
+        <div class="flex items-center space-x-2.5 min-w-0 pr-2">
+          <div id="file-icon-display" class="font-mono text-xs font-bold px-2 py-1.5 rounded-md bg-zinc-900 text-white border border-zinc-800 shrink-0 text-center min-w-[42px] shadow-2xs">
+            FILE
+          </div>
+          <div class="min-w-0">
+            <p id="file-name-display" class="text-xs font-semibold text-zinc-900 truncate">
+              nama_berkas.ext
+            </p>
+            <p id="file-size-display" class="text-[11px] font-mono text-zinc-500 mt-0.5">
+              0 KB · Siap Dikonversi
+            </p>
+          </div>
+        </div>
+        <button 
+          type="button"
+          onclick="event.stopPropagation(); clearSelectedFile()" 
+          class="w-7 h-7 rounded-md bg-white hover:bg-zinc-100 text-zinc-500 hover:text-zinc-900 border border-zinc-200 font-mono text-xs flex items-center justify-center shrink-0 transition-colors shadow-2xs active:scale-95"
+          title="Hapus berkas terpilih">
+          ✕
+        </button>
+      </div>
+    </div>
+
+    <!-- STEP 2: Format Tujuan (Radix Segmented Tabs + File Badges) -->
+    <div class="bg-white border border-zinc-200 rounded-xl p-4 shadow-2xs space-y-3">
+      <div class="flex items-center justify-between pb-2 border-b border-zinc-100">
+        <span class="text-xs font-semibold uppercase tracking-wider text-zinc-900 flex items-center gap-2">
+          <span class="w-5 h-5 rounded-md bg-zinc-900 text-white flex items-center justify-center text-[10px] font-mono font-medium">2</span>
+          Format Tujuan
+        </span>
+        <div class="flex items-center gap-1.5">
+          <span class="text-[11px] font-mono text-zinc-400">Target:</span>
+          <span id="selected-format-label" class="font-mono text-[11px] font-bold text-zinc-900 bg-zinc-100 border border-zinc-200 px-2 py-0.5 rounded-md uppercase">
+            PDF (.PDF)
+          </span>
+        </div>
+      </div>
+
+      <!-- Radix Segmented Category Switcher -->
+      <div class="bg-zinc-100 p-1 rounded-lg border border-zinc-200/80 grid grid-cols-4 gap-1 text-xs">
+        <button onclick="selectCategory('doc')" id="cat-doc" class="py-1.5 px-2 rounded-md bg-white text-zinc-900 font-semibold shadow-2xs border border-zinc-200/60 transition-all flex items-center justify-center gap-1">
+          <span>📄</span><span>Dok</span>
+        </button>
+        <button onclick="selectCategory('img')" id="cat-img" class="py-1.5 px-2 rounded-md text-zinc-500 hover:text-zinc-900 font-medium transition-all flex items-center justify-center gap-1">
+          <span>🖼️</span><span>Foto</span>
+        </button>
+        <button onclick="selectCategory('audio')" id="cat-audio" class="py-1.5 px-2 rounded-md text-zinc-500 hover:text-zinc-900 font-medium transition-all flex items-center justify-center gap-1">
+          <span>🎵</span><span>Audio</span>
+        </button>
+        <button onclick="selectCategory('video')" id="cat-video" class="py-1.5 px-2 rounded-md text-zinc-500 hover:text-zinc-900 font-medium transition-all flex items-center justify-center gap-1">
+          <span>🎬</span><span>Video</span>
+        </button>
+      </div>
+
+      <!-- Format Chips Dynamic Container -->
+      <div id="format-chips" class="grid grid-cols-3 gap-1.5 text-xs font-mono text-center">
+        <!-- Injected via renderFormatChips() -->
+      </div>
+    </div>
+
+    <!-- STEP 3: Action & Result (Shadcn Primary Button + Alert Result) -->
+    <div class="space-y-3 pb-4">
+      <!-- Main Action Button -->
+      <button 
+        id="btn-start-convert"
+        type="button"
+        onclick="startConversion()" 
+        class="w-full py-3 px-4 rounded-lg bg-zinc-900 hover:bg-zinc-800 active:bg-zinc-950 text-white font-mono font-medium text-xs uppercase tracking-wider shadow-xs transition-colors flex items-center justify-center gap-2 border border-zinc-800">
+        <svg class="w-4 h-4 text-zinc-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+        </svg>
+        <span id="btn-convert-label">MULAI KONVERSI &amp; UNDUH HASIL</span>
+      </button>
+
+      <!-- Result Card (Download Box) -->
+      <div id="conversion-result-card" class="hidden bg-white border border-zinc-200 rounded-xl p-4 shadow-2xs space-y-3 transition-all">
+        <div class="flex items-center space-x-3">
+          <div class="w-9 h-9 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center text-sm font-bold shrink-0">
+            ✓
+          </div>
+          <div class="overflow-hidden flex-1">
+            <h4 class="text-xs font-semibold text-zinc-900 uppercase tracking-tight">Konversi Selesai</h4>
+            <p id="conversion-result-filename" class="text-[11px] font-mono text-zinc-600 truncate mt-0.5"></p>
+          </div>
+        </div>
+        <a 
+          id="btn-manual-download" 
+          href="#" 
+          download 
+          target="_blank"
+          class="block w-full text-center py-2.5 px-4 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-white font-mono font-medium text-xs uppercase tracking-wider shadow-2xs transition-colors border border-zinc-800">
+          💾 Simpan Berkas Hasil
+        </a>
+      </div>
+    </div>
+
+  </div> <!-- /#screen-converter -->
+
+
+  <!-- ============================================================================== -->
+  <!-- SCREEN: SHEDAP KOMPRESS (PRECISION STUDIO / MONOSPACE TECHNICAL UI)            -->
+  <!-- ============================================================================== -->

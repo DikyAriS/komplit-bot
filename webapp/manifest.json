@@ -1,0 +1,17 @@
+{
+  "name": "Shedap English - Duolingo Edition",
+  "short_name": "Shedap English",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#58CC02",
+  "description": "Platform Belajar Bahasa Inggris Interaktif Shedap English",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%2358CC02'/><circle cx='34' cy='44' r='12' fill='%23FFF'/><circle cx='66' cy='44' r='12' fill='%23FFF'/><circle cx='34' cy='44' r='6' fill='%234B4B4B'/><circle cx='66' cy='44' r='6' fill='%234B4B4B'/><polygon points='50,52 42,62 58,62' fill='%23FF9600'/></svg>",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

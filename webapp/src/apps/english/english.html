@@ -1,0 +1,1980 @@
+  <div id="screen-english" class="w-full max-w-md mx-auto flex-1 flex flex-col justify-start min-h-[95vh] relative hidden bg-white text-slate-800 pb-20 select-none sm:border-x sm:border-zinc-200">
+
+    <!-- DUOLINGO TOP STICKY BAR WITH MORPHING UNIT TITLE -->
+    <header id="duo-sticky-header" class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b-2 border-slate-200 px-3.5 py-2.5 flex items-center justify-between shadow-xs relative">
+      
+      <!-- Course Flag & Selector Dropdown -->
+      <button onclick="showCourseModal()" id="duo-header-course-btn" class="flex items-center gap-1.5 cursor-pointer active:scale-95 transition z-10" title="Pilih Kursus">
+        <span class="inline-flex items-center filter drop-shadow-xs"><svg viewBox="0 0 24 24" class="w-6 h-6 select-none rounded-md overflow-hidden border border-slate-200 shadow-xs inline-block" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="24" height="24" fill="#FFFFFF"/>
+  <rect y="0" width="24" height="3.5" fill="#BF0A30"/>
+  <rect y="7" width="24" height="3.5" fill="#BF0A30"/>
+  <rect y="14" width="24" height="3.5" fill="#BF0A30"/>
+  <rect y="21" width="24" height="3" fill="#BF0A30"/>
+  <rect width="11" height="13" fill="#002868"/>
+  <circle cx="3" cy="3" r="0.75" fill="#FFFFFF"/>
+  <circle cx="6" cy="3" r="0.75" fill="#FFFFFF"/>
+  <circle cx="9" cy="3" r="0.75" fill="#FFFFFF"/>
+  <circle cx="4.5" cy="6.5" r="0.75" fill="#FFFFFF"/>
+  <circle cx="7.5" cy="6.5" r="0.75" fill="#FFFFFF"/>
+  <circle cx="3" cy="10" r="0.75" fill="#FFFFFF"/>
+  <circle cx="6" cy="10" r="0.75" fill="#FFFFFF"/>
+  <circle cx="9" cy="10" r="0.75" fill="#FFFFFF"/>
+</svg></span>
+        <span class="text-xs font-black uppercase tracking-wider text-slate-700 hidden sm:inline">English (US)</span>
+        <span class="text-[10px] text-slate-400">▼</span>
+      </button>
+
+      <!-- Center Morphing Unit Title (Fades in on scroll past Unit Banner) -->
+      <div id="duo-header-unit-morph" class="absolute inset-x-12 inset-y-0 flex items-center justify-center pointer-events-none transition-all duration-300 opacity-0 -translate-y-2 z-20">
+        <div class="flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 border border-slate-200 shadow-2xs max-w-[210px]">
+          <span id="duo-header-unit-dot" class="w-2.5 h-2.5 rounded-full bg-[#58CC02] shrink-0"></span>
+          <span id="duo-header-unit-title" class="text-xs font-black uppercase tracking-wider text-slate-800 truncate">Unit 1: Salam & Perkenalan</span>
+        </div>
+      </div>
+
+      <!-- Live Gamification Counters -->
+      <div class="flex items-center gap-3.5 text-xs font-black z-10">
+        
+        <!-- Streak Flame (Opens 7-Day Streak Calendar) -->
+        <button onclick="openStreakCalendarModal()" id="duo-streak-btn" class="flex items-center gap-1 text-amber-500 hover:text-amber-600 transition active:scale-95" title="Lihat Kalender Streak">
+          <span class="inline-flex items-center relative">
+            <!-- Normal Orange/Gold Fire Flame -->
+            <svg id="duo-streak-flame-normal" viewBox="0 0 28 32" class="w-5 h-5 select-none inline-block shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M14 1C14 1 6 10 6 19C6 24.5 10 29 14 31C18 29 22 24.5 22 19C22 10 14 1 14 1Z" fill="#E08500"/>
+              <path d="M14 2C14 2 6.5 10.5 6.5 19C6.5 24 10 28 14 30C18 28 21.5 24 21.5 19C21.5 10.5 14 2 14 2Z" fill="#FF9600"/>
+              <path d="M14 11C14 11 9.5 17 9.5 22C9.5 25.5 11.5 28 14 29C16.5 28 18.5 25.5 18.5 22C18.5 17 14 11 14 11Z" fill="#FFD900"/>
+              <ellipse cx="12" cy="14" rx="2" ry="4" transform="rotate(-15 12 14)" fill="#FFF3A8" opacity="0.8"/>
+            </svg>
+            <!-- Ice Blue / Freeze Flame (Active when Streak Freeze is enabled) -->
+            <svg id="duo-streak-flame-freeze" viewBox="0 0 28 32" class="w-5 h-5 select-none inline-block shrink-0 hidden filter drop-shadow-[0_0_6px_rgba(56,189,248,0.7)]" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M14 1C14 1 6 10 6 19C6 24.5 10 29 14 31C18 29 22 24.5 22 19C22 10 14 1 14 1Z" fill="#0284C7"/>
+              <path d="M14 2C14 2 6.5 10.5 6.5 19C6.5 24 10 28 14 30C18 28 21.5 24 21.5 19C21.5 10.5 14 2 14 2Z" fill="#38BDF8"/>
+              <path d="M14 11C14 11 9.5 17 9.5 22C9.5 25.5 11.5 28 14 29C16.5 28 18.5 25.5 18.5 22C18.5 17 14 11 14 11Z" fill="#BAE6FD"/>
+              <polygon points="14,12 15.5,15 19,15.5 16.5,18 17,21.5 14,19.5 11,21.5 11.5,18 9,15.5 12.5,15" fill="#FFFFFF" opacity="0.95"/>
+            </svg>
+          </span>
+          <span id="duo-streak-count" class="font-extrabold text-sm">3</span>
+        </button>
+
+        <!-- Morphing Container: Gems & Hearts (Fade out on scroll) -->
+        <div id="duo-header-gems-hearts" class="flex items-center gap-3.5 transition-all duration-300 opacity-100">
+          <!-- Gems / Lingots (Opens Gems Modal) -->
+          <button onclick="openGemsModal()" class="flex items-center gap-1 text-cyan-500 hover:text-cyan-600 transition active:scale-95" title="Saldo Permata">
+            <span class="inline-flex items-center"><svg viewBox="0 0 32 32" class="w-5 h-5 select-none inline-block shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <polygon points="16,3 28,10 28,22 16,29 4,22 4,10" fill="#00A880"/>
+  <polygon points="16,4 27,10.5 27,21.5 16,28 5,21.5 5,10.5" fill="#00CD9C"/>
+  <polygon points="16,4 27,10.5 16,14 5,10.5" fill="#68EFE4"/>
+  <polygon points="5,10.5 16,14 16,28 5,21.5" fill="#00B88C"/>
+  <polygon points="16,14 27,10.5 27,21.5 16,28" fill="#009670"/>
+  <polygon points="16,9 18,14 16,19 14,14" fill="#FFFFFF" opacity="0.9"/>
+</svg></span>
+            <span id="duo-gems-count" class="font-extrabold text-sm">450</span>
+          </button>
+
+          <!-- Hearts (Opens Hearts & Unlimited Modal) -->
+          <button onclick="openHeartsModalV2()" class="flex items-center gap-1 text-rose-500 hover:text-rose-600 transition active:scale-95" title="Status Nyawa">
+            <span id="duo-header-heart-icon" class="inline-flex items-center"><svg viewBox="0 0 32 30" class="w-5 h-5 select-none inline-block shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M16 28.5 C16 28.5 2 20 2 10.5 C2 5.5 6 1.5 11 1.5 C13.5 1.5 15.5 2.8 16 4 C16.5 2.8 18.5 1.5 21 1.5 C26 1.5 30 5.5 30 10.5 C30 20 16 28.5 16 28.5 Z" fill="#EA2B2B"/>
+  <path d="M16 27 C16 27 3 19 3 10 C3 5.5 6.5 2 11 2 C13.5 2 15.2 3.2 16 4.5 C16.8 3.2 18.5 2 21 2 C25.5 2 29 5.5 29 10 C29 19 16 27 16 27 Z" fill="#FF4B4B"/>
+  <path d="M7.5 6.5 C9 5 11 4.5 12.5 5 C10.5 5.5 8.5 7 8 9 C7.8 8.2 7.6 7.3 7.5 6.5 Z" fill="#FFFFFF" opacity="0.85"/>
+  <ellipse cx="9" cy="8" rx="2" ry="3.5" transform="rotate(-30 9 8)" fill="#FFFFFF" opacity="0.65"/>
+</svg></span>
+            <span id="duo-hearts-count" class="font-extrabold text-sm">5</span>
+          </button>
+        </div>
+
+        <!-- Dark Mode Toggle Button (Duolingo Night Owl) -->
+        <button onclick="toggleDuoDarkMode()" id="duo-dark-mode-toggle" class="p-1 rounded-lg text-slate-400 hover:text-slate-600 active:scale-90 transition cursor-pointer" title="Mode Gelap (Night Owl)">
+          <span id="duo-dark-icon" class="inline-flex items-center"><svg viewBox="0 0 24 24" class="w-5 h-5 select-none fill-current" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12.3 2C12.2 2 12.1 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22C17.1 22 21.3 18.2 21.9 13.3C22 12.6 21.3 12.1 20.7 12.3C19.7 12.6 18.6 12.8 17.5 12.8C12.8 12.8 9 9 9 4.3C9 3.2 9.2 2.1 9.5 1.1C9.7 0.5 9.2 -0.1 8.5 0C4.8 0.6 2 3.8 2 7.7"/>
+          </svg></span>
+        </button>
+
+        <!-- Sound Audio Toggle -->
+        <button onclick="toggleDuoSound()" id="duo-sound-toggle-btn" class="p-1 rounded-lg text-slate-400 hover:text-slate-600 active:scale-90 transition" title="Toggle Suara">
+          <span id="duo-sound-icon" class="inline-flex items-center"><svg viewBox="0 0 24 24" class="w-5 h-5 select-none fill-current" xmlns="http://www.w3.org/2000/svg">
+  <path d="M3 9V15H7L12 20V4L7 9H3Z"/>
+  <path d="M16.5 12C16.5 10.2 15.5 8.7 14 7.9V16.1C15.5 15.3 16.5 13.8 16.5 12Z"/>
+  <path d="M14 3.2V5.3C16.9 6.2 19 8.9 19 12C19 15.1 16.9 17.8 14 18.7V20.8C18 19.8 21 16.2 21 12C21 7.8 18 4.2 14 3.2Z"/>
+</svg></span>
+        </button>
+
+        <!-- Exit to OS Home -->
+        <button onclick="goHome()" class="p-1.5 rounded-xl border border-slate-200 text-slate-500 hover:bg-slate-100 active:scale-90 transition" title="Kembali ke Home">
+          <span class="inline-flex items-center"><svg viewBox="0 0 24 24" class="w-4 h-4 select-none fill-current" xmlns="http://www.w3.org/2000/svg">
+  <path d="M10 20V14H14V20H19V12H22L12 3L2 12H5V20H10Z"/>
+</svg></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- DUOLINGO STICKY OFFLINE BANNER (Item 5) -->
+    <div id="duo-offline-banner" 
+         class="sticky top-[52px] z-39 w-full bg-[#FFF2F2] border-b-2 border-rose-300 text-rose-700 px-4 py-2 flex items-center justify-center gap-2 text-xs font-bold shadow-xs overflow-hidden max-h-0 opacity-0 -translate-y-2 pointer-events-none select-none"
+         role="status" aria-live="polite">
+      <span class="inline-flex items-center text-rose-500 shrink-0">
+        <svg viewBox="0 0 24 24" class="w-4 h-4 fill-none stroke-current stroke-2 stroke-linecap-round stroke-linejoin-round">
+          <line x1="1" y1="1" x2="23" y2="23"/>
+          <path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55"/>
+          <path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39"/>
+          <path d="M10.71 5.05A16 16 0 0 1 22.58 9"/>
+          <path d="M1.42 9a15.91 15.91 0 0 1 4.7-2.88"/>
+          <path d="M8.53 16.11a6 6 0 0 1 6.95 0"/>
+          <line x1="12" y1="20" x2="12.01" y2="20"/>
+        </svg>
+      </span>
+      <span id="duo-offline-banner-text" class="text-[11px] font-black uppercase tracking-wider text-rose-700">
+        Kamu sedang offline. Beberapa fitur tidak tersedia.
+      </span>
+    </div>
+
+    <!-- DUOLINGO PULL-TO-REFRESH CONTAINER (Item 4) -->
+    <div id="duo-pull-refresh-container" class="w-full flex flex-col items-center justify-center overflow-hidden transition-[height,opacity] duration-200 pointer-events-none select-none z-30" style="height: 0px; opacity: 0;">
+      <div class="flex flex-col items-center justify-center py-2 space-y-1">
+        <div id="duo-pull-spinner-box" class="w-10 h-10 flex items-center justify-center transition-transform">
+          <!-- Duo Head SVG Rotating with pull distance -->
+          <svg id="duo-pull-head-svg" viewBox="0 0 100 100" class="w-9 h-9 filter drop-shadow-sm select-none" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="50" cy="50" rx="42" ry="44" fill="#58CC02"/>
+            <ellipse cx="50" cy="58" rx="30" ry="32" fill="#89E219"/>
+            <circle cx="34" cy="44" r="14" fill="#FFFFFF"/>
+            <circle cx="66" cy="44" r="14" fill="#FFFFFF"/>
+            <circle cx="34" cy="44" r="7" fill="#4B4B4B"/>
+            <circle cx="66" cy="44" r="7" fill="#4B4B4B"/>
+            <circle cx="31" cy="41" r="3" fill="#FFFFFF"/>
+            <circle cx="63" cy="41" r="3" fill="#FFFFFF"/>
+            <polygon points="50,48 42,58 58,58" fill="#FF9600"/>
+            <polygon points="50,64 43,58 57,58" fill="#E58500"/>
+          </svg>
+        </div>
+        <span id="duo-pull-status-label" class="text-[10px] font-black uppercase tracking-wider text-slate-400">Tarik untuk memuat ulang...</span>
+      </div>
+    </div>
+
+
+    <!-- ==================== TAB 1: BELAJAR (WINDING SNAKE PATH) ==================== -->
+    <div id="duo-tab-learn" class="flex-1 flex flex-col p-4 space-y-4">
+      
+      <!-- DUOLINGO SECTION SWITCHER STICKY BAR -->
+      <div id="duo-section-bar" class="sticky top-[52px] z-30 -mx-4 px-4 py-2 bg-white/95 backdrop-blur-md border-b-2 border-slate-200 transition-all">
+        <button onclick="openSectionDrawer()" id="duo-section-switcher-btn" class="w-full bg-slate-50 hover:bg-slate-100 border-2 border-slate-200 border-b-4 rounded-2xl p-2.5 flex items-center justify-between transition active:scale-[0.99] cursor-pointer group shadow-xs" title="Pilih Bagian Kursus">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div id="duo-section-badge" class="w-10 h-10 rounded-xl bg-[#58CC02] text-white flex items-center justify-center font-black text-xl shadow-xs shrink-0">
+              🌱
+            </div>
+            <div class="text-left min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span id="duo-section-tag" class="text-[9px] font-black uppercase tracking-wider text-slate-400">BAGIAN 1 DARI 3</span>
+                <span id="duo-section-progress-pill" class="text-[9px] font-black px-1.5 py-0.2 rounded-full bg-emerald-100 text-emerald-700">Aktif</span>
+              </div>
+              <h3 id="duo-section-name" class="text-xs sm:text-sm font-black text-slate-800 truncate">Bagian 1: Pemula</h3>
+            </div>
+          </div>
+          <div class="flex items-center gap-1 text-slate-400 font-extrabold text-xs shrink-0 pr-1 group-hover:text-slate-600">
+            <span class="text-[10px] uppercase font-black tracking-wider">PILIH BAGIAN</span>
+            <span class="text-xs font-black">▼</span>
+          </div>
+        </button>
+      </div>
+
+      <!-- ==================== DUOLINGO EARLY BIRD & NIGHT OWL REWARD CHEST WIDGET (Item 5) ==================== -->
+      <div id="duo-timed-chest-widget" class="bg-gradient-to-r from-amber-50 to-orange-50 dark:from-[#202F36] dark:to-[#18242A] border-2 border-amber-200 dark:border-amber-600/40 border-b-4 rounded-2xl p-3 flex items-center justify-between shadow-xs select-none relative overflow-hidden transition-all">
+        <!-- Rendered dynamically via DuoTimedChest.render() -->
+      </div>
+
+      <!-- Snake Path Content Container with Unit Giant Banners & SVG Stepping Tracks -->
+      <div id="duo-path-container" class="space-y-10 relative">
+        <!-- Default Duolingo Angled Shimmer Skeleton Loading State (Item 4) -->
+        <div id="duo-path-skeleton" class="space-y-8 select-none">
+          <!-- Banner Skeleton -->
+          <div class="h-24 rounded-2xl border-2 border-slate-300 duo-skeleton-shimmer flex items-center justify-between p-4">
+            <div class="space-y-2 flex-1">
+              <div class="h-3 w-28 bg-white/70 rounded-md"></div>
+              <div class="h-5 w-44 bg-white/70 rounded-md"></div>
+              <div class="h-2.5 w-60 bg-white/50 rounded-md"></div>
+            </div>
+            <div class="w-14 h-14 rounded-xl bg-white/60"></div>
+          </div>
+          <!-- Snake Path Zigzag Nodes Skeleton -->
+          <div class="flex flex-col items-center py-2 space-y-4">
+            <!-- Node 0 -->
+            <div class="flex flex-col items-center" style="transform: translateX(0px);">
+              <div class="w-18 h-18 rounded-full border-4 border-slate-300 shadow-inner flex items-center justify-center duo-skeleton-shimmer">
+                <div class="w-7 h-7 rounded-full bg-white/70"></div>
+              </div>
+              <div class="h-2.5 w-16 bg-slate-200 rounded-md mt-2"></div>
+            </div>
+            <!-- Stepping stones -->
+            <div class="flex items-center gap-1.5 opacity-40">
+              <span class="w-2.5 h-2.5 rounded-full bg-slate-300"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-slate-300"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-slate-300"></span>
+            </div>
+            <!-- Node 1 -->
+            <div class="flex flex-col items-center" style="transform: translateX(-42px);">
+              <div class="w-18 h-18 rounded-full border-4 border-slate-300 shadow-inner flex items-center justify-center duo-skeleton-shimmer">
+                <div class="w-7 h-7 rounded-full bg-white/70"></div>
+              </div>
+              <div class="h-2.5 w-16 bg-slate-200 rounded-md mt-2"></div>
+            </div>
+            <!-- Stepping stones -->
+            <div class="flex items-center gap-1.5 opacity-40">
+              <span class="w-2.5 h-2.5 rounded-full bg-slate-300"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-slate-300"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-slate-300"></span>
+            </div>
+            <!-- Node 2 -->
+            <div class="flex flex-col items-center" style="transform: translateX(42px);">
+              <div class="w-18 h-18 rounded-full border-4 border-slate-300 shadow-inner flex items-center justify-center duo-skeleton-shimmer">
+                <div class="w-7 h-7 rounded-full bg-white/70"></div>
+              </div>
+              <div class="h-2.5 w-16 bg-slate-200 rounded-md mt-2"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ==================== TAB 2: KOSAKATA (DICTIONARY & 3D FLASHCARDS) ==================== -->
+    <div id="duo-tab-vocab" class="flex-1 flex flex-col p-4 space-y-4 hidden">
+      
+      <!-- Header -->
+      <div class="flex items-center justify-between pb-2 border-b border-slate-100">
+        <div>
+          <h2 class="text-lg font-black text-slate-800">Bank Kosakata Lengkap</h2>
+          <p class="text-xs text-slate-500 font-bold">420 kosakata dengan audio pelafalan &amp; contoh kalimat</p>
+        </div>
+        
+        <!-- Toggle Mode Button -->
+        <button onclick="toggleVocabFlashcardMode()" id="duo-vocab-mode-btn" class="duo-btn duo-btn-blue text-[11px] py-1.5 px-3">
+          <span class="inline-flex items-center gap-1.5"><svg viewBox="0 0 24 24" class="w-4 h-4 select-none fill-none stroke-current inline-block" stroke-width="2" xmlns="http://www.w3.org/2000/svg">
+  <rect x="3" y="3" width="13" height="17" rx="2"/>
+  <rect x="8" y="7" width="13" height="14" rx="2"/>
+</svg> FLASHCARDS</span>
+        </button>
+      </div>
+
+      <!-- Search Input -->
+      <div class="relative">
+        <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 flex items-center pointer-events-none"><svg class="w-4 h-4 select-none stroke-current" fill="none" viewBox="0 0 24 24" stroke-width="2.5"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+        <input 
+          type="text" 
+          id="duo-vocab-search" 
+          oninput="handleVocabSearch(this.value)"
+          placeholder="Cari kata dalam Inggris atau Indonesia..." 
+          class="w-full pl-9 pr-4 py-2.5 rounded-xl border-2 border-slate-200 focus:border-[#58CC02] focus:outline-none text-xs font-bold text-slate-700 bg-slate-50 transition" />
+      </div>
+
+      <!-- Category & Unit Filters -->
+      <div class="space-y-1.5">
+        <div id="duo-vocab-filters" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1">
+          <!-- Rendered via JS -->
+        </div>
+        <div id="duo-vocab-pos-filters" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
+          <!-- Rendered via JS for Noun/Verb/Adj/Idiom -->
+        </div>
+      </div>
+
+      <!-- Vocab List View -->
+      <div id="duo-vocab-list-view" class="space-y-2.5 max-h-[65vh] overflow-y-auto no-scrollbar pr-1">
+        <!-- Duolingo Angled Shimmer Skeleton Loading State (Item 4) -->
+        <div class="h-20 rounded-2xl border-2 border-slate-200 p-3.5 flex items-center justify-between duo-skeleton-shimmer">
+          <div class="space-y-2">
+            <div class="w-24 h-4 bg-white/70 rounded-md"></div>
+            <div class="w-36 h-3 bg-white/50 rounded-md"></div>
+          </div>
+          <div class="w-9 h-9 rounded-xl bg-white/60"></div>
+        </div>
+        <div class="h-20 rounded-2xl border-2 border-slate-200 p-3.5 flex items-center justify-between duo-skeleton-shimmer">
+          <div class="space-y-2">
+            <div class="w-24 h-4 bg-white/70 rounded-md"></div>
+            <div class="w-36 h-3 bg-white/50 rounded-md"></div>
+          </div>
+          <div class="w-9 h-9 rounded-xl bg-white/60"></div>
+        </div>
+        <div class="h-20 rounded-2xl border-2 border-slate-200 p-3.5 flex items-center justify-between duo-skeleton-shimmer">
+          <div class="space-y-2">
+            <div class="w-24 h-4 bg-white/70 rounded-md"></div>
+            <div class="w-36 h-3 bg-white/50 rounded-md"></div>
+          </div>
+          <div class="w-9 h-9 rounded-xl bg-white/60"></div>
+        </div>
+      </div>
+
+      <!-- Vocab 3D Flashcard Interactive View (Toggled) -->
+      <div id="duo-vocab-flashcard-view" class="flex-1 flex flex-col items-center justify-center p-4 space-y-6 hidden min-h-[50vh]">
+        <div class="flex items-center justify-between w-full max-w-xs px-1">
+          <span id="duo-flashcard-counter" class="text-xs font-black text-slate-400">Kartu 1 dari 420</span>
+          <span id="duo-flashcard-known-count" class="text-xs font-black text-[#58CC02]">0 Dikuasai ✓</span>
+        </div>
+        
+        <!-- Interactive 3D Flip Card Container -->
+        <div class="duo-flip-container w-full max-w-xs h-72 cursor-pointer" onclick="flipFlashcard()">
+          <div id="duo-flashcard-inner" class="duo-flip-card-inner w-full h-full relative">
+            
+            <!-- Front Face (English) -->
+            <div class="duo-flip-front absolute inset-0 bg-white border-2 border-slate-200 border-b-6 rounded-3xl p-6 shadow-sm flex flex-col items-center justify-between text-center select-none">
+              <div class="w-full flex justify-between items-center text-slate-400 text-xs font-bold">
+                <span id="duo-fc-unit-tag" class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">Unit 1</span>
+                <button onclick="event.stopPropagation(); playCurrentFlashcardAudio()" class="p-1.5 rounded-full hover:bg-slate-100 text-[#1CB0F6] active:scale-90 transition flex items-center justify-center" title="Dengarkan Audio">
+                  <svg viewBox="0 0 24 24" class="w-5 h-5 select-none fill-current" xmlns="http://www.w3.org/2000/svg">
+  <path d="M3 9V15H7L12 20V4L7 9H3Z"/>
+  <path d="M16.5 12C16.5 10.2 15.5 8.7 14 7.9V16.1C15.5 15.3 16.5 13.8 16.5 12Z"/>
+  <path d="M14 3.2V5.3C16.9 6.2 19 8.9 19 12C19 15.1 16.9 17.8 14 18.7V20.8C18 19.8 21 16.2 21 12C21 7.8 18 4.2 14 3.2Z"/>
+</svg>
+                </button>
+              </div>
+              
+              <div class="space-y-1.5 my-auto">
+                <h3 id="duo-fc-word" class="text-3xl font-black text-slate-800 tracking-tight">Hello</h3>
+                <p id="duo-fc-ipa" class="text-xs font-mono text-slate-400">/həˈloʊ/</p>
+                <span id="duo-fc-pos" class="inline-block mt-2 px-2 py-0.5 rounded bg-emerald-50 text-[#58CC02] text-[10px] font-black uppercase">Interjection</span>
+              </div>
+
+              <div class="text-[10px] font-black uppercase text-slate-400 tracking-wider flex items-center gap-1.5">
+                <svg class="w-3.5 h-3.5 select-none stroke-current inline-block" fill="none" viewBox="0 0 24 24" stroke-width="2.2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+                <span>Ketuk kartu untuk melihat arti</span>
+              </div>
+            </div>
+
+            <!-- Back Face (Indonesian Translation & Example) -->
+            <div class="duo-flip-back absolute inset-0 bg-emerald-50 border-2 border-emerald-300 border-b-6 rounded-3xl p-6 shadow-sm flex flex-col items-center justify-between text-center select-none">
+              <div class="w-full flex justify-between items-center text-emerald-700 text-xs font-bold">
+                <span>TERJEMAHAN</span>
+                <span id="duo-fc-back-word" class="font-extrabold">Hello</span>
+              </div>
+              
+              <div class="space-y-2 my-auto">
+                <p id="duo-fc-translation" class="text-2xl font-black text-[#58A700]">Halo</p>
+                <div class="pt-2 border-t border-emerald-200/60 text-xs text-slate-700">
+                  <p id="duo-fc-example" class="font-bold italic">"Hello, how are you?"</p>
+                  <p id="duo-fc-example-id" class="text-slate-500 mt-0.5">"Halo, apa kabar?"</p>
+                </div>
+              </div>
+
+              <div class="text-[10px] font-black uppercase text-emerald-600 tracking-wider">
+                Ketuk lagi untuk membalik ↻
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Flashcard Control Buttons -->
+        <div class="flex items-center gap-3 w-full max-w-xs">
+          <button onclick="nextFlashcard(false)" class="flex-1 duo-btn duo-btn-red py-3 text-xs flex items-center justify-center gap-1.5">
+            <svg class="w-3.5 h-3.5 select-none stroke-current" fill="none" viewBox="0 0 24 24" stroke-width="2.5"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+            <span>BELAJAR LAGI</span>
+          </button>
+          <button onclick="nextFlashcard(true)" class="flex-1 duo-btn duo-btn-green py-3 text-xs flex items-center justify-center gap-1.5">
+            <svg class="w-4 h-4 select-none stroke-current" fill="none" viewBox="0 0 24 24" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>SAYA SUDAH TAHU</span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+
+    <!-- ==================== TAB 3: PERINGKAT (LEADERBOARD & 10 LEAGUES) ==================== -->
+    <div id="duo-tab-leaderboard" class="flex-1 flex flex-col p-4 space-y-4 hidden">
+      
+      <!-- Current League Banner -->
+      <div class="bg-gradient-to-r from-amber-500 to-amber-600 rounded-2xl p-4 text-white shadow-[0_6px_0_#B45309] relative overflow-hidden flex items-center justify-between">
+        <div class="space-y-1 z-10">
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/20 text-[10px] font-black uppercase tracking-wider text-white">
+            <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 select-none fill-amber-300 inline-block" xmlns="http://www.w3.org/2000/svg"><path d="M6 3H18V10C18 13.3 15.3 16 12 16C8.7 16 6 13.3 6 10V3Z"/></svg>
+            <span>LIGA DUOLINGO</span>
+          </div>
+          <h2 id="duo-league-title" class="text-xl font-black tracking-tight">Liga Perunggu</h2>
+          <p class="text-xs text-amber-100 font-bold">Top 3 akan dipromosikan ke Liga Perak!</p>
+        </div>
+        <div id="duo-league-badge-icon" class="z-10"><svg viewBox="0 0 24 24" class="w-14 h-14 select-none filter drop-shadow-md" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M12 2L4 5V11.5C4 16.5 7.4 21.2 12 22.5C16.6 21.2 20 16.5 20 11.5V5L12 2Z" fill="#00CD9C" stroke="#009670" stroke-width="1.5"/>
+  <path d="M12 4.2L18 6.5V11.5C18 15.3 15.5 19.1 12 20.3C8.5 19.1 6 15.3 6 11.5V6.5L12 4.2Z" fill="#68EFE4" opacity="0.4"/>
+  <path d="M12 7L13.5 10.5L17 11L14.5 13.5L15 17L12 15.2L9 17L9.5 13.5L7 11L10.5 10.5L12 7Z" fill="#FFFFFF"/>
+</svg></div>
+      </div>
+
+      <!-- Match Madness / Lightning Round Timed Mini-Game Challenge Banner -->
+      <div class="bg-gradient-to-r from-violet-600 via-purple-600 to-indigo-600 rounded-2xl p-4 text-white shadow-[0_6px_0_#4C1D95] relative overflow-hidden flex items-center justify-between">
+        <div class="space-y-1 z-10 max-w-[72%]">
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-900 text-[10px] font-black uppercase tracking-wider shadow-xs">
+            <span>⚡</span>
+            <span>TANTANGAN BERWAKTU</span>
+          </div>
+          <h3 class="text-base font-black tracking-tight leading-tight">MATCH MADNESS</h3>
+          <p class="text-[11px] text-purple-200 font-bold leading-snug">Uji kecepatan mencocokkan kata sebelum timer habis! Raih hingga +40 XP.</p>
+          <button onclick="startMatchMadnessGame()" class="mt-2 duo-btn duo-btn-gold py-2 px-3.5 text-xs font-black shadow-[0_3px_0_#B45309] flex items-center gap-1.5 active:scale-95 transition">
+            <span>⚡</span>
+            <span>MAIN TANTANGAN KILAT</span>
+          </button>
+        </div>
+        <div class="z-10 shrink-0">
+          <div class="w-16 h-16 rounded-2xl bg-white/10 border-2 border-white/20 flex flex-col items-center justify-center filter drop-shadow-md duo-bounce text-center p-1">
+            <span class="text-2xl">⚡</span>
+            <span class="text-[9px] font-black tracking-widest text-amber-300 uppercase">60 DETIK</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Promotion & Demotion Info -->
+      <div class="flex items-center justify-between text-xs font-extrabold text-slate-500 px-1">
+        <span class="text-emerald-600 font-black">Zona Promosi (Top 3 ⬆)</span>
+        <span class="text-amber-600 flex items-center gap-1"><svg viewBox="0 0 24 24" class="w-3.5 h-3.5 select-none fill-none stroke-current inline-block" stroke-width="2" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="12" cy="12" r="9"/>
+  <polyline points="12 7 12 12 15 15"/>
+</svg> Berakhir dalam 2 hari</span>
+      </div>
+
+      <!-- Leaderboard List (Virtual Scrolled & Real-Time SSE Synchronized) -->
+      <div id="duo-leaderboard-container" class="space-y-2 max-h-[62vh] overflow-y-auto no-scrollbar pr-1">
+        <!-- Duolingo Angled Shimmer Skeleton Loading State (Item 4) -->
+        <div class="h-16 rounded-2xl border-2 border-slate-200 p-3 flex items-center justify-between duo-skeleton-shimmer">
+          <div class="flex items-center gap-3">
+            <div class="w-6 h-6 rounded-full bg-white/70"></div>
+            <div class="w-10 h-10 rounded-full bg-white/70"></div>
+            <div class="space-y-1.5">
+              <div class="w-24 h-3.5 bg-white/70 rounded-md"></div>
+              <div class="w-16 h-2.5 bg-white/50 rounded-md"></div>
+            </div>
+          </div>
+          <div class="w-14 h-4 bg-white/60 rounded-md"></div>
+        </div>
+        <div class="h-16 rounded-2xl border-2 border-slate-200 p-3 flex items-center justify-between duo-skeleton-shimmer">
+          <div class="flex items-center gap-3">
+            <div class="w-6 h-6 rounded-full bg-white/70"></div>
+            <div class="w-10 h-10 rounded-full bg-white/70"></div>
+            <div class="space-y-1.5">
+              <div class="w-24 h-3.5 bg-white/70 rounded-md"></div>
+              <div class="w-16 h-2.5 bg-white/50 rounded-md"></div>
+            </div>
+          </div>
+          <div class="w-14 h-4 bg-white/60 rounded-md"></div>
+        </div>
+        <div class="h-16 rounded-2xl border-2 border-slate-200 p-3 flex items-center justify-between duo-skeleton-shimmer">
+          <div class="flex items-center gap-3">
+            <div class="w-6 h-6 rounded-full bg-white/70"></div>
+            <div class="w-10 h-10 rounded-full bg-white/70"></div>
+            <div class="space-y-1.5">
+              <div class="w-24 h-3.5 bg-white/70 rounded-md"></div>
+              <div class="w-16 h-2.5 bg-white/50 rounded-md"></div>
+            </div>
+          </div>
+          <div class="w-14 h-4 bg-white/60 rounded-md"></div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ==================== TAB 4: MISI HARIAN (QUESTS & BADGES) ==================== -->
+    <div id="duo-tab-quests" class="flex-1 flex flex-col p-4 space-y-5 hidden pb-24">
+      
+      <!-- ==================== TIERED DAILY QUEST CHEST TRACK (3 PETI) ==================== -->
+      <div id="duo-quest-chest-banner" class="bg-gradient-to-br from-amber-400 via-amber-500 to-amber-600 rounded-3xl p-4 text-white shadow-[0_6px_0_#B45309] border-2 border-amber-300 relative overflow-hidden select-none">
+        <div class="absolute -right-8 -bottom-8 w-32 h-32 bg-white/10 rounded-full blur-xl pointer-events-none"></div>
+        
+        <!-- Header -->
+        <div class="flex items-center justify-between pb-3 border-b border-amber-400/40 relative z-10">
+          <div class="flex items-center gap-2">
+            <span class="text-[9px] font-black uppercase tracking-wider text-amber-900 bg-amber-200/90 px-2 py-0.5 rounded-full">
+              LINTASAN 3 PETI HARIAN
+            </span>
+            <span class="text-[10px] font-extrabold text-amber-100 flex items-center gap-1">
+              <span>⏰</span> <span id="duo-quest-reset-timer">Reset tengah malam</span>
+            </span>
+          </div>
+          <span id="duo-quest-tier-summary" class="text-xs font-black text-white bg-black/20 px-2.5 py-0.5 rounded-full">
+            0 / 3 Peti
+          </span>
+        </div>
+
+        <!-- 3-Tier Horizontal Track Grid -->
+        <div class="relative z-10 pt-4 pb-1">
+          <!-- Connecting Progress Track Line -->
+          <div class="absolute top-[44px] left-[16%] right-[16%] h-2.5 bg-black/25 rounded-full -z-0">
+            <div id="duo-quest-track-fill" class="h-full bg-gradient-to-r from-amber-200 via-white to-amber-100 rounded-full transition-all duration-500 shadow-xs" style="width: 0%;"></div>
+          </div>
+
+          <!-- 3 Chest Nodes -->
+          <div class="grid grid-cols-3 gap-2 relative z-10">
+            <!-- Node 1: Bronze Chest -->
+            <div id="duo-tier-node-bronze" class="flex flex-col items-center text-center space-y-1.5">
+              <div id="duo-tier-icon-bronze" class="w-14 h-14 relative flex items-center justify-center transition-transform cursor-pointer" onclick="claimTierChest('bronze')"></div>
+              <div class="space-y-0.5">
+                <h4 class="text-xs font-black text-white">Peti Perunggu</h4>
+                <p class="text-[9px] font-bold text-amber-100">1 Misi Selesai</p>
+                <p class="text-[9px] font-black text-amber-200">+10 💎 · +15 XP</p>
+              </div>
+              <button id="duo-tier-btn-bronze" onclick="claimTierChest('bronze')" class="duo-btn duo-btn-white py-1 px-2 text-[10px] font-black w-full max-w-[84px] shadow-xs cursor-pointer">
+                Klaim
+              </button>
+            </div>
+
+            <!-- Node 2: Silver Chest -->
+            <div id="duo-tier-node-silver" class="flex flex-col items-center text-center space-y-1.5">
+              <div id="duo-tier-icon-silver" class="w-14 h-14 relative flex items-center justify-center transition-transform cursor-pointer" onclick="claimTierChest('silver')"></div>
+              <div class="space-y-0.5">
+                <h4 class="text-xs font-black text-white">Peti Perak</h4>
+                <p class="text-[9px] font-bold text-amber-100">2 Misi Selesai</p>
+                <p class="text-[9px] font-black text-amber-200">+20 💎 · +25 XP</p>
+              </div>
+              <button id="duo-tier-btn-silver" onclick="claimTierChest('silver')" class="duo-btn duo-btn-white py-1 px-2 text-[10px] font-black w-full max-w-[84px] shadow-xs cursor-pointer">
+                Klaim
+              </button>
+            </div>
+
+            <!-- Node 3: Gold Chest -->
+            <div id="duo-tier-node-gold" class="flex flex-col items-center text-center space-y-1.5">
+              <div id="duo-tier-icon-gold" class="w-14 h-14 relative flex items-center justify-center transition-transform cursor-pointer" onclick="claimTierChest('gold')"></div>
+              <div class="space-y-0.5">
+                <h4 class="text-xs font-black text-white">Peti Emas</h4>
+                <p class="text-[9px] font-bold text-amber-100">3 Misi Selesai</p>
+                <p class="text-[9px] font-black text-amber-200">+40 💎 · ❤️ +1</p>
+              </div>
+              <button id="duo-tier-btn-gold" onclick="claimTierChest('gold')" class="duo-btn duo-btn-white py-1 px-2 text-[10px] font-black w-full max-w-[84px] shadow-xs cursor-pointer">
+                Klaim
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Daily Quests Section -->
+      <div class="space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-base font-black text-slate-800">Misi Harian</h2>
+            <p class="text-[11px] text-slate-400 font-bold">Selesaikan misi untuk mendapatkan hadiah permata</p>
+          </div>
+          <span class="text-[10px] font-black uppercase text-amber-600 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-full">
+            Reset 24 Jam
+          </span>
+        </div>
+
+        <div id="duo-quests-container" class="space-y-2.5">
+          <!-- Injected via JS -->
+        </div>
+      </div>
+
+      <!-- Badges / Achievements Shelf -->
+      <div class="space-y-3 pt-2">
+        <div>
+          <h2 class="text-base font-black text-slate-800">Pencapaian &amp; Lencana</h2>
+          <p class="text-[11px] text-slate-400 font-bold">Koleksi seluruh medali keahlian bahasa Inggris</p>
+        </div>
+        <div id="duo-badges-container" class="grid grid-cols-2 gap-3">
+          <!-- Injected via JS -->
+        </div>
+      </div>
+
+    </div>
+
+
+    <!-- ==================== TAB 5: PROFIL (PROFILE, STATS, ACHIEVEMENTS & FRIENDS) ==================== -->
+    <div id="duo-tab-profile" class="flex-1 flex flex-col p-4 space-y-4 hidden pb-24">
+      
+      <!-- Profile Header Card -->
+      <div class="bg-white border-2 border-slate-200 border-b-4 rounded-3xl p-4 flex items-center justify-between shadow-xs">
+        <div class="flex items-center gap-3">
+          <!-- Big User Avatar with Duo Level Badge -->
+          <div class="relative">
+            <div id="duo-profile-avatar-wrap" class="w-14 h-14 rounded-full bg-gradient-to-tr from-emerald-400 to-[#58CC02] border-2 border-white shadow-md flex items-center justify-center text-white text-2xl font-black transition-all duration-300">
+              <span id="duo-profile-avatar-inner" class="flex items-center justify-center">🦉</span>
+            </div>
+            <span id="duo-profile-level-badge" class="absolute -bottom-1 -right-1 bg-amber-400 text-slate-900 border-2 border-white rounded-full text-[8px] font-black px-1.5 shadow-2xs transition-all duration-300">
+              LV 3
+            </span>
+          </div>
+          <div>
+            <h2 class="text-base font-black text-slate-800 leading-tight">Pelajar Shedap</h2>
+            <p class="text-xs font-bold text-slate-400">@shedap_learner</p>
+            <p class="text-[10px] text-slate-400 font-medium mt-0.5">🗓️ Bergabung November 2024</p>
+          </div>
+        </div>
+        <button onclick="toggleDuoStreakFreeze()" id="duo-profile-freeze-btn" class="duo-btn duo-btn-blue text-[10px] py-1.5 px-3 flex items-center gap-1 shadow-xs cursor-pointer" title="Aktifkan/Matikan Pembekuan Streak">
+          ❄️ <span id="duo-profile-freeze-status">BEKUKAN</span>
+        </button>
+      </div>
+
+      <!-- Quick Follower Stats -->
+      <div class="flex items-center justify-around bg-slate-50 border border-slate-200 rounded-2xl py-2 px-3 text-center">
+        <div>
+          <span class="text-xs font-black text-slate-700">4</span>
+          <span class="text-[10px] text-slate-500 font-bold ml-1">Mengikuti</span>
+        </div>
+        <div class="w-px h-4 bg-slate-200"></div>
+        <div>
+          <span class="text-xs font-black text-slate-700">12</span>
+          <span class="text-[10px] text-slate-500 font-bold ml-1">Pengikut</span>
+        </div>
+        <div class="w-px h-4 bg-slate-200"></div>
+        <div>
+          <span class="text-xs font-black text-[#58CC02]">English</span>
+          <span class="text-[10px] text-slate-500 font-bold ml-1">Kursus</span>
+        </div>
+      </div>
+
+      <!-- Statistics Grid (Overview 2x2) -->
+      <div class="space-y-2">
+        <h3 class="text-xs font-black uppercase tracking-wider text-slate-500 px-1">Statistik Belajar</h3>
+        <div class="grid grid-cols-2 gap-2.5">
+          <!-- Streak -->
+          <div class="bg-white border-2 border-slate-200 border-b-4 rounded-2xl p-3 flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-center shrink-0">
+              <svg viewBox="0 0 28 32" class="w-5 h-5 select-none" fill="none">
+                <path d="M14 1C14 1 6 10 6 19C6 24.5 10 29 14 31C18 29 22 24.5 22 19C22 10 14 1 14 1Z" fill="#E08500"/>
+                <path d="M14 2C14 2 6.5 10.5 6.5 19C6.5 24 10 28 14 30C18 28 21.5 24 21.5 19C21.5 10.5 14 2 14 2Z" fill="#FF9600"/>
+                <path d="M14 11C14 11 9.5 17 9.5 22C9.5 25.5 11.5 28 14 29C16.5 28 18.5 25.5 18.5 22C18.5 17 14 11 14 11Z" fill="#FFD900"/>
+              </svg>
+            </div>
+            <div>
+              <p id="duo-profile-streak-val" class="text-sm font-black text-slate-800">3 Hari</p>
+              <p class="text-[9px] font-bold text-slate-400">Streak Saat Ini</p>
+            </div>
+          </div>
+
+          <!-- Total XP -->
+          <div class="bg-white border-2 border-slate-200 border-b-4 rounded-2xl p-3 flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-center shrink-0">
+              <svg viewBox="0 0 24 24" class="w-5 h-5 select-none fill-amber-500">
+                <path d="M13 2L3 14H12L11 22L21 10H12L13 2Z"/>
+              </svg>
+            </div>
+            <div>
+              <p id="duo-profile-xp-val" class="text-sm font-black text-slate-800">120 XP</p>
+              <p class="text-[9px] font-bold text-slate-400">Total XP</p>
+            </div>
+          </div>
+
+          <!-- League -->
+          <div class="bg-white border-2 border-slate-200 border-b-4 rounded-2xl p-3 flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-slate-100 border border-slate-300 flex items-center justify-center shrink-0 text-base">
+              🛡️
+            </div>
+            <div>
+              <p class="text-sm font-black text-slate-800">Perak</p>
+              <p class="text-[9px] font-bold text-slate-400">Liga Saat Ini</p>
+            </div>
+          </div>
+
+          <!-- Top Finish -->
+          <div class="bg-white border-2 border-slate-200 border-b-4 rounded-2xl p-3 flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-yellow-50 border border-yellow-200 flex items-center justify-center shrink-0 text-base">
+              🏆
+            </div>
+            <div>
+              <p class="text-sm font-black text-slate-800">1 Kali</p>
+              <p class="text-[9px] font-bold text-slate-400">3 Besar</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Achievements / Pencapaian Section -->
+      <div class="space-y-2 pt-1">
+        <div class="flex items-center justify-between px-1">
+          <h3 class="text-xs font-black uppercase tracking-wider text-slate-500">Pencapaian</h3>
+          <span class="text-[10px] font-extrabold text-[#1CB0F6]">4 Terbuka</span>
+        </div>
+        <div id="duo-profile-achievements-list" class="space-y-2">
+          <!-- Injected dynamically via DuoProfile.render() -->
+        </div>
+      </div>
+
+      <!-- Friends List Section -->
+      <div class="space-y-2 pt-1">
+        <div class="flex items-center justify-between px-1">
+          <h3 class="text-xs font-black uppercase tracking-wider text-slate-500">Teman Belajar</h3>
+          <button onclick="inviteFriendToast()" class="text-[10px] font-extrabold text-[#58CC02] hover:underline flex items-center gap-1 cursor-pointer">
+            + Tambah Teman
+          </button>
+        </div>
+        <div id="duo-profile-friends-list" class="space-y-2">
+          <!-- Injected dynamically via DuoProfile.render() -->
+        </div>
+      </div>
+
+      <!-- Settings / Pengaturan Tema & Fitur -->
+      <div class="space-y-2 pt-1">
+        <h3 class="text-xs font-black uppercase tracking-wider text-slate-500 px-1">Pengaturan & Preferensi</h3>
+        <div class="space-y-2.5">
+          <!-- Night Owl Dark Mode Setting -->
+          <div class="bg-white border-2 border-slate-200 border-b-4 rounded-2xl p-3.5 flex items-center justify-between shadow-xs">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-slate-800 text-amber-300 flex items-center justify-center text-lg shrink-0 shadow-xs">
+                🌙
+              </div>
+              <div>
+                <h4 class="font-extrabold text-xs text-slate-800 leading-tight">Mode Gelap (Night Owl)</h4>
+                <p class="text-[10px] text-slate-400 font-medium">Tema navy otentik Duolingo (#131F24)</p>
+              </div>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer">
+              <input type="checkbox" id="duo-profile-dark-toggle" onchange="setDuoTheme(this.checked)" class="sr-only peer">
+              <div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#58CC02]"></div>
+            </label>
+          </div>
+
+          <!-- Super Duolingo Holographic Status -->
+          <div id="duo-profile-super-card" class="bg-white border-2 border-slate-200 border-b-4 rounded-2xl p-3.5 flex items-center justify-between shadow-xs transition-all duration-300">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-400 via-purple-500 to-pink-500 text-white flex items-center justify-center text-lg shrink-0 shadow-xs duo-super-heart-pulse">
+                ✨
+              </div>
+              <div>
+                <h4 id="duo-profile-super-title" class="font-extrabold text-xs text-slate-800 leading-tight flex items-center gap-1.5">
+                  Super Duolingo
+                  <span id="duo-profile-super-pill" class="text-[9px] font-black px-1.5 py-0.2 rounded bg-slate-100 text-slate-500 uppercase">Standar</span>
+                </h4>
+                <p id="duo-profile-super-desc" class="text-[10px] text-slate-400 font-medium">Nyawa tak terbatas & tema holografik</p>
+              </div>
+            </div>
+            <button onclick="openHeartsModalV2()" class="duo-btn duo-btn-white text-[10px] py-1.5 px-3">
+              KELOLA
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ==================== TOKO MODAL OVERLAY (ACCESSIBLE VIA PERMATA) ==================== -->
+    <div id="duo-tab-shop" class="flex-1 flex flex-col p-4 space-y-4 hidden pb-24">
+      
+      <!-- Top Bar: Back to Learn -->
+      <div class="flex items-center justify-between pb-1">
+        <button onclick="switchDuoTab('learn')" class="duo-btn duo-btn-white py-1.5 px-3 text-xs flex items-center gap-1.5 cursor-pointer shadow-xs">
+          <span>← Kembali ke Belajar</span>
+        </button>
+        <span class="text-xs font-black uppercase tracking-wider text-slate-400">Toko Permata</span>
+      </div>
+
+      <!-- Balance Card -->
+      <div class="bg-gradient-to-r from-cyan-500 to-blue-600 rounded-2xl p-4 text-white shadow-[0_6px_0_#0284C7] flex items-center justify-between">
+        <div>
+          <p class="text-xs font-bold text-cyan-100">Saldo Permata Duolingo</p>
+          <div class="flex items-center gap-2 mt-0.5">
+            <svg viewBox="0 0 32 32" class="w-16 h-16 select-none inline-block shrink-0 filter drop-shadow-lg" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <polygon points="16,3 28,10 28,22 16,29 4,22 4,10" fill="#00A880"/>
+  <polygon points="16,4 27,10.5 27,21.5 16,28 5,21.5 5,10.5" fill="#00CD9C"/>
+  <polygon points="16,4 27,10.5 16,14 5,10.5" fill="#68EFE4"/>
+  <polygon points="5,10.5 16,14 16,28 5,21.5" fill="#00B88C"/>
+  <polygon points="16,14 27,10.5 27,21.5 16,28" fill="#009670"/>
+  <polygon points="16,9 18,14 16,19 14,14" fill="#FFFFFF" opacity="0.9"/>
+</svg>
+            <span id="duo-shop-gems-val" class="text-3xl font-black">450</span>
+          </div>
+        </div>
+        <button onclick="addBonusGems(50)" class="duo-btn duo-btn-gold text-[10px] py-2 px-3">
+          +50 BONUS
+        </button>
+      </div>
+
+      <!-- Shop Items List -->
+      <div class="space-y-3 pt-1">
+        
+        <!-- Item 1: Refill Hearts -->
+        <div class="bg-white border-2 border-slate-200 border-b-4 rounded-2xl p-4 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-xl bg-rose-50 border border-rose-200 flex items-center justify-center shrink-0">
+              <svg viewBox="0 0 32 30" class="w-16 h-16 select-none inline-block shrink-0 filter drop-shadow-lg" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M16 28.5 C16 28.5 2 20 2 10.5 C2 5.5 6 1.5 11 1.5 C13.5 1.5 15.5 2.8 16 4 C16.5 2.8 18.5 1.5 21 1.5 C26 1.5 30 5.5 30 10.5 C30 20 16 28.5 16 28.5 Z" fill="#EA2B2B"/>
+  <path d="M16 27 C16 27 3 19 3 10 C3 5.5 6.5 2 11 2 C13.5 2 15.2 3.2 16 4.5 C16.8 3.2 18.5 2 21 2 C25.5 2 29 5.5 29 10 C29 19 16 27 16 27 Z" fill="#FF4B4B"/>
+  <path d="M7.5 6.5 C9 5 11 4.5 12.5 5 C10.5 5.5 8.5 7 8 9 C7.8 8.2 7.6 7.3 7.5 6.5 Z" fill="#FFFFFF" opacity="0.85"/>
+  <ellipse cx="9" cy="8" rx="2" ry="3.5" transform="rotate(-30 9 8)" fill="#FFFFFF" opacity="0.65"/>
+</svg>
+            </div>
+            <div>
+              <h3 class="font-extrabold text-sm text-slate-800">Isi Penuh Nyawa</h3>
+              <p class="text-xs text-slate-500 font-medium">Pulihkan nyawa kembali ke 5 hati penuh</p>
+            </div>
+          </div>
+          <button onclick="buyShopItem('refill_hearts', 50)" class="duo-btn duo-btn-green py-2 px-3 text-xs shrink-0 flex items-center gap-1">
+            <span>50</span>
+            <svg viewBox="0 0 32 32" class="w-5 h-5 select-none inline-block shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <polygon points="16,3 28,10 28,22 16,29 4,22 4,10" fill="#00A880"/>
+  <polygon points="16,4 27,10.5 27,21.5 16,28 5,21.5 5,10.5" fill="#00CD9C"/>
+  <polygon points="16,4 27,10.5 16,14 5,10.5" fill="#68EFE4"/>
+  <polygon points="5,10.5 16,14 16,28 5,21.5" fill="#00B88C"/>
+  <polygon points="16,14 27,10.5 27,21.5 16,28" fill="#009670"/>
+  <polygon points="16,9 18,14 16,19 14,14" fill="#FFFFFF" opacity="0.9"/>
+</svg>
+          </button>
+        </div>
+
+        <!-- Item 2: Streak Freeze -->
+        <div class="bg-white border-2 border-slate-200 border-b-4 rounded-2xl p-4 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-xl bg-cyan-50 border border-cyan-200 flex items-center justify-center shrink-0">
+              <svg viewBox="0 0 24 24" class="w-7 h-7 select-none fill-[#00CD9C]" xmlns="http://www.w3.org/2000/svg">
+  <path d="M12 2V22M2 12H22M4.93 4.93L19.07 19.07M4.93 19.07L19.07 4.93" stroke="#00CD9C" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="12" cy="12" r="3" fill="#68EFE4"/>
+</svg>
+            </div>
+            <div>
+              <h3 class="font-extrabold text-sm text-slate-800">Pembekuan Streak</h3>
+              <p class="text-xs text-slate-500 font-medium">Lindungi streak jika lupa belajar 1 hari</p>
+            </div>
+          </div>
+          <button onclick="buyShopItem('streak_freeze', 100)" class="duo-btn duo-btn-blue py-2 px-3 text-xs shrink-0 flex items-center gap-1">
+            <span>100</span>
+            <svg viewBox="0 0 32 32" class="w-5 h-5 select-none inline-block shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <polygon points="16,3 28,10 28,22 16,29 4,22 4,10" fill="#00A880"/>
+  <polygon points="16,4 27,10.5 27,21.5 16,28 5,21.5 5,10.5" fill="#00CD9C"/>
+  <polygon points="16,4 27,10.5 16,14 5,10.5" fill="#68EFE4"/>
+  <polygon points="5,10.5 16,14 16,28 5,21.5" fill="#00B88C"/>
+  <polygon points="16,14 27,10.5 27,21.5 16,28" fill="#009670"/>
+  <polygon points="16,9 18,14 16,19 14,14" fill="#FFFFFF" opacity="0.9"/>
+</svg>
+          </button>
+        </div>
+
+        <!-- Item 3: Double XP Potion -->
+        <div class="bg-white border-2 border-slate-200 border-b-4 rounded-2xl p-4 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-xl bg-purple-50 border border-purple-200 flex items-center justify-center shrink-0">
+              <svg viewBox="0 0 24 24" class="w-7 h-7 select-none fill-none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M9 2H15V6L19 14C20.5 17 18.5 21 15 21H9C5.5 21 3.5 17 5 14L9 6V2Z" fill="#A855F7" stroke="#7E22CE" stroke-width="1.5"/>
+  <path d="M7 15C8 14 10 17 12 15C14 13 16 16 17 15" stroke="#F3E8FF" stroke-width="1.5" stroke-linecap="round"/>
+  <circle cx="10" cy="18" r="1" fill="#FFFFFF"/>
+  <circle cx="14" cy="17" r="1.5" fill="#FFFFFF" opacity="0.7"/>
+  <rect x="8" y="1" width="8" height="2.5" rx="1" fill="#9333EA"/>
+</svg>
+            </div>
+            <div>
+              <h3 class="font-extrabold text-sm text-slate-800">Pengganda XP</h3>
+              <p class="text-xs text-slate-500 font-medium">Dapatkan 2x lipat XP selama 15 menit</p>
+            </div>
+          </div>
+          <button onclick="buyShopItem('double_xp', 150)" class="duo-btn duo-btn-gold py-2 px-3 text-xs shrink-0 flex items-center gap-1">
+            <span>150</span>
+            <svg viewBox="0 0 32 32" class="w-5 h-5 select-none inline-block shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <polygon points="16,3 28,10 28,22 16,29 4,22 4,10" fill="#00A880"/>
+  <polygon points="16,4 27,10.5 27,21.5 16,28 5,21.5 5,10.5" fill="#00CD9C"/>
+  <polygon points="16,4 27,10.5 16,14 5,10.5" fill="#68EFE4"/>
+  <polygon points="5,10.5 16,14 16,28 5,21.5" fill="#00B88C"/>
+  <polygon points="16,14 27,10.5 27,21.5 16,28" fill="#009670"/>
+  <polygon points="16,9 18,14 16,19 14,14" fill="#FFFFFF" opacity="0.9"/>
+</svg>
+          </button>
+        </div>
+
+        <!-- Item 4: Custom Duo Fedora Skin -->
+        <div class="bg-white border-2 border-slate-200 border-b-4 rounded-2xl p-4 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-center shrink-0">
+              <svg viewBox="0 0 24 24" class="w-8 h-8 select-none fill-amber-500" xmlns="http://www.w3.org/2000/svg">
+  <path d="M12 3L1 9L12 15L21 10.09V17H23V9L12 3ZM5 13.18V17.18C5 19.65 8.13 21.68 12 21.68C15.87 21.68 19 19.65 19 17.18V13.18L12 17L5 13.18Z"/>
+</svg>
+            </div>
+            <div>
+              <h3 class="font-extrabold text-sm text-slate-800">Kostum Duo Cendekia</h3>
+              <p class="text-xs text-slate-500 font-medium">Maskot Duo mengenakan topi wisuda</p>
+            </div>
+          </div>
+          <button onclick="buyShopItem('skin_scholar', 200)" class="duo-btn duo-btn-purple py-2 px-3 text-xs shrink-0 flex items-center gap-1">
+            <span>200</span>
+            <svg viewBox="0 0 32 32" class="w-5 h-5 select-none inline-block shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <polygon points="16,3 28,10 28,22 16,29 4,22 4,10" fill="#00A880"/>
+  <polygon points="16,4 27,10.5 27,21.5 16,28 5,21.5 5,10.5" fill="#00CD9C"/>
+  <polygon points="16,4 27,10.5 16,14 5,10.5" fill="#68EFE4"/>
+  <polygon points="5,10.5 16,14 16,28 5,21.5" fill="#00B88C"/>
+  <polygon points="16,14 27,10.5 27,21.5 16,28" fill="#009670"/>
+  <polygon points="16,9 18,14 16,19 14,14" fill="#FFFFFF" opacity="0.9"/>
+</svg>
+          </button>
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- ==================== STICKY DUOLINGO BOTTOM NAVIGATION ==================== -->
+    <nav class="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-white border-t-2 border-slate-200 z-40 px-2 py-1.5 flex items-center justify-around shadow-lg">
+      <button onclick="switchDuoTab('learn')" id="duo-nav-learn" class="duo-nav-btn active flex-1 text-[#58CC02] active:scale-95" title="Belajar">
+        <span class="w-6 h-6 flex items-center justify-center">
+          <!-- Outline icon (shown when inactive) -->
+          <svg viewBox="0 0 24 24" class="w-6 h-6 duo-nav-outline stroke-current" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V20a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 13 15 13 15 22"/></svg>
+          <!-- Solid fill icon (shown when active) -->
+          <svg viewBox="0 0 24 24" class="w-6 h-6 duo-nav-solid fill-current"><path d="M12 2.5L2 10.5V20.5C2 21.6 2.9 22.5 4 22.5H9V16.5C9 15.4 9.9 14.5 11 14.5H13C14.1 14.5 15 15.4 15 16.5V22.5H20C21.1 22.5 22 21.6 22 20.5V10.5L12 2.5Z"/><path d="M18 4.5V2.5H15V6.9L18 4.5Z"/></svg>
+        </span>
+        <span class="text-[9px] font-black uppercase tracking-wider">Belajar</span>
+      </button>
+
+      <button onclick="switchDuoTab('vocab')" id="duo-nav-vocab" class="duo-nav-btn flex-1 text-slate-400 hover:text-slate-600 active:scale-95" title="Latihan & Kosakata">
+        <span class="w-6 h-6 flex items-center justify-center">
+          <!-- Outline icon (Dumbbell) -->
+          <svg viewBox="0 0 24 24" class="w-6 h-6 duo-nav-outline stroke-current" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 5v14M18 5v14M2 9v6M22 9v6M6 12h12"/></svg>
+          <!-- Solid icon (Dumbbell) -->
+          <svg viewBox="0 0 24 24" class="w-6 h-6 duo-nav-solid fill-current"><path d="M6 3C4.9 3 4 3.9 4 5V8H2C1.45 8 1 8.45 1 9V15C1 15.55 1.45 16 2 16H4V19C4 20.1 4.9 21 6 21H7C7.55 21 8 20.55 8 20V4C8 3.45 7.55 3 7 3H6ZM18 3H17C16.45 3 16 3.45 16 4V20C16 20.55 16.45 21 17 21H18C19.1 21 20 20.1 20 19V16H22C22.55 16 23 15.55 23 15V9C23 8.45 22.55 8 22 8H20V5C20 3.9 19.1 3 18 3ZM8 10.5H16V13.5H8V10.5Z"/></svg>
+        </span>
+        <span class="text-[9px] font-black uppercase tracking-wider">Latihan</span>
+      </button>
+
+      <button onclick="switchDuoTab('leaderboard')" id="duo-nav-leaderboard" class="duo-nav-btn flex-1 text-slate-400 hover:text-slate-600 active:scale-95" title="Peringkat">
+        <span class="w-6 h-6 flex items-center justify-center">
+          <!-- Outline icon -->
+          <svg viewBox="0 0 24 24" class="w-6 h-6 duo-nav-outline stroke-current" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <!-- Solid icon -->
+          <svg viewBox="0 0 24 24" class="w-6 h-6 duo-nav-solid fill-current"><path d="M12 2L4 5V11.5C4 16.5 7.4 21.2 12 22.5C16.6 21.2 20 16.5 20 11.5V5L12 2ZM12 7L13.5 10.5L17 11L14.5 13.5L15 17L12 15.2L9 17L9.5 13.5L7 11L10.5 10.5L12 7Z"/></svg>
+        </span>
+        <span class="text-[9px] font-black uppercase tracking-wider">Peringkat</span>
+      </button>
+
+      <button onclick="switchDuoTab('quests')" id="duo-nav-quests" class="duo-nav-btn flex-1 text-slate-400 hover:text-slate-600 active:scale-95" title="Misi">
+        <span class="w-6 h-6 flex items-center justify-center relative">
+          <!-- Outline icon -->
+          <svg viewBox="0 0 24 24" class="w-6 h-6 duo-nav-outline stroke-current" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+          <!-- Solid icon -->
+          <svg viewBox="0 0 24 24" class="w-6 h-6 duo-nav-solid fill-current"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm0-14c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6-2.69-6-6-6zm0 9c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3z"/></svg>
+          <!-- Red Notification Dot (Item 1) -->
+          <span id="duo-badge-quests" class="absolute -top-1 -right-1 w-2.5 h-2.5 bg-[#FF4B4B] rounded-full border-2 border-white dark:border-[#131F24] hidden animate-pulse shadow-xs"></span>
+        </span>
+        <span class="text-[9px] font-black uppercase tracking-wider">Misi</span>
+      </button>
+
+      <button onclick="switchDuoTab('profile')" id="duo-nav-profile" class="duo-nav-btn flex-1 text-slate-400 hover:text-slate-600 active:scale-95" title="Profil">
+        <span class="w-6 h-6 flex items-center justify-center relative">
+          <!-- Outline icon (User Avatar) -->
+          <svg viewBox="0 0 24 24" class="w-6 h-6 duo-nav-outline stroke-current" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <!-- Solid icon (User Avatar) -->
+          <svg viewBox="0 0 24 24" class="w-6 h-6 duo-nav-solid fill-current"><path d="M12 12c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm0 2c-3.33 0-10 1.67-10 5v3h20v-3c0-3.33-6.67-5-10-5z"/></svg>
+          <!-- Red Notification Dot (Item 1) -->
+          <span id="duo-badge-profile" class="absolute -top-1 -right-1 w-2.5 h-2.5 bg-[#FF4B4B] rounded-full border-2 border-white dark:border-[#131F24] hidden shadow-xs"></span>
+        </span>
+        <span class="text-[9px] font-black uppercase tracking-wider">Profil</span>
+      </button>
+    </nav>
+
+    <!-- DUOLINGO FLOATING ACTION BUTTON (FAB JUMP TO PRESENT) (Item 2) -->
+    <div id="duo-jump-to-active-fab" class="fixed bottom-20 right-4 sm:right-6 z-40 transition-all duration-300 transform translate-y-6 opacity-0 pointer-events-none select-none">
+      <button onclick="scrollToActiveLessonNode()" 
+              class="duo-btn duo-fab-active flex items-center gap-1.5 py-2.5 px-3.5 bg-[#1CB0F6] hover:bg-[#0BA2E8] active:translate-y-1 text-white font-black text-xs uppercase tracking-wider rounded-full shadow-[0_4px_0_#0284C7] active:shadow-none transition-all cursor-pointer border-2 border-white/80 filter drop-shadow-md group"
+              title="Lompat ke level aktif saat ini">
+        <svg id="duo-jump-fab-icon" viewBox="0 0 24 24" class="w-4 h-4 fill-none stroke-current stroke-[3] stroke-linecap-round stroke-linejoin-round group-hover:translate-y-0.5 transition-transform">
+          <path d="M12 5v14M19 12l-7 7-7-7"/>
+        </svg>
+        <span id="duo-jump-fab-text" class="text-[11px] font-black tracking-wide">LOMPAT KE SINI</span>
+      </button>
+    </div>
+
+
+    <!-- ==================== FULLSCREEN INTERACTIVE LESSON MODAL ==================== -->
+    <div id="duo-lesson-modal" class="fixed inset-0 z-50 bg-white flex flex-col justify-between hidden max-w-md mx-auto select-none overflow-hidden">
+      
+      <!-- Pre-Lesson Transition Splash Screen ("Siap-siap") -->
+      <div id="duo-lesson-splash" class="absolute inset-0 z-50 bg-white flex flex-col items-center justify-center p-6 text-center select-none transition-opacity duration-300 pointer-events-auto hidden">
+        <div class="max-w-xs space-y-6 flex flex-col items-center">
+          <!-- Animated Duo Flapping Mascot -->
+          <div class="w-32 h-32 duo-bounce">
+            <svg viewBox="0 0 120 120" class="w-full h-full filter drop-shadow-xl" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <ellipse cx="60" cy="65" rx="42" ry="44" fill="#58CC02"/>
+              <ellipse cx="60" cy="72" rx="30" ry="32" fill="#89E219"/>
+              <circle cx="44" cy="50" r="14" fill="#FFFFFF"/>
+              <circle cx="76" cy="50" r="14" fill="#FFFFFF"/>
+              <circle cx="46" cy="50" r="7" fill="#4B4B4B"/>
+              <circle cx="74" cy="50" r="7" fill="#4B4B4B"/>
+              <circle cx="48" cy="48" r="2.5" fill="#FFFFFF"/>
+              <circle cx="76" cy="48" r="2.5" fill="#FFFFFF"/>
+              <polygon points="60,54 52,65 68,65" fill="#FF9600"/>
+              <polygon points="60,70 54,65 66,65" fill="#E08500"/>
+              <ellipse cx="14" cy="56" rx="8" ry="18" fill="#46A302" transform="rotate(-35 14 56)"/>
+              <ellipse cx="106" cy="56" rx="8" ry="18" fill="#46A302" transform="rotate(35 106 56)"/>
+              <ellipse cx="48" cy="106" rx="8" ry="4" fill="#FF9600"/>
+              <ellipse cx="72" cy="106" rx="8" ry="4" fill="#FF9600"/>
+            </svg>
+          </div>
+
+          <!-- Pulsing Bouncing Dots -->
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#58CC02] animate-bounce" style="animation-delay: 0s;"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-[#58CC02] animate-bounce" style="animation-delay: 0.15s;"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-[#58CC02] animate-bounce" style="animation-delay: 0.3s;"></span>
+          </div>
+
+          <!-- Learning Tip -->
+          <div class="space-y-1.5">
+            <span class="text-[10px] font-black uppercase tracking-wider text-[#58CC02] bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full">SIAP-SIAP!</span>
+            <h3 class="text-base font-black text-slate-800">Tips Duolingo</h3>
+            <p id="duo-splash-tip-text" class="text-xs text-slate-500 font-bold leading-relaxed px-2">
+              "Praktikkan 15 menit setiap hari untuk membentuk memori jangka panjang!"
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- In-Lesson Combo Banner Notification -->
+      <div id="duo-combo-banner-container" class="absolute top-16 inset-x-0 z-40 flex justify-center pointer-events-none hidden">
+        <div class="duo-combo-banner bg-amber-500 text-white px-4 py-2 rounded-2xl shadow-lg border-2 border-amber-600 flex items-center gap-2 font-black text-xs">
+          <svg viewBox="0 0 28 32" class="w-5 h-5 select-none inline-block shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M14 1C14 1 6 10 6 19C6 24.5 10 29 14 31C18 29 22 24.5 22 19C22 10 14 1 14 1Z" fill="#E08500"/>
+            <path d="M14 2C14 2 6.5 10.5 6.5 19C6.5 24 10 28 14 30C18 28 21.5 24 21.5 19C21.5 10.5 14 2 14 2Z" fill="#FF9600"/>
+            <path d="M14 11C14 11 9.5 17 9.5 22C9.5 25.5 11.5 28 14 29C16.5 28 18.5 25.5 18.5 22C18.5 17 14 11 14 11Z" fill="#FFD900"/>
+            <ellipse cx="12" cy="14" rx="2" ry="4" transform="rotate(-15 12 14)" fill="#FFF3A8" opacity="0.8"/>
+          </svg>
+          <span id="duo-combo-text">3 Benar Berturut-Turut! Luar Biasa!</span>
+        </div>
+      </div>
+
+      <!-- Lesson Top Bar Header -->
+      <div class="px-4 py-3 flex items-center justify-between gap-3 border-b border-slate-100 shrink-0">
+        <!-- Exit button -->
+        <button onclick="confirmExitLesson()" class="p-1.5 text-slate-400 hover:text-slate-600 rounded-lg transition active:scale-90 flex items-center justify-center" title="Keluar Latihan">
+          <svg viewBox="0 0 24 24" class="w-5 h-5 select-none stroke-current" stroke-width="2.8" stroke-linecap="round" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+
+        <!-- Glossy Progress Bar with Micro Star Sparkles Emitter (Item 3) -->
+        <div class="relative flex-1 flex items-center">
+          <div class="duo-progress-outer w-full">
+            <div id="duo-lesson-progress-inner" class="duo-progress-inner w-[10%]">
+              <div class="duo-progress-shine"></div>
+            </div>
+          </div>
+          <div id="duo-progress-sparkles-emitter" class="absolute inset-0 pointer-events-none overflow-visible z-30"></div>
+        </div>
+
+        <!-- Hearts Counter with Kinetic Shattering Heart Animation -->
+        <div id="duo-lesson-hearts-box" class="flex items-center gap-1.5 text-rose-500 font-black text-sm">
+          <span id="duo-lesson-heart-icon-wrapper" class="inline-flex items-center justify-center shrink-0 w-5 h-5 relative">
+            <svg viewBox="0 0 32 30" class="w-5 h-5 select-none inline-block shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M16 28.5 C16 28.5 2 20 2 10.5 C2 5.5 6 1.5 11 1.5 C13.5 1.5 15.5 2.8 16 4 C16.5 2.8 18.5 1.5 21 1.5 C26 1.5 30 5.5 30 10.5 C30 20 16 28.5 16 28.5 Z" fill="#EA2B2B"/>
+              <path d="M16 27 C16 27 3 19 3 10 C3 5.5 6.5 2 11 2 C13.5 2 15.2 3.2 16 4.5 C16.8 3.2 18.5 2 21 2 C25.5 2 29 5.5 29 10 C29 19 16 27 16 27 Z" fill="#FF4B4B"/>
+              <ellipse cx="9" cy="8" rx="2" ry="3.5" transform="rotate(-30 9 8)" fill="#FFFFFF" opacity="0.65"/>
+            </svg>
+          </span>
+          <span id="duo-lesson-hearts-val">5</span>
+        </div>
+      </div>
+
+      <!-- Center Question Area (Scrollable) -->
+      <div class="flex-1 p-4 overflow-y-auto no-scrollbar space-y-4 flex flex-col justify-between pb-36">
+        
+        <!-- Question Title & Prompt -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <span id="duo-question-badge" class="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-emerald-50 text-emerald-800 border border-emerald-200">
+              Terjemahkan Kalimat Ini
+            </span>
+            <span id="duo-question-counter" class="text-xs font-bold text-slate-400">
+              1 / 6
+            </span>
+          </div>
+
+          <!-- Question Character & Speech Bubble (Half-Body Duolingo Layout) -->
+          <div class="flex items-end gap-3 pt-2">
+            <!-- Dynamic Character Half-Body & Name Tag -->
+            <div class="flex flex-col items-center shrink-0">
+              <div id="duo-question-character-avatar" class="w-28 h-36 flex items-end justify-center duo-bounce">
+                <!-- Half-Body Character SVG without circular framing -->
+              </div>
+              <span id="duo-question-character-name" class="text-[9px] font-black uppercase text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full border border-slate-200 mt-1">
+                🦉 Duo
+              </span>
+            </div>
+            
+            <div class="duo-speech-bubble flex-1 flex items-center justify-between gap-2 relative mb-2">
+              <div id="duo-question-text" class="text-base font-extrabold text-slate-800 leading-snug">
+                <!-- Injected text with interactive dotted hints -->
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <!-- Normal Audio Speed -->
+                <button onclick="playCurrentQuestionAudio(false)" id="duo-question-speaker-btn" class="p-2 rounded-full bg-slate-100 text-[#1CB0F6] hover:bg-slate-200 active:scale-90 transition flex items-center justify-center" title="Dengarkan Audio">
+                  <svg viewBox="0 0 24 24" class="w-5 h-5 select-none fill-current" xmlns="http://www.w3.org/2000/svg">
+  <path d="M3 9V15H7L12 20V4L7 9H3Z"/>
+  <path d="M16.5 12C16.5 10.2 15.5 8.7 14 7.9V16.1C15.5 15.3 16.5 13.8 16.5 12Z"/>
+  <path d="M14 3.2V5.3C16.9 6.2 19 8.9 19 12C19 15.1 16.9 17.8 14 18.7V20.8C18 19.8 21 16.2 21 12C21 7.8 18 4.2 14 3.2Z"/>
+</svg>
+                </button>
+                <!-- Turtle Slow Speed -->
+                <button onclick="playCurrentQuestionAudio(true)" id="duo-question-turtle-btn" class="p-2 rounded-full bg-slate-100 text-[#1CB0F6] hover:bg-slate-200 active:scale-90 transition flex items-center justify-center" title="Pelafalan Lambat">
+                  <svg viewBox="0 0 24 24" class="w-5 h-5 select-none fill-current" xmlns="http://www.w3.org/2000/svg">
+  <path d="M12 4C8.7 4 6 6.7 6 10C6 11.2 6.4 12.3 7 13.2V17C7 18.1 7.9 19 9 19H15C16.1 19 17 18.1 17 17V13.2C17.6 12.3 18 11.2 18 10C18 6.7 15.3 4 12 4ZM10 17H8V15.5C8.6 16.1 9.2 16.6 10 17ZM16 15.5V17H14C14.8 16.6 15.4 16.1 16 15.5ZM12 6C14.2 6 16 7.8 16 10H8C8 7.8 9.8 6 12 6Z"/>
+  <circle cx="5" cy="11" r="1.5" fill="currentColor"/>
+  <circle cx="19" cy="11" r="1.5" fill="currentColor"/>
+</svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dynamic Question Body Area -->
+        <div id="duo-question-body" class="space-y-4 my-auto transition-transform duration-300">
+          <!-- Injected via JS based on type (Word slots, Option cards, Match grid, Fill blank, Dialogue) -->
+        </div>
+
+        <!-- Input Mode Toggle (Keyboard vs Word Bank) -->
+        <div id="duo-input-mode-toggle" class="pt-2 text-center hidden">
+          <button onclick="toggleLessonInputMode()" class="text-xs font-black text-slate-400 hover:text-slate-600 underline inline-flex items-center gap-1.5">
+            <svg class="w-4 h-4 select-none stroke-current" fill="none" viewBox="0 0 24 24" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="6" y1="8" x2="6.01" y2="8"/><line x1="10" y1="8" x2="10.01" y2="8"/><line x1="14" y1="8" x2="14.01" y2="8"/><line x1="18" y1="8" x2="18.01" y2="8"/><line x1="6" y1="12" x2="6.01" y2="12"/><line x1="10" y1="12" x2="10.01" y2="12"/><line x1="14" y1="12" x2="14.01" y2="12"/><line x1="18" y1="12" x2="18.01" y2="12"/><line x1="8" y1="16" x2="16" y2="16"/></svg>
+            <span id="duo-input-mode-text">Beralih ke input ketik keyboard</span>
+          </button>
+        </div>
+
+      </div>
+
+              <!-- Interactive Dotted Word Translation Tooltip -->
+        <div id="duo-word-tooltip" class="absolute z-50 bg-slate-900 text-white rounded-2xl p-3 shadow-2xl space-y-1 hidden border-2 border-slate-700 min-w-[170px] max-w-xs transition-all pointer-events-auto select-none">
+          <div class="flex items-center justify-between gap-2 border-b border-slate-700/80 pb-1">
+            <div class="flex items-center gap-1.5 min-w-0">
+              <span id="duo-tooltip-word" class="font-black text-sm text-white truncate">Word</span>
+              <span id="duo-tooltip-new-badge" class="hidden bg-purple-600 text-white text-[8px] font-black px-1.5 py-0.5 rounded-full uppercase tracking-wider shrink-0 shadow-2xs">BARU</span>
+            </div>
+            <button onclick="playTooltipAudio()" class="text-[#1CB0F6] hover:text-[#84D8FF] p-1 rounded-lg active:scale-90 transition flex items-center justify-center shrink-0" title="Dengarkan Audio">
+              <svg viewBox="0 0 24 24" class="w-4 h-4 select-none fill-current" xmlns="http://www.w3.org/2000/svg"><path d="M3 9V15H7L12 20V4L7 9H3Z"/><path d="M16.5 12C16.5 10.2 15.5 8.7 14 7.9V16.1C15.5 15.3 16.5 13.8 16.5 12Z"/></svg>
+            </button>
+          </div>
+          <p id="duo-tooltip-meaning" class="text-xs font-extrabold text-[#58CC02]">Arti</p>
+          <p id="duo-tooltip-ipa" class="text-[10px] font-mono text-slate-400">/ipa/</p>
+        </div>
+
+      <!-- Fixed Bottom Evaluation Sheet -->
+      <div id="duo-eval-sheet" class="relative border-t-2 border-slate-200 p-4 bg-white transition-all duration-200 shrink-0">
+        
+        <!-- Half-body 2D Character Peeking Over Drawer Edge -->
+        <div id="duo-eval-peek-container" class="absolute -top-16 right-5 pointer-events-none z-30 hidden">
+          <div id="duo-eval-peek-avatar" class="w-16 h-16 duo-peek-spring filter drop-shadow-md"></div>
+        </div>
+
+        <!-- Pre-check Check Button (Item 2: Disabled Shake on Click Wrapper & Emergency Can't Listen / Speak Now) -->
+        <div id="duo-eval-precheck" class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <button id="duo-btn-skip" onclick="skipCurrentQuestion()" class="text-xs font-black text-slate-400 hover:text-slate-600 uppercase tracking-wider px-3 py-2 cursor-pointer">
+              Lewati
+            </button>
+            <button id="duo-btn-cant-listen" onclick="handleCantListenOrSpeakNow()" class="hidden text-[11px] font-black text-slate-500 hover:text-amber-700 bg-slate-100 hover:bg-amber-50 px-2.5 py-1.5 rounded-xl border border-slate-200 transition active:scale-95 cursor-pointer flex items-center gap-1.5" title="Bungkam latihan audio sementara">
+              <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 fill-none stroke-current stroke-2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+              <span id="duo-cant-listen-label">Tidak bisa dengar sekarang</span>
+            </button>
+          </div>
+          <div id="duo-btn-check-wrapper" onclick="handleCheckButtonClick(event)" class="inline-block relative cursor-pointer" title="Periksa jawaban">
+            <button onclick="handleCheckButtonClick(event)" id="duo-btn-check" class="duo-btn duo-btn-green py-3 px-8 text-sm disabled:cursor-not-allowed disabled:pointer-events-none" disabled>
+              PERIKSA
+            </button>
+          </div>
+        </div>
+
+        <!-- Correct Answer Sheet State -->
+        <div id="duo-eval-correct" class="hidden -mx-4 -mb-4 p-4 bg-[#D7FFB8] border-t-2 border-[#58A700] space-y-3 relative">
+          <!-- Flag Report Button (Duolingo Authentic Report Icon) -->
+          <button onclick="openLessonReportModal()" class="absolute top-3.5 right-4 p-1.5 rounded-lg text-emerald-800/60 hover:text-emerald-900 hover:bg-emerald-600/15 active:scale-90 transition cursor-pointer" title="Laporkan masalah">
+            <svg viewBox="0 0 24 24" class="w-4 h-4 stroke-current fill-none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/>
+              <line x1="4" y1="22" x2="4" y2="15"/>
+            </svg>
+          </button>
+
+          <div class="flex items-center gap-3 pr-8">
+            <div class="w-10 h-10 rounded-full bg-[#58CC02] text-white flex items-center justify-center font-black text-xl shrink-0 shadow-xs">
+              <svg viewBox="0 0 24 24" class="w-7 h-7 select-none stroke-white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <polyline points="20 6 9 17 4 12"/>
+</svg>
+            </div>
+            <div>
+              <h4 id="duo-correct-title" class="font-black text-base text-[#58A700]">Luar biasa!</h4>
+              <p id="duo-correct-sub" class="text-xs font-bold text-[#58A700]/80">Jawabanmu tepat sekali.</p>
+            </div>
+          </div>
+          <button onclick="nextLessonQuestion()" class="w-full duo-btn duo-btn-green py-3.5 text-sm shadow-[0_4px_0_#58A700]">
+            LANJUTKAN ➔ (Enter)
+          </button>
+        </div>
+
+        <!-- Wrong Answer Sheet State -->
+        <div id="duo-eval-wrong" class="hidden -mx-4 -mb-4 p-4 bg-[#FFDFE0] border-t-2 border-[#EA2B2B] space-y-3 relative">
+          <!-- Flag Report Button (Duolingo Authentic Report Icon) -->
+          <button onclick="openLessonReportModal()" class="absolute top-3.5 right-4 p-1.5 rounded-lg text-rose-800/60 hover:text-rose-900 hover:bg-rose-600/15 active:scale-90 transition cursor-pointer" title="Laporkan masalah">
+            <svg viewBox="0 0 24 24" class="w-4 h-4 stroke-current fill-none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/>
+              <line x1="4" y1="22" x2="4" y2="15"/>
+            </svg>
+          </button>
+
+          <div class="flex items-start gap-3 pr-8">
+            <div class="w-10 h-10 rounded-full bg-[#FF4B4B] text-white flex items-center justify-center font-black text-xl shrink-0 shadow-xs mt-0.5">
+              <svg viewBox="0 0 24 24" class="w-6 h-6 select-none stroke-white" stroke-width="3.5" stroke-linecap="round" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <line x1="18" y1="6" x2="6" y2="18"/>
+  <line x1="6" y1="6" x2="18" y2="18"/>
+</svg>
+            </div>
+            <div class="space-y-1">
+              <h4 class="font-black text-base text-[#EA2B2B]">Jawaban yang benar:</h4>
+              <p id="duo-wrong-correct-text" class="text-sm font-extrabold text-[#EA2B2B]">
+                <!-- Injected correct sentence -->
+              </p>
+            </div>
+          </div>
+          <button onclick="nextLessonQuestion()" class="w-full duo-btn duo-btn-red py-3.5 text-sm shadow-[0_4px_0_#EA2B2B]">
+            MENGERTI (Enter)
+          </button>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- ==================== 4. MID-LESSON COACH MOTIVATION POP-UP (Item 4) ==================== -->
+    <div id="duo-mid-lesson-modal" class="fixed inset-0 z-[65] bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 hidden select-none transition-opacity duration-300">
+      <div class="bg-white rounded-3xl p-6 max-w-sm w-full space-y-4 shadow-2xl border-4 border-amber-400 text-center relative overflow-hidden duo-coach-card-animate">
+        <!-- Fiery streak badge header -->
+        <div class="flex items-center justify-center">
+          <span class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 text-white font-black text-xs uppercase tracking-wider shadow-md">
+            🔥 <span id="duo-mid-streak-badge">5 JAWABAN BENAR BERTURUT-TURUT!</span>
+          </span>
+        </div>
+
+        <!-- Full Character Cheering Mascot Avatar -->
+        <div id="duo-mid-coach-avatar" class="w-36 h-36 mx-auto flex items-center justify-center duo-bounce">
+          <!-- Injected dynamically via JS (Zari / Lily / Duo cheering) -->
+        </div>
+
+        <!-- Coach Message -->
+        <div class="space-y-1">
+          <h3 id="duo-mid-coach-title" class="text-xl font-black text-slate-800 leading-snug">
+            Kamu Sedang Membara! 🔥
+          </h3>
+          <p id="duo-mid-coach-sub" class="text-xs font-bold text-slate-500 leading-relaxed px-2">
+            Fokus luar biasa! 5 jawaban berturut-turut tanpa satu kesalahan pun. Lanjutkan momentum ini!
+          </p>
+        </div>
+
+        <!-- Big Continue Button -->
+        <button onclick="dismissMidLessonCoach()" class="w-full duo-btn duo-btn-green py-3.5 text-sm tracking-wide shadow-[0_4px_0_#58A700] cursor-pointer">
+          LANJUTKAN ➔ (Enter)
+        </button>
+      </div>
+    </div>
+
+
+    <!-- ==================== SAD DUO LESSON EXIT CONFIRMATION MODAL ==================== -->
+    <div id="duo-exit-confirm-modal" class="fixed inset-0 z-[60] bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 hidden select-none">
+      <div class="bg-white rounded-3xl p-6 max-w-xs w-full text-center space-y-4 shadow-2xl border-2 border-slate-200 duo-peek-spring">
+        
+        <!-- Sad Crying Duo Owl SVG Mascot -->
+        <div class="w-32 h-32 mx-auto relative flex items-center justify-center">
+          <svg viewBox="0 0 120 120" class="w-full h-full filter drop-shadow-md" fill="none">
+            <!-- Green body -->
+            <ellipse cx="60" cy="65" rx="42" ry="44" fill="#58CC02"/>
+            <ellipse cx="60" cy="72" rx="30" ry="32" fill="#89E219"/>
+            <!-- Drooping Wings / Sorrowful posture -->
+            <ellipse cx="20" cy="72" rx="8" ry="18" fill="#46A302" transform="rotate(15 20 72)"/>
+            <ellipse cx="100" cy="72" rx="8" ry="18" fill="#46A302" transform="rotate(-15 100 72)"/>
+            <!-- Orange Feet -->
+            <ellipse cx="48" cy="106" rx="8" ry="4" fill="#FF9600"/>
+            <ellipse cx="72" cy="106" rx="8" ry="4" fill="#FF9600"/>
+            <!-- Sad Slanted Eyebrows -->
+            <path d="M32 40 Q42 46 52 44" stroke="#2B6B00" stroke-width="4" stroke-linecap="round"/>
+            <path d="M88 40 Q78 46 68 44" stroke="#2B6B00" stroke-width="4" stroke-linecap="round"/>
+            <!-- Big Teary Eyes with Dynamic Eye-Tracking (Item 5) -->
+            <ellipse cx="44" cy="56" rx="11" ry="12" fill="#FFFFFF"/>
+            <ellipse cx="76" cy="56" rx="11" ry="12" fill="#FFFFFF"/>
+            <g class="duo-track-pupil">
+              <circle cx="44" cy="58" r="6.5" fill="#3C3C3C"/>
+              <circle cx="42" cy="55" r="2.5" fill="#FFFFFF"/>
+            </g>
+            <g class="duo-track-pupil">
+              <circle cx="76" cy="58" r="6.5" fill="#3C3C3C"/>
+              <circle cx="74" cy="55" r="2.5" fill="#FFFFFF"/>
+            </g>
+            <!-- Watery Tears Glistening -->
+            <path d="M35 63 C35 63 32 72 32 77 C32 80 34.5 82 37 82 C39.5 82 42 80 42 77 C42 72 35 63 35 63 Z" fill="#38BDF8"/>
+            <path d="M85 63 C85 63 88 72 88 77 C88 80 85.5 82 83 82 C80.5 82 78 80 78 77 C78 72 85 63 85 63 Z" fill="#38BDF8"/>
+            <ellipse cx="37" cy="85" rx="5" ry="1.5" fill="#38BDF8" opacity="0.6"/>
+            <!-- Sad Downturned Beak -->
+            <polygon points="60,66 52,57 68,57" fill="#FF9600"/>
+            <path d="M52 69 Q60 64 68 69" stroke="#E08500" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+          </svg>
+        </div>
+
+        <!-- Texts -->
+        <div class="space-y-1.5">
+          <h3 class="text-xl font-black text-slate-800 leading-tight">Tunggu, jangan pergi!</h3>
+          <p class="text-xs text-slate-500 font-semibold leading-relaxed">
+            Kamu akan kehilangan progres pelajaran ini.
+          </p>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="space-y-2 pt-2">
+          <!-- Primary Stay Button -->
+          <button onclick="dismissExitConfirmModal()" class="w-full duo-btn duo-btn-blue py-3.5 text-xs font-black uppercase tracking-wider">
+            TETAP DI SINI
+          </button>
+          <!-- Secondary End Session Button -->
+          <button onclick="forceExitLesson()" class="w-full py-2.5 text-xs font-black text-rose-500 hover:text-rose-600 active:scale-95 transition cursor-pointer uppercase tracking-wider">
+            AKHIRI SESI
+          </button>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ==================== PATH TREASURE CHEST OPENING CELEBRATION MODAL ==================== -->
+    <div id="duo-chest-modal" class="fixed inset-0 z-50 bg-black/65 backdrop-blur-xs flex items-center justify-center p-4 hidden select-none">
+      <canvas id="duo-chest-confetti-canvas" class="absolute inset-0 pointer-events-none z-10 w-full h-full"></canvas>
+      <div class="bg-white rounded-3xl p-6 max-w-xs w-full text-center space-y-4 shadow-2xl border-2 border-slate-200 duo-peek-spring relative z-20 overflow-hidden">
+        
+        <!-- Glowing Ambient Circle -->
+        <div class="absolute -top-12 -left-12 w-32 h-32 bg-amber-400/20 rounded-full blur-2xl pointer-events-none"></div>
+        <div class="absolute -bottom-12 -right-12 w-32 h-32 bg-yellow-400/20 rounded-full blur-2xl pointer-events-none"></div>
+
+        <!-- 3D Opened Chest SVG Mascot -->
+        <div id="duo-chest-mascot-box" class="w-32 h-28 mx-auto relative flex items-center justify-center duo-bounce">
+          <svg viewBox="0 0 64 56" class="w-28 h-24 filter drop-shadow-xl" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Opened Lid tilting back -->
+            <ellipse cx="32" cy="12" rx="26" ry="7" fill="#78350F" stroke="#451A03" stroke-width="2"/>
+            <path d="M8 12 C8 4 20 0 32 0 C44 0 56 4 56 12 Z" fill="#B45309" stroke="#78350F" stroke-width="2"/>
+            <!-- Glowing Interior Gold -->
+            <ellipse cx="32" cy="22" rx="22" ry="6" fill="#FDE68A"/>
+            <!-- Floating Sparkling Gems Erupting -->
+            <polygon points="32,6 38,15 32,24 26,15" fill="#00CD9C"/>
+            <polygon points="32,6 38,15 32,20 26,15" fill="#68EFE4"/>
+            <circle cx="20" cy="10" r="2.5" fill="#F59E0B"/>
+            <circle cx="44" cy="9" r="2" fill="#F59E0B"/>
+            <!-- Chest Base -->
+            <rect x="6" y="20" width="52" height="30" rx="6" fill="#B45309" stroke="#78350F" stroke-width="2.5"/>
+            <rect x="10" y="24" width="44" height="22" rx="3" fill="#92400E"/>
+            <!-- Gold Straps -->
+            <rect x="14" y="20" width="7" height="30" fill="#F59E0B" stroke="#B45309" stroke-width="1.5"/>
+            <rect x="43" y="20" width="7" height="30" fill="#F59E0B" stroke="#B45309" stroke-width="1.5"/>
+            <!-- Center Gold Lock -->
+            <rect x="28" y="24" width="8" height="10" rx="2" fill="#FBBF24" stroke="#B45309" stroke-width="1.5"/>
+            <circle cx="32" cy="28" r="1.5" fill="#78350F"/>
+          </svg>
+        </div>
+
+        <!-- Heading & Details -->
+        <div class="space-y-1">
+          <span class="text-[10px] font-black uppercase tracking-wider text-amber-700 bg-amber-100 border border-amber-300 px-3 py-1 rounded-full">
+            HARTA KARUN TERBUKA!
+          </span>
+          <h3 class="text-xl font-black text-slate-800 leading-tight pt-1">
+            Kamu Menemukan Peti!
+          </h3>
+          <p class="text-xs text-slate-500 font-semibold leading-relaxed">
+            Hebat! Petualangan belajarmu membuahkan hadiah permata berharga.
+          </p>
+        </div>
+
+        <!-- Reward Badge -->
+        <div class="bg-gradient-to-r from-amber-50 to-yellow-50 border-2 border-amber-200 rounded-2xl p-3 flex items-center justify-center gap-2">
+          <svg viewBox="0 0 32 32" class="w-8 h-8 filter drop-shadow-md" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="16,3 28,10 28,22 16,29 4,22 4,10" fill="#00A880"/>
+            <polygon points="16,4 27,10.5 27,21.5 16,28 5,21.5 5,10.5" fill="#00CD9C"/>
+            <polygon points="16,4 27,10.5 16,14 5,10.5" fill="#68EFE4"/>
+            <polygon points="5,10.5 16,14 16,28 5,21.5" fill="#00B88C"/>
+            <polygon points="16,14 27,10.5 27,21.5 16,28" fill="#009670"/>
+            <polygon points="16,9 18,14 16,19 14,14" fill="#FFFFFF" opacity="0.9"/>
+          </svg>
+          <span id="duo-chest-reward-gems" class="text-2xl font-black text-amber-600">+50</span>
+          <span class="text-xs font-black uppercase text-amber-700 tracking-wider">Permata</span>
+        </div>
+
+        <!-- Claim Button -->
+        <div class="pt-1">
+          <button onclick="claimChestRewardAndClose()" class="w-full duo-btn duo-btn-gold py-3.5 text-xs font-black tracking-wider uppercase shadow-[0_4px_0_#D97706]">
+            KUMPULKAN HADIAH
+          </button>
+        </div>
+      </div>
+    </div>
+    <div id="duo-complete-modal" class="fixed inset-0 z-50 bg-white flex flex-col items-center justify-between p-6 hidden max-w-md mx-auto select-none overflow-hidden transition-colors duration-300">
+      
+      <!-- Confetti Canvas -->
+      <canvas id="duo-confetti-canvas" class="absolute inset-0 pointer-events-none z-10 w-full h-full"></canvas>
+
+      <div class="w-full pt-6 text-center space-y-2 z-20">
+        <div id="duo-complete-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-black uppercase tracking-wider transition-colors">
+          <svg viewBox="0 0 24 24" class="w-4 h-4 select-none fill-amber-500 inline-block" xmlns="http://www.w3.org/2000/svg">
+  <path d="M6 3H18V10C18 13.3 15.3 16 12 16C8.7 16 6 13.3 6 10V3Z"/>
+</svg>
+          <span id="duo-complete-badge-text">PELAJARAN SELESAI!</span>
+        </div>
+        <h2 id="duo-complete-title" class="text-2xl font-black text-slate-800 transition-colors">Kerja Sangat Bagus!</h2>
+        <p id="duo-complete-desc" class="text-xs text-slate-500 font-semibold transition-colors">Kamu semakin dekat dengan kefasihan berbahasa Inggris.</p>
+      </div>
+
+      <!-- Dancing Duo Owl SVG / Lottie Container -->
+      <div id="duo-complete-mascot-container" class="w-40 h-40 relative z-20 duo-bounce my-auto flex items-center justify-center">
+        <svg viewBox="0 0 120 120" class="w-full h-full filter drop-shadow-xl" fill="none">
+          <ellipse cx="60" cy="65" rx="42" ry="44" fill="#58CC02"/>
+          <ellipse cx="60" cy="72" rx="30" ry="32" fill="#89E219"/>
+          <!-- Big Celebratory Eyes with Dynamic Eye-Tracking (Item 5) -->
+          <ellipse cx="44" cy="50" rx="12" ry="13" fill="#FFFFFF"/>
+          <ellipse cx="76" cy="50" rx="12" ry="13" fill="#FFFFFF"/>
+          <g class="duo-track-pupil">
+            <circle cx="44" cy="51" r="6.5" fill="#3C3C3C"/>
+            <circle cx="42" cy="48" r="2.5" fill="#FFFFFF"/>
+          </g>
+          <g class="duo-track-pupil">
+            <circle cx="76" cy="51" r="6.5" fill="#3C3C3C"/>
+            <circle cx="74" cy="48" r="2.5" fill="#FFFFFF"/>
+          </g>
+          <polygon points="60,54 52,66 68,66" fill="#FF9600"/>
+          <!-- Arms Raised Celebratory -->
+          <ellipse cx="16" cy="45" rx="8" ry="16" fill="#46A302" transform="rotate(-45 16 45)"/>
+          <ellipse cx="104" cy="45" rx="8" ry="16" fill="#46A302" transform="rotate(45 104 45)"/>
+          <ellipse cx="48" cy="106" rx="8" ry="4" fill="#FF9600"/>
+          <ellipse cx="72" cy="106" rx="8" ry="4" fill="#FF9600"/>
+        </svg>
+      </div>
+
+      <!-- Stats Grid (XP, Accuracy, Streak) -->
+      <div class="grid grid-cols-3 gap-3 w-full z-20">
+        
+        <!-- Total XP -->
+        <div class="duo-comp-stat-card bg-amber-50 border-2 border-amber-200 rounded-2xl p-3 text-center flex flex-col items-center transition-all">
+          <p class="text-[10px] font-black uppercase text-amber-600">TOTAL XP</p>
+          <div class="flex items-center gap-1 mt-1">
+            <svg viewBox="0 0 24 24" class="w-5 h-5 select-none fill-amber-500 inline-block" xmlns="http://www.w3.org/2000/svg">
+  <path d="M13 2L3 14H12L11 22L21 10H12L13 2Z"/>
+</svg>
+            <span id="duo-comp-xp" class="text-lg font-black text-amber-700">+15 XP</span>
+          </div>
+        </div>
+
+        <!-- Accuracy -->
+        <div class="duo-comp-stat-card bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-3 text-center flex flex-col items-center transition-all">
+          <p class="text-[10px] font-black uppercase text-emerald-600">AKURASI</p>
+          <div class="flex items-center gap-1 mt-1">
+            <svg viewBox="0 0 24 24" class="w-5 h-5 select-none inline-block" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="12" cy="12" r="9" stroke="#059669" stroke-width="2" fill="none"/>
+  <circle cx="12" cy="12" r="5" stroke="#059669" stroke-width="2" fill="none"/>
+  <circle cx="12" cy="12" r="2" fill="#059669"/>
+</svg>
+            <span id="duo-comp-accuracy" class="text-lg font-black text-emerald-700">100%</span>
+          </div>
+        </div>
+
+        <!-- Streak -->
+        <div class="duo-comp-stat-card bg-rose-50 border-2 border-rose-200 rounded-2xl p-3 text-center flex flex-col items-center transition-all">
+          <p class="text-[10px] font-black uppercase text-rose-600">STREAK</p>
+          <div class="flex items-center gap-1 mt-1">
+            <svg viewBox="0 0 28 32" class="w-5 h-5 select-none inline-block shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M14 1C14 1 6 10 6 19C6 24.5 10 29 14 31C18 29 22 24.5 22 19C22 10 14 1 14 1Z" fill="#E08500"/>
+  <path d="M14 2C14 2 6.5 10.5 6.5 19C6.5 24 10 28 14 30C18 28 21.5 24 21.5 19C21.5 10.5 14 2 14 2Z" fill="#FF9600"/>
+  <path d="M14 11C14 11 9.5 17 9.5 22C9.5 25.5 11.5 28 14 29C16.5 28 18.5 25.5 18.5 22C18.5 17 14 11 14 11Z" fill="#FFD900"/>
+  <ellipse cx="12" cy="14" rx="2" ry="4" transform="rotate(-15 12 14)" fill="#FFF3A8" opacity="0.8"/>
+</svg>
+            <span id="duo-comp-streak" class="text-lg font-black text-rose-700">3 Hari</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="w-full pt-4 space-y-2.5 z-20 flex flex-col items-center">
+        <!-- Secondary Circular Share Button (Duolingo Authentic Share Icon) -->
+        <button onclick="shareLessonCelebration()" class="duo-btn duo-btn-white py-2 px-5 rounded-full text-xs font-black text-slate-700 flex items-center justify-center gap-2 border-2 border-slate-200 border-b-4 hover:bg-slate-50 active:scale-95 transition cursor-pointer" title="Bagikan Prestasi">
+          <svg viewBox="0 0 24 24" class="w-4 h-4 stroke-current fill-none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/>
+            <polyline points="16 6 12 2 8 6"/>
+            <line x1="12" y1="2" x2="12" y2="15"/>
+          </svg>
+          <span>BAGIKAN PRESTASI</span>
+        </button>
+
+        <button onclick="finishAndReturnToPath()" class="w-full duo-btn duo-btn-green py-3.5 text-sm shadow-[0_4px_0_#58A700]">
+          LANJUTKAN KE BERANDA
+        </button>
+      </div>
+
+    </div>
+
+
+    <!-- ==================== LESSON REPORT MODAL ==================== -->
+    <div id="duo-report-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 hidden">
+      <div class="bg-white rounded-3xl p-5 max-w-xs w-full space-y-4 shadow-xl border-2 border-slate-200">
+        <div class="flex items-center justify-between pb-2 border-b border-slate-100">
+          <div class="flex items-center gap-2 text-slate-800 font-black text-sm">
+            <span>🚩</span>
+            <span>Laporkan Masalah</span>
+          </div>
+          <button onclick="closeLessonReportModal()" class="text-slate-400 hover:text-slate-600 font-black text-sm p-1 cursor-pointer">
+            ✕
+          </button>
+        </div>
+        <div class="space-y-2 text-xs font-bold text-slate-700">
+          <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+            <input type="radio" name="duo-report-reason" value="audio" checked class="accent-[#58CC02]">
+            <span>Audio hilang atau tidak jelas</span>
+          </label>
+          <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+            <input type="radio" name="duo-report-reason" value="accepted" class="accent-[#58CC02]">
+            <span>Jawaban saya seharusnya diterima</span>
+          </label>
+          <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+            <input type="radio" name="duo-report-reason" value="translation" class="accent-[#58CC02]">
+            <span>Terjemahan kurang tepat</span>
+          </label>
+          <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+            <input type="radio" name="duo-report-reason" value="display" class="accent-[#58CC02]">
+            <span>Teks terpotong di layar</span>
+          </label>
+        </div>
+        <div class="pt-1 flex gap-2">
+          <button onclick="closeLessonReportModal()" class="flex-1 duo-btn duo-btn-white py-2.5 text-xs">
+            Batal
+          </button>
+          <button onclick="submitLessonReport()" class="flex-1 duo-btn duo-btn-green py-2.5 text-xs">
+            Kirim Laporan
+          </button>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ==================== MATCH MADNESS TIMED CHALLENGE MODAL ==================== -->
+    <div id="duo-match-madness-modal" class="fixed inset-0 z-50 bg-white flex flex-col justify-between hidden max-w-md mx-auto select-none overflow-hidden">
+      
+      <!-- Top Urgency Bar & Header -->
+      <div class="p-3 border-b-2 border-slate-200 bg-white shadow-xs space-y-2">
+        <div class="flex items-center justify-between">
+          <button onclick="closeMatchMadness()" class="text-slate-400 hover:text-slate-600 p-1 text-lg font-black transition active:scale-90">
+            ✕
+          </button>
+          <!-- Urgency Countdown Timer -->
+          <div class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 border border-slate-200">
+            <span id="duo-mm-timer-icon" class="text-xs">⏱️</span>
+            <span id="duo-mm-timer-text" class="text-sm font-black font-mono text-slate-800">01:00</span>
+          </div>
+          <!-- Combo Multiplier Flame -->
+          <div id="duo-mm-combo-badge" class="flex items-center gap-1 px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-600 text-xs font-black">
+            <span>🔥</span>
+            <span id="duo-mm-combo-text">Combo x0</span>
+          </div>
+        </div>
+
+        <!-- Real-time Shrinking Timer Progress Bar -->
+        <div class="w-full h-3.5 bg-slate-100 rounded-full overflow-hidden p-0.5 border border-slate-200">
+          <div id="duo-mm-timer-bar" class="h-full bg-[#58CC02] rounded-full transition-all duration-100 ease-linear shadow-xs" style="width: 100%;"></div>
+        </div>
+      </div>
+
+      <!-- Match Madness Arena (2 Columns, 5 Rows) -->
+      <div class="flex-1 p-4 flex flex-col justify-center space-y-3">
+        <div class="text-center">
+          <p class="text-xs font-black uppercase tracking-wider text-purple-600">⚡ Cocokkan Pasangan Kata!</p>
+          <p class="text-[11px] text-slate-400 font-bold">Ketuk kata bahasa Inggris dan artinya sebelum waktu habis</p>
+        </div>
+
+        <div id="duo-mm-arena-grid" class="grid grid-cols-2 gap-2.5 max-w-sm mx-auto w-full relative">
+          <!-- Real-Time Lightning Connector Canvas -->
+          <canvas id="duo-mm-connector-canvas" class="absolute inset-0 pointer-events-none z-20 w-full h-full"></canvas>
+          <!-- Left Column: English Cards (5 slots) -->
+          <div id="duo-mm-left-col" class="space-y-2 relative z-10">
+            <!-- Dynamically injected via JS -->
+          </div>
+          <!-- Right Column: Indonesian Cards (5 slots) -->
+          <div id="duo-mm-right-col" class="space-y-2 relative z-10">
+            <!-- Dynamically injected via JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Status & Matches Counter -->
+      <div class="p-3 bg-slate-50 border-t-2 border-slate-200 flex items-center justify-between text-xs font-black text-slate-600">
+        <span class="flex items-center gap-1">⭐ Pasangan Cocok: <span id="duo-mm-score" class="text-[#58CC02] font-black text-sm">0</span></span>
+        <span class="text-purple-600 uppercase tracking-wider text-[10px]">Tantangan Kilat (+40 XP)</span>
+      </div>
+
+      <!-- Match Madness End / Results Overlay -->
+      <div id="duo-mm-results" class="absolute inset-0 bg-white/95 backdrop-blur-sm z-50 flex flex-col items-center justify-between p-6 hidden">
+        <canvas id="duo-mm-confetti-canvas" class="absolute inset-0 pointer-events-none z-10 w-full h-full"></canvas>
+        <div class="w-full pt-4 text-center space-y-2 z-20">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-50 border border-purple-200 text-purple-800 text-xs font-black uppercase tracking-wider">
+            ⚡ MATCH MADNESS SELESAI!
+          </div>
+          <h2 id="duo-mm-res-title" class="text-2xl font-black text-slate-800">Luar Biasa Cepat!</h2>
+          <p class="text-xs text-slate-500 font-semibold">Refleks bahasa Inggrismu semakin terlatih tajam.</p>
+        </div>
+
+        <div id="duo-mm-res-mascot" class="w-36 h-36 relative z-20 duo-bounce my-auto flex items-center justify-center">
+          <!-- Mascot injected -->
+        </div>
+
+        <!-- Stats Grid -->
+        <div class="grid grid-cols-3 gap-3 w-full z-20">
+          <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-3 text-center">
+            <span class="text-base font-black text-amber-500">⚡</span>
+            <p id="duo-mm-res-xp" class="text-base font-black text-slate-800">+40 XP</p>
+            <p class="text-[10px] font-bold text-slate-400 uppercase">Hadiah</p>
+          </div>
+          <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-3 text-center">
+            <span class="text-base font-black text-emerald-500">⭐</span>
+            <p id="duo-mm-res-matches" class="text-base font-black text-slate-800">18</p>
+            <p class="text-[10px] font-bold text-slate-400 uppercase">Cocok</p>
+          </div>
+          <div class="bg-rose-50 border-2 border-rose-200 rounded-2xl p-3 text-center">
+            <span class="text-base font-black text-rose-500">🔥</span>
+            <p id="duo-mm-res-combo" class="text-base font-black text-slate-800">x6</p>
+            <p class="text-[10px] font-bold text-slate-400 uppercase">Max Combo</p>
+          </div>
+        </div>
+
+        <button onclick="finishMatchMadness()" class="w-full duo-btn duo-btn-purple py-3.5 text-sm shadow-[0_4px_0_#7C3AED] z-20 mt-4">
+          LANJUTKAN ➔
+        </button>
+      </div>
+
+    </div>
+
+
+    <!-- ==================== 7-DAY STREAK CALENDAR MODAL ==================== -->
+    <div id="duo-streak-calendar-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 hidden">
+      <div class="bg-white rounded-3xl p-6 max-w-xs w-full text-center space-y-4 shadow-xl border-2 border-slate-200">
+        <div class="flex justify-center duo-bounce"><svg viewBox="0 0 28 32" class="w-16 h-16 select-none inline-block shrink-0 filter drop-shadow-lg" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M14 1C14 1 6 10 6 19C6 24.5 10 29 14 31C18 29 22 24.5 22 19C22 10 14 1 14 1Z" fill="#E08500"/>
+  <path d="M14 2C14 2 6.5 10.5 6.5 19C6.5 24 10 28 14 30C18 28 21.5 24 21.5 19C21.5 10.5 14 2 14 2Z" fill="#FF9600"/>
+  <path d="M14 11C14 11 9.5 17 9.5 22C9.5 25.5 11.5 28 14 29C16.5 28 18.5 25.5 18.5 22C18.5 17 14 11 14 11Z" fill="#FFD900"/>
+  <ellipse cx="12" cy="14" rx="2" ry="4" transform="rotate(-15 12 14)" fill="#FFF3A8" opacity="0.8"/>
+</svg></div>
+        <div class="space-y-1">
+          <h3 class="text-xl font-black text-slate-800"><span id="duo-streak-cal-val">3</span> Hari Berturut-turut!</h3>
+          <p class="text-xs text-slate-500 font-semibold leading-relaxed">
+            Selesaikan minimal 1 pelajaran setiap hari sebelum tengah malam untuk menjaga apimu tetap menyala!
+          </p>
+        </div>
+        
+        <!-- 7 Days Grid (Min, Sen, Sel, Rab, Kam, Jum, Sab) -->
+        <div id="duo-streak-week-grid" class="flex items-center justify-between gap-1 pt-2">
+          <!-- Rendered via JS -->
+        </div>
+
+        <div class="pt-2">
+          <button onclick="closeStreakCalendarModal()" class="w-full duo-btn duo-btn-green py-2.5 text-xs">
+            LANJUTKAN BELAJAR
+          </button>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ==================== GEMS MODAL ==================== -->
+    <div id="duo-gems-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 hidden">
+      <div class="bg-white rounded-3xl p-6 max-w-xs w-full text-center space-y-4 shadow-xl border-2 border-slate-200">
+        <div class="flex justify-center duo-bounce"><svg viewBox="0 0 32 32" class="w-16 h-16 select-none inline-block shrink-0 filter drop-shadow-lg" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <polygon points="16,3 28,10 28,22 16,29 4,22 4,10" fill="#00A880"/>
+  <polygon points="16,4 27,10.5 27,21.5 16,28 5,21.5 5,10.5" fill="#00CD9C"/>
+  <polygon points="16,4 27,10.5 16,14 5,10.5" fill="#68EFE4"/>
+  <polygon points="5,10.5 16,14 16,28 5,21.5" fill="#00B88C"/>
+  <polygon points="16,14 27,10.5 27,21.5 16,28" fill="#009670"/>
+  <polygon points="16,9 18,14 16,19 14,14" fill="#FFFFFF" opacity="0.9"/>
+</svg></div>
+        <div class="space-y-1">
+          <h3 class="text-xl font-black text-slate-800"><span id="duo-gems-modal-val">450</span> Permata</h3>
+          <p class="text-xs text-slate-500 font-semibold leading-relaxed">
+            Permata didapatkan dari menyelesaikan pelajaran, membuka peti, dan menyelesaikan misi harian.
+          </p>
+        </div>
+        <div class="space-y-2 pt-2">
+          <button onclick="closeGemsModalAndGoToShop()" class="w-full duo-btn duo-btn-blue py-3 text-xs">
+            <span class="flex items-center justify-center gap-1.5"><svg viewBox="0 0 24 24" class="w-6 h-6 select-none fill-current" xmlns="http://www.w3.org/2000/svg">
+  <path d="M4 4H20L19 9H5L4 4Z"/>
+  <path d="M5 9V19C5 20.1 5.9 21 7 21H17C18.1 21 19 20.1 19 19V9H17V19H7V9H5Z"/>
+  <path d="M2 9C2 10.7 3.3 12 5 12C6.7 12 8 10.7 8 9H10C10 10.7 11.3 12 13 12C14.7 12 16 10.7 16 9H18C18 10.7 19.3 12 21 12C22.7 12 24 10.7 24 9H22C22 7.3 20.7 6 19 6H5C3.3 6 2 7.3 2 9Z" fill-opacity="0.2"/>
+</svg> BUKA TOKO PERMATA</span>
+          </button>
+          <button onclick="closeGemsModal()" class="w-full duo-btn duo-btn-white py-2 text-xs">
+            Tutup
+          </button>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ==================== HEARTS & UNLIMITED HEARTS MODAL ==================== -->
+    <div id="duo-hearts-modal-v2" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 hidden">
+      <div class="bg-white rounded-3xl p-6 max-w-xs w-full text-center space-y-4 shadow-xl border-2 border-slate-200">
+        <div class="flex justify-center duo-bounce"><svg viewBox="0 0 32 30" class="w-16 h-16 select-none inline-block shrink-0 filter drop-shadow-lg" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M16 28.5 C16 28.5 2 20 2 10.5 C2 5.5 6 1.5 11 1.5 C13.5 1.5 15.5 2.8 16 4 C16.5 2.8 18.5 1.5 21 1.5 C26 1.5 30 5.5 30 10.5 C30 20 16 28.5 16 28.5 Z" fill="#EA2B2B"/>
+  <path d="M16 27 C16 27 3 19 3 10 C3 5.5 6.5 2 11 2 C13.5 2 15.2 3.2 16 4.5 C16.8 3.2 18.5 2 21 2 C25.5 2 29 5.5 29 10 C29 19 16 27 16 27 Z" fill="#FF4B4B"/>
+  <path d="M7.5 6.5 C9 5 11 4.5 12.5 5 C10.5 5.5 8.5 7 8 9 C7.8 8.2 7.6 7.3 7.5 6.5 Z" fill="#FFFFFF" opacity="0.85"/>
+  <ellipse cx="9" cy="8" rx="2" ry="3.5" transform="rotate(-30 9 8)" fill="#FFFFFF" opacity="0.65"/>
+</svg></div>
+        <div class="space-y-1">
+          <h3 class="text-xl font-black text-slate-800">Status Nyawa: <span id="duo-hearts-modal-num">5</span>/5</h3>
+          <p id="duo-hearts-refill-text" class="text-xs text-slate-500 font-semibold leading-relaxed">
+            Nyawa penuh! Kamu bebas membuat hingga 5 kesalahan saat belajar.
+          </p>
+        </div>
+
+        <!-- Real-time Heart Refill Countdown Container (Shown when hearts < 5) -->
+        <div id="duo-hearts-countdown-container" class="hidden bg-rose-50 border border-rose-200 rounded-2xl p-2.5 space-y-1.5 text-left">
+          <div class="flex items-center justify-between text-xs font-black text-rose-700">
+            <span class="flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5 animate-spin text-rose-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10" stroke-dasharray="32" stroke-dashoffset="10"/></svg>
+              <span>Nyawa berikutnya:</span>
+            </span>
+            <span id="duo-hearts-countdown-timer" class="font-mono text-xs tracking-wider bg-white px-2 py-0.5 rounded-lg border border-rose-200 text-rose-600 font-black">
+              04:59
+            </span>
+          </div>
+          <div class="w-full bg-rose-200/60 rounded-full h-1.5 overflow-hidden">
+            <div id="duo-hearts-countdown-progress" class="bg-rose-500 h-full rounded-full transition-all duration-1000" style="width: 20%;"></div>
+          </div>
+        </div>
+
+        <!-- Super Duolingo Unlimited Hearts Mode Toggle -->
+        <div id="duo-super-hearts-toggle-card" class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-3 flex items-center justify-between text-left transition-all duration-300">
+          <div class="space-y-0.5">
+            <h5 id="duo-super-hearts-toggle-title" class="text-xs font-black text-amber-900 flex items-center gap-1">
+              <span id="duo-super-modal-heart-icon" class="inline-flex items-center"><svg viewBox="0 0 32 30" class="w-5 h-5 select-none inline-block shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M16 28.5 C16 28.5 2 20 2 10.5 C2 5.5 6 1.5 11 1.5 C13.5 1.5 15.5 2.8 16 4 C16.5 2.8 18.5 1.5 21 1.5 C26 1.5 30 5.5 30 10.5 C30 20 16 28.5 16 28.5 Z" fill="#C026D3"/>
+  <path d="M16 27 C16 27 3 19 3 10 C3 5.5 6.5 2 11 2 C13.5 2 15.2 3.2 16 4.5 C16.8 3.2 18.5 2 21 2 C25.5 2 29 5.5 29 10 C29 19 16 27 16 27 Z" fill="#E879F9"/>
+  <path d="M11.5 13 C9.5 13 8 14.5 8 16.5 C8 18.5 9.5 20 11.5 20 C13.5 20 14.5 18 16 16.5 C17.5 15 18.5 13 20.5 13 C22.5 13 24 14.5 24 16.5 C24 18.5 22.5 20 20.5 20 C18.5 20 17.5 18 16 16.5 C14.5 15 13.5 13 11.5 13 Z" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+</svg></span> Super Nyawa Tak Terbatas
+            </h5>
+            <p id="duo-super-hearts-toggle-desc" class="text-[10px] text-amber-800 font-semibold">Belajar tanpa batas pengurangan nyawa</p>
+          </div>
+          <input type="checkbox" id="duo-unlimited-hearts-toggle" onchange="toggleUnlimitedHearts(this.checked)" class="w-5 h-5 accent-purple-500 cursor-pointer" />
+        </div>
+
+        <div class="space-y-2 pt-2">
+          <button onclick="buyShopItem('refill_hearts', 50)" class="w-full duo-btn duo-btn-green py-3 text-xs flex items-center justify-center gap-1">
+            <span class="flex items-center justify-center gap-1.5">ISI PENUH (50 <svg viewBox="0 0 32 32" class="w-3.5 h-3.5 select-none inline-block shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <polygon points="16,3 28,10 28,22 16,29 4,22 4,10" fill="#00A880"/>
+  <polygon points="16,4 27,10.5 27,21.5 16,28 5,21.5 5,10.5" fill="#00CD9C"/>
+  <polygon points="16,4 27,10.5 16,14 5,10.5" fill="#68EFE4"/>
+  <polygon points="5,10.5 16,14 16,28 5,21.5" fill="#00B88C"/>
+  <polygon points="16,14 27,10.5 27,21.5 16,28" fill="#009670"/>
+  <polygon points="16,9 18,14 16,19 14,14" fill="#FFFFFF" opacity="0.9"/>
+</svg>)</span>
+          </button>
+          <button onclick="closeHeartsModalAndPractice()" class="w-full duo-btn duo-btn-white py-2.5 text-xs">
+            <span class="flex items-center justify-center gap-1.5">LATIHAN PULIHKAN NYAWA (+1 <svg viewBox="0 0 32 30" class="w-3.5 h-3.5 select-none inline-block shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M16 28.5 C16 28.5 2 20 2 10.5 C2 5.5 6 1.5 11 1.5 C13.5 1.5 15.5 2.8 16 4 C16.5 2.8 18.5 1.5 21 1.5 C26 1.5 30 5.5 30 10.5 C30 20 16 28.5 16 28.5 Z" fill="#EA2B2B"/>
+  <path d="M16 27 C16 27 3 19 3 10 C3 5.5 6.5 2 11 2 C13.5 2 15.2 3.2 16 4.5 C16.8 3.2 18.5 2 21 2 C25.5 2 29 5.5 29 10 C29 19 16 27 16 27 Z" fill="#FF4B4B"/>
+  <ellipse cx="9" cy="8" rx="2" ry="3.5" transform="rotate(-30 9 8)" fill="#FFFFFF" opacity="0.65"/>
+</svg>)</span>
+          </button>
+          <button onclick="closeHeartsModalV2()" class="text-xs font-extrabold text-slate-400 hover:text-slate-600 pt-1">
+            Kembali
+          </button>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ==================== OUT OF HEARTS MODAL ==================== -->
+    <div id="duo-out-of-hearts-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 hidden">
+      <div class="bg-white rounded-3xl p-6 max-w-xs w-full text-center space-y-4 shadow-xl border-2 border-slate-200">
+        <!-- Duolingo Crying Duo Lottie / 60fps GPU Animation Container -->
+        <div id="duo-fail-mascot-container" class="w-32 h-32 mx-auto flex items-center justify-center duo-bounce">
+          <svg viewBox="0 0 32 30" class="w-14 h-14 select-none inline-block shrink-0 filter drop-shadow-md" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M16 28.5 C16 28.5 2 20 2 10.5 C2 5.5 6 1.5 11 1.5 C13.5 1.5 15.5 2.8 16 4 C16.5 2.8 18.5 1.5 21 1.5 C26 1.5 30 5.5 30 10.5 C30 20 16 28.5 16 28.5 Z" fill="#991B1B"/>
+            <path d="M16 27 C16 27 3 19 3 10 C3 5.5 6.5 2 11 2 C13.5 2 15.2 3.2 16 4.5 C16.8 3.2 18.5 2 21 2 C25.5 2 29 5.5 29 10 C29 19 16 27 16 27 Z" fill="#DC2626"/>
+            <polygon points="16,3 13,11 18,16 12,22 16,28 17,25 14,20 19,14 15,10 17,3" fill="#FFFFFF"/>
+          </svg>
+        </div>
+        <div class="space-y-1">
+          <h3 class="text-xl font-black text-slate-800">Kehabisan Nyawa!</h3>
+          <p class="text-xs text-slate-500 font-semibold leading-relaxed">
+            Kamu perlu nyawa untuk terus belajar materi baru. Isi ulang dengan permata atau latihan bebas!
+          </p>
+        </div>
+        <div class="space-y-2 pt-2">
+          <button onclick="buyShopItem('refill_hearts', 50)" class="w-full duo-btn duo-btn-green py-3 text-xs flex items-center justify-center gap-1">
+            <span class="flex items-center justify-center gap-1.5">ISI PENUH (50 <svg viewBox="0 0 32 32" class="w-3.5 h-3.5 select-none inline-block shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <polygon points="16,3 28,10 28,22 16,29 4,22 4,10" fill="#00A880"/>
+  <polygon points="16,4 27,10.5 27,21.5 16,28 5,21.5 5,10.5" fill="#00CD9C"/>
+  <polygon points="16,4 27,10.5 16,14 5,10.5" fill="#68EFE4"/>
+  <polygon points="5,10.5 16,14 16,28 5,21.5" fill="#00B88C"/>
+  <polygon points="16,14 27,10.5 27,21.5 16,28" fill="#009670"/>
+  <polygon points="16,9 18,14 16,19 14,14" fill="#FFFFFF" opacity="0.9"/>
+</svg>)</span>
+          </button>
+          <button onclick="closeOutOfHeartsAndPractice()" class="w-full duo-btn duo-btn-white py-2.5 text-xs">
+            <span class="flex items-center justify-center gap-1.5">LATIHAN BEBAS (+1 <svg viewBox="0 0 32 30" class="w-3.5 h-3.5 select-none inline-block shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M16 28.5 C16 28.5 2 20 2 10.5 C2 5.5 6 1.5 11 1.5 C13.5 1.5 15.5 2.8 16 4 C16.5 2.8 18.5 1.5 21 1.5 C26 1.5 30 5.5 30 10.5 C30 20 16 28.5 16 28.5 Z" fill="#EA2B2B"/>
+  <path d="M16 27 C16 27 3 19 3 10 C3 5.5 6.5 2 11 2 C13.5 2 15.2 3.2 16 4.5 C16.8 3.2 18.5 2 21 2 C25.5 2 29 5.5 29 10 C29 19 16 27 16 27 Z" fill="#FF4B4B"/>
+  <ellipse cx="9" cy="8" rx="2" ry="3.5" transform="rotate(-30 9 8)" fill="#FFFFFF" opacity="0.65"/>
+</svg>)</span>
+          </button>
+          <button onclick="closeOutOfHeartsAndGoHome()" class="text-xs font-extrabold text-slate-400 hover:text-slate-600 pt-1">
+            Kembali ke Jalur Belajar
+          </button>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ==================== UNIT GUIDEBOOK MODAL ==================== -->
+    <div id="duo-guidebook-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 hidden">
+      <div class="bg-white rounded-3xl max-w-sm w-full max-h-[85vh] flex flex-col justify-between shadow-2xl border-2 border-slate-200 overflow-hidden">
+        
+        <!-- Header -->
+        <div class="p-4 border-b border-slate-100 flex items-center justify-between bg-slate-50">
+          <div>
+            <span class="text-[10px] font-black uppercase tracking-wider text-[#58CC02]">Buku Panduan Unit</span>
+            <h3 id="duo-guidebook-title" class="text-base font-black text-slate-800">Unit 1: Salam &amp; Perkenalan</h3>
+          </div>
+          <button onclick="closeGuidebookModal()" class="p-1.5 text-slate-400 hover:text-slate-600 rounded-lg active:scale-90 transition flex items-center justify-center">
+            <svg viewBox="0 0 24 24" class="w-5 h-5 select-none stroke-current" stroke-width="2.8" stroke-linecap="round" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <line x1="18" y1="6" x2="6" y2="18"/>
+  <line x1="6" y1="6" x2="18" y2="18"/>
+</svg>
+          </button>
+        </div>
+
+        <!-- Body -->
+        <div id="duo-guidebook-body" class="p-4 overflow-y-auto no-scrollbar space-y-4 text-xs">
+          <!-- Injected via JS -->
+        </div>
+
+        <!-- Footer -->
+        <div class="p-3 border-t border-slate-100 bg-slate-50">
+          <button onclick="closeGuidebookModal()" class="w-full duo-btn duo-btn-green py-2.5 text-xs">
+            MENGERTI
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+
+    <!-- ==================== LESSON POPOVER BOTTOM CARD ==================== -->
+    <div id="duo-lesson-popover" class="fixed inset-x-0 bottom-16 max-w-xs mx-auto z-40 bg-white border-2 border-slate-200 border-b-6 rounded-3xl p-5 shadow-2xl space-y-3 transition-transform duration-200 translate-y-full opacity-0 pointer-events-none">
+      <div class="flex items-center justify-between pb-1 border-b border-slate-100">
+        <span id="duo-popover-unit-name" class="text-[10px] font-black uppercase text-slate-400 tracking-wider">Unit 1</span>
+        <button onclick="closeLessonPopover()" class="text-slate-400 hover:text-slate-600 p-1 rounded-lg active:scale-90 transition flex items-center justify-center"><svg viewBox="0 0 24 24" class="w-5 h-5 select-none stroke-current" stroke-width="2.8" stroke-linecap="round" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <line x1="18" y1="6" x2="6" y2="18"/>
+  <line x1="6" y1="6" x2="18" y2="18"/>
+</svg></button>
+      </div>
+
+      <div class="space-y-0.5">
+        <h4 id="duo-popover-lesson-title" class="text-base font-black text-slate-800">Pelajaran 1: Dasar Salam</h4>
+        <p id="duo-popover-lesson-desc" class="text-xs text-slate-500 font-semibold">Kuasai sapaan akrab dan memperkenalkan diri.</p>
+      </div>
+
+      <div id="duo-popover-reward-badge" class="flex items-center gap-1.5 text-xs font-extrabold text-amber-500 bg-amber-50 border border-amber-200 rounded-xl px-3 py-1.5 w-fit">
+        <span class="inline-flex items-center"><svg viewBox="0 0 24 24" class="w-5 h-5 select-none fill-amber-500 inline-block" xmlns="http://www.w3.org/2000/svg">
+  <path d="M13 2L3 14H12L11 22L21 10H12L13 2Z"/>
+</svg></span> <span id="duo-popover-reward-text">Hadiah: +15 XP</span>
+      </div>
+
+      <div class="space-y-2 pt-1">
+        <button id="duo-popover-start-btn" onclick="startSelectedLessonFromPopover(false)" class="w-full duo-btn duo-btn-green py-3 text-xs tracking-wider shadow-[0_4px_0_#58A700]">
+          MULAI (+15 XP)
+        </button>
+        <button id="duo-popover-legendary-btn" onclick="startSelectedLessonFromPopover(true)" class="hidden w-full duo-btn py-3 text-xs tracking-wider text-white bg-gradient-to-r from-[#9333EA] via-[#7928CA] to-[#9333EA] border-b-4 border-[#581C87] shadow-[0_4px_0_#581C87] flex items-center justify-center gap-1.5 cursor-pointer">
+          <span>👑 TANTANGAN LEGENDARIS (+40 XP)</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ==================== COURSE SWITCHER MODAL ==================== -->
+    <div id="duo-course-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 hidden">
+      <div class="bg-white rounded-3xl p-5 max-w-sm w-full space-y-4 shadow-2xl border-2 border-slate-200">
+        <div class="flex items-center justify-between pb-2 border-b border-slate-100">
+          <div>
+            <span class="text-[10px] font-black uppercase text-[#58CC02] tracking-wider">KURSUS DUOLINGO</span>
+            <h3 class="text-base font-black text-slate-800">Pilih Bahasa Belajar</h3>
+          </div>
+          <button onclick="closeCourseModal()" class="p-1.5 text-slate-400 hover:text-slate-600 rounded-lg active:scale-90 transition flex items-center justify-center">
+            <svg viewBox="0 0 24 24" class="w-5 h-5 select-none stroke-current" stroke-width="2.8" stroke-linecap="round" fill="none"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+        
+        <div class="space-y-2.5 max-h-[60vh] overflow-y-auto no-scrollbar">
+          <!-- Course 1: English (US) Active -->
+          <div class="border-2 border-[#58CC02] bg-emerald-50/60 border-b-4 rounded-2xl p-3 flex items-center justify-between shadow-xs">
+            <div class="flex items-center gap-3">
+              <span class="inline-flex items-center filter drop-shadow-xs"><svg viewBox="0 0 24 24" class="w-7 h-7 select-none rounded-lg overflow-hidden border border-slate-200 shadow-xs inline-block" fill="none"><rect width="24" height="24" fill="#FFFFFF"/><rect y="0" width="24" height="3.5" fill="#BF0A30"/><rect y="7" width="24" height="3.5" fill="#BF0A30"/><rect y="14" width="24" height="3.5" fill="#BF0A30"/><rect y="21" width="24" height="3" fill="#BF0A30"/><rect width="11" height="13" fill="#002868"/><circle cx="3" cy="3" r="0.75" fill="#FFFFFF"/><circle cx="6" cy="3" r="0.75" fill="#FFFFFF"/><circle cx="9" cy="3" r="0.75" fill="#FFFFFF"/><circle cx="4.5" cy="6.5" r="0.75" fill="#FFFFFF"/><circle cx="7.5" cy="6.5" r="0.75" fill="#FFFFFF"/><circle cx="3" cy="10" r="0.75" fill="#FFFFFF"/><circle cx="6" cy="10" r="0.75" fill="#FFFFFF"/><circle cx="9" cy="10" r="0.75" fill="#FFFFFF"/></svg></span>
+              <div>
+                <h4 class="font-black text-sm text-slate-800">English (US)</h4>
+                <p class="text-[11px] font-extrabold text-[#58CC02]">Sedang Aktif • 12 Unit (420 Kosakata)</p>
+              </div>
+            </div>
+            <span class="w-6 h-6 rounded-full bg-[#58CC02] text-white flex items-center justify-center font-black text-xs shadow-xs">✓</span>
+          </div>
+
+          <!-- Course 2: Spanish -->
+          <div onclick="showDuoToast('Kursus Bahasa Spanyol segera dibuka!', '🇪🇸')" class="border-2 border-slate-200 border-b-4 rounded-2xl p-3 flex items-center justify-between hover:border-slate-300 transition cursor-pointer bg-white">
+            <div class="flex items-center gap-3">
+              <span class="text-2xl filter drop-shadow-xs">🇪🇸</span>
+              <div>
+                <h4 class="font-black text-sm text-slate-800">Español (Spanyol)</h4>
+                <p class="text-[11px] font-bold text-slate-400">Segera Hadir • 10 Unit</p>
+              </div>
+            </div>
+            <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-500 font-extrabold text-[10px]">🔒 TERKUNCI</span>
+          </div>
+
+          <!-- Course 3: Japanese -->
+          <div onclick="showDuoToast('Kursus Bahasa Jepang segera dibuka!', '🇯🇵')" class="border-2 border-slate-200 border-b-4 rounded-2xl p-3 flex items-center justify-between hover:border-slate-300 transition cursor-pointer bg-white">
+            <div class="flex items-center gap-3">
+              <span class="text-2xl filter drop-shadow-xs">🇯🇵</span>
+              <div>
+                <h4 class="font-black text-sm text-slate-800">日本語 (Jepang)</h4>
+                <p class="text-[11px] font-bold text-slate-400">Segera Hadir • Hiragana, Katakana</p>
+              </div>
+            </div>
+            <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-500 font-extrabold text-[10px]">🔒 TERKUNCI</span>
+          </div>
+
+          <!-- Course 4: French -->
+          <div onclick="showDuoToast('Kursus Bahasa Prancis segera dibuka!', '🇫🇷')" class="border-2 border-slate-200 border-b-4 rounded-2xl p-3 flex items-center justify-between hover:border-slate-300 transition cursor-pointer bg-white">
+            <div class="flex items-center gap-3">
+              <span class="text-2xl filter drop-shadow-xs">🇫🇷</span>
+              <div>
+                <h4 class="font-black text-sm text-slate-800">Français (Prancis)</h4>
+                <p class="text-[11px] font-bold text-slate-400">Segera Hadir • 10 Unit</p>
+              </div>
+            </div>
+            <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-500 font-extrabold text-[10px]">🔒 TERKUNCI</span>
+          </div>
+        </div>
+
+        <button onclick="closeCourseModal()" class="w-full duo-btn duo-btn-green py-3 text-xs">
+          LANJUTKAN ENGLISH (US)
+        </button>
+      </div>
+    </div>
+
+    <!-- ==================== SECTION SWITCHER DRAWER (LACI PINDAH BAGIAN) ==================== -->
+    <div id="duo-section-drawer" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex flex-col justify-end sm:justify-center items-center p-0 sm:p-4 hidden select-none transition-all duration-300">
+      <div class="w-full max-w-md bg-white rounded-t-3xl sm:rounded-3xl border-2 border-slate-200 shadow-2xl p-5 space-y-4 max-h-[85vh] overflow-y-auto no-scrollbar">
+        <!-- Handle for mobile drag -->
+        <div class="w-12 h-1.5 bg-slate-300 rounded-full mx-auto sm:hidden"></div>
+
+        <div class="flex items-center justify-between pb-2 border-b border-slate-100">
+          <div class="flex items-center gap-2.5">
+            <div class="w-10 h-10 rounded-2xl bg-[#58CC02] text-white flex items-center justify-center font-black text-xl shadow-xs">
+              📚
+            </div>
+            <div>
+              <span class="text-[10px] font-black uppercase text-[#58CC02] tracking-wider">KURIKULUM BERTAHAP</span>
+              <h3 class="text-base sm:text-lg font-black text-slate-800 leading-tight">Pilih Bagian Kursus</h3>
+            </div>
+          </div>
+          <button onclick="closeSectionDrawer()" class="p-1.5 text-slate-400 hover:text-slate-600 rounded-lg active:scale-90 transition flex items-center justify-center cursor-pointer" title="Tutup">
+            <svg viewBox="0 0 24 24" class="w-5 h-5 select-none stroke-current" stroke-width="2.8" stroke-linecap="round" fill="none"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+
+        <!-- Section list cards generated dynamically -->
+        <div id="duo-section-drawer-list" class="space-y-3"></div>
+
+        <button onclick="closeSectionDrawer()" class="w-full duo-btn duo-btn-white py-3 text-xs font-black text-slate-600">
+          KEMBALI KE JALUR BELAJAR
+        </button>
+      </div>
+    </div>
+
+  </div> <!-- /#screen-english -->
+
+
+
+
+
+
+
+  <!-- ==================== SPOTIFY FULLSCREEN NOW PLAYING MODAL ==================== -->

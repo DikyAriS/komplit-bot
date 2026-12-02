@@ -1,0 +1,609 @@
+  <!-- ============================================================================== -->
+  <!-- SCREEN: SHEDAPBACKGROUND (PROFESSIONAL AI BACKGROUND REMOVER & CREATIVE STUDIO)   -->
+  <!-- ============================================================================== -->
+  <div id="screen-shedapbackground" class="w-full max-w-5xl mx-auto flex-1 flex flex-col justify-start space-y-5 p-4 sm:p-6 min-h-[100dvh] pb-28 hidden text-slate-100 font-sans antialiased relative select-none">
+
+    <!-- Scoped Custom Styling for SHEDAPBACKGROUND -->
+    <style>
+      #screen-shedapbackground {
+        background-color: #0B0E14;
+        background-image: 
+          radial-gradient(circle at 50% 0%, rgba(99, 102, 241, 0.08) 0%, transparent 60%),
+          radial-gradient(circle at 100% 100%, rgba(16, 185, 129, 0.04) 0%, transparent 50%);
+        color: #F3F4F6;
+        min-height: 100dvh;
+      }
+
+      .sdb-checkerboard-pattern {
+        background-color: #FFFFFF;
+        background-image: 
+          linear-gradient(45deg, #E2E8F0 25%, transparent 25%), 
+          linear-gradient(-45deg, #E2E8F0 25%, transparent 25%), 
+          linear-gradient(45deg, transparent 75%, #E2E8F0 75%), 
+          linear-gradient(-45deg, transparent 75%, #E2E8F0 75%);
+        background-size: 16px 16px;
+        background-position: 0 0, 0 8px, 8px -8px, -8px 0px;
+      }
+
+      .sdb-checkerboard-dark {
+        background-color: #1A1F2C;
+        background-image: 
+          linear-gradient(45deg, #111522 25%, transparent 25%), 
+          linear-gradient(-45deg, #111522 25%, transparent 25%), 
+          linear-gradient(45deg, transparent 75%, #111522 75%), 
+          linear-gradient(-45deg, transparent 75%, #111522 75%);
+        background-size: 16px 16px;
+        background-position: 0 0, 0 8px, 8px -8px, -8px 0px;
+      }
+
+      .sdb-dropzone {
+        border: 2px dashed rgba(255, 255, 255, 0.16);
+        transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        background: rgba(18, 24, 38, 0.65);
+        backdrop-filter: blur(8px);
+      }
+
+      .sdb-dropzone:hover, .sdb-dropzone.sdb-dragover {
+        border-color: #6366F1 !important;
+        background: rgba(99, 102, 241, 0.08) !important;
+        transform: translateY(-2px);
+      }
+
+      .sdb-card {
+        background: #121826;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 1rem;
+      }
+
+      .sdb-slider-container {
+        position: relative;
+        overflow: hidden;
+        user-select: none;
+        touch-action: none;
+        border-radius: 0.75rem;
+        background: #0D111A;
+      }
+
+      .sdb-slider-divider {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        background: #FFFFFF;
+        box-shadow: 0 0 12px rgba(0, 0, 0, 0.6);
+        cursor: ew-resize;
+        touch-action: none;
+        z-index: 30;
+      }
+
+      .sdb-slider-handle {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 36px;
+        height: 36px;
+        background: #FFFFFF;
+        color: #0F172A;
+        border-radius: 9999px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.45);
+        cursor: ew-resize;
+        pointer-events: auto;
+        transition: transform 0.15s ease;
+      }
+
+      .sdb-slider-handle:hover, .sdb-slider-handle:active {
+        transform: translate(-50%, -50%) scale(1.1);
+      }
+
+      @keyframes sdb-scanline {
+        0% { top: 0%; opacity: 0.8; }
+        50% { top: 96%; opacity: 1; }
+        100% { top: 0%; opacity: 0.8; }
+      }
+
+      .sdb-scanline-active {
+        position: absolute;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: linear-gradient(90deg, transparent, #6366F1, #38BDF8, #6366F1, transparent);
+        box-shadow: 0 0 15px #38BDF8, 0 0 30px #6366F1;
+        animation: sdb-scanline 2s ease-in-out infinite;
+        z-index: 25;
+      }
+
+      .sdb-swatch {
+        width: 28px;
+        height: 28px;
+        border-radius: 9999px;
+        border: 2px solid rgba(255, 255, 255, 0.2);
+        transition: all 0.15s ease;
+        cursor: pointer;
+      }
+
+      .sdb-swatch:hover {
+        transform: scale(1.15);
+        border-color: #FFFFFF;
+      }
+
+      .sdb-swatch.sdb-swatch-active {
+        border-color: #6366F1;
+        box-shadow: 0 0 0 2px #6366F1;
+        transform: scale(1.12);
+      }
+    </style>
+
+    <!-- 1. TOP HEADER & NAVIGATION -->
+    <header class="flex items-center justify-between pb-3 border-b border-white/10 shrink-0">
+      <div class="flex items-center space-x-3">
+        <button 
+          type="button" 
+          onclick="goHome()"
+          class="flex items-center justify-center w-9 h-9 rounded-xl bg-white/5 hover:bg-white/10 active:scale-95 transition-all text-neutral-300 hover:text-white"
+          title="Kembali ke Dashboard">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+          </svg>
+        </button>
+
+        <div class="flex items-center space-x-2.5">
+          <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-indigo-500 to-sky-400 flex items-center justify-center shadow-md shadow-indigo-500/20 text-white">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center space-x-2">
+              <h1 class="text-base sm:text-lg font-bold tracking-tight text-white leading-none">SHEDAPBACKGROUND</h1>
+              <span class="text-[10px] uppercase font-bold tracking-wider px-1.5 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">AI STUDIO</span>
+            </div>
+            <p class="text-[11px] sm:text-xs text-neutral-400 mt-0.5">Penghapus Background Gambar Presisi AI Otomatis</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Engine Status Pill -->
+      <div id="sdb-engine-status" class="hidden sm:flex items-center space-x-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-medium">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span id="sdb-engine-status-text">ONNX AI Ready</span>
+      </div>
+    </header>
+
+    <!-- 2. UPLOAD STATE (TAMPILAN AWAL SEBELUM ADA GAMBAR) -->
+    <div id="sdb-section-upload" class="flex flex-col items-center justify-center w-full py-8 sm:py-14">
+      <div 
+        id="sdb-dropzone" 
+        class="sdb-dropzone w-full max-w-2xl rounded-2xl p-8 sm:p-12 text-center cursor-pointer flex flex-col items-center justify-center transition-all duration-200"
+        onclick="document.getElementById('sdb-file-input').click()">
+        
+        <input 
+          type="file" 
+          id="sdb-file-input" 
+          accept=".jpg,.jpeg,.png,.webp,.bmp,image/jpeg,image/png,image/webp,image/bmp" 
+          class="hidden" 
+          onchange="sdb.handleFileInputChange(event)">
+
+        <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-b from-indigo-500/20 to-sky-500/10 border border-indigo-500/30 flex items-center justify-center mb-5 text-indigo-400 shadow-lg shadow-indigo-500/10 group-hover:scale-105 transition-transform">
+          <svg class="w-8 h-8 sm:w-10 sm:h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+          </svg>
+        </div>
+
+        <h3 class="text-base sm:text-lg font-semibold text-white tracking-tight mb-1">
+          Tarik & Lepas gambar di sini, atau <span class="text-indigo-400 underline underline-offset-2">Pilih Berkas</span>
+        </h3>
+        <p class="text-xs sm:text-sm text-neutral-400 max-w-md mb-6">
+          Upload an image to remove its background automatically. Mendukung JPG, PNG, WEBP hingga 25 MB.
+        </p>
+
+        <button 
+          type="button" 
+          class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-indigo-500 to-sky-500 hover:from-indigo-600 hover:to-sky-600 active:scale-95 text-white font-semibold text-xs sm:text-sm shadow-lg shadow-indigo-500/25 transition-all">
+          Pilih Gambar dari Perangkat
+        </button>
+
+        <div class="flex items-center space-x-4 mt-8 pt-6 border-t border-white/5 text-[11px] text-neutral-400">
+          <div class="flex items-center space-x-1.5">
+            <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
+            </svg>
+            <span>Transparansi Alpha Bersih</span>
+          </div>
+          <div class="flex items-center space-x-1.5">
+            <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
+            </svg>
+            <span>Ekspor PNG High-Res</span>
+          </div>
+          <div class="flex items-center space-x-1.5">
+            <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
+            </svg>
+            <span>100% Aman & Terisolasi</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- 3. WORKSPACE STATE (DITAMPILKAN SETELAH GAMBAR DIPILIH) -->
+    <div id="sdb-section-workspace" class="hidden flex-col space-y-4 w-full">
+
+      <!-- Workspace Top Control Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-3 p-3 rounded-xl bg-[#121826] border border-white/10 text-xs">
+        
+        <!-- File Info Badge -->
+        <div class="flex items-center space-x-2.5 truncate max-w-xs sm:max-w-md">
+          <div class="w-7 h-7 rounded-lg bg-indigo-500/20 text-indigo-400 flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+            </svg>
+          </div>
+          <div class="truncate">
+            <div id="sdb-file-name" class="font-medium text-white truncate text-xs">image.jpg</div>
+            <div class="text-[10px] text-neutral-400">
+              <span id="sdb-file-dims">0 × 0 px</span> • <span id="sdb-file-size">0 KB</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- View Mode Selector (Before / After / Split / Side-by-Side) -->
+        <div id="sdb-view-mode-bar" class="hidden flex items-center bg-black/40 p-0.5 rounded-lg border border-white/10">
+          <button 
+            type="button" 
+            onclick="sdb.setViewMode('slider')" 
+            id="sdb-btn-view-slider"
+            class="px-2.5 py-1 rounded-md text-[11px] font-medium transition-all bg-indigo-600 text-white">
+            Slider Perbandingan
+          </button>
+          <button 
+            type="button" 
+            onclick="sdb.setViewMode('result')" 
+            id="sdb-btn-view-result"
+            class="px-2.5 py-1 rounded-md text-[11px] font-medium transition-all text-neutral-400 hover:text-white">
+            Hasil Cutout
+          </button>
+          <button 
+            type="button" 
+            onclick="sdb.setViewMode('original')" 
+            id="sdb-btn-view-original"
+            class="px-2.5 py-1 rounded-md text-[11px] font-medium transition-all text-neutral-400 hover:text-white">
+            Asli
+          </button>
+        </div>
+
+        <!-- Zoom & Reset Actions -->
+        <div class="flex items-center space-x-1.5">
+          <button 
+            type="button" 
+            onclick="sdb.zoomOut()"
+            class="w-7 h-7 rounded-lg bg-white/5 hover:bg-white/10 active:scale-95 text-neutral-300 flex items-center justify-center font-bold"
+            title="Perkecil (-)">
+            -
+          </button>
+          <span id="sdb-zoom-level" class="text-[11px] font-mono text-neutral-400 px-1 min-w-[36px] text-center">100%</span>
+          <button 
+            type="button" 
+            onclick="sdb.zoomIn()"
+            class="w-7 h-7 rounded-lg bg-white/5 hover:bg-white/10 active:scale-95 text-neutral-300 flex items-center justify-center font-bold"
+            title="Perbesar (+)">
+            +
+          </button>
+          <button 
+            type="button" 
+            onclick="sdb.zoomReset()"
+            class="px-2 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-neutral-300 text-[11px] font-medium"
+            title="Reset Zoom">
+            Fit
+          </button>
+          <button 
+            type="button" 
+            onclick="sdb.resetWorkspace()"
+            class="px-2 py-1 rounded-lg bg-red-500/10 hover:bg-red-500/20 text-red-400 text-[11px] font-medium border border-red-500/20 ml-1">
+            Ganti Gambar
+          </button>
+        </div>
+
+      </div>
+
+      <!-- MAIN PREVIEW VIEWPORT CANVAS -->
+      <div class="relative w-full rounded-2xl overflow-hidden border border-white/10 shadow-2xl bg-[#090C12] flex items-center justify-center min-h-[320px] max-h-[620px] aspect-[4/3] sm:aspect-[16/10]">
+        
+        <!-- Background Layer: Checkerboard pattern (shown when transparent mode active) -->
+        <div id="sdb-canvas-bg" class="absolute inset-0 sdb-checkerboard-pattern transition-colors duration-200"></div>
+
+        <!-- Background Custom Image Layer (if user uploads custom bg image) -->
+        <img id="sdb-custom-bg-img" class="absolute inset-0 w-full h-full object-cover hidden pointer-events-none" alt="Custom Background">
+
+        <!-- Image Container with Zoom & Pan Transform -->
+        <div id="sdb-image-viewport" class="relative max-w-full max-h-full flex items-center justify-center p-2 transition-transform duration-75">
+
+          <!-- 1. Original Image Element -->
+          <img 
+            id="sdb-img-original" 
+            class="max-w-full max-h-[580px] object-contain drop-shadow-lg select-none pointer-events-none" 
+            alt="Original Image">
+
+          <!-- 2. Result Cutout Image Element (when not in slider mode) -->
+          <img 
+            id="sdb-img-result" 
+            class="max-w-full max-h-[580px] object-contain drop-shadow-xl select-none pointer-events-none hidden" 
+            alt="AI Cutout Result">
+
+          <!-- 3. Before / After Interactive Split Slider -->
+          <div id="sdb-slider-wrapper" class="absolute inset-0 sdb-slider-container hidden select-none">
+            
+            <!-- Bottom Layer: Original Image -->
+            <img id="sdb-slider-img-orig" class="sdb-slider-original" alt="Original">
+
+            <!-- Top Layer: Transparent Result with clipping -->
+            <div id="sdb-slider-clip" class="sdb-slider-clipped-layer" style="width: 50%;">
+              <!-- Background indicator inside cutout clip -->
+              <div id="sdb-slider-clip-bg" class="absolute inset-0 sdb-checkerboard-pattern"></div>
+              <img id="sdb-slider-clip-custom-bg" class="absolute inset-0 w-full h-full object-cover hidden" alt="BG">
+              <img id="sdb-slider-img-cutout" class="sdb-slider-result" alt="Cutout">
+            </div>
+
+            <!-- Divider Line with Grab Handle -->
+            <div id="sdb-slider-divider" class="sdb-slider-divider" style="left: 50%;">
+              <div class="sdb-slider-handle">
+                <svg class="w-4 h-4 text-slate-800" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M8 9l-4 3 4 3m8-6l4 3-4 3"/>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Labels -->
+            <div class="absolute bottom-3 left-3 px-2 py-1 rounded bg-black/60 backdrop-blur-md text-white text-[10px] font-semibold tracking-wider uppercase pointer-events-none z-20">
+              Hasil Cutout
+            </div>
+            <div class="absolute bottom-3 right-3 px-2 py-1 rounded bg-black/60 backdrop-blur-md text-white text-[10px] font-semibold tracking-wider uppercase pointer-events-none z-20">
+              Gambar Asli
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Scanning Line Animation during Processing -->
+        <div id="sdb-scanline" class="sdb-scanline-active hidden"></div>
+
+        <!-- Processing Loading State Overlay -->
+        <div id="sdb-loading-overlay" class="absolute inset-0 bg-black/75 backdrop-blur-sm hidden flex flex-col items-center justify-center p-6 text-center z-40 transition-all duration-300">
+          <div class="w-14 h-14 rounded-2xl bg-indigo-500/20 border border-indigo-500/30 flex items-center justify-center text-indigo-400 mb-4 animate-spin">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+            </svg>
+          </div>
+          <h4 id="sdb-loading-title" class="text-base font-bold text-white tracking-tight">Memproses AI Segmentasi...</h4>
+          <p id="sdb-loading-desc" class="text-xs text-neutral-400 mt-1 max-w-sm">
+            Mendeteksi objek foreground dan menghasilkan alpha mask transparan beresolusi tinggi...
+          </p>
+        </div>
+
+      </div>
+
+      <!-- 4. BOTTOM ACTION & EDITOR WORKSPACE PANEL -->
+      <div id="sdb-bottom-panel" class="w-full">
+
+        <!-- PRE-PROCESS CTA BAR (DITAMPILKAN SEBELUM KLIK HAPUS BACKGROUND) -->
+        <div id="sdb-cta-preprocess" class="p-4 rounded-2xl bg-[#121826] border border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div>
+            <h4 class="text-sm font-semibold text-white">Gambar Siap Diproses</h4>
+            <p class="text-xs text-neutral-400">Tekan tombol di samping untuk mengekstrak objek utama secara otomatis.</p>
+          </div>
+
+          <div class="flex items-center space-x-3 w-full sm:w-auto">
+            <!-- Model Picker -->
+            <select 
+              id="sdb-model-select" 
+              class="px-3 py-2 rounded-xl bg-black/40 border border-white/10 text-xs text-neutral-300 font-medium focus:outline-none focus:border-indigo-500">
+              <option value="u2netp">Engine Cepat (U2Netp ~200ms)</option>
+              <option value="u2net">Engine Presisi (U2Net Ultra)</option>
+            </select>
+
+            <!-- Main Trigger Button -->
+            <button 
+              type="button" 
+              id="sdb-btn-process"
+              onclick="sdb.processRemoveBackground()"
+              class="flex-1 sm:flex-none flex items-center justify-center space-x-2 px-6 py-2.5 rounded-xl bg-gradient-to-r from-indigo-500 via-indigo-600 to-sky-500 hover:from-indigo-600 hover:to-sky-600 active:scale-95 text-white font-semibold text-xs sm:text-sm shadow-lg shadow-indigo-500/25 transition-all">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+              </svg>
+              <span>Hapus Background</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- POST-PROCESS BACKGROUND EDITOR & EXPORT PANEL (DITAMPILKAN SETELAH HASIL BERHASIL) -->
+        <div id="sdb-editor-panel" class="hidden p-4 sm:p-5 rounded-2xl bg-[#121826] border border-white/10 space-y-4">
+          
+          <!-- Editor Tabs & History Controls -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/10">
+            <div class="flex items-center space-x-1.5 bg-black/40 p-1 rounded-xl border border-white/10">
+              <button 
+                type="button" 
+                onclick="sdb.setBgTab('transparent')" 
+                id="sdb-tab-transparent"
+                class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-indigo-600 text-white">
+                Transparan
+              </button>
+              <button 
+                type="button" 
+                onclick="sdb.setBgTab('color')" 
+                id="sdb-tab-color"
+                class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-neutral-400 hover:text-white">
+                Warna Solid
+              </button>
+              <button 
+                type="button" 
+                onclick="sdb.setBgTab('image')" 
+                id="sdb-tab-image"
+                class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-neutral-400 hover:text-white">
+                Gambar Latar
+              </button>
+            </div>
+
+            <!-- Undo / Redo Controls -->
+            <div class="flex items-center space-x-1.5">
+              <button 
+                type="button" 
+                id="sdb-btn-undo"
+                onclick="sdb.undo()"
+                disabled
+                class="px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 disabled:opacity-40 disabled:cursor-not-allowed text-neutral-300 text-xs flex items-center space-x-1 transition-all"
+                title="Undo (Ctrl+Z)">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6"/>
+                </svg>
+                <span>Undo</span>
+              </button>
+              <button 
+                type="button" 
+                id="sdb-btn-redo"
+                onclick="sdb.redo()"
+                disabled
+                class="px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 disabled:opacity-40 disabled:cursor-not-allowed text-neutral-300 text-xs flex items-center space-x-1 transition-all"
+                title="Redo (Ctrl+Y)">
+                <span>Redo</span>
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 10h-10a8 8 0 00-8 8v2M21 10l-6 6m6-6l-6-6"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- TAB CONTENT 1: TRANSPARENT -->
+          <div id="sdb-tabcontent-transparent" class="flex items-center justify-between text-xs text-neutral-400">
+            <div class="flex items-center space-x-2">
+              <div class="w-4 h-4 rounded sdb-checkerboard-pattern border border-white/20 shrink-0"></div>
+              <span>Latar transparan murni dengan alpha channel. Pola kotak hanya indikator visual preview.</span>
+            </div>
+            <span class="text-[11px] text-emerald-400 font-medium shrink-0">Default PNG</span>
+          </div>
+
+          <!-- TAB CONTENT 2: SOLID COLOR -->
+          <div id="sdb-tabcontent-color" class="hidden flex-col space-y-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <!-- Swatches -->
+              <div onclick="sdb.applySolidColor('#FFFFFF')" class="sdb-swatch bg-white" title="Putih (#FFFFFF)"></div>
+              <div onclick="sdb.applySolidColor('#000000')" class="sdb-swatch bg-black" title="Hitam (#000000)"></div>
+              <div onclick="sdb.applySolidColor('#F3F4F6')" class="sdb-swatch bg-slate-100" title="Studio Light (#F3F4F6)"></div>
+              <div onclick="sdb.applySolidColor('#1E293B')" class="sdb-swatch bg-slate-800" title="Dark Slate (#1E293B)"></div>
+              <div onclick="sdb.applySolidColor('#3B82F6')" class="sdb-swatch bg-blue-500" title="Royal Blue (#3B82F6)"></div>
+              <div onclick="sdb.applySolidColor('#EF4444')" class="sdb-swatch bg-red-500" title="Vibrant Red (#EF4444)"></div>
+              <div onclick="sdb.applySolidColor('#10B981')" class="sdb-swatch bg-emerald-500" title="Emerald Mint (#10B981)"></div>
+              <div onclick="sdb.applySolidColor('#F59E0B')" class="sdb-swatch bg-amber-500" title="Warm Amber (#F59E0B)"></div>
+              <div onclick="sdb.applySolidColor('#8B5CF6')" class="sdb-swatch bg-purple-500" title="Creative Purple (#8B5CF6)"></div>
+              <div onclick="sdb.applySolidColor('#EC4899')" class="sdb-swatch bg-pink-500" title="Rose Pink (#EC4899)"></div>
+
+              <!-- Custom Color Picker -->
+              <div class="flex items-center space-x-2 ml-auto">
+                <span class="text-xs text-neutral-400">Custom:</span>
+                <input 
+                  type="color" 
+                  id="sdb-color-picker" 
+                  value="#FFFFFF" 
+                  onchange="sdb.applySolidColor(this.value)"
+                  class="w-8 h-8 rounded-lg cursor-pointer bg-transparent border-0 p-0">
+                <input 
+                  type="text" 
+                  id="sdb-color-hex-input" 
+                  value="#FFFFFF" 
+                  onchange="sdb.applySolidColor(this.value)"
+                  class="w-20 px-2 py-1 rounded bg-black/40 border border-white/10 text-xs font-mono text-white text-center">
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB CONTENT 3: BACKGROUND IMAGE -->
+          <div id="sdb-tabcontent-image" class="hidden flex flex-wrap items-center justify-between gap-3 text-xs">
+            <div class="flex items-center space-x-3">
+              <input 
+                type="file" 
+                id="sdb-bg-file-input" 
+                accept="image/*" 
+                class="hidden" 
+                onchange="sdb.handleBgImageSelect(event)">
+              <button 
+                type="button" 
+                onclick="document.getElementById('sdb-bg-file-input').click()"
+                class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-white font-medium flex items-center space-x-2 transition-all">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                </svg>
+                <span>Upload Gambar Background</span>
+              </button>
+              <button 
+                type="button" 
+                id="sdb-btn-clear-bg-img"
+                onclick="sdb.clearBgImage()"
+                class="px-3 py-2 rounded-xl bg-red-500/10 hover:bg-red-500/20 text-red-400 font-medium border border-red-500/20 hidden">
+                Hapus Latar
+              </button>
+            </div>
+            <span class="text-neutral-400 text-[11px]">Gambar latar otomatis diposisikan di belakang objek utama dengan cover-fit proporsional.</span>
+          </div>
+
+          <!-- EXPORT & DOWNLOAD CONTROLS -->
+          <div class="pt-3 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+            
+            <!-- Output Format Options -->
+            <div class="flex items-center space-x-3 text-xs">
+              <span class="text-neutral-400 font-medium">Format Ekspor:</span>
+              <div class="flex items-center space-x-1 bg-black/40 p-0.5 rounded-lg border border-white/10">
+                <button 
+                  type="button" 
+                  onclick="sdb.setExportFormat('PNG')" 
+                  id="sdb-fmt-png"
+                  class="px-3 py-1 rounded-md font-semibold text-xs bg-indigo-600 text-white transition-all">
+                  PNG
+                </button>
+                <button 
+                  type="button" 
+                  onclick="sdb.setExportFormat('JPG')" 
+                  id="sdb-fmt-jpg"
+                  class="px-3 py-1 rounded-md font-semibold text-xs text-neutral-400 hover:text-white transition-all">
+                  JPG
+                </button>
+                <button 
+                  type="button" 
+                  onclick="sdb.setExportFormat('WEBP')" 
+                  id="sdb-fmt-webp"
+                  class="px-3 py-1 rounded-md font-semibold text-xs text-neutral-400 hover:text-white transition-all">
+                  WEBP
+                </button>
+              </div>
+            </div>
+
+            <!-- Download Button -->
+            <div class="flex items-center space-x-3 w-full sm:w-auto">
+              <button 
+                type="button" 
+                id="sdb-btn-download"
+                onclick="sdb.downloadResult()"
+                class="flex-1 sm:flex-none flex items-center justify-center space-x-2 px-6 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 active:scale-95 text-white font-bold text-xs sm:text-sm shadow-lg shadow-emerald-500/25 transition-all">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                </svg>
+                <span id="sdb-download-btn-text">Download PNG Transparan</span>
+              </button>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Hidden Offscreen Canvas for Ultra High-Res Composite Exporting -->
+    <canvas id="sdb-offscreen-canvas" class="hidden"></canvas>
+
+  </div>
