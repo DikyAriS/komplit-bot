@@ -120,6 +120,8 @@
           openApp('pasfoto');
         } else if (appToOpen === 'habit') {
           openApp('habit');
+        } else if (appToOpen === 'brankas') {
+          openApp('brankas');
         } else {
           goHome();
         }

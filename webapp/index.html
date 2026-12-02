@@ -2469,6 +2469,28 @@ body.dark,
 
         </div>
 
+        <!-- Baris 6 (App 16) -->
+        <div class="grid grid-cols-3 gap-x-4 justify-items-center mt-5">
+
+          <!-- App 16: ShedapBrankas -->
+          <button data-app-id="brankas" onclick="openApp('brankas')" class="app-icon-btn group flex flex-col items-center w-[76px] sm:w-[82px] cursor-pointer focus:outline-none">
+            <div class="app-icon-box relative w-[64px] h-[64px] sm:w-[70px] sm:h-[70px] rounded-full bg-gradient-to-b from-[#334155] via-[#1B2330] to-[#0D121B] shadow-[0_12px_26px_rgba(17,23,34,0.55),inset_0_1.5px_1.5px_rgba(255,255,255,0.28)] border border-[#D4A14A]/45 flex items-center justify-center overflow-hidden">
+              <div class="absolute inset-0 bg-[radial-gradient(circle_at_30%_22%,rgba(212,161,74,0.24),transparent_62%)]"></div>
+              <svg viewBox="0 0 64 64" class="relative z-10 w-[34px] h-[34px] drop-shadow-[0_2px_4px_rgba(0,0,0,0.38)]" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="13" y="13" width="38" height="38" rx="8" fill="#ECEFF3"/>
+                <rect x="17" y="17" width="30" height="30" rx="5" stroke="#1B2330" stroke-width="2.6"/>
+                <circle cx="32" cy="32" r="8.5" stroke="#D4A14A" stroke-width="3.2"/>
+                <circle cx="32" cy="32" r="2.8" fill="#1B2330"/>
+                <path d="M32 23.5V26.5M32 37.5V40.5M23.5 32H26.5M37.5 32H40.5" stroke="#A17228" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <span class="text-[12.5px] sm:text-[13px] font-medium text-white/95 text-center truncate mt-2 tracking-normal w-full drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)] group-hover:text-white transition-colors">
+              ShedapBrankas
+            </span>
+          </button>
+
+        </div>
+
       </div>
 
 
@@ -2517,6 +2539,7 @@ body.dark,
           "Cari nama aplikasi... (contoh: ShedapKartu)",
           "Cari nama aplikasi... (contoh: PasFoto)",
           "Cari nama aplikasi... (contoh: ShedapHabit)",
+          "Cari nama aplikasi... (contoh: Brankas)",
           "Tempel tautan video/audio apa saja...",
           "Ketik nama aplikasi lalu tekan Enter ↵"
         ];
@@ -2804,6 +2827,23 @@ body.dark,
                   <circle cx="32" cy="32" r="17" stroke="#F9F6EE" stroke-width="4"/>
                   <path d="M24 32.5L29.5 38L41 26" stroke="#F9F6EE" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
                   <circle cx="46" cy="18" r="5" fill="#F59E0B"/>
+                </svg>
+              </div>
+            `
+          },
+          {
+            id: 'brankas',
+            name: 'ShedapBrankas',
+            badge: 'ARSIP',
+            subtitle: 'Second Brain: Simpan Link, Catatan & Dokumen Cepat',
+            action: () => openApp('brankas'),
+            keywords: ['brankas', 'vault', 'simpan', 'link', 'catatan', 'note', 'bookmark', 'arsip', 'dokumen', 'second brain'],
+            iconHtml: `
+              <div class="w-11 h-11 rounded-full bg-gradient-to-b from-[#334155] via-[#1B2330] to-[#0D121B] shadow-md border border-[#D4A14A]/45 flex items-center justify-center shrink-0 overflow-hidden">
+                <svg viewBox="0 0 64 64" class="w-6 h-6" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="14" y="14" width="36" height="36" rx="7" fill="#ECEFF3"/>
+                  <circle cx="32" cy="32" r="8" stroke="#D4A14A" stroke-width="3.2"/>
+                  <circle cx="32" cy="32" r="2.6" fill="#1B2330"/>
                 </svg>
               </div>
             `
@@ -14978,6 +15018,317 @@ body.dark,
     </div>
   </div>
 </div>
+<!-- ========================================================================
+     APP 16: SHEDAPBRANKAS (ZURICH VAULT & BRUSHED TITANIUM-BRONZE ARCHIVAL CABINET)
+     ======================================================================== -->
+<div id="screen-brankas" class="hidden min-h-[100dvh] w-full pb-24">
+  <style>
+    #screen-brankas {
+      --br-canvas: #ECEFF3;
+      --br-surface: #FFFFFF;
+      --br-vault: #1B2330;
+      --br-vault-dark: #111722;
+      --br-muted: #5A6778;
+      --br-brass: #A17228;
+      --br-cobalt: #2563EB;
+      --br-crimson: #C81E3A;
+      --br-border: #D5DCE4;
+      --br-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+      --br-ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+      background-color: var(--br-canvas);
+      color: var(--br-vault);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: contain;
+    }
+
+    #screen-brankas .br-press {
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+      transition: transform 160ms var(--br-ease-out), background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+    }
+    #screen-brankas .br-press:active {
+      transform: scale(0.97);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      #screen-brankas .br-hover-surface:hover {
+        background-color: #E3E8EE;
+        border-color: #BEC8D4;
+      }
+      #screen-brankas .br-hover-vault:hover {
+        background-color: var(--br-vault-dark);
+      }
+    }
+
+    #screen-brankas .br-cabinet-card {
+      background-color: var(--br-surface);
+      border: 1px solid var(--br-border);
+      box-shadow: 0 3px 12px rgba(27, 35, 48, 0.05);
+    }
+
+    #screen-brankas .br-input {
+      width: 100%;
+      background-color: #F7F9FB;
+      border: 1px solid var(--br-border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13.5px;
+      color: var(--br-vault);
+      outline: none;
+      transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+    }
+    #screen-brankas .br-input:focus {
+      background-color: #FFFFFF;
+      border-color: var(--br-brass);
+      box-shadow: 0 0 0 3px rgba(161, 114, 40, 0.14);
+    }
+    @media (pointer: coarse) {
+      #screen-brankas .br-input {
+        font-size: 16px;
+      }
+    }
+
+    #screen-brankas .br-primary-btn {
+      background: linear-gradient(180deg, #273244 0%, #1B2330 100%);
+      color: #FFFFFF;
+      border: 1px solid #111722;
+      box-shadow: 0 8px 20px rgba(27, 35, 48, 0.24), 0 1px 0 rgba(255, 255, 255, 0.18) inset;
+    }
+
+    #screen-brankas .br-sheet-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    #screen-brankas .br-sheet-modal.br-open {
+      display: flex;
+    }
+    #screen-brankas .br-sheet-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(17, 23, 34, 0.52);
+      opacity: 0;
+      transition: opacity 220ms var(--br-ease-out);
+    }
+    #screen-brankas .br-sheet-modal.br-visible .br-sheet-backdrop {
+      opacity: 1;
+    }
+    #screen-brankas .br-sheet-panel {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 560px;
+      max-height: 88dvh;
+      background-color: var(--br-canvas);
+      border-top-left-radius: 24px;
+      border-top-right-radius: 24px;
+      border-top: 1px solid var(--br-border);
+      box-shadow: 0 -16px 40px rgba(17, 23, 34, 0.22);
+      transform: translateY(100%);
+      transition: transform 280ms var(--br-ease-drawer);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    #screen-brankas .br-sheet-modal.br-visible .br-sheet-panel {
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #screen-brankas *,
+      #screen-brankas *::before,
+      #screen-brankas *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+
+  <!-- Sticky Gunmetal Vault Header + Search -->
+  <header class="sticky top-0 z-30 border-b border-[#D5DCE4] bg-[#ECEFF3]/95 backdrop-blur-sm px-4 pt-3 pb-3">
+    <div class="max-w-xl mx-auto flex items-center justify-between gap-2.5">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <button type="button" onclick="goHome()" aria-label="Kembali ke Beranda" class="br-press br-hover-surface w-9 h-9 rounded-xl bg-white border border-[#D5DCE4] flex items-center justify-center shrink-0">
+          <svg viewBox="0 0 24 24" class="w-4 h-4 text-[#1B2330]" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 18l-6-6 6-6"/>
+          </svg>
+        </button>
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-b from-[#334155] to-[#111722] border border-[#A17228]/55 shadow-sm flex items-center justify-center shrink-0">
+          <svg viewBox="0 0 36 36" class="w-5 h-5" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="7" y="8" width="22" height="20" rx="4" stroke="#ECEFF3" stroke-width="2.2"/>
+            <circle cx="18" cy="18" r="5" stroke="#D4A14A" stroke-width="2.2"/>
+            <circle cx="18" cy="18" r="1.8" fill="#D4A14A"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-[16px] font-extrabold tracking-tight text-[#1B2330] leading-tight truncate">ShedapBrankas</h1>
+          <p class="text-[11px] font-medium text-[#5A6778] truncate">Second Brain &amp; Arsip Cepat</p>
+        </div>
+      </div>
+
+      <span id="br-storage-badge" class="px-2.5 py-1.5 rounded-xl bg-white border border-[#D5DCE4] text-[11px] font-extrabold text-[#1B2330] shrink-0">0 item - 0 B</span>
+    </div>
+
+    <div class="max-w-xl mx-auto mt-3 relative">
+      <svg viewBox="0 0 20 20" class="w-4 h-4 text-[#5A6778] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <circle cx="9" cy="9" r="5.5"/><path d="m13.5 13.5 3.5 3.5"/>
+      </svg>
+      <input id="br-search-input" type="search" class="br-input pl-10" placeholder="Cari catatan, link, domain, tag, atau file..." oninput="brankas.setSearch(this.value)"/>
+    </div>
+  </header>
+
+  <main class="max-w-xl mx-auto px-4 pt-4 space-y-4">
+
+    <!-- 3-Button Quick Capture Strip -->
+    <section class="grid grid-cols-3 gap-2">
+      <button type="button" onclick="brankas.openCreateSheet('note')" class="br-press br-hover-surface br-cabinet-card rounded-2xl py-3 px-2 flex flex-col items-center gap-1.5">
+        <span class="w-8 h-8 rounded-xl bg-[#FDF6E9] text-[#A17228] flex items-center justify-center">
+          <svg viewBox="0 0 20 20" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3.5h8l3.5 3.5V16a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1Z"/><path d="M7.5 10h5M7.5 13h3.5"/></svg>
+        </span>
+        <span class="text-[11.5px] font-extrabold text-[#1B2330]">+ Catatan</span>
+      </button>
+
+      <button type="button" onclick="brankas.openCreateSheet('link')" class="br-press br-hover-surface br-cabinet-card rounded-2xl py-3 px-2 flex flex-col items-center gap-1.5">
+        <span class="w-8 h-8 rounded-xl bg-[#EFF6FF] text-[#2563EB] flex items-center justify-center">
+          <svg viewBox="0 0 20 20" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 11.5a4 4 0 0 0 5.6.4l1.9-1.9a4 4 0 0 0-5.6-5.6l-1.1 1"/><path d="M11.5 8.5a4 4 0 0 0-5.6-.4L4 10a4 4 0 0 0 5.6 5.6l1.1-1"/></svg>
+        </span>
+        <span class="text-[11.5px] font-extrabold text-[#1B2330]">+ Simpan Link</span>
+      </button>
+
+      <button type="button" onclick="brankas.openCreateSheet('file')" class="br-press br-hover-surface br-cabinet-card rounded-2xl py-3 px-2 flex flex-col items-center gap-1.5">
+        <span class="w-8 h-8 rounded-xl bg-[#F1F5F9] text-[#1B2330] flex items-center justify-center">
+          <svg viewBox="0 0 20 20" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13V4m0 0-3 3m3-3 3 3M4 15.5h12"/></svg>
+        </span>
+        <span class="text-[11.5px] font-extrabold text-[#1B2330]">+ Dokumen</span>
+      </button>
+    </section>
+
+    <!-- Filter Kind & Tag Ribbon -->
+    <section class="space-y-2">
+      <div class="flex gap-1.5 overflow-x-auto pb-1" style="touch-action: pan-x;">
+        <button id="br-filter-all" type="button" onclick="brankas.setKindFilter('all')" class="br-press shrink-0 px-3 py-1.5 rounded-xl bg-[#1B2330] text-white text-[11.5px] font-extrabold">Semua (0)</button>
+        <button id="br-filter-pinned" type="button" onclick="brankas.setKindFilter('pinned')" class="br-press br-hover-surface shrink-0 px-3 py-1.5 rounded-xl bg-white border border-[#D5DCE4] text-[#1B2330] text-[11.5px] font-bold">Disematkan (0)</button>
+        <button id="br-filter-note" type="button" onclick="brankas.setKindFilter('note')" class="br-press br-hover-surface shrink-0 px-3 py-1.5 rounded-xl bg-white border border-[#D5DCE4] text-[#1B2330] text-[11.5px] font-bold">Catatan (0)</button>
+        <button id="br-filter-link" type="button" onclick="brankas.setKindFilter('link')" class="br-press br-hover-surface shrink-0 px-3 py-1.5 rounded-xl bg-white border border-[#D5DCE4] text-[#1B2330] text-[11.5px] font-bold">Link (0)</button>
+        <button id="br-filter-file" type="button" onclick="brankas.setKindFilter('file')" class="br-press br-hover-surface shrink-0 px-3 py-1.5 rounded-xl bg-white border border-[#D5DCE4] text-[#1B2330] text-[11.5px] font-bold">Dokumen (0)</button>
+      </div>
+      <div id="br-tags-strip" class="flex gap-1.5 overflow-x-auto pb-0.5" style="touch-action: pan-x;"></div>
+    </section>
+
+    <!-- Archival Stream -->
+    <section class="space-y-2.5">
+      <div id="br-items-list" class="space-y-2.5"></div>
+      <div id="br-items-empty" class="hidden br-cabinet-card rounded-2xl p-7 text-center space-y-1.5">
+        <div class="w-11 h-11 mx-auto rounded-2xl bg-[#ECEFF3] text-[#A17228] flex items-center justify-center mb-1">
+          <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="12" cy="12" r="3"/></svg>
+        </div>
+        <p class="text-[13.5px] font-extrabold text-[#1B2330]">Brankas masih kosong</p>
+        <p class="text-[12px] text-[#5A6778]">Simpan tautan penting, catatan ide, atau berkas hingga 25 MB, atau ketik /simpan di Telegram.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- UNIVERSAL CAPTURE / EDIT BOTTOM SHEET -->
+  <div id="br-editor-sheet" class="br-sheet-modal" role="dialog" aria-modal="true" aria-label="Simpan ke ShedapBrankas">
+    <div class="br-sheet-backdrop" onclick="brankas.closeEditorSheet()"></div>
+    <div class="br-sheet-panel">
+      <div id="br-editor-drag-handle" class="pt-2.5 pb-3 px-5 flex flex-col items-center cursor-grab active:cursor-grabbing border-b border-[#D5DCE4] bg-[#ECEFF3]">
+        <div class="w-10 h-1 rounded-full bg-[#B9C4D0] mb-2.5"></div>
+        <div class="w-full flex items-center justify-between">
+          <h3 id="br-ed-heading" class="text-[15px] font-extrabold text-[#1B2330]">Simpan ke Brankas</h3>
+          <button type="button" onclick="brankas.closeEditorSheet()" class="br-press br-hover-surface w-8 h-8 rounded-xl bg-white border border-[#D5DCE4] flex items-center justify-center text-[#1B2330]">
+            <svg viewBox="0 0 20 20" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 5l10 10M15 5L5 15"/></svg>
+          </button>
+        </div>
+
+        <div id="br-ed-kind-bar" class="w-full grid grid-cols-3 gap-1.5 mt-3 p-1 rounded-xl bg-[#DFE5EC]">
+          <button id="br-ed-k-note" type="button" onclick="brankas.switchEditorKind('note')" class="br-press py-1.5 rounded-lg bg-[#1B2330] text-white text-[11.5px] font-extrabold">Catatan</button>
+          <button id="br-ed-k-link" type="button" onclick="brankas.switchEditorKind('link')" class="br-press py-1.5 rounded-lg text-[#5A6778] text-[11.5px] font-bold">Tautan</button>
+          <button id="br-ed-k-file" type="button" onclick="brankas.switchEditorKind('file')" class="br-press py-1.5 rounded-lg text-[#5A6778] text-[11.5px] font-bold">Dokumen</button>
+        </div>
+      </div>
+
+      <div class="p-5 space-y-3 overflow-y-auto">
+        <div>
+          <label for="br-ed-title" class="block text-[11.5px] font-bold text-[#1B2330] mb-1">Judul Item</label>
+          <input id="br-ed-title" type="text" class="br-input" placeholder="Kosongkan agar terisi otomatis"/>
+        </div>
+
+        <div id="br-ed-url-wrap" class="hidden">
+          <label for="br-ed-url" class="block text-[11.5px] font-bold text-[#1B2330] mb-1">URL Tautan Web</label>
+          <input id="br-ed-url" type="url" class="br-input" placeholder="https://contoh.com/artikel-penting"/>
+        </div>
+
+        <div id="br-ed-file-wrap" class="hidden">
+          <label for="br-ed-file" class="block text-[11.5px] font-bold text-[#1B2330] mb-1">Pilih Berkas (Maks 25 MB)</label>
+          <input id="br-ed-file" type="file" class="br-input"/>
+        </div>
+
+        <div>
+          <label for="br-ed-content" class="block text-[11.5px] font-bold text-[#1B2330] mb-1">Catatan / Keterangan</label>
+          <textarea id="br-ed-content" rows="4" class="br-input" placeholder="Tulis ide, ringkasan, atau keterangan berkas..."></textarea>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 items-center">
+          <div>
+            <label for="br-ed-tags" class="block text-[11.5px] font-bold text-[#5A6778] mb-1">Tag (pisahkan dengan koma)</label>
+            <input id="br-ed-tags" type="text" class="br-input" placeholder="kerja, referensi, penting"/>
+          </div>
+          <label class="inline-flex items-center gap-2 pt-4 text-[12.5px] font-bold text-[#1B2330] cursor-pointer select-none">
+            <input id="br-ed-pinned" type="checkbox" class="w-4 h-4 accent-[#A17228]"/>
+            <span>Sematkan di bagian atas</span>
+          </label>
+        </div>
+
+        <button id="br-ed-submit" type="button" onclick="brankas.saveItem()" class="br-press br-primary-btn br-hover-vault w-full py-3 px-4 rounded-xl text-[13.5px] font-extrabold">Simpan ke Brankas</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FULL NOTE READER MODAL -->
+  <div id="br-reader-modal" class="fixed inset-0 z-[85] hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Pembaca Catatan">
+    <div class="fixed inset-0 bg-[#111722]/55" onclick="brankas.closeReader()"></div>
+    <div class="relative z-10 w-full max-w-md max-h-[82dvh] rounded-2xl bg-white border border-[#D5DCE4] p-5 shadow-2xl flex flex-col gap-3">
+      <div class="flex items-start justify-between gap-2">
+        <div class="min-w-0">
+          <h4 id="br-rd-title" class="text-[15.5px] font-extrabold text-[#1B2330] break-words">-</h4>
+          <p id="br-rd-meta" class="text-[11px] text-[#5A6778] mt-0.5">-</p>
+        </div>
+        <button type="button" onclick="brankas.closeReader()" class="br-press w-8 h-8 rounded-xl bg-[#ECEFF3] flex items-center justify-center text-[#1B2330] shrink-0">
+          <svg viewBox="0 0 20 20" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 5l10 10M15 5L5 15"/></svg>
+        </button>
+      </div>
+      <div id="br-rd-body" class="flex-1 overflow-y-auto rounded-xl bg-[#F7F9FB] border border-[#D5DCE4] p-3.5 text-[13px] text-[#1B2330] whitespace-pre-wrap leading-relaxed break-words"></div>
+      <div class="grid grid-cols-2 gap-2">
+        <button type="button" onclick="brankas.copyReaderBody()" class="br-press br-hover-surface py-2.5 px-3 rounded-xl bg-[#ECEFF3] border border-[#D5DCE4] text-[12px] font-bold text-[#1B2330]">Salin Isi</button>
+        <button type="button" onclick="brankas.sendReaderTelegram()" class="br-press br-primary-btn br-hover-vault py-2.5 px-3 rounded-xl text-[12px] font-extrabold">Kirim Telegram</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- NATIVE DELETE CONFIRMATION MODAL -->
+  <div id="br-delete-modal" class="fixed inset-0 z-[90] hidden items-center justify-center p-4" role="alertdialog" aria-modal="true" aria-label="Konfirmasi Hapus Brankas">
+    <div class="fixed inset-0 bg-[#111722]/55" onclick="brankas.closeDeleteConfirm()"></div>
+    <div class="relative z-10 w-full max-w-sm rounded-2xl bg-white border border-[#D5DCE4] p-5 shadow-2xl">
+      <div class="w-10 h-10 rounded-xl bg-[#FFF1F2] text-[#C81E3A] flex items-center justify-center mb-3">
+        <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+        </svg>
+      </div>
+      <h4 class="text-[15px] font-extrabold text-[#1B2330]">Hapus dari Brankas?</h4>
+      <p id="br-delete-desc" class="text-[12.5px] text-[#5A6778] mt-1 leading-relaxed">Item ini akan dihapus permanen.</p>
+      <div class="grid grid-cols-2 gap-2.5 mt-4">
+        <button type="button" onclick="brankas.closeDeleteConfirm()" class="br-press br-hover-surface py-2.5 px-3 rounded-xl bg-[#ECEFF3] border border-[#D5DCE4] text-[12.5px] font-bold text-[#1B2330]">Tidak, Batal</button>
+        <button type="button" onclick="brankas.confirmDeleteItem()" class="br-press py-2.5 px-3 rounded-xl bg-[#C81E3A] text-white text-[12.5px] font-extrabold">Ya, Hapus</button>
+      </div>
+    </div>
+  </div>
+</div>
   <div id="now-playing-modal" class="fixed inset-0 z-50 bg-[#121212] flex flex-col justify-between p-6 transition-transform duration-300 translate-y-full select-none overflow-y-auto no-scrollbar text-white">
     
     <!-- Top Header -->
@@ -15597,7 +15948,7 @@ body.dark,
 
       // 4. Adaptasi Tema Solid (Tanpa Transparansi)
       const isSpotify = document.body.classList.contains('spotify-mode');
-      const isLightScreen = (typeof currentActiveApp !== 'undefined' && (currentActiveApp === 'transcribe' || currentActiveApp === 'converter' || currentActiveApp === 'qr' || currentActiveApp === 'invoice' || currentActiveApp === 'cv' || currentActiveApp === 'pdf' || currentActiveApp === 'kartu' || currentActiveApp === 'pasfoto' || currentActiveApp === 'habit'));
+      const isLightScreen = (typeof currentActiveApp !== 'undefined' && (currentActiveApp === 'transcribe' || currentActiveApp === 'converter' || currentActiveApp === 'qr' || currentActiveApp === 'invoice' || currentActiveApp === 'cv' || currentActiveApp === 'pdf' || currentActiveApp === 'kartu' || currentActiveApp === 'pasfoto' || currentActiveApp === 'habit' || currentActiveApp === 'brankas'));
 
       if (toastBody) {
         if (isLightScreen && !isSpotify) {
@@ -15775,6 +16126,7 @@ body.dark,
       const screenKartu = document.getElementById('screen-kartu');
       const screenPasfoto = document.getElementById('screen-pasfoto');
       const screenHabit = document.getElementById('screen-habit');
+      const screenBrankas = document.getElementById('screen-brankas');
 
       if (appName !== 'qr' && window.ShedapQR && window.ShedapQR.stopCamera) {
         window.ShedapQR.stopCamera();
@@ -15805,6 +16157,7 @@ body.dark,
         if (screenKartu) screenKartu.classList.add('hidden');
         if (screenPasfoto) screenPasfoto.classList.add('hidden');
         if (screenHabit) screenHabit.classList.add('hidden');
+        if (screenBrankas) screenBrankas.classList.add('hidden');
         if (screenMusic) screenMusic.classList.remove('hidden');
 
         switchMusicTab(activeMusicTab || 'home');
@@ -15837,6 +16190,7 @@ body.dark,
         if (screenKartu) screenKartu.classList.add('hidden');
         if (screenPasfoto) screenPasfoto.classList.add('hidden');
         if (screenHabit) screenHabit.classList.add('hidden');
+        if (screenBrankas) screenBrankas.classList.add('hidden');
         if (screenConv) screenConv.classList.remove('hidden');
         renderFormatChips();
         if (typeof updateFlowIndicator === 'function') updateFlowIndicator();
@@ -15865,6 +16219,7 @@ body.dark,
         if (screenKartu) screenKartu.classList.add('hidden');
         if (screenPasfoto) screenPasfoto.classList.add('hidden');
         if (screenHabit) screenHabit.classList.add('hidden');
+        if (screenBrankas) screenBrankas.classList.add('hidden');
         if (screenKomp) screenKomp.classList.remove('hidden');
       } else if (appName === 'english') {
         currentActiveApp = 'english';
@@ -15894,6 +16249,7 @@ body.dark,
         if (screenKartu) screenKartu.classList.add('hidden');
         if (screenPasfoto) screenPasfoto.classList.add('hidden');
         if (screenHabit) screenHabit.classList.add('hidden');
+        if (screenBrankas) screenBrankas.classList.add('hidden');
         if (screenEng) screenEng.classList.remove('hidden');
         if (typeof initEnglishApp === 'function') initEnglishApp();
       } else if (appName === 'downloader') {
@@ -15921,6 +16277,7 @@ body.dark,
         if (screenKartu) screenKartu.classList.add('hidden');
         if (screenPasfoto) screenPasfoto.classList.add('hidden');
         if (screenHabit) screenHabit.classList.add('hidden');
+        if (screenBrankas) screenBrankas.classList.add('hidden');
         if (screenDown) screenDown.classList.remove('hidden');
         if (typeof initDownloaderApp === 'function') initDownloaderApp();
       } else if (appName === 'transcribe') {
@@ -15949,6 +16306,7 @@ body.dark,
         if (screenKartu) screenKartu.classList.add('hidden');
         if (screenPasfoto) screenPasfoto.classList.add('hidden');
         if (screenHabit) screenHabit.classList.add('hidden');
+        if (screenBrankas) screenBrankas.classList.add('hidden');
         if (typeof trInitApp === 'function') trInitApp();
       } else if (appName === 'shedapbackground') {
         currentActiveApp = 'shedapbackground';
@@ -15976,6 +16334,7 @@ body.dark,
         if (screenKartu) screenKartu.classList.add('hidden');
         if (screenPasfoto) screenPasfoto.classList.add('hidden');
         if (screenHabit) screenHabit.classList.add('hidden');
+        if (screenBrankas) screenBrankas.classList.add('hidden');
         if (typeof sdbInitApp === 'function') sdbInitApp();
       } else if (appName === 'dompet') {
         currentActiveApp = 'dompet';
@@ -16003,6 +16362,7 @@ body.dark,
         if (screenKartu) screenKartu.classList.add('hidden');
         if (screenPasfoto) screenPasfoto.classList.add('hidden');
         if (screenHabit) screenHabit.classList.add('hidden');
+        if (screenBrankas) screenBrankas.classList.add('hidden');
         if (typeof dmInitApp === 'function') dmInitApp();
       } else if (appName === 'qr') {
         currentActiveApp = 'qr';
@@ -16030,6 +16390,7 @@ body.dark,
         if (screenKartu) screenKartu.classList.add('hidden');
         if (screenPasfoto) screenPasfoto.classList.add('hidden');
         if (screenHabit) screenHabit.classList.add('hidden');
+        if (screenBrankas) screenBrankas.classList.add('hidden');
         if (typeof qrInitApp === 'function') qrInitApp();
       } else if (appName === 'invoice') {
         currentActiveApp = 'invoice';
@@ -16057,6 +16418,7 @@ body.dark,
         if (screenKartu) screenKartu.classList.add('hidden');
         if (screenPasfoto) screenPasfoto.classList.add('hidden');
         if (screenHabit) screenHabit.classList.add('hidden');
+        if (screenBrankas) screenBrankas.classList.add('hidden');
         if (typeof invInitApp === 'function') invInitApp();
       } else if (appName === 'cv') {
         currentActiveApp = 'cv';
@@ -16084,6 +16446,7 @@ body.dark,
         if (screenKartu) screenKartu.classList.add('hidden');
         if (screenPasfoto) screenPasfoto.classList.add('hidden');
         if (screenHabit) screenHabit.classList.add('hidden');
+        if (screenBrankas) screenBrankas.classList.add('hidden');
         if (typeof cvInitApp === 'function') cvInitApp();
       } else if (appName === 'pdf') {
         currentActiveApp = 'pdf';
@@ -16111,6 +16474,7 @@ body.dark,
         if (screenKartu) screenKartu.classList.add('hidden');
         if (screenPasfoto) screenPasfoto.classList.add('hidden');
         if (screenHabit) screenHabit.classList.add('hidden');
+        if (screenBrankas) screenBrankas.classList.add('hidden');
         if (typeof pdfInitApp === 'function') pdfInitApp();
       } else if (appName === 'kartu') {
         currentActiveApp = 'kartu';
@@ -16138,6 +16502,7 @@ body.dark,
         if (screenKartu) screenKartu.classList.remove('hidden');
         if (screenPasfoto) screenPasfoto.classList.add('hidden');
         if (screenHabit) screenHabit.classList.add('hidden');
+        if (screenBrankas) screenBrankas.classList.add('hidden');
         if (typeof kartuInitApp === 'function') kartuInitApp();
       } else if (appName === 'pasfoto') {
         currentActiveApp = 'pasfoto';
@@ -16165,6 +16530,7 @@ body.dark,
         if (screenKartu) screenKartu.classList.add('hidden');
         if (screenPasfoto) screenPasfoto.classList.remove('hidden');
         if (screenHabit) screenHabit.classList.add('hidden');
+        if (screenBrankas) screenBrankas.classList.add('hidden');
         if (typeof pasfotoInitApp === 'function') pasfotoInitApp();
       } else if (appName === 'habit') {
         currentActiveApp = 'habit';
@@ -16192,7 +16558,36 @@ body.dark,
         if (screenKartu) screenKartu.classList.add('hidden');
         if (screenPasfoto) screenPasfoto.classList.add('hidden');
         if (screenHabit) screenHabit.classList.remove('hidden');
+        if (screenBrankas) screenBrankas.classList.add('hidden');
         if (typeof habitInitApp === 'function') habitInitApp();
+      } else if (appName === 'brankas') {
+        currentActiveApp = 'brankas';
+        document.title = 'ShedapBrankas — Second Brain & Arsip Cepat';
+        document.body.classList.remove('spotify-mode');
+        document.body.style.backgroundColor = '#ECEFF3';
+        document.body.style.color = '#1B2330';
+        if (tg) {
+          if (tg.setHeaderColor) tg.setHeaderColor('#ECEFF3');
+          if (tg.setBackgroundColor) tg.setBackgroundColor('#ECEFF3');
+        }
+        if (screenHome) screenHome.classList.add('hidden');
+        if (screenMusic) screenMusic.classList.add('hidden');
+        if (screenConv) screenConv.classList.add('hidden');
+        if (screenEng) screenEng.classList.add('hidden');
+        if (screenKomp) screenKomp.classList.add('hidden');
+        if (screenDown) screenDown.classList.add('hidden');
+        if (screenTrans) screenTrans.classList.add('hidden');
+        if (screenSdb) screenSdb.classList.add('hidden');
+        if (screenDompet) screenDompet.classList.add('hidden');
+        if (screenQr) screenQr.classList.add('hidden');
+        if (screenInvoice) screenInvoice.classList.add('hidden');
+        if (screenCv) screenCv.classList.add('hidden');
+        if (screenPdf) screenPdf.classList.add('hidden');
+        if (screenKartu) screenKartu.classList.add('hidden');
+        if (screenPasfoto) screenPasfoto.classList.add('hidden');
+        if (screenHabit) screenHabit.classList.add('hidden');
+        if (screenBrankas) screenBrankas.classList.remove('hidden');
+        if (typeof brankasInitApp === 'function') brankasInitApp();
       }
 
       updateHomeMiniBar();
@@ -16228,6 +16623,7 @@ body.dark,
       const screenKartu = document.getElementById('screen-kartu');
       const screenPasfoto = document.getElementById('screen-pasfoto');
       const screenHabit = document.getElementById('screen-habit');
+      const screenBrankas = document.getElementById('screen-brankas');
 
       if (window.ShedapQR && window.ShedapQR.stopCamera) {
         window.ShedapQR.stopCamera();
@@ -16248,6 +16644,7 @@ body.dark,
       if (screenKartu) screenKartu.classList.add('hidden');
       if (screenPasfoto) screenPasfoto.classList.add('hidden');
       if (screenHabit) screenHabit.classList.add('hidden');
+      if (screenBrankas) screenBrankas.classList.add('hidden');
       if (typeof DuoLeaderboard !== 'undefined' && DuoLeaderboard.stopLiveSync) {
         DuoLeaderboard.stopLiveSync();
       }
@@ -45029,6 +45426,801 @@ body.dark,
     habit.init();
   };
 })();
+(function () {
+  'use strict';
+
+  const state = {
+    initialized: false,
+    userId: 'default',
+    busy: false,
+    items: [],
+    tags: [],
+    stats: {
+      total_count: 0,
+      note_count: 0,
+      link_count: 0,
+      file_count: 0,
+      pinned_count: 0,
+      total_size_label: '0 B',
+    },
+    kindFilter: 'all',
+    tagFilter: '',
+    searchQuery: '',
+    editorMode: 'note', // 'note' | 'link' | 'file'
+    editingItemId: null,
+    readerItemId: null,
+    pendingDeleteId: null,
+  };
+
+  let tempItemSeq = -1;
+
+  function resolveUserId() {
+    try {
+      const tgUser = window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initDataUnsafe && window.Telegram.WebApp.initDataUnsafe.user;
+      if (tgUser && tgUser.id) return String(tgUser.id);
+    } catch (e) {}
+    return 'default';
+  }
+
+  function withUserId(url) {
+    const uid = encodeURIComponent(state.userId || 'default');
+    const sep = url.includes('?') ? '&' : '?';
+    return `${url}${sep}user_id=${uid}`;
+  }
+
+  function escHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function haptic(level) {
+    try {
+      const hf = window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.HapticFeedback;
+      if (hf && hf.impactOccurred) hf.impactOccurred(level || 'light');
+    } catch (e) {}
+  }
+
+  function notify(msg) {
+    if (typeof window.showToast === 'function') {
+      window.showToast(msg);
+    }
+  }
+
+  function getVal(id) {
+    const el = document.getElementById(id);
+    return el ? String(el.value || '') : '';
+  }
+
+  function setVal(id, val) {
+    const el = document.getElementById(id);
+    if (el) el.value = String(val == null ? '' : val);
+  }
+
+  function setText(id, txt) {
+    const el = document.getElementById(id);
+    if (el) el.innerText = String(txt == null ? '' : txt);
+  }
+
+  async function apiJson(url, opts) {
+    const options = Object.assign({ cache: 'no-store' }, opts || {});
+    let finalUrl = withUserId(url);
+    if (!options.method || options.method.toUpperCase() === 'GET') {
+      finalUrl += `&_t=${Date.now()}`;
+    }
+    const resp = await fetch(finalUrl, options);
+    const data = await resp.json().catch(() => ({}));
+    if (!resp.ok || data.status === 'error') {
+      throw new Error(data.error || 'Terjadi kesalahan pada server.');
+    }
+    return data;
+  }
+
+  function recomputeLocalStats() {
+    state.stats.total_count = state.items.length;
+    state.stats.note_count = state.items.filter((x) => x.kind === 'note').length;
+    state.stats.link_count = state.items.filter((x) => x.kind === 'link').length;
+    state.stats.file_count = state.items.filter((x) => x.kind === 'file').length;
+    state.stats.pinned_count = state.items.filter((x) => !!x.pinned).length;
+  }
+
+  function renderFilterCounts() {
+    const st = state.stats || {};
+    setText('br-storage-badge', `${Number(st.total_count || 0)} item - ${st.total_size_label || '0 B'}`);
+
+    const defs = [
+      ['all', `Semua (${Number(st.total_count || 0)})`],
+      ['pinned', `Disematkan (${Number(st.pinned_count || 0)})`],
+      ['note', `Catatan (${Number(st.note_count || 0)})`],
+      ['link', `Link (${Number(st.link_count || 0)})`],
+      ['file', `Dokumen (${Number(st.file_count || 0)})`],
+    ];
+    defs.forEach(([key, lbl]) => {
+      const btn = document.getElementById(`br-filter-${key}`);
+      if (!btn) return;
+      btn.innerText = lbl;
+      const active = state.kindFilter === key;
+      btn.className = active
+        ? 'br-press shrink-0 px-3 py-1.5 rounded-xl bg-[#1B2330] text-white text-[11.5px] font-extrabold'
+        : 'br-press br-hover-surface shrink-0 px-3 py-1.5 rounded-xl bg-white border border-[#D5DCE4] text-[#1B2330] text-[11.5px] font-bold';
+    });
+  }
+
+  function renderTagsStrip() {
+    const strip = document.getElementById('br-tags-strip');
+    if (!strip) return;
+    if (!state.tags.length) {
+      strip.innerHTML = '';
+      return;
+    }
+    strip.innerHTML = state.tags
+      .slice(0, 12)
+      .map((t) => {
+        const active = state.tagFilter === t.tag;
+        const cls = active
+          ? 'br-press shrink-0 px-2.5 py-1 rounded-lg bg-[#A17228] text-white text-[10.5px] font-extrabold'
+          : 'br-press br-hover-surface shrink-0 px-2.5 py-1 rounded-lg bg-white border border-[#D5DCE4] text-[#5A6778] text-[10.5px] font-bold';
+        return `<button type="button" onclick="brankas.setTagFilter('${escHtml(t.tag)}')" class="${cls}">#${escHtml(t.tag)} (${Number(t.count || 0)})</button>`;
+      })
+      .join('');
+  }
+
+  function filteredItems() {
+    const k = state.kindFilter;
+    const tag = state.tagFilter;
+    const q = state.searchQuery.trim().toLowerCase();
+    return state.items
+      .filter((it) => {
+        if (k === 'pinned' && !it.pinned) return false;
+        if (k !== 'all' && k !== 'pinned' && it.kind !== k) return false;
+        if (tag && !(Array.isArray(it.tags_list) && it.tags_list.includes(tag))) return false;
+        if (q) {
+          const hay = `${it.title || ''} ${it.content || ''} ${it.url || ''} ${it.domain || ''} ${it.tags || ''} ${it.filename || ''}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      })
+      .sort((a, b) => Number(!!b.pinned) - Number(!!a.pinned));
+  }
+
+  function renderItemsList() {
+    const listEl = document.getElementById('br-items-list');
+    const emptyEl = document.getElementById('br-items-empty');
+    if (!listEl || !emptyEl) return;
+
+    const rows = filteredItems();
+    if (!rows.length) {
+      listEl.innerHTML = '';
+      emptyEl.classList.remove('hidden');
+      return;
+    }
+
+    emptyEl.classList.add('hidden');
+    listEl.innerHTML = rows
+      .map((item) => {
+        const isPin = !!item.pinned;
+        const kindBadge = item.kind === 'link'
+          ? '<span class="px-2 py-0.5 rounded-md bg-[#EFF6FF] text-[#2563EB] text-[10px] font-extrabold">LINK</span>'
+          : item.kind === 'file'
+            ? '<span class="px-2 py-0.5 rounded-md bg-[#ECEFF3] text-[#1B2330] text-[10px] font-extrabold">DOKUMEN</span>'
+            : '<span class="px-2 py-0.5 rounded-md bg-[#FDF6E9] text-[#A17228] text-[10px] font-extrabold">CATATAN</span>';
+        const pinBadge = isPin ? '<span class="px-1.5 py-0.5 rounded-md bg-[#FEF3C7] text-[#A17228] text-[10px] font-extrabold">DISMATKAN</span>' : '';
+        const tagsHtml = (item.tags_list || [])
+          .map((t) => `<span class="px-1.5 py-0.5 rounded bg-[#F1F5F9] text-[#5A6778] text-[10px] font-bold">#${escHtml(t)}</span>`)
+          .join('');
+
+        const metaLine = item.kind === 'link'
+          ? `<p class="text-[11.5px] font-bold text-[#2563EB] truncate">${escHtml(item.domain || item.url)}</p>`
+          : item.kind === 'file'
+            ? `<p class="text-[11.5px] font-semibold text-[#5A6778] truncate">${escHtml(item.filename)} (${escHtml(item.file_size_label || '0 B')})</p>`
+            : '';
+
+        const primaryAction = item.kind === 'link'
+          ? `<button type="button" onclick="brankas.openExternalLink('${escHtml(item.url)}')" class="br-press py-1.5 px-2.5 rounded-lg bg-[#2563EB] text-white text-[11px] font-bold">Buka Link</button>`
+          : item.kind === 'file'
+            ? `<button type="button" onclick="brankas.downloadItem(${Number(item.id)})" class="br-press py-1.5 px-2.5 rounded-lg bg-[#1B2330] text-white text-[11px] font-bold">Unduh</button>`
+            : `<button type="button" onclick="brankas.openReader(${Number(item.id)})" class="br-press br-hover-surface py-1.5 px-2.5 rounded-lg bg-[#ECEFF3] border border-[#D5DCE4] text-[#1B2330] text-[11px] font-bold">Baca</button>`;
+
+        return `
+          <article class="br-cabinet-card rounded-2xl p-3.5 space-y-2.5" style="border-left: 4px solid ${isPin ? '#A17228' : '#1B2330'}">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0 flex-1 space-y-1">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  ${kindBadge}
+                  ${pinBadge}
+                  <span class="text-[10.5px] text-[#5A6778]">${escHtml(String(item.updated_at || '').slice(0, 16))}</span>
+                </div>
+                <h3 class="text-[14px] font-extrabold text-[#1B2330] truncate">${escHtml(item.title)}</h3>
+                ${metaLine}
+                ${item.content ? `<p class="text-[12px] text-[#5A6778] line-clamp-2 break-words">${escHtml(item.content)}</p>` : ''}
+                ${tagsHtml ? `<div class="flex flex-wrap gap-1 pt-0.5">${tagsHtml}</div>` : ''}
+              </div>
+              <div class="flex items-center gap-1 shrink-0">
+                <button type="button" onclick="brankas.togglePin(${Number(item.id)})" class="br-press w-7 h-7 rounded-lg flex items-center justify-center ${isPin ? 'bg-[#FDF6E9] text-[#A17228]' : 'bg-[#ECEFF3] text-[#5A6778]'}" aria-label="Sematkan item">
+                  <svg viewBox="0 0 20 20" class="w-3.5 h-3.5" fill="currentColor"><path d="M12.5 3.5 16.5 7.5l-3.2 3.2.7 3.8-3.8-.7-3.2 3.2-1.2-1.2 3.2-3.2-3.8-.7.7-3.8 3.8.7 3-3Z"/></svg>
+                </button>
+                <button type="button" onclick="brankas.openEditSheet(${Number(item.id)})" class="br-press w-7 h-7 rounded-lg bg-[#ECEFF3] text-[#1B2330] flex items-center justify-center" aria-label="Edit item">
+                  <svg viewBox="0 0 20 20" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M13.5 3.5a2.1 2.1 0 0 1 3 3L6.5 16.5l-4 1 1-4 10-10Z"/></svg>
+                </button>
+                <button type="button" onclick="brankas.openDeleteConfirm(${Number(item.id)})" class="br-press w-7 h-7 rounded-lg bg-[#FFF1F2] text-[#C81E3A] flex items-center justify-center" aria-label="Hapus item">
+                  <svg viewBox="0 0 20 20" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M3.5 5.5h13M8 3.5h4M5.5 5.5l.8 10.5a1.5 1.5 0 0 0 1.5 1.4h4.4a1.5 1.5 0 0 0 1.5-1.4l.8-10.5"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2 pt-0.5">
+              ${primaryAction}
+              ${item.kind !== 'file' ? `<button type="button" onclick="brankas.copyText(${Number(item.id)})" class="br-press br-hover-surface py-1.5 px-2.5 rounded-lg bg-white border border-[#D5DCE4] text-[#1B2330] text-[11px] font-bold">Salin</button>` : ''}
+              <button type="button" onclick="brankas.sendTelegram(${Number(item.id)})" class="br-press br-hover-surface py-1.5 px-2.5 rounded-lg bg-white border border-[#D5DCE4] text-[#A17228] text-[11px] font-extrabold">Telegram</button>
+            </div>
+          </article>
+        `;
+      })
+      .join('');
+  }
+
+  async function fetchItems() {
+    try {
+      const res = await apiJson('/api/brankas/items?limit=150', { method: 'GET' });
+      state.items = Array.isArray(res.items) ? res.items : [];
+      if (res.stats) state.stats = res.stats;
+      if (Array.isArray(res.tags)) state.tags = res.tags;
+      renderFilterCounts();
+      renderTagsStrip();
+      renderItemsList();
+    } catch (e) {}
+  }
+
+  function openSheet(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.classList.add('br-open');
+    requestAnimationFrame(() => el.classList.add('br-visible'));
+  }
+
+  function closeSheet(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.classList.remove('br-visible');
+    setTimeout(() => {
+      el.classList.remove('br-open');
+      const panel = el.querySelector('.br-sheet-panel');
+      const backdrop = el.querySelector('.br-sheet-backdrop');
+      if (panel) {
+        panel.style.transition = '';
+        panel.style.transform = '';
+      }
+      if (backdrop) {
+        backdrop.style.transition = '';
+        backdrop.style.opacity = '';
+      }
+    }, 220);
+  }
+
+  function attachSwipeDismiss(handleId, closeFn) {
+    const handle = document.getElementById(handleId);
+    if (!handle || handle.dataset.brSwipeBound) return;
+    handle.dataset.brSwipeBound = '1';
+    let startY = 0;
+    let startTime = 0;
+    let lastDy = 0;
+    let tracking = false;
+
+    const getLayers = () => {
+      const modal = handle.closest('.br-sheet-modal');
+      return {
+        panel: modal ? modal.querySelector('.br-sheet-panel') : null,
+        backdrop: modal ? modal.querySelector('.br-sheet-backdrop') : null,
+      };
+    };
+
+    handle.addEventListener('touchstart', (e) => {
+      if (e.touches.length !== 1) return;
+      startY = e.touches[0].clientY;
+      startTime = Date.now();
+      lastDy = 0;
+      tracking = true;
+      const { panel, backdrop } = getLayers();
+      if (panel) panel.style.transition = 'none';
+      if (backdrop) backdrop.style.transition = 'none';
+    }, { passive: true });
+
+    handle.addEventListener('touchmove', (e) => {
+      if (!tracking || e.touches.length !== 1) return;
+      const dy = Math.max(0, e.touches[0].clientY - startY);
+      lastDy = dy;
+      const { panel, backdrop } = getLayers();
+      if (panel) panel.style.transform = `translateY(${dy}px)`;
+      if (backdrop) backdrop.style.opacity = String(Math.max(0.15, 1 - dy / 280));
+    }, { passive: true });
+
+    const finish = () => {
+      if (!tracking) return;
+      tracking = false;
+      const { panel, backdrop } = getLayers();
+      if (panel) panel.style.transition = '';
+      if (backdrop) backdrop.style.transition = '';
+      const vel = lastDy / Math.max(16, Date.now() - startTime);
+      if (lastDy > 75 || (lastDy > 20 && vel > 0.45)) {
+        if (panel) panel.style.transform = 'translateY(100%)';
+        if (backdrop) backdrop.style.opacity = '0';
+        haptic('light');
+        closeFn();
+      } else {
+        if (panel) panel.style.transform = '';
+        if (backdrop) backdrop.style.opacity = '';
+      }
+    };
+    handle.addEventListener('touchend', finish, { passive: true });
+    handle.addEventListener('touchcancel', finish, { passive: true });
+  }
+
+  function copyWithFallback(txt) {
+    try {
+      if (navigator && navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt);
+        notify('Disalin ke clipboard');
+        return;
+      }
+    } catch (e) {}
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = txt;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      notify('Disalin ke clipboard');
+    } catch (err) {
+      notify('Gagal menyalin teks');
+    }
+  }
+
+  // ==================== PUBLIC CONTROLLER ====================
+  const brankas = {
+    init() {
+      state.userId = resolveUserId();
+      if (!state.initialized) {
+        state.initialized = true;
+        attachSwipeDismiss('br-editor-drag-handle', () => brankas.closeEditorSheet());
+      }
+      fetchItems();
+    },
+
+    setSearch(q) {
+      state.searchQuery = String(q || '');
+      renderItemsList();
+    },
+
+    setKindFilter(kind) {
+      state.kindFilter = kind || 'all';
+      haptic('light');
+      renderFilterCounts();
+      renderItemsList();
+    },
+
+    setTagFilter(tag) {
+      state.tagFilter = state.tagFilter === tag ? '' : tag;
+      haptic('light');
+      renderTagsStrip();
+      renderItemsList();
+    },
+
+    openCreateSheet(kind) {
+      state.editingItemId = null;
+      setText('br-ed-heading', 'Simpan ke Brankas');
+      const kBar = document.getElementById('br-ed-kind-bar');
+      if (kBar) kBar.classList.remove('hidden');
+      setVal('br-ed-title', '');
+      setVal('br-ed-url', '');
+      setVal('br-ed-content', '');
+      setVal('br-ed-tags', '');
+      setVal('br-ed-file', '');
+      const pinCb = document.getElementById('br-ed-pinned');
+      if (pinCb) pinCb.checked = false;
+      brankas.switchEditorKind(kind || 'note');
+      openSheet('br-editor-sheet');
+      haptic('light');
+    },
+
+    openEditSheet(itemId) {
+      if (Number(itemId) < 0) {
+        notify('Menunggu sinkronisasi server...');
+        return;
+      }
+      const item = state.items.find((x) => x.id === itemId);
+      if (!item) return;
+      state.editingItemId = itemId;
+      setText('br-ed-heading', 'Edit Item Brankas');
+      const kBar = document.getElementById('br-ed-kind-bar');
+      if (kBar) kBar.classList.add('hidden');
+      brankas.switchEditorKind(item.kind);
+      setVal('br-ed-title', item.title || '');
+      setVal('br-ed-url', item.url || '');
+      setVal('br-ed-content', item.content || '');
+      setVal('br-ed-tags', item.tags || '');
+      const pinCb = document.getElementById('br-ed-pinned');
+      if (pinCb) pinCb.checked = !!item.pinned;
+      openSheet('br-editor-sheet');
+      haptic('light');
+    },
+
+    closeEditorSheet() {
+      closeSheet('br-editor-sheet');
+    },
+
+    switchEditorKind(kind) {
+      const k = ['note', 'link', 'file'].includes(kind) ? kind : 'note';
+      state.editorMode = k;
+      ['note', 'link', 'file'].forEach((key) => {
+        const btn = document.getElementById(`br-ed-k-${key}`);
+        if (!btn) return;
+        const active = key === k;
+        btn.className = active
+          ? 'br-press py-1.5 rounded-lg bg-[#1B2330] text-white text-[11.5px] font-extrabold'
+          : 'br-press py-1.5 rounded-lg text-[#5A6778] text-[11.5px] font-bold';
+      });
+      const urlWrap = document.getElementById('br-ed-url-wrap');
+      const fileWrap = document.getElementById('br-ed-file-wrap');
+      if (urlWrap) urlWrap.classList.toggle('hidden', k !== 'link');
+      if (fileWrap) fileWrap.classList.toggle('hidden', k !== 'file' || !!state.editingItemId);
+    },
+
+    async saveItem() {
+      if (state.busy) return;
+      const title = getVal('br-ed-title').trim();
+      const url = getVal('br-ed-url').trim();
+      const content = getVal('br-ed-content').trim();
+      const tags = getVal('br-ed-tags').trim();
+      const pinCb = document.getElementById('br-ed-pinned');
+      const pinned = !!(pinCb && pinCb.checked);
+
+      // Update mode
+      if (state.editingItemId) {
+        const targetId = state.editingItemId;
+        brankas.closeEditorSheet();
+        const idx = state.items.findIndex((x) => x.id === targetId);
+        const backup = idx >= 0 ? Object.assign({}, state.items[idx]) : null;
+        if (idx >= 0) {
+          state.items[idx] = Object.assign({}, state.items[idx], { title: title || state.items[idx].title, content, url: url || state.items[idx].url, tags, pinned });
+          renderFilterCounts();
+          renderItemsList();
+        }
+        notify('Item diperbarui');
+        try {
+          const res = await apiJson(`/api/brankas/items/${targetId}`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ title, url, content, tags, pinned }),
+          });
+          if (res && res.item && idx >= 0) state.items[idx] = res.item;
+          if (res.stats) state.stats = res.stats;
+          if (Array.isArray(res.tags)) state.tags = res.tags;
+          renderFilterCounts();
+          renderTagsStrip();
+          renderItemsList();
+        } catch (err) {
+          if (backup && idx >= 0) state.items[idx] = backup;
+          renderFilterCounts();
+          renderItemsList();
+          notify(err.message || 'Gagal memperbarui item');
+        }
+        return;
+      }
+
+      // File upload mode
+      if (state.editorMode === 'file') {
+        const fileEl = document.getElementById('br-ed-file');
+        const f = fileEl && fileEl.files && fileEl.files[0];
+        if (!f) {
+          notify('Pilih dokumen terlebih dahulu');
+          return;
+        }
+        state.busy = true;
+        try {
+          notify('Mengunggah dokumen ke Brankas...');
+          const fd = new FormData();
+          fd.append('file', f);
+          if (title) fd.append('title', title);
+          if (content) fd.append('content', content);
+          if (tags) fd.append('tags', tags);
+          fd.append('pinned', pinned ? '1' : '0');
+          const res = await apiJson('/api/brankas/items', { method: 'POST', body: fd });
+          brankas.closeEditorSheet();
+          if (res && res.item) {
+            state.items.unshift(res.item);
+            if (res.stats) state.stats = res.stats;
+            if (Array.isArray(res.tags)) state.tags = res.tags;
+            renderFilterCounts();
+            renderTagsStrip();
+            renderItemsList();
+          }
+          haptic('medium');
+          notify('Dokumen disimpan ke Brankas');
+        } catch (err) {
+          notify(err.message || 'Gagal mengunggah dokumen');
+        } finally {
+          state.busy = false;
+        }
+        return;
+      }
+
+      // Note or Link 0ms optimistic create with negative temp ID guard
+      if (state.editorMode === 'link' && !url) {
+        notify('Masukkan URL tautan web terlebih dahulu');
+        return;
+      }
+      if (state.editorMode === 'note' && !title && !content) {
+        notify('Isi judul atau catatan terlebih dahulu');
+        return;
+      }
+
+      brankas.closeEditorSheet();
+      const tempId = tempItemSeq--;
+      const nowStr = new Date().toISOString().slice(0, 19).replace('T', ' ');
+      const tagsList = tags
+        .split(/[,;\s]+/)
+        .map((s) => s.replace(/^#/, '').trim().toLowerCase())
+        .filter(Boolean);
+      const optimisticItem = {
+        id: tempId,
+        kind: state.editorMode,
+        title: title || (state.editorMode === 'link' ? url : content.slice(0, 50)),
+        content,
+        url: state.editorMode === 'link' ? url : '',
+        domain: state.editorMode === 'link' ? url.replace(/^https?:\/\//i, '').split('/')[0] : '',
+        tags: tagsList.join(','),
+        tags_list: tagsList,
+        pinned,
+        updated_at: nowStr,
+      };
+      state.items.unshift(optimisticItem);
+      recomputeLocalStats();
+      renderFilterCounts();
+      renderItemsList();
+      haptic('medium');
+      notify('Tersimpan ke Brankas');
+
+      apiJson('/api/brankas/items', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          kind: state.editorMode,
+          title,
+          url,
+          content,
+          tags,
+          pinned,
+        }),
+      })
+        .then((res) => {
+          if (res && res.item) {
+            const idx = state.items.findIndex((x) => x.id === tempId);
+            if (idx >= 0) state.items[idx] = res.item;
+          }
+          if (res.stats) state.stats = res.stats;
+          if (Array.isArray(res.tags)) state.tags = res.tags;
+          renderFilterCounts();
+          renderTagsStrip();
+          renderItemsList();
+        })
+        .catch((err) => {
+          state.items = state.items.filter((x) => x.id !== tempId);
+          recomputeLocalStats();
+          renderFilterCounts();
+          renderItemsList();
+          notify(err.message || 'Gagal menyimpan item');
+        });
+    },
+
+    togglePin(itemId) {
+      if (Number(itemId) < 0) {
+        notify('Menunggu sinkronisasi server...');
+        return;
+      }
+      const item = state.items.find((x) => x.id === itemId);
+      if (!item) return;
+      const prev = !!item.pinned;
+      item.pinned = !prev;
+      recomputeLocalStats();
+      renderFilterCounts();
+      renderItemsList();
+      haptic('light');
+
+      apiJson(`/api/brankas/items/${itemId}/pin`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({}),
+      })
+        .then((res) => {
+          if (res && res.item) Object.assign(item, res.item);
+          if (res.stats) state.stats = res.stats;
+          renderFilterCounts();
+          renderItemsList();
+        })
+        .catch((err) => {
+          item.pinned = prev;
+          recomputeLocalStats();
+          renderFilterCounts();
+          renderItemsList();
+          notify(err.message || 'Gagal mengubah sematan');
+        });
+    },
+
+    copyText(itemId) {
+      const item = state.items.find((x) => x.id === itemId);
+      if (!item) return;
+      const txt = item.kind === 'link' ? (item.url || item.content) : (item.content || item.title);
+      haptic('light');
+      copyWithFallback(txt);
+    },
+
+    openExternalLink(url) {
+      const clean = String(url || '').trim();
+      if (!/^https?:\/\//i.test(clean)) {
+        notify('Tautan tidak valid');
+        return;
+      }
+      try {
+        if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.openLink) {
+          window.Telegram.WebApp.openLink(clean);
+        } else if (window.open) {
+          window.open(clean, '_blank', 'noopener,noreferrer');
+        }
+      } catch (e) {
+        notify('Gagal membuka tautan');
+      }
+    },
+
+    async downloadItem(itemId) {
+      const item = state.items.find((x) => x.id === itemId);
+      const filename = (item && item.filename) || 'dokumen_brankas';
+      try {
+        notify('Mengunduh berkas...');
+        const resp = await fetch(`${withUserId(`/api/brankas/items/${itemId}/download`)}&_t=${Date.now()}`, {
+          method: 'GET',
+          cache: 'no-store',
+        });
+        if (!resp.ok) throw new Error('Gagal mengunduh berkas');
+        const blob = await resp.blob();
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+        notify('Berkas berhasil diunduh');
+      } catch (err) {
+        notify(err.message || 'Gagal mengunduh berkas');
+      }
+    },
+
+    async sendTelegram(itemId) {
+      if (Number(itemId) < 0) {
+        notify('Menunggu sinkronisasi server...');
+        return;
+      }
+      try {
+        notify('Mengirim ke Telegram...');
+        await apiJson('/api/brankas/send-telegram', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ item_id: itemId }),
+        });
+        haptic('medium');
+        notify('Item berhasil dikirim ke Telegram');
+      } catch (err) {
+        notify(err.message || 'Gagal mengirim ke Telegram');
+      }
+    },
+
+    openReader(itemId) {
+      const item = state.items.find((x) => x.id === itemId);
+      if (!item) return;
+      state.readerItemId = itemId;
+      setText('br-rd-title', item.title || 'Catatan');
+      setText('br-rd-meta', item.updated_at || '');
+      setText('br-rd-body', item.content || '-');
+      const modal = document.getElementById('br-reader-modal');
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+      haptic('light');
+    },
+
+    closeReader() {
+      state.readerItemId = null;
+      const modal = document.getElementById('br-reader-modal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    },
+
+    copyReaderBody() {
+      if (!state.readerItemId) return;
+      brankas.copyText(state.readerItemId);
+    },
+
+    sendReaderTelegram() {
+      if (!state.readerItemId) return;
+      brankas.sendTelegram(state.readerItemId);
+    },
+
+    openDeleteConfirm(itemId) {
+      if (Number(itemId) < 0) {
+        notify('Memproses sinkronisasi server, coba sesaat lagi');
+        return;
+      }
+      const item = state.items.find((x) => x.id === itemId);
+      if (!item) return;
+      state.pendingDeleteId = itemId;
+      setText('br-delete-desc', `Item "${item.title}" akan dihapus permanen dari ShedapBrankas.`);
+      const modal = document.getElementById('br-delete-modal');
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+      haptic('light');
+    },
+
+    closeDeleteConfirm() {
+      state.pendingDeleteId = null;
+      const modal = document.getElementById('br-delete-modal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    },
+
+    async confirmDeleteItem() {
+      const targetId = state.pendingDeleteId;
+      brankas.closeDeleteConfirm();
+      if (!targetId) return;
+
+      const idx = state.items.findIndex((x) => x.id === targetId);
+      if (idx < 0) return;
+      const removed = state.items[idx];
+
+      // 0ms optimistic removal
+      state.items.splice(idx, 1);
+      recomputeLocalStats();
+      renderFilterCounts();
+      renderItemsList();
+      haptic('medium');
+      notify('Item dihapus dari Brankas');
+
+      try {
+        const res = await apiJson(`/api/brankas/items/${targetId}`, { method: 'DELETE' });
+        if (res && res.stats) state.stats = res.stats;
+        if (Array.isArray(res.tags)) state.tags = res.tags;
+        renderFilterCounts();
+        renderTagsStrip();
+      } catch (err) {
+        state.items.splice(idx, 0, removed);
+        recomputeLocalStats();
+        renderFilterCounts();
+        renderItemsList();
+        notify(err.message || 'Gagal menghapus item');
+      }
+    },
+  };
+
+  window.brankas = brankas;
+  window.ShedapBrankas = brankas;
+  window.brankasInitApp = function () {
+    brankas.init();
+  };
+})();
 })();
     // ==================== 16. TOUCH GESTURES & KEYBOARD SHORTCUTS ====================
     function initTouchGestures() {
@@ -45151,6 +46343,8 @@ body.dark,
           openApp('pasfoto');
         } else if (appToOpen === 'habit') {
           openApp('habit');
+        } else if (appToOpen === 'brankas') {
+          openApp('brankas');
         } else {
           goHome();
         }

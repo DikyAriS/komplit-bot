@@ -250,6 +250,20 @@ from modules.habit.service import (
     start_reminder_worker as habit_start_worker,
 )
 
+# Modul SHEDAPBRANKAS (Second Brain: Link, Catatan & Dokumen Cepat)
+from modules.brankas.constants import format_bytes as brankas_format_bytes
+from modules.brankas.service import (
+    list_items as brankas_list_items,
+    get_item as brankas_get_item,
+    get_stats_and_tags as brankas_stats_and_tags,
+    create_note_or_link as brankas_create_note_or_link,
+    create_file_item as brankas_create_file_item,
+    update_item as brankas_update_item,
+    toggle_pin as brankas_toggle_pin,
+    get_file_bytes as brankas_get_file_bytes,
+    delete_item as brankas_delete_item,
+)
+
 # Konfigurasi Logging
 logging.basicConfig(
     format="%(asctime)s - [ShedapAPI] - %(levelname)s - %(message)s",
@@ -4574,6 +4588,216 @@ def api_habit_send_summary():
     except Exception as e:
         logger.error(f"[Habit] Error send summary: {e}", exc_info=True)
         return _habit_json({"status": "error", "error": str(e)}, 500)
+
+
+# ==============================================================================
+# 6H. SHEDAPBRANKAS REST API (Second Brain: Link, Catatan & Dokumen Cepat)
+# ==============================================================================
+def _resolve_brankas_user_id(data: dict = None) -> str:
+    raw = request.form.get("user_id")
+    if not raw and isinstance(data, dict):
+        raw = data.get("user_id")
+    if not raw:
+        raw = request.args.get("user_id")
+    if raw is not None and str(raw).strip() and str(raw).strip() != "default":
+        return str(raw).strip()
+    active_cid = dompet_get_active_chat_id()
+    if active_cid:
+        return str(active_cid)
+    return "default"
+
+
+def _brankas_json(payload: dict, status_code: int = 200):
+    resp = make_response(jsonify(payload), status_code)
+    resp.headers["Cache-Control"] = "no-store, no-cache, must-revalidate, max-age=0"
+    resp.headers["Pragma"] = "no-cache"
+    return resp
+
+
+@app.route("/api/brankas/items", methods=["GET"])
+def api_brankas_list_items():
+    """Mengambil daftar item Brankas, statistik, dan frekuensi tag."""
+    try:
+        uid = _resolve_brankas_user_id()
+        kind = request.args.get("kind") or "all"
+        tag = request.args.get("tag") or ""
+        q = request.args.get("q") or ""
+        limit = int(request.args.get("limit") or 100)
+        items = brankas_list_items(uid, kind=kind, tag=tag, q=q, limit=limit)
+        stats, tags = brankas_stats_and_tags(uid)
+        return _brankas_json({"status": "ok", "items": items, "stats": stats, "tags": tags})
+    except Exception as e:
+        logger.error(f"[Brankas] Error list items: {e}", exc_info=True)
+        return _brankas_json({"status": "error", "error": str(e)}, 500)
+
+
+@app.route("/api/brankas/items", methods=["POST"])
+def api_brankas_create_item():
+    """Menyimpan catatan/link (JSON) atau dokumen/file cepat (multipart/form-data)."""
+    try:
+        if request.content_type and "multipart/form-data" in request.content_type:
+            uid = _resolve_brankas_user_id()
+            f = request.files.get("file")
+            if not f:
+                return _brankas_json({"status": "error", "error": "Pilih berkas terlebih dahulu."}, 400)
+            pin_raw = str(request.form.get("pinned") or "").strip().lower()
+            item = brankas_create_file_item(
+                uid,
+                filename=f.filename or "dokumen_brankas",
+                raw_bytes=f.read(),
+                mime_type=f.mimetype or "application/octet-stream",
+                title=request.form.get("title") or "",
+                content=request.form.get("content") or "",
+                tags=request.form.get("tags") or "",
+                pinned=pin_raw in ("1", "true", "yes", "on"),
+            )
+        else:
+            data = request.get_json(silent=True) or {}
+            uid = _resolve_brankas_user_id(data)
+            item = brankas_create_note_or_link(uid, data)
+
+        stats, tags = brankas_stats_and_tags(uid)
+        return _brankas_json({"status": "ok", "item": item, "stats": stats, "tags": tags}, 201)
+    except ValueError as ve:
+        return _brankas_json({"status": "error", "error": str(ve)}, 400)
+    except Exception as e:
+        logger.error(f"[Brankas] Error create item: {e}", exc_info=True)
+        return _brankas_json({"status": "error", "error": str(e)}, 500)
+
+
+@app.route("/api/brankas/items/<int:item_id>", methods=["PUT"])
+def api_brankas_update_item(item_id: int):
+    """Memperbarui catatan, tautan, tag, atau pin item Brankas."""
+    data = request.get_json(silent=True) or {}
+    uid = _resolve_brankas_user_id(data)
+    try:
+        item = brankas_update_item(uid, item_id, data)
+        if not item:
+            return _brankas_json({"status": "error", "error": "Item Brankas tidak ditemukan."}, 404)
+        stats, tags = brankas_stats_and_tags(uid)
+        return _brankas_json({"status": "ok", "item": item, "stats": stats, "tags": tags})
+    except ValueError as ve:
+        return _brankas_json({"status": "error", "error": str(ve)}, 400)
+    except Exception as e:
+        logger.error(f"[Brankas] Error update item: {e}", exc_info=True)
+        return _brankas_json({"status": "error", "error": str(e)}, 500)
+
+
+@app.route("/api/brankas/items/<int:item_id>/pin", methods=["POST"])
+def api_brankas_toggle_pin(item_id: int):
+    """Menyematkan atau melepas sematan item Brankas."""
+    data = request.get_json(silent=True) or {}
+    uid = _resolve_brankas_user_id(data)
+    try:
+        item = brankas_toggle_pin(uid, item_id)
+        if not item:
+            return _brankas_json({"status": "error", "error": "Item Brankas tidak ditemukan."}, 404)
+        stats, _tags = brankas_stats_and_tags(uid)
+        return _brankas_json({"status": "ok", "item": item, "stats": stats})
+    except Exception as e:
+        logger.error(f"[Brankas] Error toggle pin: {e}", exc_info=True)
+        return _brankas_json({"status": "error", "error": str(e)}, 500)
+
+
+@app.route("/api/brankas/items/<int:item_id>", methods=["DELETE"])
+def api_brankas_delete_item(item_id: int):
+    """Menghapus item Brankas beserta berkas fisiknya."""
+    uid = _resolve_brankas_user_id()
+    try:
+        deleted = brankas_delete_item(uid, item_id)
+        if not deleted:
+            return _brankas_json({"status": "error", "error": "Item Brankas tidak ditemukan."}, 404)
+        stats, tags = brankas_stats_and_tags(uid)
+        return _brankas_json({"status": "ok", "deleted_id": item_id, "stats": stats, "tags": tags})
+    except Exception as e:
+        logger.error(f"[Brankas] Error delete item: {e}", exc_info=True)
+        return _brankas_json({"status": "error", "error": str(e)}, 500)
+
+
+@app.route("/api/brankas/items/<int:item_id>/download", methods=["GET"])
+def api_brankas_download_file(item_id: int):
+    """Mengunduh dokumen atau berkas tersimpan dari ShedapBrankas."""
+    uid = _resolve_brankas_user_id()
+    loaded = brankas_get_file_bytes(uid, item_id)
+    if not loaded:
+        return _brankas_json({"status": "error", "error": "Berkas tidak ditemukan di Brankas."}, 404)
+    raw_bytes, item = loaded
+    resp = make_response(
+        send_file(
+            io.BytesIO(raw_bytes),
+            as_attachment=True,
+            download_name=item.get("filename") or "dokumen_brankas",
+            mimetype=item.get("mime_type") or "application/octet-stream",
+        )
+    )
+    resp.headers["Cache-Control"] = "no-store, no-cache, must-revalidate, max-age=0"
+    resp.headers["Pragma"] = "no-cache"
+    return resp
+
+
+@app.route("/api/brankas/send-telegram", methods=["POST"])
+def api_brankas_send_telegram():
+    """Mengirim catatan, tautan, atau berkas dari Brankas langsung ke chat Telegram."""
+    data = request.get_json(silent=True) or {}
+    uid = _resolve_brankas_user_id(data)
+    item_id = data.get("item_id")
+    if not item_id:
+        return _brankas_json({"status": "error", "error": "ID item Brankas wajib diisi."}, 400)
+
+    item = brankas_get_item(uid, int(item_id))
+    if not item:
+        return _brankas_json({"status": "error", "error": "Item Brankas tidak ditemukan."}, 404)
+
+    chat_id = int(uid) if uid.lstrip("-").isdigit() else dompet_get_active_chat_id()
+    if not chat_id:
+        return _brankas_json({
+            "status": "error",
+            "error": "Chat Telegram belum terdeteksi. Ketik /start dulu di bot Telegram Anda.",
+        }, 400)
+
+    try:
+        from config import BOT_TOKEN
+        kind = item["kind"]
+        if kind == "file":
+            loaded = brankas_get_file_bytes(uid, int(item_id))
+            if not loaded:
+                return _brankas_json({"status": "error", "error": "Berkas fisik tidak ditemukan."}, 404)
+            raw_bytes, _ = loaded
+            caption = (
+                f"🔐 <b>{html_lib.escape(str(item['title']))}</b>\n"
+                f"📎 {html_lib.escape(str(item['filename']))} "
+                f"(<code>{html_lib.escape(brankas_format_bytes(len(raw_bytes)))}</code>)\n"
+                f"{html_lib.escape(str(item.get('content') or ''))[:400]}"
+            ).strip()
+            resp = requests.post(
+                f"https://api.telegram.org/bot{BOT_TOKEN}/sendDocument",
+                data={"chat_id": chat_id, "caption": caption[:1000], "parse_mode": "HTML"},
+                files={"document": (item["filename"] or "file", raw_bytes, item.get("mime_type") or "application/octet-stream")},
+                timeout=40,
+            )
+        else:
+            icon = "🔗" if kind == "link" else "📝"
+            lines = [f"{icon} <b>{html_lib.escape(str(item['title']))}</b>"]
+            if kind == "link" and item.get("url"):
+                lines.append(f"🌐 <code>{html_lib.escape(str(item['url']))}</code>")
+            if item.get("content"):
+                lines.append(f"\n{html_lib.escape(str(item['content']))[:3000]}")
+            if item.get("tags_list"):
+                lines.append("\n🏷️ " + " ".join(f"#{html_lib.escape(t)}" for t in item["tags_list"]))
+            lines.append("\n<i>Dikirim dari ShedapBrankas</i>")
+            resp = requests.post(
+                f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage",
+                json={"chat_id": chat_id, "text": "\n".join(lines)[:4096], "parse_mode": "HTML"},
+                timeout=25,
+            )
+
+        res_json = resp.json()
+        if res_json.get("ok"):
+            return _brankas_json({"status": "ok"})
+        return _brankas_json({"status": "error", "error": res_json.get("description", "Gagal mengirim ke Telegram.")}, 500)
+    except Exception as e:
+        logger.error(f"[Brankas] Error send-telegram: {e}", exc_info=True)
+        return _brankas_json({"status": "error", "error": str(e)}, 500)
 
 
 # ==============================================================================

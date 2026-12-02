@@ -254,7 +254,7 @@
 
       // 4. Adaptasi Tema Solid (Tanpa Transparansi)
       const isSpotify = document.body.classList.contains('spotify-mode');
-      const isLightScreen = (typeof currentActiveApp !== 'undefined' && (currentActiveApp === 'transcribe' || currentActiveApp === 'converter' || currentActiveApp === 'qr' || currentActiveApp === 'invoice' || currentActiveApp === 'cv' || currentActiveApp === 'pdf' || currentActiveApp === 'kartu' || currentActiveApp === 'pasfoto' || currentActiveApp === 'habit'));
+      const isLightScreen = (typeof currentActiveApp !== 'undefined' && (currentActiveApp === 'transcribe' || currentActiveApp === 'converter' || currentActiveApp === 'qr' || currentActiveApp === 'invoice' || currentActiveApp === 'cv' || currentActiveApp === 'pdf' || currentActiveApp === 'kartu' || currentActiveApp === 'pasfoto' || currentActiveApp === 'habit' || currentActiveApp === 'brankas'));
 
       if (toastBody) {
         if (isLightScreen && !isSpotify) {
@@ -432,6 +432,7 @@
       const screenKartu = document.getElementById('screen-kartu');
       const screenPasfoto = document.getElementById('screen-pasfoto');
       const screenHabit = document.getElementById('screen-habit');
+      const screenBrankas = document.getElementById('screen-brankas');
 
       if (appName !== 'qr' && window.ShedapQR && window.ShedapQR.stopCamera) {
         window.ShedapQR.stopCamera();
@@ -462,6 +463,7 @@
         if (screenKartu) screenKartu.classList.add('hidden');
         if (screenPasfoto) screenPasfoto.classList.add('hidden');
         if (screenHabit) screenHabit.classList.add('hidden');
+        if (screenBrankas) screenBrankas.classList.add('hidden');
         if (screenMusic) screenMusic.classList.remove('hidden');
 
         switchMusicTab(activeMusicTab || 'home');
@@ -494,6 +496,7 @@
         if (screenKartu) screenKartu.classList.add('hidden');
         if (screenPasfoto) screenPasfoto.classList.add('hidden');
         if (screenHabit) screenHabit.classList.add('hidden');
+        if (screenBrankas) screenBrankas.classList.add('hidden');
         if (screenConv) screenConv.classList.remove('hidden');
         renderFormatChips();
         if (typeof updateFlowIndicator === 'function') updateFlowIndicator();
@@ -522,6 +525,7 @@
         if (screenKartu) screenKartu.classList.add('hidden');
         if (screenPasfoto) screenPasfoto.classList.add('hidden');
         if (screenHabit) screenHabit.classList.add('hidden');
+        if (screenBrankas) screenBrankas.classList.add('hidden');
         if (screenKomp) screenKomp.classList.remove('hidden');
       } else if (appName === 'english') {
         currentActiveApp = 'english';
@@ -551,6 +555,7 @@
         if (screenKartu) screenKartu.classList.add('hidden');
         if (screenPasfoto) screenPasfoto.classList.add('hidden');
         if (screenHabit) screenHabit.classList.add('hidden');
+        if (screenBrankas) screenBrankas.classList.add('hidden');
         if (screenEng) screenEng.classList.remove('hidden');
         if (typeof initEnglishApp === 'function') initEnglishApp();
       } else if (appName === 'downloader') {
@@ -578,6 +583,7 @@
         if (screenKartu) screenKartu.classList.add('hidden');
         if (screenPasfoto) screenPasfoto.classList.add('hidden');
         if (screenHabit) screenHabit.classList.add('hidden');
+        if (screenBrankas) screenBrankas.classList.add('hidden');
         if (screenDown) screenDown.classList.remove('hidden');
         if (typeof initDownloaderApp === 'function') initDownloaderApp();
       } else if (appName === 'transcribe') {
@@ -606,6 +612,7 @@
         if (screenKartu) screenKartu.classList.add('hidden');
         if (screenPasfoto) screenPasfoto.classList.add('hidden');
         if (screenHabit) screenHabit.classList.add('hidden');
+        if (screenBrankas) screenBrankas.classList.add('hidden');
         if (typeof trInitApp === 'function') trInitApp();
       } else if (appName === 'shedapbackground') {
         currentActiveApp = 'shedapbackground';
@@ -633,6 +640,7 @@
         if (screenKartu) screenKartu.classList.add('hidden');
         if (screenPasfoto) screenPasfoto.classList.add('hidden');
         if (screenHabit) screenHabit.classList.add('hidden');
+        if (screenBrankas) screenBrankas.classList.add('hidden');
         if (typeof sdbInitApp === 'function') sdbInitApp();
       } else if (appName === 'dompet') {
         currentActiveApp = 'dompet';
@@ -660,6 +668,7 @@
         if (screenKartu) screenKartu.classList.add('hidden');
         if (screenPasfoto) screenPasfoto.classList.add('hidden');
         if (screenHabit) screenHabit.classList.add('hidden');
+        if (screenBrankas) screenBrankas.classList.add('hidden');
         if (typeof dmInitApp === 'function') dmInitApp();
       } else if (appName === 'qr') {
         currentActiveApp = 'qr';
@@ -687,6 +696,7 @@
         if (screenKartu) screenKartu.classList.add('hidden');
         if (screenPasfoto) screenPasfoto.classList.add('hidden');
         if (screenHabit) screenHabit.classList.add('hidden');
+        if (screenBrankas) screenBrankas.classList.add('hidden');
         if (typeof qrInitApp === 'function') qrInitApp();
       } else if (appName === 'invoice') {
         currentActiveApp = 'invoice';
@@ -714,6 +724,7 @@
         if (screenKartu) screenKartu.classList.add('hidden');
         if (screenPasfoto) screenPasfoto.classList.add('hidden');
         if (screenHabit) screenHabit.classList.add('hidden');
+        if (screenBrankas) screenBrankas.classList.add('hidden');
         if (typeof invInitApp === 'function') invInitApp();
       } else if (appName === 'cv') {
         currentActiveApp = 'cv';
@@ -741,6 +752,7 @@
         if (screenKartu) screenKartu.classList.add('hidden');
         if (screenPasfoto) screenPasfoto.classList.add('hidden');
         if (screenHabit) screenHabit.classList.add('hidden');
+        if (screenBrankas) screenBrankas.classList.add('hidden');
         if (typeof cvInitApp === 'function') cvInitApp();
       } else if (appName === 'pdf') {
         currentActiveApp = 'pdf';
@@ -768,6 +780,7 @@
         if (screenKartu) screenKartu.classList.add('hidden');
         if (screenPasfoto) screenPasfoto.classList.add('hidden');
         if (screenHabit) screenHabit.classList.add('hidden');
+        if (screenBrankas) screenBrankas.classList.add('hidden');
         if (typeof pdfInitApp === 'function') pdfInitApp();
       } else if (appName === 'kartu') {
         currentActiveApp = 'kartu';
@@ -795,6 +808,7 @@
         if (screenKartu) screenKartu.classList.remove('hidden');
         if (screenPasfoto) screenPasfoto.classList.add('hidden');
         if (screenHabit) screenHabit.classList.add('hidden');
+        if (screenBrankas) screenBrankas.classList.add('hidden');
         if (typeof kartuInitApp === 'function') kartuInitApp();
       } else if (appName === 'pasfoto') {
         currentActiveApp = 'pasfoto';
@@ -822,6 +836,7 @@
         if (screenKartu) screenKartu.classList.add('hidden');
         if (screenPasfoto) screenPasfoto.classList.remove('hidden');
         if (screenHabit) screenHabit.classList.add('hidden');
+        if (screenBrankas) screenBrankas.classList.add('hidden');
         if (typeof pasfotoInitApp === 'function') pasfotoInitApp();
       } else if (appName === 'habit') {
         currentActiveApp = 'habit';
@@ -849,7 +864,36 @@
         if (screenKartu) screenKartu.classList.add('hidden');
         if (screenPasfoto) screenPasfoto.classList.add('hidden');
         if (screenHabit) screenHabit.classList.remove('hidden');
+        if (screenBrankas) screenBrankas.classList.add('hidden');
         if (typeof habitInitApp === 'function') habitInitApp();
+      } else if (appName === 'brankas') {
+        currentActiveApp = 'brankas';
+        document.title = 'ShedapBrankas — Second Brain & Arsip Cepat';
+        document.body.classList.remove('spotify-mode');
+        document.body.style.backgroundColor = '#ECEFF3';
+        document.body.style.color = '#1B2330';
+        if (tg) {
+          if (tg.setHeaderColor) tg.setHeaderColor('#ECEFF3');
+          if (tg.setBackgroundColor) tg.setBackgroundColor('#ECEFF3');
+        }
+        if (screenHome) screenHome.classList.add('hidden');
+        if (screenMusic) screenMusic.classList.add('hidden');
+        if (screenConv) screenConv.classList.add('hidden');
+        if (screenEng) screenEng.classList.add('hidden');
+        if (screenKomp) screenKomp.classList.add('hidden');
+        if (screenDown) screenDown.classList.add('hidden');
+        if (screenTrans) screenTrans.classList.add('hidden');
+        if (screenSdb) screenSdb.classList.add('hidden');
+        if (screenDompet) screenDompet.classList.add('hidden');
+        if (screenQr) screenQr.classList.add('hidden');
+        if (screenInvoice) screenInvoice.classList.add('hidden');
+        if (screenCv) screenCv.classList.add('hidden');
+        if (screenPdf) screenPdf.classList.add('hidden');
+        if (screenKartu) screenKartu.classList.add('hidden');
+        if (screenPasfoto) screenPasfoto.classList.add('hidden');
+        if (screenHabit) screenHabit.classList.add('hidden');
+        if (screenBrankas) screenBrankas.classList.remove('hidden');
+        if (typeof brankasInitApp === 'function') brankasInitApp();
       }
 
       updateHomeMiniBar();
@@ -885,6 +929,7 @@
       const screenKartu = document.getElementById('screen-kartu');
       const screenPasfoto = document.getElementById('screen-pasfoto');
       const screenHabit = document.getElementById('screen-habit');
+      const screenBrankas = document.getElementById('screen-brankas');
 
       if (window.ShedapQR && window.ShedapQR.stopCamera) {
         window.ShedapQR.stopCamera();
@@ -905,6 +950,7 @@
       if (screenKartu) screenKartu.classList.add('hidden');
       if (screenPasfoto) screenPasfoto.classList.add('hidden');
       if (screenHabit) screenHabit.classList.add('hidden');
+      if (screenBrankas) screenBrankas.classList.add('hidden');
       if (typeof DuoLeaderboard !== 'undefined' && DuoLeaderboard.stopLiveSync) {
         DuoLeaderboard.stopLiveSync();
       }
