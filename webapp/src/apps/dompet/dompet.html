@@ -1,0 +1,670 @@
+  <!-- ============================================================================== -->
+  <!-- SCREEN: SHEDAPDOMPET (FINANCE TRACKER & SPLIT BILL STUDIO)                     -->
+  <!-- ============================================================================== -->
+  <div id="screen-dompet" class="w-full max-w-2xl mx-auto flex-1 flex flex-col min-h-[100dvh] pb-28 hidden text-white font-sans antialiased relative select-none">
+
+    <style>
+      #screen-dompet {
+        background-color: #0B0D12 !important;
+        background-image:
+          radial-gradient(circle at 50% -8%, rgba(16, 185, 129, 0.16) 0%, transparent 55%),
+          radial-gradient(circle at 90% 15%, rgba(20, 184, 166, 0.08) 0%, transparent 40%);
+        color: #F8FAFC;
+      }
+
+      #screen-dompet .dm-num {
+        font-variant-numeric: tabular-nums;
+      }
+
+      #screen-dompet .dm-card {
+        background: #131822;
+        border: 1px solid rgba(255, 255, 255, 0.075);
+        border-radius: 1.25rem;
+        box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.55);
+      }
+
+      #screen-dompet .dm-hero-card {
+        background: linear-gradient(145deg, #16202C 0%, #101620 55%, #0D141C 100%);
+        border: 1px solid rgba(16, 185, 129, 0.22);
+        border-radius: 1.5rem;
+        box-shadow: 0 18px 40px -15px rgba(16, 185, 129, 0.18), 0 8px 24px -10px rgba(0, 0, 0, 0.6);
+      }
+
+      #screen-dompet .dm-input {
+        background: #0D1118;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        color: #F8FAFC;
+        border-radius: 0.875rem;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        user-select: text;
+        -webkit-user-select: text;
+      }
+      #screen-dompet .dm-input:focus {
+        outline: none;
+        border-color: #10B981;
+        box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
+      }
+      #screen-dompet .dm-input::placeholder {
+        color: #64748B;
+      }
+
+      #screen-dompet .dm-tab-bar {
+        background: #11161F;
+        border: 1px solid rgba(255, 255, 255, 0.07);
+        border-radius: 1rem;
+        padding: 4px;
+      }
+      #screen-dompet .dm-tab-btn {
+        border-radius: 0.75rem;
+        transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        color: #94A3B8;
+      }
+      #screen-dompet .dm-tab-btn.dm-tab-active {
+        background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+        color: #FFFFFF;
+        box-shadow: 0 4px 14px -3px rgba(16, 185, 129, 0.45);
+      }
+
+      #screen-dompet .dm-chip {
+        background: #1A212E;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        color: #CBD5E1;
+        transition: all 0.15s ease;
+      }
+      #screen-dompet .dm-chip:active {
+        transform: scale(0.95);
+      }
+      #screen-dompet .dm-chip-active {
+        background: rgba(16, 185, 129, 0.18) !important;
+        border-color: #10B981 !important;
+        color: #34D399 !important;
+      }
+
+      #screen-dompet .dm-cat-item {
+        background: #0E131B;
+        border: 1.5px solid rgba(255, 255, 255, 0.07);
+        border-radius: 1rem;
+        transition: all 0.15s ease;
+      }
+      #screen-dompet .dm-cat-item-active {
+        background: rgba(16, 185, 129, 0.14);
+        border-color: #10B981;
+        box-shadow: 0 4px 14px -4px rgba(16, 185, 129, 0.35);
+      }
+
+      #screen-dompet .dm-tx-row {
+        transition: background-color 0.15s ease, transform 0.12s ease;
+      }
+      #screen-dompet .dm-tx-row:active {
+        background-color: rgba(255, 255, 255, 0.04);
+        transform: scale(0.99);
+      }
+
+      #screen-dompet .dm-sheet-backdrop {
+        background: rgba(5, 7, 11, 0.78);
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+      }
+      #screen-dompet .dm-sheet-panel {
+        background: #131822;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        box-shadow: 0 -20px 50px rgba(0, 0, 0, 0.7);
+      }
+    </style>
+
+    <!-- Sticky Header -->
+    <header class="sticky top-0 z-30 bg-[#0B0D12]/85 backdrop-blur-md border-b border-white/[0.06] px-4 py-3">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <button
+            type="button"
+            onclick="goHome()"
+            aria-label="Kembali ke Beranda"
+            class="w-9 h-9 rounded-xl bg-white/[0.06] hover:bg-white/[0.11] border border-white/[0.08] flex items-center justify-center text-slate-200 active:scale-90 transition">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M15 18l-6-6 6-6"/>
+            </svg>
+          </button>
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center shadow-md shadow-emerald-950/50 shrink-0">
+            <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/>
+              <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-white truncate leading-tight">ShedapDompet</h1>
+            <p class="text-[11px] text-emerald-400/90 font-medium truncate leading-tight">Keuangan &amp; Split Bill</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+          <!-- Month Picker Pill -->
+          <div class="flex items-center bg-[#131822] border border-white/[0.08] rounded-xl px-1 py-1">
+            <button type="button" onclick="dm.shiftMonth(-1)" aria-label="Bulan Sebelumnya" class="w-7 h-7 rounded-lg flex items-center justify-center text-slate-300 hover:bg-white/[0.07] active:scale-90 transition">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+            </button>
+            <span id="dm-month-label" class="px-2 text-xs font-bold text-slate-100 dm-num min-w-[68px] text-center">Des 2026</span>
+            <button type="button" onclick="dm.shiftMonth(1)" aria-label="Bulan Berikutnya" class="w-7 h-7 rounded-lg flex items-center justify-center text-slate-300 hover:bg-white/[0.07] active:scale-90 transition">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+            </button>
+          </div>
+
+          <!-- Budget Settings Button -->
+          <button
+            type="button"
+            onclick="dm.openBudgetModal()"
+            title="Atur Budget Bulanan"
+            aria-label="Atur Budget Bulanan"
+            class="w-9 h-9 rounded-xl bg-[#131822] hover:bg-[#1B2230] border border-white/[0.08] flex items-center justify-center text-emerald-400 active:scale-90 transition">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"/>
+              <circle cx="12" cy="12" r="5"/>
+              <circle cx="12" cy="12" r="1.5" fill="currentColor"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Segmented 3-Tab Navigation -->
+      <div class="dm-tab-bar grid grid-cols-3 gap-1 mt-3">
+        <button id="dm-tab-summary" type="button" onclick="dm.switchTab('summary')" class="dm-tab-btn dm-tab-active py-2 px-2 text-xs font-bold flex items-center justify-center gap-1.5">
+          <span>📊</span><span>Ringkasan</span>
+        </button>
+        <button id="dm-tab-history" type="button" onclick="dm.switchTab('history')" class="dm-tab-btn py-2 px-2 text-xs font-bold flex items-center justify-center gap-1.5">
+          <span>🧾</span><span>Riwayat</span>
+        </button>
+        <button id="dm-tab-split" type="button" onclick="dm.switchTab('split')" class="dm-tab-btn py-2 px-2 text-xs font-bold flex items-center justify-center gap-1.5">
+          <span>🧮</span><span>Split Bill</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Body -->
+    <main class="px-4 pt-4 space-y-4 flex-1">
+
+      <!-- ========================================================== -->
+      <!-- TAB 1: RINGKASAN                                           -->
+      <!-- ========================================================== -->
+      <section id="dm-view-summary" class="space-y-4">
+
+        <!-- Hero Card -->
+        <div class="dm-hero-card p-5 relative overflow-hidden">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Pengeluaran Bulan Ini</span>
+              <div id="dm-hero-expense" class="text-2xl sm:text-3xl font-black text-white mt-1 dm-num tracking-tight">Rp 0</div>
+            </div>
+            <button
+              type="button"
+              onclick="dm.openTxModal('expense')"
+              class="px-3 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-300 text-xs font-bold active:scale-95 transition shrink-0">
+              + Catat Cepat
+            </button>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 mt-4 pt-4 border-t border-white/[0.07]">
+            <div class="bg-white/[0.03] rounded-xl p-3 border border-white/[0.05]">
+              <div class="flex items-center gap-1.5 text-[11px] font-semibold text-slate-400">
+                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                <span>Pemasukan</span>
+              </div>
+              <div id="dm-hero-income" class="text-sm sm:text-base font-extrabold text-emerald-400 mt-1 dm-num">Rp 0</div>
+            </div>
+            <div class="bg-white/[0.03] rounded-xl p-3 border border-white/[0.05]">
+              <div class="flex items-center gap-1.5 text-[11px] font-semibold text-slate-400">
+                <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+                <span>Arus Kas Bersih</span>
+              </div>
+              <div id="dm-hero-net" class="text-sm sm:text-base font-extrabold text-slate-100 mt-1 dm-num">Rp 0</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Budget Progress Card -->
+        <div class="dm-card p-4">
+          <div class="flex items-center justify-between gap-2 mb-2.5">
+            <div class="flex items-center gap-2">
+              <span class="text-base">🎯</span>
+              <div>
+                <h2 class="text-xs font-bold text-slate-200">Target Budget Bulanan</h2>
+                <p id="dm-budget-subtitle" class="text-[11px] text-slate-400 dm-num">Belum diatur</p>
+              </div>
+            </div>
+            <button type="button" onclick="dm.openBudgetModal()" class="px-2.5 py-1 rounded-lg bg-white/[0.06] hover:bg-white/[0.11] text-[11px] font-bold text-emerald-300 border border-white/[0.08] active:scale-95 transition">
+              Atur
+            </button>
+          </div>
+
+          <div class="w-full h-2.5 bg-[#0A0D14] rounded-full overflow-hidden border border-white/[0.05]">
+            <div id="dm-budget-bar" class="h-full rounded-full transition-all duration-500 bg-emerald-500" style="width: 0%;"></div>
+          </div>
+
+          <div class="flex items-center justify-between text-[11px] mt-2 text-slate-400 dm-num">
+            <span id="dm-budget-pct">0% terpakai</span>
+            <span id="dm-budget-remaining">Ketuk Atur untuk pasang limit</span>
+          </div>
+        </div>
+
+        <!-- Quick Stats Row -->
+        <div class="grid grid-cols-2 gap-3">
+          <div class="dm-card p-4">
+            <div class="text-[11px] font-semibold text-slate-400">Pengeluaran Hari Ini</div>
+            <div id="dm-stat-today" class="text-base sm:text-lg font-extrabold text-rose-400 mt-1 dm-num">Rp 0</div>
+          </div>
+          <div class="dm-card p-4">
+            <div class="text-[11px] font-semibold text-slate-400">Rata-rata / Hari</div>
+            <div id="dm-stat-avg" class="text-base sm:text-lg font-extrabold text-amber-300 mt-1 dm-num">Rp 0</div>
+          </div>
+        </div>
+
+        <!-- Category Donut Chart Card -->
+        <div class="dm-card p-4">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-xs font-bold uppercase tracking-wider text-slate-300">Distribusi Pengeluaran</h2>
+            <span id="dm-chart-count" class="text-[11px] font-semibold text-slate-400 dm-num">0 transaksi</span>
+          </div>
+
+          <div id="dm-chart-content" class="flex flex-col sm:flex-row items-center gap-5">
+            <!-- SVG Donut Container -->
+            <div class="relative w-40 h-40 shrink-0 flex items-center justify-center">
+              <svg id="dm-donut-svg" viewBox="0 0 160 160" class="w-40 h-40 -rotate-90"></svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none px-4 text-center">
+                <span class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Total</span>
+                <span id="dm-donut-center" class="text-xs font-extrabold text-white dm-num mt-0.5 truncate max-w-[100px]">Rp 0</span>
+              </div>
+            </div>
+
+            <!-- Legend List -->
+            <div id="dm-chart-legend" class="w-full flex-1 space-y-2"></div>
+          </div>
+
+          <div id="dm-chart-empty" class="hidden py-6 text-center">
+            <div class="text-2xl mb-1.5">✨</div>
+            <p class="text-xs font-semibold text-slate-300">Belum ada pengeluaran bulan ini</p>
+            <p class="text-[11px] text-slate-500 mt-0.5">Tekan tombol + Catat untuk mulai mencatat.</p>
+          </div>
+        </div>
+
+        <!-- Recent Transactions Card -->
+        <div class="dm-card p-4">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-xs font-bold uppercase tracking-wider text-slate-300">Transaksi Terakhir</h2>
+            <button type="button" onclick="dm.switchTab('history')" class="text-[11px] font-bold text-emerald-400 hover:text-emerald-300">
+              Lihat Semua &rsaquo;
+            </button>
+          </div>
+          <div id="dm-recent-list" class="divide-y divide-white/[0.06]"></div>
+        </div>
+
+      </section>
+
+      <!-- ========================================================== -->
+      <!-- TAB 2: RIWAYAT TRANSAKSI                                   -->
+      <!-- ========================================================== -->
+      <section id="dm-view-history" class="hidden space-y-3.5">
+
+        <!-- Search & Export Row -->
+        <div class="flex items-center gap-2">
+          <div class="relative flex-1">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+            </svg>
+            <input
+              id="dm-search-input"
+              type="text"
+              oninput="dm.onSearchChange(this.value)"
+              placeholder="Cari catatan transaksi..."
+              class="dm-input w-full pl-10 pr-3 py-2.5 text-xs font-medium"
+            />
+          </div>
+          <button
+            type="button"
+            onclick="dm.exportCsv()"
+            title="Unduh CSV"
+            class="px-3 py-2.5 rounded-xl bg-[#131822] hover:bg-[#1B2230] border border-white/[0.08] text-xs font-bold text-slate-200 flex items-center gap-1.5 active:scale-95 transition shrink-0">
+            <span>📥</span><span class="hidden sm:inline">CSV</span>
+          </button>
+          <button
+            type="button"
+            onclick="dm.exportToTelegram()"
+            title="Kirim Laporan CSV ke Chat Telegram"
+            class="px-3 py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-xs font-bold text-emerald-300 flex items-center gap-1.5 active:scale-95 transition shrink-0">
+            <span>✈️</span><span class="hidden sm:inline">Telegram</span>
+          </button>
+        </div>
+
+        <!-- Type Filter Pills -->
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
+          <button type="button" data-dm-type="all" onclick="dm.setFilterType('all')" class="dm-chip dm-chip-active px-3.5 py-1.5 rounded-full text-xs font-bold shrink-0">Semua</button>
+          <button type="button" data-dm-type="expense" onclick="dm.setFilterType('expense')" class="dm-chip px-3.5 py-1.5 rounded-full text-xs font-bold shrink-0">💸 Pengeluaran</button>
+          <button type="button" data-dm-type="income" onclick="dm.setFilterType('income')" class="dm-chip px-3.5 py-1.5 rounded-full text-xs font-bold shrink-0">💰 Pemasukan</button>
+        </div>
+
+        <!-- Category Filter Chips -->
+        <div id="dm-history-cat-chips" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
+
+        <!-- Grouped History List -->
+        <div id="dm-history-list" class="space-y-3"></div>
+
+      </section>
+
+      <!-- ========================================================== -->
+      <!-- TAB 3: SPLIT BILL (PATUNGAN NONGKRONG)                     -->
+      <!-- ========================================================== -->
+      <section id="dm-view-split" class="hidden space-y-4">
+
+        <!-- Peserta Card -->
+        <div class="dm-card p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-xs font-bold uppercase tracking-wider text-slate-300">1. Peserta Patungan</h2>
+              <p class="text-[11px] text-slate-400">Tambahkan nama teman yang ikut patungan</p>
+            </div>
+            <span id="dm-split-member-count" class="text-[11px] font-bold text-emerald-400 dm-num">2 orang</span>
+          </div>
+
+          <div class="flex gap-2">
+            <input
+              id="dm-split-member-input"
+              type="text"
+              maxlength="24"
+              onkeydown="if(event.key==='Enter'){event.preventDefault();dm.addSplitMember();}"
+              placeholder="Nama peserta (misal: Budi)"
+              class="dm-input flex-1 px-3.5 py-2 text-xs font-medium"
+            />
+            <button
+              type="button"
+              onclick="dm.addSplitMember()"
+              class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold active:scale-95 transition shrink-0">
+              + Tambah
+            </button>
+          </div>
+
+          <div id="dm-split-members-list" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <!-- Tambah Item Card -->
+        <div class="dm-card p-4 space-y-3">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-300">2. Tambah Pesanan / Item</h2>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <input
+              id="dm-split-item-name"
+              type="text"
+              maxlength="40"
+              placeholder="Nama menu / item (mis. Kopi)"
+              class="dm-input w-full px-3.5 py-2.5 text-xs font-medium"
+            />
+            <div class="relative">
+              <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400">Rp</span>
+              <input
+                id="dm-split-item-price"
+                type="text"
+                inputmode="numeric"
+                oninput="dm.formatInputRupiah(this)"
+                onkeydown="if(event.key==='Enter'){event.preventDefault();dm.addSplitItem();}"
+                placeholder="Harga (mis. 45.000)"
+                class="dm-input w-full pl-9 pr-3.5 py-2.5 text-xs font-bold dm-num"
+              />
+            </div>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-[11px] font-semibold text-slate-400">Dibayar oleh (klik untuk pilih):</span>
+              <button type="button" onclick="dm.toggleAllSplitAssignees()" class="text-[11px] font-bold text-emerald-400 hover:text-emerald-300">
+                Pilih Semua
+              </button>
+            </div>
+            <div id="dm-split-item-assignees" class="flex flex-wrap gap-1.5"></div>
+          </div>
+
+          <button
+            type="button"
+            onclick="dm.addSplitItem()"
+            class="w-full py-2.5 rounded-xl bg-white/[0.08] hover:bg-white/[0.13] border border-white/[0.1] text-xs font-bold text-white active:scale-[0.98] transition">
+            + Masukkan ke Daftar Pesanan
+          </button>
+
+          <div id="dm-split-items-list" class="divide-y divide-white/[0.06] pt-1"></div>
+        </div>
+
+        <!-- Pajak, Service & Diskon -->
+        <div class="dm-card p-4 space-y-3">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-300">3. Pajak, Service &amp; Diskon</h2>
+
+          <div class="grid grid-cols-3 gap-2">
+            <div>
+              <label class="block text-[10px] font-semibold text-slate-400 mb-1">Pajak / PB1 (%)</label>
+              <input
+                id="dm-split-tax"
+                type="number"
+                min="0"
+                max="100"
+                step="0.5"
+                value="0"
+                oninput="dm.updateSplitMeta()"
+                class="dm-input w-full px-3 py-2 text-xs font-bold dm-num text-center"
+              />
+            </div>
+            <div>
+              <label class="block text-[10px] font-semibold text-slate-400 mb-1">Service (%)</label>
+              <input
+                id="dm-split-service"
+                type="number"
+                min="0"
+                max="100"
+                step="0.5"
+                value="0"
+                oninput="dm.updateSplitMeta()"
+                class="dm-input w-full px-3 py-2 text-xs font-bold dm-num text-center"
+              />
+            </div>
+            <div>
+              <label class="block text-[10px] font-semibold text-slate-400 mb-1">Diskon (Rp)</label>
+              <input
+                id="dm-split-discount"
+                type="text"
+                inputmode="numeric"
+                value="0"
+                oninput="dm.formatInputRupiah(this); dm.updateSplitMeta()"
+                class="dm-input w-full px-3 py-2 text-xs font-bold dm-num text-center"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[10px] font-semibold text-slate-400 mb-1">Info Rekening / E-Wallet (Opsional, ikut tersalin)</label>
+            <input
+              id="dm-split-payment-info"
+              type="text"
+              maxlength="80"
+              oninput="dm.updateSplitMeta()"
+              placeholder="Misal: BCA 1234567890 a/n Kamu atau QRIS"
+              class="dm-input w-full px-3.5 py-2 text-xs font-medium"
+            />
+          </div>
+        </div>
+
+        <!-- Hasil Perhitungan Split Bill -->
+        <div class="dm-hero-card p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Hasil Patungan</span>
+              <div id="dm-split-grand-total" class="text-xl font-black text-white dm-num mt-0.5">Rp 0</div>
+            </div>
+            <div class="flex items-center gap-2">
+              <button
+                type="button"
+                onclick="dm.resetSplitBill()"
+                class="px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/[0.08] text-xs font-bold text-slate-300 active:scale-95 transition">
+                Reset
+              </button>
+              <button
+                type="button"
+                onclick="dm.copySplitSummary()"
+                class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 text-xs font-extrabold shadow-lg shadow-emerald-950/50 active:scale-95 transition">
+                📋 Salin Rincian
+              </button>
+            </div>
+          </div>
+
+          <div id="dm-split-results" class="space-y-2 pt-2 border-t border-white/[0.08]"></div>
+        </div>
+
+      </section>
+    </main>
+
+    <!-- Floating Action Button (+ Catat) -->
+    <button
+      id="dm-fab-add"
+      type="button"
+      onclick="dm.openTxModal('expense')"
+      class="fixed bottom-6 right-5 z-30 px-4 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 font-extrabold text-sm shadow-[0_12px_30px_rgba(16,185,129,0.4)] flex items-center gap-2 hover:brightness-105 active:scale-90 transition">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 5v14M5 12h14"/>
+      </svg>
+      <span>Catat</span>
+    </button>
+
+    <!-- ========================================================== -->
+    <!-- BOTTOM SHEET MODAL: CATAT / EDIT TRANSAKSI                 -->
+    <!-- ========================================================== -->
+    <div id="dm-tx-modal" class="fixed inset-0 z-50 hidden flex items-end sm:items-center justify-center">
+      <div onclick="dm.closeTxModal()" class="dm-sheet-backdrop absolute inset-0"></div>
+      <div class="dm-sheet-panel relative w-full max-w-lg rounded-t-3xl sm:rounded-3xl p-5 pb-7 space-y-4 max-h-[92dvh] overflow-y-auto no-scrollbar">
+
+        <div class="flex items-center justify-between">
+          <h3 id="dm-tx-modal-title" class="text-base font-extrabold text-white">Catat Transaksi</h3>
+          <button type="button" onclick="dm.closeTxModal()" class="w-8 h-8 rounded-full bg-white/[0.07] hover:bg-white/[0.14] flex items-center justify-center text-slate-300">
+            ✕
+          </button>
+        </div>
+
+        <!-- Type Toggle -->
+        <div class="grid grid-cols-2 gap-2 p-1 bg-[#0B0E14] rounded-xl border border-white/[0.06]">
+          <button id="dm-type-expense-btn" type="button" onclick="dm.setFormType('expense')" class="py-2 rounded-lg text-xs font-extrabold transition">
+            💸 Pengeluaran
+          </button>
+          <button id="dm-type-income-btn" type="button" onclick="dm.setFormType('income')" class="py-2 rounded-lg text-xs font-extrabold transition">
+            💰 Pemasukan
+          </button>
+        </div>
+
+        <!-- Nominal Input + Quick Chips -->
+        <div class="space-y-2">
+          <label class="block text-[11px] font-semibold text-slate-400">Nominal</label>
+          <div class="relative">
+            <span class="absolute left-4 top-1/2 -translate-y-1/2 text-base font-extrabold text-slate-400">Rp</span>
+            <input
+              id="dm-tx-amount"
+              type="text"
+              inputmode="numeric"
+              oninput="dm.formatInputRupiah(this)"
+              placeholder="0"
+              class="dm-input w-full pl-12 pr-4 py-3.5 text-2xl font-black dm-num text-white"
+            />
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" onclick="dm.addQuickAmount(10000)" class="dm-chip px-2.5 py-1 rounded-lg text-[11px] font-bold dm-num">+10rb</button>
+            <button type="button" onclick="dm.addQuickAmount(25000)" class="dm-chip px-2.5 py-1 rounded-lg text-[11px] font-bold dm-num">+25rb</button>
+            <button type="button" onclick="dm.addQuickAmount(50000)" class="dm-chip px-2.5 py-1 rounded-lg text-[11px] font-bold dm-num">+50rb</button>
+            <button type="button" onclick="dm.addQuickAmount(100000)" class="dm-chip px-2.5 py-1 rounded-lg text-[11px] font-bold dm-num">+100rb</button>
+            <button type="button" onclick="dm.clearQuickAmount()" class="dm-chip px-2.5 py-1 rounded-lg text-[11px] font-bold text-rose-300">Reset</button>
+          </div>
+        </div>
+
+        <!-- Note Input (auto-suggests category) -->
+        <div class="space-y-1.5">
+          <label class="block text-[11px] font-semibold text-slate-400">Catatan</label>
+          <input
+            id="dm-tx-note"
+            type="text"
+            maxlength="120"
+            oninput="dm.onNoteInput(this.value)"
+            placeholder="Contoh: Kopi kenangan, Bensin, Gaji..."
+            class="dm-input w-full px-3.5 py-2.5 text-xs font-medium"
+          />
+        </div>
+
+        <!-- Category Picker Grid -->
+        <div class="space-y-1.5">
+          <label class="block text-[11px] font-semibold text-slate-400">Kategori</label>
+          <div id="dm-tx-category-grid" class="grid grid-cols-4 gap-2"></div>
+        </div>
+
+        <!-- Date Input -->
+        <div class="space-y-1.5">
+          <label class="block text-[11px] font-semibold text-slate-400">Tanggal</label>
+          <input
+            id="dm-tx-date"
+            type="date"
+            class="dm-input w-full px-3.5 py-2.5 text-xs font-bold dm-num"
+          />
+        </div>
+
+        <!-- Actions -->
+        <div class="flex items-center gap-2.5 pt-1">
+          <button
+            id="dm-tx-delete-btn"
+            type="button"
+            onclick="dm.deleteCurrentTx()"
+            class="hidden px-4 py-3 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 text-xs font-extrabold active:scale-95 transition">
+            Hapus
+          </button>
+          <button
+            id="dm-tx-save-btn"
+            type="button"
+            onclick="dm.saveTx()"
+            class="flex-1 py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 text-sm font-extrabold shadow-lg shadow-emerald-950/50 active:scale-[0.98] transition">
+            Simpan Transaksi
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ========================================================== -->
+    <!-- MODAL: ATUR BUDGET BULANAN                                 -->
+    <!-- ========================================================== -->
+    <div id="dm-budget-modal" class="fixed inset-0 z-50 hidden flex items-end sm:items-center justify-center">
+      <div onclick="dm.closeBudgetModal()" class="dm-sheet-backdrop absolute inset-0"></div>
+      <div class="dm-sheet-panel relative w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 pb-7 space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="text-base font-extrabold text-white">Target Budget Bulanan</h3>
+            <p class="text-[11px] text-slate-400">Dapatkan peringatan otomatis saat pengeluaran mendekati limit</p>
+          </div>
+          <button type="button" onclick="dm.closeBudgetModal()" class="w-8 h-8 rounded-full bg-white/[0.07] hover:bg-white/[0.14] flex items-center justify-center text-slate-300">✕</button>
+        </div>
+
+        <div class="relative">
+          <span class="absolute left-4 top-1/2 -translate-y-1/2 text-sm font-extrabold text-slate-400">Rp</span>
+          <input
+            id="dm-budget-input"
+            type="text"
+            inputmode="numeric"
+            oninput="dm.formatInputRupiah(this)"
+            placeholder="0"
+            class="dm-input w-full pl-11 pr-4 py-3 text-xl font-black dm-num text-white"
+          />
+        </div>
+
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" onclick="dm.setBudgetPreset(1000000)" class="dm-chip px-3 py-1.5 rounded-lg text-xs font-bold dm-num">1 jt</button>
+          <button type="button" onclick="dm.setBudgetPreset(2000000)" class="dm-chip px-3 py-1.5 rounded-lg text-xs font-bold dm-num">2 jt</button>
+          <button type="button" onclick="dm.setBudgetPreset(3000000)" class="dm-chip px-3 py-1.5 rounded-lg text-xs font-bold dm-num">3 jt</button>
+          <button type="button" onclick="dm.setBudgetPreset(5000000)" class="dm-chip px-3 py-1.5 rounded-lg text-xs font-bold dm-num">5 jt</button>
+          <button type="button" onclick="dm.setBudgetPreset(0)" class="dm-chip px-3 py-1.5 rounded-lg text-xs font-bold text-rose-300">Nonaktifkan</button>
+        </div>
+
+        <button
+          type="button"
+          onclick="dm.saveBudget()"
+          class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 text-sm font-extrabold shadow-lg shadow-emerald-950/50 active:scale-[0.98] transition">
+          Simpan Target Budget
+        </button>
+      </div>
+    </div>
+
+  </div>

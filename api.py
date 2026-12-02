@@ -107,6 +107,23 @@ from modules.shedapbackground import (
     get_available_models_status as sdb_get_available_models_status,
 )
 
+# Modul SHEDAPDOMPET (Catatan Keuangan & Split Bill)
+from modules.dompet.constants import (
+    EXPENSE_CATEGORIES as DOMPET_EXPENSE_CATEGORIES,
+    INCOME_CATEGORIES as DOMPET_INCOME_CATEGORIES,
+)
+from modules.dompet.service import (
+    DOMPET_DIR,
+    add_transaction as dompet_add_transaction,
+    update_transaction as dompet_update_transaction,
+    delete_transaction as dompet_delete_transaction,
+    list_transactions as dompet_list_transactions,
+    get_monthly_summary as dompet_get_monthly_summary,
+    set_budget as dompet_set_budget,
+    generate_csv_export as dompet_generate_csv_export,
+)
+from modules.common.telegram_sync import get_active_chat_id as dompet_get_active_chat_id
+
 # Konfigurasi Logging
 logging.basicConfig(
     format="%(asctime)s - [ShedapAPI] - %(levelname)s - %(message)s",
@@ -120,6 +137,7 @@ COMPRESSOR_TEMP_DIR.mkdir(parents=True, exist_ok=True)
 DOWNLOADER_DIR.mkdir(parents=True, exist_ok=True)
 DOWNLOAD_DIR.mkdir(parents=True, exist_ok=True)
 TRANSCRIBE_TEMP_DIR.mkdir(parents=True, exist_ok=True)
+DOMPET_DIR.mkdir(parents=True, exist_ok=True)
 
 # Inisialisasi Flask & CORS
 WEBAPP_DIR = BASE_DIR / "webapp"
@@ -2285,6 +2303,226 @@ def api_shedapbackground_composite():
         logger.error(f"[SHEDAPBACKGROUND] Error composite: {e}", exc_info=True)
         return jsonify({"status": "error", "error": f"Gagal membuat komposit: {str(e)}"}), 500
 
+
+
+# ==============================================================================
+# SHEDAP DOMPET: Finance Tracker & Split Bill REST Endpoints
+# ==============================================================================
+def _resolve_dompet_user_id(data: Optional[dict] = None) -> str:
+    uid = (
+        request.args.get("user_id")
+        or (data.get("user_id") if isinstance(data, dict) else None)
+        or request.headers.get("X-User-Id")
+    )
+    if uid is not None and str(uid).strip():
+        return str(uid).strip()
+    active_cid = dompet_get_active_chat_id()
+    if active_cid is not None:
+        return str(active_cid)
+    return "default"
+
+
+@app.route("/api/dompet/categories", methods=["GET"])
+def api_dompet_categories():
+    """Mengembalikan daftar kategori pengeluaran dan pemasukan ShedapDompet."""
+    return jsonify({
+        "status": "ok",
+        "expense": DOMPET_EXPENSE_CATEGORIES,
+        "income": DOMPET_INCOME_CATEGORIES,
+    })
+
+
+@app.route("/api/dompet/summary", methods=["GET"])
+def api_dompet_summary():
+    """Mengembalikan ringkasan keuangan bulanan, budget, dan breakdown kategori."""
+    try:
+        uid = _resolve_dompet_user_id()
+        month = request.args.get("month")
+        summary = dompet_get_monthly_summary(uid, month=month)
+        return jsonify({"status": "ok", "summary": summary})
+    except Exception as e:
+        logger.error(f"[DOMPET] Error summary: {e}", exc_info=True)
+        return jsonify({"status": "error", "error": str(e)}), 500
+
+
+@app.route("/api/dompet/transactions", methods=["GET"])
+def api_dompet_list_transactions():
+    """Mengambil daftar transaksi ShedapDompet sesuai filter."""
+    try:
+        uid = _resolve_dompet_user_id()
+        month = request.args.get("month")
+        tx_type = request.args.get("type")
+        category = request.args.get("category")
+        q = request.args.get("q")
+        txs = dompet_list_transactions(uid, month=month, tx_type=tx_type, category=category, q=q)
+        return jsonify({"status": "ok", "transactions": txs})
+    except Exception as e:
+        logger.error(f"[DOMPET] Error list transactions: {e}", exc_info=True)
+        return jsonify({"status": "error", "error": str(e)}), 500
+
+
+@app.route("/api/dompet/transactions", methods=["POST"])
+def api_dompet_create_transaction():
+    """Menambahkan transaksi baru ShedapDompet."""
+    data = request.get_json(silent=True) or {}
+    uid = _resolve_dompet_user_id(data)
+    tx_type = data.get("type", "expense")
+    amount = data.get("amount")
+    category = data.get("category")
+    note = data.get("note", "")
+    tx_date = data.get("tx_date")
+
+    if tx_type not in ("expense", "income"):
+        return jsonify({"status": "error", "error": "Tipe transaksi tidak valid."}), 400
+    try:
+        amt_int = int(amount)
+    except (TypeError, ValueError):
+        return jsonify({"status": "error", "error": "Nominal transaksi harus berupa angka."}), 400
+    if amt_int <= 0:
+        return jsonify({"status": "error", "error": "Nominal harus lebih besar dari 0."}), 400
+
+    try:
+        tx = dompet_add_transaction(
+            user_id=uid,
+            tx_type=tx_type,
+            amount=amt_int,
+            category=category,
+            note=note,
+            tx_date=tx_date,
+        )
+        return jsonify({"status": "ok", "transaction": tx}), 201
+    except Exception as e:
+        logger.error(f"[DOMPET] Error create transaction: {e}", exc_info=True)
+        return jsonify({"status": "error", "error": str(e)}), 500
+
+
+@app.route("/api/dompet/transactions/<int:tx_id>", methods=["PUT"])
+def api_dompet_update_transaction(tx_id):
+    """Memperbarui transaksi ShedapDompet berdasarkan ID."""
+    data = request.get_json(silent=True) or {}
+    uid = _resolve_dompet_user_id(data)
+
+    amount_val = None
+    if "amount" in data and data["amount"] is not None:
+        try:
+            amount_val = int(data["amount"])
+            if amount_val <= 0:
+                return jsonify({"status": "error", "error": "Nominal harus lebih besar dari 0."}), 400
+        except (TypeError, ValueError):
+            return jsonify({"status": "error", "error": "Nominal tidak valid."}), 400
+
+    try:
+        updated = dompet_update_transaction(
+            user_id=uid,
+            tx_id=tx_id,
+            tx_type=data.get("type"),
+            amount=amount_val,
+            category=data.get("category"),
+            note=data.get("note"),
+            tx_date=data.get("tx_date"),
+        )
+        if not updated:
+            return jsonify({"status": "error", "error": "Transaksi tidak ditemukan."}), 404
+        return jsonify({"status": "ok", "transaction": updated})
+    except Exception as e:
+        logger.error(f"[DOMPET] Error update transaction: {e}", exc_info=True)
+        return jsonify({"status": "error", "error": str(e)}), 500
+
+
+@app.route("/api/dompet/transactions/<int:tx_id>", methods=["DELETE"])
+def api_dompet_delete_transaction(tx_id):
+    """Menghapus transaksi ShedapDompet berdasarkan ID."""
+    data = request.get_json(silent=True) or {}
+    uid = _resolve_dompet_user_id(data)
+    try:
+        ok = dompet_delete_transaction(uid, tx_id)
+        if not ok:
+            return jsonify({"status": "error", "error": "Transaksi tidak ditemukan."}), 404
+        return jsonify({"status": "ok", "deleted_id": tx_id})
+    except Exception as e:
+        logger.error(f"[DOMPET] Error delete transaction: {e}", exc_info=True)
+        return jsonify({"status": "error", "error": str(e)}), 500
+
+
+@app.route("/api/dompet/budget", methods=["POST"])
+def api_dompet_set_budget():
+    """Menyimpan batas budget bulanan ShedapDompet."""
+    data = request.get_json(silent=True) or {}
+    uid = _resolve_dompet_user_id(data)
+    month = data.get("month")
+    try:
+        limit_val = int(data.get("monthly_limit", 0))
+    except (TypeError, ValueError):
+        return jsonify({"status": "error", "error": "Batas budget harus berupa angka."}), 400
+    if limit_val < 0:
+        return jsonify({"status": "error", "error": "Batas budget tidak boleh negatif."}), 400
+
+    try:
+        result = dompet_set_budget(uid, limit_val, month=month)
+        return jsonify({"status": "ok", "budget": result})
+    except Exception as e:
+        logger.error(f"[DOMPET] Error set budget: {e}", exc_info=True)
+        return jsonify({"status": "error", "error": str(e)}), 500
+
+
+@app.route("/api/dompet/export", methods=["GET"])
+def api_dompet_export_csv():
+    """Mengunduh laporan transaksi ShedapDompet dalam format CSV."""
+    try:
+        uid = _resolve_dompet_user_id()
+        month = request.args.get("month")
+        filename, csv_bytes = dompet_generate_csv_export(uid, month=month)
+        return send_file(
+            io.BytesIO(csv_bytes),
+            as_attachment=True,
+            download_name=filename,
+            mimetype="text/csv; charset=utf-8",
+        )
+    except Exception as e:
+        logger.error(f"[DOMPET] Error export CSV: {e}", exc_info=True)
+        return jsonify({"status": "error", "error": str(e)}), 500
+
+
+@app.route("/api/dompet/export-telegram", methods=["POST"])
+def api_dompet_export_telegram():
+    """Mengirimkan laporan CSV transaksi ShedapDompet langsung ke chat Telegram pengguna."""
+    data = request.get_json(silent=True) or {}
+    uid = _resolve_dompet_user_id(data)
+    month = data.get("month")
+
+    chat_id = None
+    if uid.lstrip("-").isdigit():
+        chat_id = int(uid)
+    else:
+        chat_id = dompet_get_active_chat_id()
+
+    if not chat_id:
+        return jsonify({
+            "status": "error",
+            "error": "Chat Telegram belum terdeteksi. Ketik /start dulu di bot Telegram Anda.",
+        }), 400
+
+    try:
+        from config import BOT_TOKEN
+        filename, csv_bytes = dompet_generate_csv_export(uid, month=month)
+        url = f"https://api.telegram.org/bot{BOT_TOKEN}/sendDocument"
+        resp = requests.post(
+            url,
+            data={
+                "chat_id": chat_id,
+                "caption": f"📊 <b>Laporan ShedapDompet</b> ({month or 'Semua'})\n<i>Diekspor otomatis dari Mini App</i>",
+                "parse_mode": "HTML",
+            },
+            files={"document": (filename, csv_bytes, "text/csv")},
+            timeout=30,
+        )
+        res_json = resp.json()
+        if res_json.get("ok"):
+            return jsonify({"status": "ok", "filename": filename})
+        return jsonify({"status": "error", "error": res_json.get("description", "Gagal mengirim ke Telegram.")}), 500
+    except Exception as e:
+        logger.error(f"[DOMPET] Error export-telegram: {e}", exc_info=True)
+        return jsonify({"status": "error", "error": str(e)}), 500
 
 
 # ==============================================================================

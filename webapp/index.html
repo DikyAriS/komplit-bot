@@ -2302,6 +2302,26 @@ body.dark,
             </span>
           </button>
 
+          <!-- App 8: ShedapDompet (Finance Tracker & Split Bill Studio) -->
+          <button 
+            type="button"
+            data-app-id="dompet"
+            data-keywords="dompet wallet keuangan uang pengeluaran pemasukan catat budget split bill patungan hemat transaksi finance"
+            onclick="hapticFeedback('light'); openApp('dompet')"
+            class="home-desktop-app flex flex-col items-center w-full max-w-[88px] group focus:outline-none select-none transition-all duration-200">
+            <div class="relative w-[68px] h-[68px] sm:w-[72px] sm:h-[72px] rounded-full bg-gradient-to-b from-[#34D399] via-[#10B981] to-[#047857] shadow-[0_8px_20px_rgba(0,0,0,0.55),0_2px_6px_rgba(0,0,0,0.35)] border border-white/[0.08] flex items-center justify-center android-icon overflow-hidden transition-all duration-150 group-hover:scale-105 active:scale-90">
+              <svg viewBox="0 0 64 64" class="w-10 h-10 select-none" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="13" y="18" width="38" height="28" rx="7" fill="#FFFFFF"/>
+                <path d="M13 24 C13 20.5, 16 18, 20 18 H44 C48 18, 51 20.5, 51 24 V27 H13 V24 Z" fill="#D1FAE5"/>
+                <rect x="36" y="28" width="17" height="10" rx="5" fill="#059669"/>
+                <circle cx="41" cy="33" r="2.2" fill="#FFFFFF"/>
+              </svg>
+            </div>
+            <span class="text-[12.5px] sm:text-[13px] font-medium text-white/95 text-center truncate mt-2 tracking-normal w-full drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)] group-hover:text-white transition-colors">
+              Dompet
+            </span>
+          </button>
+
         </div>
 
       </div>
@@ -2485,6 +2505,23 @@ body.dark,
                   <rect x="14" y="14" width="36" height="36" rx="8" fill="#FFFFFF"/>
                   <circle cx="32" cy="27" r="5" fill="#4F46E5"/>
                   <path d="M23 43 C23 38 27 35 32 35 C37 35 41 38 41 43" fill="#4F46E5"/>
+                </svg>
+              </div>
+            `
+          },
+          {
+            id: 'dompet',
+            name: 'ShedapDompet',
+            badge: 'FINANCE',
+            subtitle: 'Catat Pengeluaran, Budget Bulanan & Split Bill Patungan',
+            action: () => openApp('dompet'),
+            keywords: ['dompet', 'wallet', 'keuangan', 'uang', 'pengeluaran', 'pemasukan', 'catat', 'budget', 'split', 'bill', 'patungan', 'hemat', 'transaksi', 'finance'],
+            iconHtml: `
+              <div class="w-11 h-11 rounded-full bg-gradient-to-b from-[#34D399] via-[#10B981] to-[#047857] shadow-md border border-white/10 flex items-center justify-center shrink-0 overflow-hidden">
+                <svg viewBox="0 0 64 64" class="w-6 h-6" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="13" y="18" width="38" height="28" rx="7" fill="#FFFFFF"/>
+                  <rect x="36" y="28" width="17" height="10" rx="5" fill="#059669"/>
+                  <circle cx="41" cy="33" r="2.2" fill="#FFFFFF"/>
                 </svg>
               </div>
             `
@@ -8344,6 +8381,676 @@ body.dark,
     </div>
 
   </div>
+  <!-- ============================================================================== -->
+  <!-- SCREEN: SHEDAPDOMPET (FINANCE TRACKER & SPLIT BILL STUDIO)                     -->
+  <!-- ============================================================================== -->
+  <div id="screen-dompet" class="w-full max-w-2xl mx-auto flex-1 flex flex-col min-h-[100dvh] pb-28 hidden text-white font-sans antialiased relative select-none">
+
+    <style>
+      #screen-dompet {
+        background-color: #0B0D12 !important;
+        background-image:
+          radial-gradient(circle at 50% -8%, rgba(16, 185, 129, 0.16) 0%, transparent 55%),
+          radial-gradient(circle at 90% 15%, rgba(20, 184, 166, 0.08) 0%, transparent 40%);
+        color: #F8FAFC;
+      }
+
+      #screen-dompet .dm-num {
+        font-variant-numeric: tabular-nums;
+      }
+
+      #screen-dompet .dm-card {
+        background: #131822;
+        border: 1px solid rgba(255, 255, 255, 0.075);
+        border-radius: 1.25rem;
+        box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.55);
+      }
+
+      #screen-dompet .dm-hero-card {
+        background: linear-gradient(145deg, #16202C 0%, #101620 55%, #0D141C 100%);
+        border: 1px solid rgba(16, 185, 129, 0.22);
+        border-radius: 1.5rem;
+        box-shadow: 0 18px 40px -15px rgba(16, 185, 129, 0.18), 0 8px 24px -10px rgba(0, 0, 0, 0.6);
+      }
+
+      #screen-dompet .dm-input {
+        background: #0D1118;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        color: #F8FAFC;
+        border-radius: 0.875rem;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        user-select: text;
+        -webkit-user-select: text;
+      }
+      #screen-dompet .dm-input:focus {
+        outline: none;
+        border-color: #10B981;
+        box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
+      }
+      #screen-dompet .dm-input::placeholder {
+        color: #64748B;
+      }
+
+      #screen-dompet .dm-tab-bar {
+        background: #11161F;
+        border: 1px solid rgba(255, 255, 255, 0.07);
+        border-radius: 1rem;
+        padding: 4px;
+      }
+      #screen-dompet .dm-tab-btn {
+        border-radius: 0.75rem;
+        transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        color: #94A3B8;
+      }
+      #screen-dompet .dm-tab-btn.dm-tab-active {
+        background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+        color: #FFFFFF;
+        box-shadow: 0 4px 14px -3px rgba(16, 185, 129, 0.45);
+      }
+
+      #screen-dompet .dm-chip {
+        background: #1A212E;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        color: #CBD5E1;
+        transition: all 0.15s ease;
+      }
+      #screen-dompet .dm-chip:active {
+        transform: scale(0.95);
+      }
+      #screen-dompet .dm-chip-active {
+        background: rgba(16, 185, 129, 0.18) !important;
+        border-color: #10B981 !important;
+        color: #34D399 !important;
+      }
+
+      #screen-dompet .dm-cat-item {
+        background: #0E131B;
+        border: 1.5px solid rgba(255, 255, 255, 0.07);
+        border-radius: 1rem;
+        transition: all 0.15s ease;
+      }
+      #screen-dompet .dm-cat-item-active {
+        background: rgba(16, 185, 129, 0.14);
+        border-color: #10B981;
+        box-shadow: 0 4px 14px -4px rgba(16, 185, 129, 0.35);
+      }
+
+      #screen-dompet .dm-tx-row {
+        transition: background-color 0.15s ease, transform 0.12s ease;
+      }
+      #screen-dompet .dm-tx-row:active {
+        background-color: rgba(255, 255, 255, 0.04);
+        transform: scale(0.99);
+      }
+
+      #screen-dompet .dm-sheet-backdrop {
+        background: rgba(5, 7, 11, 0.78);
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+      }
+      #screen-dompet .dm-sheet-panel {
+        background: #131822;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        box-shadow: 0 -20px 50px rgba(0, 0, 0, 0.7);
+      }
+    </style>
+
+    <!-- Sticky Header -->
+    <header class="sticky top-0 z-30 bg-[#0B0D12]/85 backdrop-blur-md border-b border-white/[0.06] px-4 py-3">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <button
+            type="button"
+            onclick="goHome()"
+            aria-label="Kembali ke Beranda"
+            class="w-9 h-9 rounded-xl bg-white/[0.06] hover:bg-white/[0.11] border border-white/[0.08] flex items-center justify-center text-slate-200 active:scale-90 transition">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M15 18l-6-6 6-6"/>
+            </svg>
+          </button>
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center shadow-md shadow-emerald-950/50 shrink-0">
+            <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/>
+              <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-white truncate leading-tight">ShedapDompet</h1>
+            <p class="text-[11px] text-emerald-400/90 font-medium truncate leading-tight">Keuangan &amp; Split Bill</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+          <!-- Month Picker Pill -->
+          <div class="flex items-center bg-[#131822] border border-white/[0.08] rounded-xl px-1 py-1">
+            <button type="button" onclick="dm.shiftMonth(-1)" aria-label="Bulan Sebelumnya" class="w-7 h-7 rounded-lg flex items-center justify-center text-slate-300 hover:bg-white/[0.07] active:scale-90 transition">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+            </button>
+            <span id="dm-month-label" class="px-2 text-xs font-bold text-slate-100 dm-num min-w-[68px] text-center">Des 2026</span>
+            <button type="button" onclick="dm.shiftMonth(1)" aria-label="Bulan Berikutnya" class="w-7 h-7 rounded-lg flex items-center justify-center text-slate-300 hover:bg-white/[0.07] active:scale-90 transition">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+            </button>
+          </div>
+
+          <!-- Budget Settings Button -->
+          <button
+            type="button"
+            onclick="dm.openBudgetModal()"
+            title="Atur Budget Bulanan"
+            aria-label="Atur Budget Bulanan"
+            class="w-9 h-9 rounded-xl bg-[#131822] hover:bg-[#1B2230] border border-white/[0.08] flex items-center justify-center text-emerald-400 active:scale-90 transition">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"/>
+              <circle cx="12" cy="12" r="5"/>
+              <circle cx="12" cy="12" r="1.5" fill="currentColor"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Segmented 3-Tab Navigation -->
+      <div class="dm-tab-bar grid grid-cols-3 gap-1 mt-3">
+        <button id="dm-tab-summary" type="button" onclick="dm.switchTab('summary')" class="dm-tab-btn dm-tab-active py-2 px-2 text-xs font-bold flex items-center justify-center gap-1.5">
+          <span>📊</span><span>Ringkasan</span>
+        </button>
+        <button id="dm-tab-history" type="button" onclick="dm.switchTab('history')" class="dm-tab-btn py-2 px-2 text-xs font-bold flex items-center justify-center gap-1.5">
+          <span>🧾</span><span>Riwayat</span>
+        </button>
+        <button id="dm-tab-split" type="button" onclick="dm.switchTab('split')" class="dm-tab-btn py-2 px-2 text-xs font-bold flex items-center justify-center gap-1.5">
+          <span>🧮</span><span>Split Bill</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Body -->
+    <main class="px-4 pt-4 space-y-4 flex-1">
+
+      <!-- ========================================================== -->
+      <!-- TAB 1: RINGKASAN                                           -->
+      <!-- ========================================================== -->
+      <section id="dm-view-summary" class="space-y-4">
+
+        <!-- Hero Card -->
+        <div class="dm-hero-card p-5 relative overflow-hidden">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Pengeluaran Bulan Ini</span>
+              <div id="dm-hero-expense" class="text-2xl sm:text-3xl font-black text-white mt-1 dm-num tracking-tight">Rp 0</div>
+            </div>
+            <button
+              type="button"
+              onclick="dm.openTxModal('expense')"
+              class="px-3 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-300 text-xs font-bold active:scale-95 transition shrink-0">
+              + Catat Cepat
+            </button>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 mt-4 pt-4 border-t border-white/[0.07]">
+            <div class="bg-white/[0.03] rounded-xl p-3 border border-white/[0.05]">
+              <div class="flex items-center gap-1.5 text-[11px] font-semibold text-slate-400">
+                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                <span>Pemasukan</span>
+              </div>
+              <div id="dm-hero-income" class="text-sm sm:text-base font-extrabold text-emerald-400 mt-1 dm-num">Rp 0</div>
+            </div>
+            <div class="bg-white/[0.03] rounded-xl p-3 border border-white/[0.05]">
+              <div class="flex items-center gap-1.5 text-[11px] font-semibold text-slate-400">
+                <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+                <span>Arus Kas Bersih</span>
+              </div>
+              <div id="dm-hero-net" class="text-sm sm:text-base font-extrabold text-slate-100 mt-1 dm-num">Rp 0</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Budget Progress Card -->
+        <div class="dm-card p-4">
+          <div class="flex items-center justify-between gap-2 mb-2.5">
+            <div class="flex items-center gap-2">
+              <span class="text-base">🎯</span>
+              <div>
+                <h2 class="text-xs font-bold text-slate-200">Target Budget Bulanan</h2>
+                <p id="dm-budget-subtitle" class="text-[11px] text-slate-400 dm-num">Belum diatur</p>
+              </div>
+            </div>
+            <button type="button" onclick="dm.openBudgetModal()" class="px-2.5 py-1 rounded-lg bg-white/[0.06] hover:bg-white/[0.11] text-[11px] font-bold text-emerald-300 border border-white/[0.08] active:scale-95 transition">
+              Atur
+            </button>
+          </div>
+
+          <div class="w-full h-2.5 bg-[#0A0D14] rounded-full overflow-hidden border border-white/[0.05]">
+            <div id="dm-budget-bar" class="h-full rounded-full transition-all duration-500 bg-emerald-500" style="width: 0%;"></div>
+          </div>
+
+          <div class="flex items-center justify-between text-[11px] mt-2 text-slate-400 dm-num">
+            <span id="dm-budget-pct">0% terpakai</span>
+            <span id="dm-budget-remaining">Ketuk Atur untuk pasang limit</span>
+          </div>
+        </div>
+
+        <!-- Quick Stats Row -->
+        <div class="grid grid-cols-2 gap-3">
+          <div class="dm-card p-4">
+            <div class="text-[11px] font-semibold text-slate-400">Pengeluaran Hari Ini</div>
+            <div id="dm-stat-today" class="text-base sm:text-lg font-extrabold text-rose-400 mt-1 dm-num">Rp 0</div>
+          </div>
+          <div class="dm-card p-4">
+            <div class="text-[11px] font-semibold text-slate-400">Rata-rata / Hari</div>
+            <div id="dm-stat-avg" class="text-base sm:text-lg font-extrabold text-amber-300 mt-1 dm-num">Rp 0</div>
+          </div>
+        </div>
+
+        <!-- Category Donut Chart Card -->
+        <div class="dm-card p-4">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-xs font-bold uppercase tracking-wider text-slate-300">Distribusi Pengeluaran</h2>
+            <span id="dm-chart-count" class="text-[11px] font-semibold text-slate-400 dm-num">0 transaksi</span>
+          </div>
+
+          <div id="dm-chart-content" class="flex flex-col sm:flex-row items-center gap-5">
+            <!-- SVG Donut Container -->
+            <div class="relative w-40 h-40 shrink-0 flex items-center justify-center">
+              <svg id="dm-donut-svg" viewBox="0 0 160 160" class="w-40 h-40 -rotate-90"></svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none px-4 text-center">
+                <span class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Total</span>
+                <span id="dm-donut-center" class="text-xs font-extrabold text-white dm-num mt-0.5 truncate max-w-[100px]">Rp 0</span>
+              </div>
+            </div>
+
+            <!-- Legend List -->
+            <div id="dm-chart-legend" class="w-full flex-1 space-y-2"></div>
+          </div>
+
+          <div id="dm-chart-empty" class="hidden py-6 text-center">
+            <div class="text-2xl mb-1.5">✨</div>
+            <p class="text-xs font-semibold text-slate-300">Belum ada pengeluaran bulan ini</p>
+            <p class="text-[11px] text-slate-500 mt-0.5">Tekan tombol + Catat untuk mulai mencatat.</p>
+          </div>
+        </div>
+
+        <!-- Recent Transactions Card -->
+        <div class="dm-card p-4">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-xs font-bold uppercase tracking-wider text-slate-300">Transaksi Terakhir</h2>
+            <button type="button" onclick="dm.switchTab('history')" class="text-[11px] font-bold text-emerald-400 hover:text-emerald-300">
+              Lihat Semua &rsaquo;
+            </button>
+          </div>
+          <div id="dm-recent-list" class="divide-y divide-white/[0.06]"></div>
+        </div>
+
+      </section>
+
+      <!-- ========================================================== -->
+      <!-- TAB 2: RIWAYAT TRANSAKSI                                   -->
+      <!-- ========================================================== -->
+      <section id="dm-view-history" class="hidden space-y-3.5">
+
+        <!-- Search & Export Row -->
+        <div class="flex items-center gap-2">
+          <div class="relative flex-1">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+            </svg>
+            <input
+              id="dm-search-input"
+              type="text"
+              oninput="dm.onSearchChange(this.value)"
+              placeholder="Cari catatan transaksi..."
+              class="dm-input w-full pl-10 pr-3 py-2.5 text-xs font-medium"
+            />
+          </div>
+          <button
+            type="button"
+            onclick="dm.exportCsv()"
+            title="Unduh CSV"
+            class="px-3 py-2.5 rounded-xl bg-[#131822] hover:bg-[#1B2230] border border-white/[0.08] text-xs font-bold text-slate-200 flex items-center gap-1.5 active:scale-95 transition shrink-0">
+            <span>📥</span><span class="hidden sm:inline">CSV</span>
+          </button>
+          <button
+            type="button"
+            onclick="dm.exportToTelegram()"
+            title="Kirim Laporan CSV ke Chat Telegram"
+            class="px-3 py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-xs font-bold text-emerald-300 flex items-center gap-1.5 active:scale-95 transition shrink-0">
+            <span>✈️</span><span class="hidden sm:inline">Telegram</span>
+          </button>
+        </div>
+
+        <!-- Type Filter Pills -->
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
+          <button type="button" data-dm-type="all" onclick="dm.setFilterType('all')" class="dm-chip dm-chip-active px-3.5 py-1.5 rounded-full text-xs font-bold shrink-0">Semua</button>
+          <button type="button" data-dm-type="expense" onclick="dm.setFilterType('expense')" class="dm-chip px-3.5 py-1.5 rounded-full text-xs font-bold shrink-0">💸 Pengeluaran</button>
+          <button type="button" data-dm-type="income" onclick="dm.setFilterType('income')" class="dm-chip px-3.5 py-1.5 rounded-full text-xs font-bold shrink-0">💰 Pemasukan</button>
+        </div>
+
+        <!-- Category Filter Chips -->
+        <div id="dm-history-cat-chips" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
+
+        <!-- Grouped History List -->
+        <div id="dm-history-list" class="space-y-3"></div>
+
+      </section>
+
+      <!-- ========================================================== -->
+      <!-- TAB 3: SPLIT BILL (PATUNGAN NONGKRONG)                     -->
+      <!-- ========================================================== -->
+      <section id="dm-view-split" class="hidden space-y-4">
+
+        <!-- Peserta Card -->
+        <div class="dm-card p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-xs font-bold uppercase tracking-wider text-slate-300">1. Peserta Patungan</h2>
+              <p class="text-[11px] text-slate-400">Tambahkan nama teman yang ikut patungan</p>
+            </div>
+            <span id="dm-split-member-count" class="text-[11px] font-bold text-emerald-400 dm-num">2 orang</span>
+          </div>
+
+          <div class="flex gap-2">
+            <input
+              id="dm-split-member-input"
+              type="text"
+              maxlength="24"
+              onkeydown="if(event.key==='Enter'){event.preventDefault();dm.addSplitMember();}"
+              placeholder="Nama peserta (misal: Budi)"
+              class="dm-input flex-1 px-3.5 py-2 text-xs font-medium"
+            />
+            <button
+              type="button"
+              onclick="dm.addSplitMember()"
+              class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold active:scale-95 transition shrink-0">
+              + Tambah
+            </button>
+          </div>
+
+          <div id="dm-split-members-list" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <!-- Tambah Item Card -->
+        <div class="dm-card p-4 space-y-3">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-300">2. Tambah Pesanan / Item</h2>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <input
+              id="dm-split-item-name"
+              type="text"
+              maxlength="40"
+              placeholder="Nama menu / item (mis. Kopi)"
+              class="dm-input w-full px-3.5 py-2.5 text-xs font-medium"
+            />
+            <div class="relative">
+              <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400">Rp</span>
+              <input
+                id="dm-split-item-price"
+                type="text"
+                inputmode="numeric"
+                oninput="dm.formatInputRupiah(this)"
+                onkeydown="if(event.key==='Enter'){event.preventDefault();dm.addSplitItem();}"
+                placeholder="Harga (mis. 45.000)"
+                class="dm-input w-full pl-9 pr-3.5 py-2.5 text-xs font-bold dm-num"
+              />
+            </div>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-[11px] font-semibold text-slate-400">Dibayar oleh (klik untuk pilih):</span>
+              <button type="button" onclick="dm.toggleAllSplitAssignees()" class="text-[11px] font-bold text-emerald-400 hover:text-emerald-300">
+                Pilih Semua
+              </button>
+            </div>
+            <div id="dm-split-item-assignees" class="flex flex-wrap gap-1.5"></div>
+          </div>
+
+          <button
+            type="button"
+            onclick="dm.addSplitItem()"
+            class="w-full py-2.5 rounded-xl bg-white/[0.08] hover:bg-white/[0.13] border border-white/[0.1] text-xs font-bold text-white active:scale-[0.98] transition">
+            + Masukkan ke Daftar Pesanan
+          </button>
+
+          <div id="dm-split-items-list" class="divide-y divide-white/[0.06] pt-1"></div>
+        </div>
+
+        <!-- Pajak, Service & Diskon -->
+        <div class="dm-card p-4 space-y-3">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-300">3. Pajak, Service &amp; Diskon</h2>
+
+          <div class="grid grid-cols-3 gap-2">
+            <div>
+              <label class="block text-[10px] font-semibold text-slate-400 mb-1">Pajak / PB1 (%)</label>
+              <input
+                id="dm-split-tax"
+                type="number"
+                min="0"
+                max="100"
+                step="0.5"
+                value="0"
+                oninput="dm.updateSplitMeta()"
+                class="dm-input w-full px-3 py-2 text-xs font-bold dm-num text-center"
+              />
+            </div>
+            <div>
+              <label class="block text-[10px] font-semibold text-slate-400 mb-1">Service (%)</label>
+              <input
+                id="dm-split-service"
+                type="number"
+                min="0"
+                max="100"
+                step="0.5"
+                value="0"
+                oninput="dm.updateSplitMeta()"
+                class="dm-input w-full px-3 py-2 text-xs font-bold dm-num text-center"
+              />
+            </div>
+            <div>
+              <label class="block text-[10px] font-semibold text-slate-400 mb-1">Diskon (Rp)</label>
+              <input
+                id="dm-split-discount"
+                type="text"
+                inputmode="numeric"
+                value="0"
+                oninput="dm.formatInputRupiah(this); dm.updateSplitMeta()"
+                class="dm-input w-full px-3 py-2 text-xs font-bold dm-num text-center"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[10px] font-semibold text-slate-400 mb-1">Info Rekening / E-Wallet (Opsional, ikut tersalin)</label>
+            <input
+              id="dm-split-payment-info"
+              type="text"
+              maxlength="80"
+              oninput="dm.updateSplitMeta()"
+              placeholder="Misal: BCA 1234567890 a/n Kamu atau QRIS"
+              class="dm-input w-full px-3.5 py-2 text-xs font-medium"
+            />
+          </div>
+        </div>
+
+        <!-- Hasil Perhitungan Split Bill -->
+        <div class="dm-hero-card p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Hasil Patungan</span>
+              <div id="dm-split-grand-total" class="text-xl font-black text-white dm-num mt-0.5">Rp 0</div>
+            </div>
+            <div class="flex items-center gap-2">
+              <button
+                type="button"
+                onclick="dm.resetSplitBill()"
+                class="px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/[0.08] text-xs font-bold text-slate-300 active:scale-95 transition">
+                Reset
+              </button>
+              <button
+                type="button"
+                onclick="dm.copySplitSummary()"
+                class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 text-xs font-extrabold shadow-lg shadow-emerald-950/50 active:scale-95 transition">
+                📋 Salin Rincian
+              </button>
+            </div>
+          </div>
+
+          <div id="dm-split-results" class="space-y-2 pt-2 border-t border-white/[0.08]"></div>
+        </div>
+
+      </section>
+    </main>
+
+    <!-- Floating Action Button (+ Catat) -->
+    <button
+      id="dm-fab-add"
+      type="button"
+      onclick="dm.openTxModal('expense')"
+      class="fixed bottom-6 right-5 z-30 px-4 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 font-extrabold text-sm shadow-[0_12px_30px_rgba(16,185,129,0.4)] flex items-center gap-2 hover:brightness-105 active:scale-90 transition">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 5v14M5 12h14"/>
+      </svg>
+      <span>Catat</span>
+    </button>
+
+    <!-- ========================================================== -->
+    <!-- BOTTOM SHEET MODAL: CATAT / EDIT TRANSAKSI                 -->
+    <!-- ========================================================== -->
+    <div id="dm-tx-modal" class="fixed inset-0 z-50 hidden flex items-end sm:items-center justify-center">
+      <div onclick="dm.closeTxModal()" class="dm-sheet-backdrop absolute inset-0"></div>
+      <div class="dm-sheet-panel relative w-full max-w-lg rounded-t-3xl sm:rounded-3xl p-5 pb-7 space-y-4 max-h-[92dvh] overflow-y-auto no-scrollbar">
+
+        <div class="flex items-center justify-between">
+          <h3 id="dm-tx-modal-title" class="text-base font-extrabold text-white">Catat Transaksi</h3>
+          <button type="button" onclick="dm.closeTxModal()" class="w-8 h-8 rounded-full bg-white/[0.07] hover:bg-white/[0.14] flex items-center justify-center text-slate-300">
+            ✕
+          </button>
+        </div>
+
+        <!-- Type Toggle -->
+        <div class="grid grid-cols-2 gap-2 p-1 bg-[#0B0E14] rounded-xl border border-white/[0.06]">
+          <button id="dm-type-expense-btn" type="button" onclick="dm.setFormType('expense')" class="py-2 rounded-lg text-xs font-extrabold transition">
+            💸 Pengeluaran
+          </button>
+          <button id="dm-type-income-btn" type="button" onclick="dm.setFormType('income')" class="py-2 rounded-lg text-xs font-extrabold transition">
+            💰 Pemasukan
+          </button>
+        </div>
+
+        <!-- Nominal Input + Quick Chips -->
+        <div class="space-y-2">
+          <label class="block text-[11px] font-semibold text-slate-400">Nominal</label>
+          <div class="relative">
+            <span class="absolute left-4 top-1/2 -translate-y-1/2 text-base font-extrabold text-slate-400">Rp</span>
+            <input
+              id="dm-tx-amount"
+              type="text"
+              inputmode="numeric"
+              oninput="dm.formatInputRupiah(this)"
+              placeholder="0"
+              class="dm-input w-full pl-12 pr-4 py-3.5 text-2xl font-black dm-num text-white"
+            />
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" onclick="dm.addQuickAmount(10000)" class="dm-chip px-2.5 py-1 rounded-lg text-[11px] font-bold dm-num">+10rb</button>
+            <button type="button" onclick="dm.addQuickAmount(25000)" class="dm-chip px-2.5 py-1 rounded-lg text-[11px] font-bold dm-num">+25rb</button>
+            <button type="button" onclick="dm.addQuickAmount(50000)" class="dm-chip px-2.5 py-1 rounded-lg text-[11px] font-bold dm-num">+50rb</button>
+            <button type="button" onclick="dm.addQuickAmount(100000)" class="dm-chip px-2.5 py-1 rounded-lg text-[11px] font-bold dm-num">+100rb</button>
+            <button type="button" onclick="dm.clearQuickAmount()" class="dm-chip px-2.5 py-1 rounded-lg text-[11px] font-bold text-rose-300">Reset</button>
+          </div>
+        </div>
+
+        <!-- Note Input (auto-suggests category) -->
+        <div class="space-y-1.5">
+          <label class="block text-[11px] font-semibold text-slate-400">Catatan</label>
+          <input
+            id="dm-tx-note"
+            type="text"
+            maxlength="120"
+            oninput="dm.onNoteInput(this.value)"
+            placeholder="Contoh: Kopi kenangan, Bensin, Gaji..."
+            class="dm-input w-full px-3.5 py-2.5 text-xs font-medium"
+          />
+        </div>
+
+        <!-- Category Picker Grid -->
+        <div class="space-y-1.5">
+          <label class="block text-[11px] font-semibold text-slate-400">Kategori</label>
+          <div id="dm-tx-category-grid" class="grid grid-cols-4 gap-2"></div>
+        </div>
+
+        <!-- Date Input -->
+        <div class="space-y-1.5">
+          <label class="block text-[11px] font-semibold text-slate-400">Tanggal</label>
+          <input
+            id="dm-tx-date"
+            type="date"
+            class="dm-input w-full px-3.5 py-2.5 text-xs font-bold dm-num"
+          />
+        </div>
+
+        <!-- Actions -->
+        <div class="flex items-center gap-2.5 pt-1">
+          <button
+            id="dm-tx-delete-btn"
+            type="button"
+            onclick="dm.deleteCurrentTx()"
+            class="hidden px-4 py-3 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 text-xs font-extrabold active:scale-95 transition">
+            Hapus
+          </button>
+          <button
+            id="dm-tx-save-btn"
+            type="button"
+            onclick="dm.saveTx()"
+            class="flex-1 py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 text-sm font-extrabold shadow-lg shadow-emerald-950/50 active:scale-[0.98] transition">
+            Simpan Transaksi
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ========================================================== -->
+    <!-- MODAL: ATUR BUDGET BULANAN                                 -->
+    <!-- ========================================================== -->
+    <div id="dm-budget-modal" class="fixed inset-0 z-50 hidden flex items-end sm:items-center justify-center">
+      <div onclick="dm.closeBudgetModal()" class="dm-sheet-backdrop absolute inset-0"></div>
+      <div class="dm-sheet-panel relative w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 pb-7 space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="text-base font-extrabold text-white">Target Budget Bulanan</h3>
+            <p class="text-[11px] text-slate-400">Dapatkan peringatan otomatis saat pengeluaran mendekati limit</p>
+          </div>
+          <button type="button" onclick="dm.closeBudgetModal()" class="w-8 h-8 rounded-full bg-white/[0.07] hover:bg-white/[0.14] flex items-center justify-center text-slate-300">✕</button>
+        </div>
+
+        <div class="relative">
+          <span class="absolute left-4 top-1/2 -translate-y-1/2 text-sm font-extrabold text-slate-400">Rp</span>
+          <input
+            id="dm-budget-input"
+            type="text"
+            inputmode="numeric"
+            oninput="dm.formatInputRupiah(this)"
+            placeholder="0"
+            class="dm-input w-full pl-11 pr-4 py-3 text-xl font-black dm-num text-white"
+          />
+        </div>
+
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" onclick="dm.setBudgetPreset(1000000)" class="dm-chip px-3 py-1.5 rounded-lg text-xs font-bold dm-num">1 jt</button>
+          <button type="button" onclick="dm.setBudgetPreset(2000000)" class="dm-chip px-3 py-1.5 rounded-lg text-xs font-bold dm-num">2 jt</button>
+          <button type="button" onclick="dm.setBudgetPreset(3000000)" class="dm-chip px-3 py-1.5 rounded-lg text-xs font-bold dm-num">3 jt</button>
+          <button type="button" onclick="dm.setBudgetPreset(5000000)" class="dm-chip px-3 py-1.5 rounded-lg text-xs font-bold dm-num">5 jt</button>
+          <button type="button" onclick="dm.setBudgetPreset(0)" class="dm-chip px-3 py-1.5 rounded-lg text-xs font-bold text-rose-300">Nonaktifkan</button>
+        </div>
+
+        <button
+          type="button"
+          onclick="dm.saveBudget()"
+          class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 text-sm font-extrabold shadow-lg shadow-emerald-950/50 active:scale-[0.98] transition">
+          Simpan Target Budget
+        </button>
+      </div>
+    </div>
+
+  </div>
   <div id="now-playing-modal" class="fixed inset-0 z-50 bg-[#121212] flex flex-col justify-between p-6 transition-transform duration-300 translate-y-full select-none overflow-y-auto no-scrollbar text-white">
     
     <!-- Top Header -->
@@ -9133,6 +9840,7 @@ body.dark,
       const screenDown = document.getElementById('screen-downloader');
       const screenTrans = document.getElementById('screen-transcribe');
       const screenSdb = document.getElementById('screen-shedapbackground');
+      const screenDompet = document.getElementById('screen-dompet');
 
       if (appName === 'music') {
         currentActiveApp = 'music';
@@ -9151,6 +9859,7 @@ body.dark,
         if (screenDown) screenDown.classList.add('hidden');
         if (screenTrans) screenTrans.classList.add('hidden');
         if (screenSdb) screenSdb.classList.add('hidden');
+        if (screenDompet) screenDompet.classList.add('hidden');
         if (screenMusic) screenMusic.classList.remove('hidden');
 
         switchMusicTab(activeMusicTab || 'home');
@@ -9175,6 +9884,7 @@ body.dark,
         if (screenDown) screenDown.classList.add('hidden');
         if (screenTrans) screenTrans.classList.add('hidden');
         if (screenSdb) screenSdb.classList.add('hidden');
+        if (screenDompet) screenDompet.classList.add('hidden');
         if (screenConv) screenConv.classList.remove('hidden');
         renderFormatChips();
         if (typeof updateFlowIndicator === 'function') updateFlowIndicator();
@@ -9195,6 +9905,7 @@ body.dark,
         if (screenDown) screenDown.classList.add('hidden');
         if (screenTrans) screenTrans.classList.add('hidden');
         if (screenSdb) screenSdb.classList.add('hidden');
+        if (screenDompet) screenDompet.classList.add('hidden');
         if (screenKomp) screenKomp.classList.remove('hidden');
       } else if (appName === 'english') {
         currentActiveApp = 'english';
@@ -9216,6 +9927,7 @@ body.dark,
         if (screenDown) screenDown.classList.add('hidden');
         if (screenTrans) screenTrans.classList.add('hidden');
         if (screenSdb) screenSdb.classList.add('hidden');
+        if (screenDompet) screenDompet.classList.add('hidden');
         if (screenEng) screenEng.classList.remove('hidden');
         if (typeof initEnglishApp === 'function') initEnglishApp();
       } else if (appName === 'downloader') {
@@ -9235,6 +9947,7 @@ body.dark,
         if (screenKomp) screenKomp.classList.add('hidden');
         if (screenTrans) screenTrans.classList.add('hidden');
         if (screenSdb) screenSdb.classList.add('hidden');
+        if (screenDompet) screenDompet.classList.add('hidden');
         if (screenDown) screenDown.classList.remove('hidden');
         if (typeof initDownloaderApp === 'function') initDownloaderApp();
       } else if (appName === 'transcribe') {
@@ -9255,6 +9968,7 @@ body.dark,
         if (screenDown) screenDown.classList.add('hidden');
         if (screenTrans) screenTrans.classList.remove('hidden');
         if (screenSdb) screenSdb.classList.add('hidden');
+        if (screenDompet) screenDompet.classList.add('hidden');
         if (typeof trInitApp === 'function') trInitApp();
       } else if (appName === 'shedapbackground') {
         currentActiveApp = 'shedapbackground';
@@ -9274,7 +9988,28 @@ body.dark,
         if (screenDown) screenDown.classList.add('hidden');
         if (screenTrans) screenTrans.classList.add('hidden');
         if (screenSdb) screenSdb.classList.remove('hidden');
+        if (screenDompet) screenDompet.classList.add('hidden');
         if (typeof sdbInitApp === 'function') sdbInitApp();
+      } else if (appName === 'dompet') {
+        currentActiveApp = 'dompet';
+        document.title = 'ShedapDompet — Catatan Keuangan & Split Bill';
+        document.body.classList.remove('spotify-mode');
+        document.body.style.backgroundColor = '#0B0D12';
+        document.body.style.color = '#FFFFFF';
+        if (tg) {
+          if (tg.setHeaderColor) tg.setHeaderColor('#0B0D12');
+          if (tg.setBackgroundColor) tg.setBackgroundColor('#0B0D12');
+        }
+        if (screenHome) screenHome.classList.add('hidden');
+        if (screenMusic) screenMusic.classList.add('hidden');
+        if (screenConv) screenConv.classList.add('hidden');
+        if (screenEng) screenEng.classList.add('hidden');
+        if (screenKomp) screenKomp.classList.add('hidden');
+        if (screenDown) screenDown.classList.add('hidden');
+        if (screenTrans) screenTrans.classList.add('hidden');
+        if (screenSdb) screenSdb.classList.add('hidden');
+        if (screenDompet) screenDompet.classList.remove('hidden');
+        if (typeof dmInitApp === 'function') dmInitApp();
       }
 
       updateHomeMiniBar();
@@ -9302,6 +10037,7 @@ body.dark,
       const screenDown = document.getElementById('screen-downloader');
       const screenTrans = document.getElementById('screen-transcribe');
       const screenSdb = document.getElementById('screen-shedapbackground');
+      const screenDompet = document.getElementById('screen-dompet');
 
       if (screenMusic) screenMusic.classList.add('hidden');
       if (screenConv) screenConv.classList.add('hidden');
@@ -9310,6 +10046,7 @@ body.dark,
       if (screenDown) screenDown.classList.add('hidden');
       if (screenTrans) screenTrans.classList.add('hidden');
       if (screenSdb) screenSdb.classList.add('hidden');
+      if (screenDompet) screenDompet.classList.add('hidden');
       if (typeof DuoLeaderboard !== 'undefined' && DuoLeaderboard.stopLiveSync) {
         DuoLeaderboard.stopLiveSync();
       }
@@ -26992,6 +27729,1086 @@ body.dark,
   };
 
 })();
+/**
+ * SHEDAPDOMPET — Catatan Keuangan Harian, Budget & Split Bill Studio
+ * Fully isolated inside IIFE; exposes only window.dm and window.dmInitApp.
+ */
+(function () {
+  'use strict';
+
+  const MONTHS_ID = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+  const MONTHS_FULL_ID = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+
+  const DEFAULT_CATEGORIES = {
+    expense: [
+      { id: 'makan', label: 'Makan & Minum', emoji: '🍜', color: '#F97316', keywords: ['makan', 'nasi', 'ayam', 'bakso', 'mie', 'warteg', 'soto', 'sate', 'geprek', 'gofood', 'grabfood'] },
+      { id: 'kopi', label: 'Kopi & Jajan', emoji: '☕', color: '#EAB308', keywords: ['kopi', 'coffee', 'cafe', 'boba', 'teh', 'jajan', 'snack', 'roti', 'indomaret', 'alfamart', 'kenangan', 'fore'] },
+      { id: 'transport', label: 'Transportasi', emoji: '🛵', color: '#3B82F6', keywords: ['bensin', 'pertalite', 'pertamax', 'ojol', 'gojek', 'grab', 'maxim', 'parkir', 'tol', 'krl', 'mrt', 'bus'] },
+      { id: 'belanja', label: 'Belanja', emoji: '🛍️', color: '#EC4899', keywords: ['belanja', 'shopee', 'tokped', 'tokopedia', 'lazada', 'baju', 'sepatu', 'skincare', 'supermarket', 'pasar'] },
+      { id: 'tagihan', label: 'Tagihan & Pulsa', emoji: '⚡', color: '#8B5CF6', keywords: ['listrik', 'pln', 'token', 'wifi', 'internet', 'pulsa', 'kuota', 'air', 'pdam', 'kos', 'bpjs', 'tagihan'] },
+      { id: 'hiburan', label: 'Hiburan', emoji: '🎮', color: '#06B6D4', keywords: ['nonton', 'bioskop', 'game', 'topup', 'steam', 'karaoke', 'nongkrong', 'liburan', 'tiket'] },
+      { id: 'kesehatan', label: 'Kesehatan', emoji: '💊', color: '#EF4444', keywords: ['obat', 'apotek', 'dokter', 'klinik', 'rs', 'vitamin', 'gym', 'olahraga'] },
+      { id: 'lainnya', label: 'Lainnya', emoji: '📦', color: '#64748B', keywords: [] }
+    ],
+    income: [
+      { id: 'gaji', label: 'Gaji', emoji: '💼', color: '#10B981', keywords: ['gaji', 'salary', 'upah', 'bulanan'] },
+      { id: 'freelance', label: 'Freelance / Proyek', emoji: '💻', color: '#14B8A6', keywords: ['freelance', 'proyek', 'project', 'jasa', 'klien', 'desain', 'coding', 'jualan'] },
+      { id: 'bonus', label: 'Bonus / THR', emoji: '🎁', color: '#22C55E', keywords: ['bonus', 'thr', 'komisi', 'insentif', 'cashback'] },
+      { id: 'hadiah', label: 'Transfer / Hadiah', emoji: '🤝', color: '#34D399', keywords: ['hadiah', 'dikasih', 'transfer', 'kiriman', 'ortu', 'refund', 'patungan'] },
+      { id: 'lainnya_masuk', label: 'Pemasukan Lain', emoji: '💰', color: '#059669', keywords: [] }
+    ]
+  };
+
+  const SPLIT_STORAGE_KEY = 'shedap_dompet_split_v1';
+
+  function getLocalTodayStr() {
+    const d = new Date();
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+  }
+
+  function getLocalMonthStr() {
+    return getLocalTodayStr().slice(0, 7);
+  }
+
+  function escapeHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function formatRupiah(amount) {
+    const val = Math.round(Number(amount) || 0);
+    const sign = val < 0 ? '-' : '';
+    const absStr = Math.abs(val).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    return `${sign}Rp ${absStr}`;
+  }
+
+  function formatThousands(amount) {
+    const val = Math.max(0, Math.round(Number(amount) || 0));
+    if (val === 0) return '';
+    return val.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  }
+
+  function parseNumericInput(val) {
+    const digits = String(val || '').replace(/[^\d]/g, '');
+    return digits ? parseInt(digits, 10) : 0;
+  }
+
+  function notify(msg, icon = '💸') {
+    if (typeof showToast === 'function') {
+      showToast(msg, icon);
+    }
+  }
+
+  function haptic(level = 'light') {
+    if (typeof hapticFeedback === 'function') {
+      hapticFeedback(level);
+    }
+  }
+
+  const state = {
+    initialized: false,
+    activeTab: 'summary',
+    currentMonth: getLocalMonthStr(),
+    categories: DEFAULT_CATEGORIES,
+    summary: null,
+    transactions: [],
+    filterType: 'all',
+    filterCategory: 'all',
+    searchQuery: '',
+    searchTimer: null,
+    form: {
+      editId: null,
+      type: 'expense',
+      category: 'makan',
+      manualCategory: false,
+    },
+    split: {
+      members: ['Aku', 'Teman 1'],
+      selectedAssignees: ['Aku', 'Teman 1'],
+      items: [],
+      taxPct: 0,
+      servicePct: 0,
+      discount: 0,
+      paymentInfo: '',
+    }
+  };
+
+  function getUserId() {
+    try {
+      const tgUser = window.Telegram?.WebApp?.initDataUnsafe?.user;
+      if (tgUser && tgUser.id) {
+        return String(tgUser.id);
+      }
+    } catch (e) {}
+    let localUid = localStorage.getItem('shedap_dompet_uid');
+    if (!localUid) {
+      localUid = 'web_' + Math.random().toString(36).slice(2, 10);
+      localStorage.setItem('shedap_dompet_uid', localUid);
+    }
+    return localUid;
+  }
+
+  async function apiFetch(path, options = {}) {
+    const uid = getUserId();
+    const sep = path.includes('?') ? '&' : '?';
+    const url = `${path}${sep}user_id=${encodeURIComponent(uid)}`;
+    const headers = Object.assign({ 'Content-Type': 'application/json' }, options.headers || {});
+    const resp = await fetch(url, Object.assign({}, options, { headers }));
+    const data = await resp.json().catch(() => ({}));
+    if (!resp.ok || data.status === 'error') {
+      throw new Error(data.error || `HTTP ${resp.status}`);
+    }
+    return data;
+  }
+
+  function formatMonthLabel(ym) {
+    const parts = String(ym || '').split('-');
+    if (parts.length !== 2) return ym;
+    const yr = parts[0];
+    const mo = parseInt(parts[1], 10) - 1;
+    const mName = MONTHS_ID[mo] || parts[1];
+    return `${mName} ${yr}`;
+  }
+
+  function formatDateHeading(dateStr) {
+    const today = getLocalTodayStr();
+    const dToday = new Date();
+    dToday.setDate(dToday.getDate() - 1);
+    const y = dToday.getFullYear();
+    const m = String(dToday.getMonth() + 1).padStart(2, '0');
+    const day = String(dToday.getDate()).padStart(2, '0');
+    const yesterday = `${y}-${m}-${day}`;
+
+    if (dateStr === today) return 'Hari Ini';
+    if (dateStr === yesterday) return 'Kemarin';
+
+    const parts = String(dateStr || '').split('-');
+    if (parts.length === 3) {
+      const moIdx = parseInt(parts[1], 10) - 1;
+      return `${parseInt(parts[2], 10)} ${MONTHS_ID[moIdx] || parts[1]} ${parts[0]}`;
+    }
+    return dateStr;
+  }
+
+  function getCategoryList(type) {
+    return type === 'income' ? (state.categories.income || DEFAULT_CATEGORIES.income) : (state.categories.expense || DEFAULT_CATEGORIES.expense);
+  }
+
+  function detectCategoryClient(note, type) {
+    const text = (note || '').toLowerCase().trim();
+    const list = getCategoryList(type);
+    const fallback = type === 'income' ? 'lainnya_masuk' : 'lainnya';
+    if (!text) return fallback;
+    for (const cat of list) {
+      const kws = cat.keywords || [];
+      for (const kw of kws) {
+        if (text.includes(kw)) return cat.id;
+      }
+    }
+    return fallback;
+  }
+
+  function renderDonutChart(breakdown, totalExpense) {
+    const svg = document.getElementById('dm-donut-svg');
+    const legend = document.getElementById('dm-chart-legend');
+    const centerEl = document.getElementById('dm-donut-center');
+    const contentEl = document.getElementById('dm-chart-content');
+    const emptyEl = document.getElementById('dm-chart-empty');
+    if (!svg || !legend || !centerEl) return;
+
+    if (!breakdown || breakdown.length === 0 || totalExpense <= 0) {
+      if (contentEl) contentEl.classList.add('hidden');
+      if (emptyEl) emptyEl.classList.remove('hidden');
+      return;
+    }
+
+    if (contentEl) contentEl.classList.remove('hidden');
+    if (emptyEl) emptyEl.classList.add('hidden');
+
+    centerEl.innerText = formatRupiah(totalExpense);
+
+    const cx = 80;
+    const cy = 80;
+    const r = 58;
+    const circumference = 2 * Math.PI * r;
+    const gap = breakdown.length > 1 ? 3 : 0;
+
+    let circlesHtml = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="18"></circle>`;
+    let offset = 0;
+
+    for (const item of breakdown) {
+      const ratio = item.total / totalExpense;
+      const segLen = Math.max(0, ratio * circumference - gap);
+      circlesHtml += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${escapeHtml(item.color)}" stroke-width="18" stroke-linecap="butt" stroke-dasharray="${segLen.toFixed(2)} ${circumference.toFixed(2)}" stroke-dashoffset="${(-offset).toFixed(2)}"></circle>`;
+      offset += ratio * circumference;
+    }
+    svg.innerHTML = circlesHtml;
+
+    legend.innerHTML = breakdown.map(item => `
+      <div class="flex items-center justify-between gap-2 text-xs">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${escapeHtml(item.color)}"></span>
+          <span class="shrink-0">${escapeHtml(item.emoji)}</span>
+          <span class="text-slate-200 font-semibold truncate">${escapeHtml(item.label)}</span>
+        </div>
+        <div class="flex items-center gap-2 shrink-0 dm-num">
+          <span class="text-[11px] text-slate-400">${Number(item.pct || 0).toFixed(0)}%</span>
+          <span class="font-bold text-white">${formatRupiah(item.total)}</span>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function renderTxRowHtml(tx, showDate = false) {
+    const isIncome = tx.type === 'income';
+    const amtColor = isIncome ? 'text-emerald-400' : 'text-rose-400';
+    const amtPrefix = isIncome ? '+' : '-';
+    const subText = showDate
+      ? `${escapeHtml(tx.category_label)} · ${escapeHtml(formatDateHeading(tx.tx_date))}`
+      : escapeHtml(tx.category_label);
+
+    return `
+      <button type="button" onclick="dm.openEditTx(${Number(tx.id)})" class="dm-tx-row w-full py-3 px-1 flex items-center justify-between gap-3 text-left">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-xl flex items-center justify-center text-lg shrink-0 border border-white/[0.06]" style="background:${escapeHtml(tx.category_color || '#334155')}22">
+            ${escapeHtml(tx.category_emoji || '📦')}
+          </div>
+          <div class="min-w-0">
+            <div class="text-xs sm:text-sm font-bold text-slate-100 truncate">${escapeHtml(tx.note || tx.category_label)}</div>
+            <div class="text-[11px] text-slate-400 truncate mt-0.5">${subText}</div>
+          </div>
+        </div>
+        <div class="text-xs sm:text-sm font-extrabold dm-num shrink-0 ${amtColor}">
+          ${amtPrefix}${formatRupiah(tx.amount)}
+        </div>
+      </button>
+    `;
+  }
+
+  function renderSummaryView() {
+    const s = state.summary;
+    if (!s) return;
+
+    const expEl = document.getElementById('dm-hero-expense');
+    const incEl = document.getElementById('dm-hero-income');
+    const netEl = document.getElementById('dm-hero-net');
+    const todayEl = document.getElementById('dm-stat-today');
+    const avgEl = document.getElementById('dm-stat-avg');
+    const countEl = document.getElementById('dm-chart-count');
+
+    if (expEl) expEl.innerText = formatRupiah(s.total_expense);
+    if (incEl) incEl.innerText = formatRupiah(s.total_income);
+    if (netEl) {
+      const net = Number(s.net_balance || 0);
+      netEl.innerText = (net > 0 ? '+' : '') + formatRupiah(net);
+      netEl.className = `text-sm sm:text-base font-extrabold mt-1 dm-num ${net >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
+    }
+    if (todayEl) todayEl.innerText = formatRupiah(s.today_expense);
+    if (avgEl) avgEl.innerText = formatRupiah(s.avg_daily_expense);
+    if (countEl) countEl.innerText = `${s.tx_count || 0} transaksi`;
+
+    // Budget bar
+    const bSub = document.getElementById('dm-budget-subtitle');
+    const bBar = document.getElementById('dm-budget-bar');
+    const bPct = document.getElementById('dm-budget-pct');
+    const bRem = document.getElementById('dm-budget-remaining');
+    const limit = Number(s.monthly_budget || 0);
+    if (limit > 0) {
+      const pct = Number(s.budget_used_pct || 0);
+      const rem = Number(s.budget_remaining || 0);
+      const clampedW = Math.min(100, Math.max(0, pct));
+      let barColor = 'bg-emerald-500';
+      let pctColor = 'text-emerald-400';
+      if (pct > 100) {
+        barColor = 'bg-rose-500';
+        pctColor = 'text-rose-400';
+      } else if (pct >= 75) {
+        barColor = 'bg-amber-400';
+        pctColor = 'text-amber-300';
+      }
+      if (bSub) bSub.innerText = `Limit ${formatRupiah(limit)}`;
+      if (bBar) {
+        bBar.style.width = `${clampedW}%`;
+        bBar.className = `h-full rounded-full transition-all duration-500 ${barColor}`;
+      }
+      if (bPct) {
+        bPct.innerText = `${pct.toFixed(1)}% terpakai`;
+        bPct.className = `font-bold ${pctColor}`;
+      }
+      if (bRem) {
+        bRem.innerText = rem >= 0 ? `Sisa ${formatRupiah(rem)}` : `Melebihi ${formatRupiah(Math.abs(rem))}`;
+      }
+    } else {
+      if (bSub) bSub.innerText = 'Belum diatur';
+      if (bBar) {
+        bBar.style.width = '0%';
+        bBar.className = 'h-full rounded-full transition-all duration-500 bg-emerald-500';
+      }
+      if (bPct) {
+        bPct.innerText = '0% terpakai';
+        bPct.className = 'text-slate-400';
+      }
+      if (bRem) bRem.innerText = 'Ketuk Atur untuk pasang limit';
+    }
+
+    renderDonutChart(s.categories_breakdown || [], Number(s.total_expense || 0));
+
+    const recentList = document.getElementById('dm-recent-list');
+    if (recentList) {
+      const recents = s.recent_transactions || [];
+      if (recents.length === 0) {
+        recentList.innerHTML = `<div class="py-6 text-center text-xs text-slate-400">Belum ada transaksi tercatat bulan ini.</div>`;
+      } else {
+        recentList.innerHTML = recents.map(tx => renderTxRowHtml(tx, true)).join('');
+      }
+    }
+  }
+
+  function renderHistoryCategoryChips() {
+    const el = document.getElementById('dm-history-cat-chips');
+    if (!el) return;
+    let cats = [];
+    if (state.filterType === 'income') {
+      cats = state.categories.income || [];
+    } else if (state.filterType === 'expense') {
+      cats = state.categories.expense || [];
+    } else {
+      cats = [...(state.categories.expense || []), ...(state.categories.income || [])];
+    }
+
+    const chips = [
+      `<button type="button" onclick="dm.setFilterCategory('all')" class="dm-chip ${state.filterCategory === 'all' ? 'dm-chip-active' : ''} px-3 py-1 rounded-full text-[11px] font-bold shrink-0">Semua Kategori</button>`
+    ];
+    for (const c of cats) {
+      const active = state.filterCategory === c.id ? 'dm-chip-active' : '';
+      chips.push(`<button type="button" onclick="dm.setFilterCategory('${escapeHtml(c.id)}')" class="dm-chip ${active} px-3 py-1 rounded-full text-[11px] font-bold shrink-0">${escapeHtml(c.emoji)} ${escapeHtml(c.label)}</button>`);
+    }
+    el.innerHTML = chips.join('');
+  }
+
+  function renderHistoryList() {
+    const el = document.getElementById('dm-history-list');
+    if (!el) return;
+    const txs = state.transactions || [];
+    if (txs.length === 0) {
+      el.innerHTML = `
+        <div class="dm-card p-8 text-center">
+          <div class="text-3xl mb-2">🧾</div>
+          <div class="text-sm font-bold text-slate-200">Tidak ada transaksi</div>
+          <p class="text-xs text-slate-400 mt-1">Coba ubah filter atau tekan + Catat untuk menambah transaksi baru.</p>
+        </div>
+      `;
+      return;
+    }
+
+    const groups = new Map();
+    for (const tx of txs) {
+      const d = tx.tx_date || 'Lainnya';
+      if (!groups.has(d)) groups.set(d, []);
+      groups.get(d).push(tx);
+    }
+
+    const htmlParts = [];
+    groups.forEach((items, dateStr) => {
+      let dayExpense = 0;
+      let dayIncome = 0;
+      for (const it of items) {
+        if (it.type === 'income') dayIncome += Number(it.amount || 0);
+        else dayExpense += Number(it.amount || 0);
+      }
+      const subBadges = [];
+      if (dayExpense > 0) subBadges.push(`<span class="text-rose-400">-${formatRupiah(dayExpense)}</span>`);
+      if (dayIncome > 0) subBadges.push(`<span class="text-emerald-400">+${formatRupiah(dayIncome)}</span>`);
+
+      htmlParts.push(`
+        <div class="dm-card p-4">
+          <div class="flex items-center justify-between pb-2 mb-1 border-b border-white/[0.06]">
+            <span class="text-xs font-extrabold text-slate-200">${escapeHtml(formatDateHeading(dateStr))}</span>
+            <div class="flex items-center gap-2 text-[11px] font-bold dm-num">${subBadges.join(' · ')}</div>
+          </div>
+          <div class="divide-y divide-white/[0.05]">
+            ${items.map(tx => renderTxRowHtml(tx, false)).join('')}
+          </div>
+        </div>
+      `);
+    });
+
+    el.innerHTML = htmlParts.join('');
+  }
+
+  async function refreshData() {
+    const labelEl = document.getElementById('dm-month-label');
+    if (labelEl) labelEl.innerText = formatMonthLabel(state.currentMonth);
+
+    try {
+      const params = new URLSearchParams({ month: state.currentMonth });
+      if (state.filterType !== 'all') params.set('type', state.filterType);
+      if (state.filterCategory !== 'all') params.set('category', state.filterCategory);
+      if (state.searchQuery.trim()) params.set('q', state.searchQuery.trim());
+
+      const [sumRes, txRes] = await Promise.all([
+        apiFetch(`/api/dompet/summary?month=${encodeURIComponent(state.currentMonth)}`),
+        apiFetch(`/api/dompet/transactions?${params.toString()}`),
+      ]);
+
+      state.summary = sumRes.summary;
+      state.transactions = txRes.transactions || [];
+      renderSummaryView();
+      renderHistoryList();
+    } catch (err) {
+      console.error('[ShedapDompet] refresh error:', err);
+      notify('Gagal memuat data dompet', '⚠️');
+    }
+  }
+
+  function renderFormCategoryGrid() {
+    const grid = document.getElementById('dm-tx-category-grid');
+    if (!grid) return;
+    const cats = getCategoryList(state.form.type);
+    if (!cats.some(c => c.id === state.form.category)) {
+      state.form.category = cats[0]?.id || 'lainnya';
+    }
+    grid.innerHTML = cats.map(c => {
+      const active = state.form.category === c.id ? 'dm-cat-item-active' : '';
+      return `
+        <button type="button" onclick="dm.selectFormCategory('${escapeHtml(c.id)}')" class="dm-cat-item ${active} p-2 flex flex-col items-center justify-center gap-1 text-center">
+          <span class="text-lg leading-none">${escapeHtml(c.emoji)}</span>
+          <span class="text-[10px] font-bold text-slate-200 leading-tight line-clamp-1">${escapeHtml(c.label.split(' ')[0])}</span>
+        </button>
+      `;
+    }).join('');
+  }
+
+  function updateFormTypeButtons() {
+    const expBtn = document.getElementById('dm-type-expense-btn');
+    const incBtn = document.getElementById('dm-type-income-btn');
+    if (!expBtn || !incBtn) return;
+
+    if (state.form.type === 'expense') {
+      expBtn.className = 'py-2 rounded-lg text-xs font-extrabold transition bg-rose-500/20 text-rose-300 border border-rose-500/40';
+      incBtn.className = 'py-2 rounded-lg text-xs font-extrabold transition text-slate-400 border border-transparent';
+    } else {
+      incBtn.className = 'py-2 rounded-lg text-xs font-extrabold transition bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
+      expBtn.className = 'py-2 rounded-lg text-xs font-extrabold transition text-slate-400 border border-transparent';
+    }
+  }
+
+  // ==================== SPLIT BILL ENGINE ====================
+  function loadSplitFromStorage() {
+    try {
+      const raw = localStorage.getItem(SPLIT_STORAGE_KEY);
+      if (!raw) return;
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed.members) && parsed.members.length > 0) {
+        state.split.members = parsed.members;
+      }
+      if (Array.isArray(parsed.items)) {
+        state.split.items = parsed.items;
+      }
+      state.split.taxPct = Number(parsed.taxPct || 0);
+      state.split.servicePct = Number(parsed.servicePct || 0);
+      state.split.discount = Number(parsed.discount || 0);
+      state.split.paymentInfo = String(parsed.paymentInfo || '');
+      state.split.selectedAssignees = [...state.split.members];
+    } catch (e) {}
+  }
+
+  function saveSplitToStorage() {
+    try {
+      localStorage.setItem(SPLIT_STORAGE_KEY, JSON.stringify({
+        members: state.split.members,
+        items: state.split.items,
+        taxPct: state.split.taxPct,
+        servicePct: state.split.servicePct,
+        discount: state.split.discount,
+        paymentInfo: state.split.paymentInfo,
+      }));
+    } catch (e) {}
+  }
+
+  function calculateSplitTotals() {
+    const subtotals = {};
+    for (const m of state.split.members) subtotals[m] = 0;
+
+    let itemsTotal = 0;
+    for (const item of state.split.items) {
+      const price = Math.max(0, Number(item.price) || 0);
+      const validAssignees = (item.assignees || []).filter(m => state.split.members.includes(m));
+      const targets = validAssignees.length > 0 ? validAssignees : state.split.members;
+      if (targets.length === 0) continue;
+      itemsTotal += price;
+      const share = price / targets.length;
+      for (const m of targets) {
+        subtotals[m] = (subtotals[m] || 0) + share;
+      }
+    }
+
+    const taxPct = Math.max(0, Number(state.split.taxPct) || 0);
+    const servicePct = Math.max(0, Number(state.split.servicePct) || 0);
+    const discount = Math.max(0, Number(state.split.discount) || 0);
+
+    const taxTotal = itemsTotal * (taxPct / 100);
+    const serviceTotal = itemsTotal * (servicePct / 100);
+    const grandTotal = Math.max(0, Math.round(itemsTotal + taxTotal + serviceTotal - discount));
+
+    const perPerson = state.split.members.map(name => {
+      const base = subtotals[name] || 0;
+      const ratio = itemsTotal > 0 ? base / itemsTotal : 0;
+      const extraTax = taxTotal * ratio;
+      const extraSvc = serviceTotal * ratio;
+      const cutDisc = discount * ratio;
+      const finalAmt = Math.max(0, Math.round(base + extraTax + extraSvc - cutDisc));
+      return {
+        name,
+        subtotal: Math.round(base),
+        taxAndService: Math.round(extraTax + extraSvc),
+        discountShare: Math.round(cutDisc),
+        total: finalAmt,
+      };
+    });
+
+    return { itemsTotal, taxTotal, serviceTotal, discount, grandTotal, perPerson };
+  }
+
+  function renderSplitBill() {
+    const memberCountEl = document.getElementById('dm-split-member-count');
+    const membersListEl = document.getElementById('dm-split-members-list');
+    const assigneesEl = document.getElementById('dm-split-item-assignees');
+    const itemsListEl = document.getElementById('dm-split-items-list');
+    const grandTotalEl = document.getElementById('dm-split-grand-total');
+    const resultsEl = document.getElementById('dm-split-results');
+
+    const taxInput = document.getElementById('dm-split-tax');
+    const svcInput = document.getElementById('dm-split-service');
+    const discInput = document.getElementById('dm-split-discount');
+    const payInput = document.getElementById('dm-split-payment-info');
+
+    if (taxInput && document.activeElement !== taxInput) taxInput.value = state.split.taxPct;
+    if (svcInput && document.activeElement !== svcInput) svcInput.value = state.split.servicePct;
+    if (discInput && document.activeElement !== discInput) discInput.value = state.split.discount > 0 ? formatThousands(state.split.discount) : '0';
+    if (payInput && document.activeElement !== payInput) payInput.value = state.split.paymentInfo || '';
+
+    if (memberCountEl) memberCountEl.innerText = `${state.split.members.length} orang`;
+
+    if (membersListEl) {
+      membersListEl.innerHTML = state.split.members.map((name, idx) => `
+        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/[0.06] border border-white/[0.1] text-xs font-bold text-slate-100">
+          <span>👤 ${escapeHtml(name)}</span>
+          ${state.split.members.length > 1 ? `<button type="button" onclick="dm.removeSplitMember(${idx})" class="text-slate-400 hover:text-rose-400 ml-0.5 leading-none">✕</button>` : ''}
+        </span>
+      `).join('');
+    }
+
+    // Keep selectedAssignees valid
+    state.split.selectedAssignees = state.split.selectedAssignees.filter(m => state.split.members.includes(m));
+    if (state.split.selectedAssignees.length === 0 && state.split.members.length > 0) {
+      state.split.selectedAssignees = [...state.split.members];
+    }
+
+    if (assigneesEl) {
+      assigneesEl.innerHTML = state.split.members.map(name => {
+        const active = state.split.selectedAssignees.includes(name) ? 'dm-chip-active' : '';
+        return `<button type="button" onclick="dm.toggleSplitAssignee('${escapeHtml(name)}')" class="dm-chip ${active} px-3 py-1 rounded-full text-[11px] font-bold">${escapeHtml(name)}</button>`;
+      }).join('');
+    }
+
+    if (itemsListEl) {
+      if (state.split.items.length === 0) {
+        itemsListEl.innerHTML = `<div class="py-4 text-center text-xs text-slate-500">Belum ada pesanan yang dimasukkan.</div>`;
+      } else {
+        itemsListEl.innerHTML = state.split.items.map((item, idx) => `
+          <div class="py-2.5 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-slate-100 truncate">${escapeHtml(item.name)}</div>
+              <div class="text-[11px] text-slate-400 truncate mt-0.5">Untuk: ${escapeHtml((item.assignees || []).join(', '))}</div>
+            </div>
+            <div class="flex items-center gap-2.5 shrink-0">
+              <span class="text-xs font-extrabold text-emerald-300 dm-num">${formatRupiah(item.price)}</span>
+              <button type="button" onclick="dm.removeSplitItem(${idx})" class="w-6 h-6 rounded-lg bg-rose-500/15 text-rose-300 hover:bg-rose-500/25 text-[11px] font-bold">✕</button>
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    const calc = calculateSplitTotals();
+    if (grandTotalEl) grandTotalEl.innerText = formatRupiah(calc.grandTotal);
+    if (resultsEl) {
+      if (calc.perPerson.length === 0) {
+        resultsEl.innerHTML = '';
+      } else {
+        resultsEl.innerHTML = calc.perPerson.map(p => `
+          <div class="flex items-center justify-between bg-white/[0.04] border border-white/[0.06] rounded-xl px-3.5 py-2.5">
+            <div>
+              <div class="text-xs font-extrabold text-white">${escapeHtml(p.name)}</div>
+              <div class="text-[10px] text-slate-400 dm-num">Subtotal ${formatRupiah(p.subtotal)}${p.taxAndService > 0 ? ` + Pajak/Svc ${formatRupiah(p.taxAndService)}` : ''}${p.discountShare > 0 ? ` - Diskon ${formatRupiah(p.discountShare)}` : ''}</div>
+            </div>
+            <div class="text-sm font-black text-emerald-400 dm-num">${formatRupiah(p.total)}</div>
+          </div>
+        `).join('');
+      }
+    }
+  }
+
+  // ==================== PUBLIC CONTROLLER (window.dm) ====================
+  const dm = {
+    async init() {
+      if (!state.initialized) {
+        state.initialized = true;
+        loadSplitFromStorage();
+        try {
+          const catRes = await apiFetch('/api/dompet/categories');
+          if (catRes.expense && catRes.income) {
+            state.categories = { expense: catRes.expense, income: catRes.income };
+          }
+        } catch (e) {}
+        renderHistoryCategoryChips();
+        renderSplitBill();
+      }
+      await refreshData();
+    },
+
+    switchTab(tab) {
+      haptic('light');
+      state.activeTab = tab;
+      const tabs = ['summary', 'history', 'split'];
+      for (const t of tabs) {
+        const btn = document.getElementById(`dm-tab-${t}`);
+        const view = document.getElementById(`dm-view-${t}`);
+        if (btn) btn.classList.toggle('dm-tab-active', t === tab);
+        if (view) view.classList.toggle('hidden', t !== tab);
+      }
+      const fab = document.getElementById('dm-fab-add');
+      if (fab) fab.classList.toggle('hidden', tab === 'split');
+    },
+
+    shiftMonth(delta) {
+      haptic('light');
+      const parts = state.currentMonth.split('-').map(Number);
+      const d = new Date(parts[0], parts[1] - 1 + delta, 1);
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      state.currentMonth = `${y}-${m}`;
+      refreshData();
+    },
+
+    setFilterType(t) {
+      haptic('light');
+      state.filterType = t;
+      state.filterCategory = 'all';
+      document.querySelectorAll('[data-dm-type]').forEach(btn => {
+        btn.classList.toggle('dm-chip-active', btn.getAttribute('data-dm-type') === t);
+      });
+      renderHistoryCategoryChips();
+      refreshData();
+    },
+
+    setFilterCategory(catId) {
+      haptic('light');
+      state.filterCategory = catId;
+      renderHistoryCategoryChips();
+      refreshData();
+    },
+
+    onSearchChange(val) {
+      state.searchQuery = val || '';
+      clearTimeout(state.searchTimer);
+      state.searchTimer = setTimeout(() => refreshData(), 220);
+    },
+
+    formatInputRupiah(inputEl) {
+      if (!inputEl) return;
+      const num = parseNumericInput(inputEl.value);
+      inputEl.value = num > 0 ? formatThousands(num) : '';
+    },
+
+    openTxModal(defaultType = 'expense') {
+      haptic('light');
+      state.form.editId = null;
+      state.form.type = defaultType;
+      state.form.manualCategory = false;
+      state.form.category = defaultType === 'income' ? 'gaji' : 'makan';
+
+      const titleEl = document.getElementById('dm-tx-modal-title');
+      const amtEl = document.getElementById('dm-tx-amount');
+      const noteEl = document.getElementById('dm-tx-note');
+      const dateEl = document.getElementById('dm-tx-date');
+      const delBtn = document.getElementById('dm-tx-delete-btn');
+      const modal = document.getElementById('dm-tx-modal');
+
+      if (titleEl) titleEl.innerText = 'Catat Transaksi';
+      if (amtEl) amtEl.value = '';
+      if (noteEl) noteEl.value = '';
+      if (dateEl) dateEl.value = getLocalTodayStr();
+      if (delBtn) delBtn.classList.add('hidden');
+
+      updateFormTypeButtons();
+      renderFormCategoryGrid();
+
+      if (modal) modal.classList.remove('hidden');
+      setTimeout(() => { if (amtEl) amtEl.focus(); }, 80);
+    },
+
+    openEditTx(txId) {
+      const tx = (state.transactions || []).find(t => Number(t.id) === Number(txId))
+        || (state.summary?.recent_transactions || []).find(t => Number(t.id) === Number(txId));
+      if (!tx) return;
+
+      haptic('light');
+      state.form.editId = Number(tx.id);
+      state.form.type = tx.type || 'expense';
+      state.form.category = tx.category || 'lainnya';
+      state.form.manualCategory = true;
+
+      const titleEl = document.getElementById('dm-tx-modal-title');
+      const amtEl = document.getElementById('dm-tx-amount');
+      const noteEl = document.getElementById('dm-tx-note');
+      const dateEl = document.getElementById('dm-tx-date');
+      const delBtn = document.getElementById('dm-tx-delete-btn');
+      const modal = document.getElementById('dm-tx-modal');
+
+      if (titleEl) titleEl.innerText = 'Edit Transaksi';
+      if (amtEl) amtEl.value = formatThousands(tx.amount);
+      if (noteEl) noteEl.value = tx.note || '';
+      if (dateEl) dateEl.value = tx.tx_date || getLocalTodayStr();
+      if (delBtn) delBtn.classList.remove('hidden');
+
+      updateFormTypeButtons();
+      renderFormCategoryGrid();
+      if (modal) modal.classList.remove('hidden');
+    },
+
+    closeTxModal() {
+      const modal = document.getElementById('dm-tx-modal');
+      if (modal) modal.classList.add('hidden');
+    },
+
+    setFormType(type) {
+      haptic('light');
+      state.form.type = type;
+      state.form.manualCategory = false;
+      const noteVal = document.getElementById('dm-tx-note')?.value || '';
+      state.form.category = detectCategoryClient(noteVal, type);
+      updateFormTypeButtons();
+      renderFormCategoryGrid();
+    },
+
+    selectFormCategory(catId) {
+      haptic('light');
+      state.form.category = catId;
+      state.form.manualCategory = true;
+      renderFormCategoryGrid();
+    },
+
+    onNoteInput(val) {
+      if (state.form.manualCategory) return;
+      const detected = detectCategoryClient(val, state.form.type);
+      if (detected !== state.form.category) {
+        state.form.category = detected;
+        renderFormCategoryGrid();
+      }
+    },
+
+    addQuickAmount(delta) {
+      haptic('light');
+      const amtEl = document.getElementById('dm-tx-amount');
+      if (!amtEl) return;
+      const cur = parseNumericInput(amtEl.value);
+      amtEl.value = formatThousands(cur + delta);
+    },
+
+    clearQuickAmount() {
+      haptic('light');
+      const amtEl = document.getElementById('dm-tx-amount');
+      if (amtEl) amtEl.value = '';
+    },
+
+    async saveTx() {
+      const amtEl = document.getElementById('dm-tx-amount');
+      const noteEl = document.getElementById('dm-tx-note');
+      const dateEl = document.getElementById('dm-tx-date');
+      const saveBtn = document.getElementById('dm-tx-save-btn');
+
+      const amount = parseNumericInput(amtEl?.value);
+      if (amount <= 0) {
+        notify('Masukkan nominal lebih dari Rp 0', '⚠️');
+        return;
+      }
+
+      const txDate = dateEl?.value || getLocalTodayStr();
+      const payload = {
+        type: state.form.type,
+        amount,
+        category: state.form.category,
+        note: (noteEl?.value || '').trim(),
+        tx_date: txDate,
+      };
+
+      if (saveBtn) saveBtn.disabled = true;
+      try {
+        if (state.form.editId) {
+          await apiFetch(`/api/dompet/transactions/${state.form.editId}`, {
+            method: 'PUT',
+            body: JSON.stringify(payload),
+          });
+          notify('Transaksi diperbarui', '✅');
+        } else {
+          await apiFetch('/api/dompet/transactions', {
+            method: 'POST',
+            body: JSON.stringify(payload),
+          });
+          notify('Transaksi berhasil dicatat!', '💸');
+        }
+        haptic('medium');
+        dm.closeTxModal();
+        // Jika tanggal yang diinput berada di bulan berbeda, tetap pindah bulan agar langsung terlihat
+        if (txDate.slice(0, 7) !== state.currentMonth) {
+          state.currentMonth = txDate.slice(0, 7);
+        }
+        await refreshData();
+      } catch (err) {
+        notify(`Gagal menyimpan: ${err.message}`, '❌');
+      } finally {
+        if (saveBtn) saveBtn.disabled = false;
+      }
+    },
+
+    async deleteCurrentTx() {
+      if (!state.form.editId) return;
+      try {
+        await apiFetch(`/api/dompet/transactions/${state.form.editId}`, { method: 'DELETE' });
+        haptic('medium');
+        notify('Transaksi dihapus', '🗑️');
+        dm.closeTxModal();
+        await refreshData();
+      } catch (err) {
+        notify(`Gagal menghapus: ${err.message}`, '❌');
+      }
+    },
+
+    openBudgetModal() {
+      haptic('light');
+      const input = document.getElementById('dm-budget-input');
+      const modal = document.getElementById('dm-budget-modal');
+      const curLimit = Number(state.summary?.monthly_budget || 0);
+      if (input) input.value = curLimit > 0 ? formatThousands(curLimit) : '';
+      if (modal) modal.classList.remove('hidden');
+    },
+
+    closeBudgetModal() {
+      const modal = document.getElementById('dm-budget-modal');
+      if (modal) modal.classList.add('hidden');
+    },
+
+    setBudgetPreset(val) {
+      haptic('light');
+      const input = document.getElementById('dm-budget-input');
+      if (input) input.value = val > 0 ? formatThousands(val) : '';
+    },
+
+    async saveBudget() {
+      const input = document.getElementById('dm-budget-input');
+      const limitVal = parseNumericInput(input?.value);
+      try {
+        await apiFetch('/api/dompet/budget', {
+          method: 'POST',
+          body: JSON.stringify({ month: state.currentMonth, monthly_limit: limitVal }),
+        });
+        haptic('medium');
+        notify(limitVal > 0 ? `Budget diset ${formatRupiah(limitVal)}` : 'Budget dinonaktifkan', '🎯');
+        dm.closeBudgetModal();
+        await refreshData();
+      } catch (err) {
+        notify(`Gagal simpan budget: ${err.message}`, '❌');
+      }
+    },
+
+    exportCsv() {
+      haptic('light');
+      const uid = encodeURIComponent(getUserId());
+      const month = encodeURIComponent(state.currentMonth);
+      const url = `/api/dompet/export?user_id=${uid}&month=${month}`;
+      window.open(url, '_blank');
+      notify('Mengunduh laporan CSV...', '📥');
+    },
+
+    async exportToTelegram() {
+      haptic('light');
+      try {
+        await apiFetch('/api/dompet/export-telegram', {
+          method: 'POST',
+          body: JSON.stringify({ month: state.currentMonth }),
+        });
+        haptic('medium');
+        notify('Laporan CSV dikirim ke chat Telegram!', '✈️');
+      } catch (err) {
+        notify(err.message || 'Gagal mengirim ke Telegram', '⚠️');
+      }
+    },
+
+    // ---- SPLIT BILL ACTIONS ----
+    addSplitMember() {
+      const inp = document.getElementById('dm-split-member-input');
+      const name = (inp?.value || '').trim();
+      if (!name) return;
+      if (state.split.members.includes(name)) {
+        notify('Nama peserta sudah ada', '⚠️');
+        return;
+      }
+      state.split.members.push(name);
+      state.split.selectedAssignees.push(name);
+      if (inp) inp.value = '';
+      haptic('light');
+      saveSplitToStorage();
+      renderSplitBill();
+    },
+
+    removeSplitMember(idx) {
+      if (state.split.members.length <= 1) return;
+      const removed = state.split.members[idx];
+      state.split.members.splice(idx, 1);
+      state.split.selectedAssignees = state.split.selectedAssignees.filter(m => m !== removed);
+      for (const item of state.split.items) {
+        item.assignees = (item.assignees || []).filter(m => m !== removed);
+        if (item.assignees.length === 0) item.assignees = [...state.split.members];
+      }
+      haptic('light');
+      saveSplitToStorage();
+      renderSplitBill();
+    },
+
+    toggleSplitAssignee(name) {
+      haptic('light');
+      const exists = state.split.selectedAssignees.includes(name);
+      if (exists) {
+        if (state.split.selectedAssignees.length > 1) {
+          state.split.selectedAssignees = state.split.selectedAssignees.filter(m => m !== name);
+        }
+      } else {
+        state.split.selectedAssignees.push(name);
+      }
+      renderSplitBill();
+    },
+
+    toggleAllSplitAssignees() {
+      haptic('light');
+      state.split.selectedAssignees = [...state.split.members];
+      renderSplitBill();
+    },
+
+    addSplitItem() {
+      const nameEl = document.getElementById('dm-split-item-name');
+      const priceEl = document.getElementById('dm-split-item-price');
+      const name = (nameEl?.value || '').trim();
+      const price = parseNumericInput(priceEl?.value);
+      if (!name) {
+        notify('Isi nama menu atau item dulu', '⚠️');
+        return;
+      }
+      if (price <= 0) {
+        notify('Isi harga item lebih dari Rp 0', '⚠️');
+        return;
+      }
+      const assignees = state.split.selectedAssignees.length > 0
+        ? [...state.split.selectedAssignees]
+        : [...state.split.members];
+
+      state.split.items.push({ name, price, assignees });
+      if (nameEl) nameEl.value = '';
+      if (priceEl) priceEl.value = '';
+      haptic('medium');
+      saveSplitToStorage();
+      renderSplitBill();
+    },
+
+    removeSplitItem(idx) {
+      state.split.items.splice(idx, 1);
+      haptic('light');
+      saveSplitToStorage();
+      renderSplitBill();
+    },
+
+    updateSplitMeta() {
+      state.split.taxPct = parseFloat(document.getElementById('dm-split-tax')?.value || '0') || 0;
+      state.split.servicePct = parseFloat(document.getElementById('dm-split-service')?.value || '0') || 0;
+      state.split.discount = parseNumericInput(document.getElementById('dm-split-discount')?.value || '0');
+      state.split.paymentInfo = (document.getElementById('dm-split-payment-info')?.value || '').trim();
+      saveSplitToStorage();
+      renderSplitBill();
+    },
+
+    resetSplitBill() {
+      haptic('medium');
+      state.split.items = [];
+      state.split.taxPct = 0;
+      state.split.servicePct = 0;
+      state.split.discount = 0;
+      saveSplitToStorage();
+      renderSplitBill();
+      notify('Daftar split bill direset', '🔄');
+    },
+
+    async copySplitSummary() {
+      const calc = calculateSplitTotals();
+      if (state.split.items.length === 0) {
+        notify('Tambahkan minimal 1 item dulu', '⚠️');
+        return;
+      }
+      const lines = ['🧾 *RINCIAN SPLIT BILL*', '━━━━━━━━━━━━━━━━━━'];
+      for (const it of state.split.items) {
+        lines.push(`• ${it.name}: ${formatRupiah(it.price)} (${it.assignees.join(', ')})`);
+      }
+      if (calc.taxTotal > 0 || calc.serviceTotal > 0 || calc.discount > 0) {
+        lines.push('──────────────────');
+        if (calc.taxTotal > 0) lines.push(`Pajak (${state.split.taxPct}%): ${formatRupiah(calc.taxTotal)}`);
+        if (calc.serviceTotal > 0) lines.push(`Service (${state.split.servicePct}%): ${formatRupiah(calc.serviceTotal)}`);
+        if (calc.discount > 0) lines.push(`Diskon: -${formatRupiah(calc.discount)}`);
+      }
+      lines.push(`*Total Tagihan: ${formatRupiah(calc.grandTotal)}*`, '');
+      lines.push('💸 *Patungan Per Orang:*');
+      for (const p of calc.perPerson) {
+        lines.push(`• ${p.name}: *${formatRupiah(p.total)}*`);
+      }
+      if (state.split.paymentInfo) {
+        lines.push('', `🏦 Transfer ke: ${state.split.paymentInfo}`);
+      }
+      const text = lines.join('\n');
+
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          throw new Error('Clipboard unavailable');
+        }
+      } catch (e) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try { document.execCommand('copy'); } catch (err) {}
+        document.body.removeChild(ta);
+      }
+
+      haptic('medium');
+      notify('Rincian patungan disalin!', '📋');
+    }
+  };
+
+  window.dm = dm;
+  window.dmInitApp = function () {
+    dm.init();
+  };
+})();
 })();
     // ==================== 16. TOUCH GESTURES & KEYBOARD SHORTCUTS ====================
     function initTouchGestures() {
@@ -27098,6 +28915,8 @@ body.dark,
           openApp('downloader');
         } else if (appToOpen === 'transcribe') {
           openApp('transcribe');
+        } else if (appToOpen === 'dompet') {
+          openApp('dompet');
         } else {
           goHome();
         }

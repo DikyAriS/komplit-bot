@@ -53,6 +53,11 @@ from modules.converter.handlers import (
     handle_incoming_file,
 )
 from modules.transcribe.handlers import transcribe_command
+from modules.dompet.handlers import (
+    dompet_command,
+    catat_command,
+    dompet_undo_callback,
+)
 
 # Konfigurasi Logging
 logging.basicConfig(
@@ -70,6 +75,8 @@ async def post_init(application):
         BotCommand("convert", "🔄 Buka Shedap Convert Web App"),
         BotCommand("downloader", "📥 Buka SHEDAPDOWNLOADER"),
         BotCommand("transcribe", "🎙️ Buka Shedap Transkrip"),
+        BotCommand("dompet", "💸 Buka ShedapDompet & Ringkasan"),
+        BotCommand("catat", "⚡ Catat Pengeluaran/Pemasukan Kilat"),
         BotCommand("status", "🛠️ Status Server & Sistem"),
         BotCommand("help", "📖 Panduan Penggunaan"),
     ]
@@ -290,6 +297,8 @@ def main():
     app.add_handler(CommandHandler(["downloader", "download", "unduh"], downloader_command))
     app.add_handler(CommandHandler(["transcribe", "transkrip", "stt"], transcribe_command))
     app.add_handler(MessageHandler(filters.CaptionRegex(r"^/(transcribe|transkrip|stt)"), transcribe_command))
+    app.add_handler(CommandHandler(["dompet", "wallet", "keuangan"], dompet_command))
+    app.add_handler(CommandHandler(["catat", "log"], catat_command))
     app.add_handler(CommandHandler(["batal", "cancel"], cancel_music_search))
 
     # --- 2. CALLBACK QUERY HANDLERS (PEMUTAR MUSIK & NAVIGASI) ---
@@ -317,7 +326,8 @@ def main():
     app.add_handler(CallbackQueryHandler(cancel_conversion_callback, pattern="^conv_cancel$"))
     app.add_handler(CallbackQueryHandler(execute_conversion_callback, pattern="^conv_to:"))
 
-    # --- 4. CALLBACK QUERY HANDLERS (MENU UTAMA) ---
+    # --- 4. CALLBACK QUERY HANDLERS (MENU UTAMA & SHEDAPDOMPET) ---
+    app.add_handler(CallbackQueryHandler(dompet_undo_callback, pattern="^dompet_undo:"))
     app.add_handler(CallbackQueryHandler(main_menu_callback, pattern="^menu_"))
 
     # --- 5. MEDIA UPLOAD HANDLER (FILE CONVERTER) ---

@@ -424,6 +424,7 @@
       const screenDown = document.getElementById('screen-downloader');
       const screenTrans = document.getElementById('screen-transcribe');
       const screenSdb = document.getElementById('screen-shedapbackground');
+      const screenDompet = document.getElementById('screen-dompet');
 
       if (appName === 'music') {
         currentActiveApp = 'music';
@@ -442,6 +443,7 @@
         if (screenDown) screenDown.classList.add('hidden');
         if (screenTrans) screenTrans.classList.add('hidden');
         if (screenSdb) screenSdb.classList.add('hidden');
+        if (screenDompet) screenDompet.classList.add('hidden');
         if (screenMusic) screenMusic.classList.remove('hidden');
 
         switchMusicTab(activeMusicTab || 'home');
@@ -466,6 +468,7 @@
         if (screenDown) screenDown.classList.add('hidden');
         if (screenTrans) screenTrans.classList.add('hidden');
         if (screenSdb) screenSdb.classList.add('hidden');
+        if (screenDompet) screenDompet.classList.add('hidden');
         if (screenConv) screenConv.classList.remove('hidden');
         renderFormatChips();
         if (typeof updateFlowIndicator === 'function') updateFlowIndicator();
@@ -486,6 +489,7 @@
         if (screenDown) screenDown.classList.add('hidden');
         if (screenTrans) screenTrans.classList.add('hidden');
         if (screenSdb) screenSdb.classList.add('hidden');
+        if (screenDompet) screenDompet.classList.add('hidden');
         if (screenKomp) screenKomp.classList.remove('hidden');
       } else if (appName === 'english') {
         currentActiveApp = 'english';
@@ -507,6 +511,7 @@
         if (screenDown) screenDown.classList.add('hidden');
         if (screenTrans) screenTrans.classList.add('hidden');
         if (screenSdb) screenSdb.classList.add('hidden');
+        if (screenDompet) screenDompet.classList.add('hidden');
         if (screenEng) screenEng.classList.remove('hidden');
         if (typeof initEnglishApp === 'function') initEnglishApp();
       } else if (appName === 'downloader') {
@@ -526,6 +531,7 @@
         if (screenKomp) screenKomp.classList.add('hidden');
         if (screenTrans) screenTrans.classList.add('hidden');
         if (screenSdb) screenSdb.classList.add('hidden');
+        if (screenDompet) screenDompet.classList.add('hidden');
         if (screenDown) screenDown.classList.remove('hidden');
         if (typeof initDownloaderApp === 'function') initDownloaderApp();
       } else if (appName === 'transcribe') {
@@ -546,6 +552,7 @@
         if (screenDown) screenDown.classList.add('hidden');
         if (screenTrans) screenTrans.classList.remove('hidden');
         if (screenSdb) screenSdb.classList.add('hidden');
+        if (screenDompet) screenDompet.classList.add('hidden');
         if (typeof trInitApp === 'function') trInitApp();
       } else if (appName === 'shedapbackground') {
         currentActiveApp = 'shedapbackground';
@@ -565,7 +572,28 @@
         if (screenDown) screenDown.classList.add('hidden');
         if (screenTrans) screenTrans.classList.add('hidden');
         if (screenSdb) screenSdb.classList.remove('hidden');
+        if (screenDompet) screenDompet.classList.add('hidden');
         if (typeof sdbInitApp === 'function') sdbInitApp();
+      } else if (appName === 'dompet') {
+        currentActiveApp = 'dompet';
+        document.title = 'ShedapDompet — Catatan Keuangan & Split Bill';
+        document.body.classList.remove('spotify-mode');
+        document.body.style.backgroundColor = '#0B0D12';
+        document.body.style.color = '#FFFFFF';
+        if (tg) {
+          if (tg.setHeaderColor) tg.setHeaderColor('#0B0D12');
+          if (tg.setBackgroundColor) tg.setBackgroundColor('#0B0D12');
+        }
+        if (screenHome) screenHome.classList.add('hidden');
+        if (screenMusic) screenMusic.classList.add('hidden');
+        if (screenConv) screenConv.classList.add('hidden');
+        if (screenEng) screenEng.classList.add('hidden');
+        if (screenKomp) screenKomp.classList.add('hidden');
+        if (screenDown) screenDown.classList.add('hidden');
+        if (screenTrans) screenTrans.classList.add('hidden');
+        if (screenSdb) screenSdb.classList.add('hidden');
+        if (screenDompet) screenDompet.classList.remove('hidden');
+        if (typeof dmInitApp === 'function') dmInitApp();
       }
 
       updateHomeMiniBar();
@@ -593,6 +621,7 @@
       const screenDown = document.getElementById('screen-downloader');
       const screenTrans = document.getElementById('screen-transcribe');
       const screenSdb = document.getElementById('screen-shedapbackground');
+      const screenDompet = document.getElementById('screen-dompet');
 
       if (screenMusic) screenMusic.classList.add('hidden');
       if (screenConv) screenConv.classList.add('hidden');
@@ -601,6 +630,7 @@
       if (screenDown) screenDown.classList.add('hidden');
       if (screenTrans) screenTrans.classList.add('hidden');
       if (screenSdb) screenSdb.classList.add('hidden');
+      if (screenDompet) screenDompet.classList.add('hidden');
       if (typeof DuoLeaderboard !== 'undefined' && DuoLeaderboard.stopLiveSync) {
         DuoLeaderboard.stopLiveSync();
       }

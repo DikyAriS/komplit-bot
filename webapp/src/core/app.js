@@ -104,6 +104,8 @@
           openApp('downloader');
         } else if (appToOpen === 'transcribe') {
           openApp('transcribe');
+        } else if (appToOpen === 'dompet') {
+          openApp('dompet');
         } else {
           goHome();
         }

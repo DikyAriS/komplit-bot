@@ -368,6 +368,26 @@
             </span>
           </button>
 
+          <!-- App 8: ShedapDompet (Finance Tracker & Split Bill Studio) -->
+          <button 
+            type="button"
+            data-app-id="dompet"
+            data-keywords="dompet wallet keuangan uang pengeluaran pemasukan catat budget split bill patungan hemat transaksi finance"
+            onclick="hapticFeedback('light'); openApp('dompet')"
+            class="home-desktop-app flex flex-col items-center w-full max-w-[88px] group focus:outline-none select-none transition-all duration-200">
+            <div class="relative w-[68px] h-[68px] sm:w-[72px] sm:h-[72px] rounded-full bg-gradient-to-b from-[#34D399] via-[#10B981] to-[#047857] shadow-[0_8px_20px_rgba(0,0,0,0.55),0_2px_6px_rgba(0,0,0,0.35)] border border-white/[0.08] flex items-center justify-center android-icon overflow-hidden transition-all duration-150 group-hover:scale-105 active:scale-90">
+              <svg viewBox="0 0 64 64" class="w-10 h-10 select-none" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="13" y="18" width="38" height="28" rx="7" fill="#FFFFFF"/>
+                <path d="M13 24 C13 20.5, 16 18, 20 18 H44 C48 18, 51 20.5, 51 24 V27 H13 V24 Z" fill="#D1FAE5"/>
+                <rect x="36" y="28" width="17" height="10" rx="5" fill="#059669"/>
+                <circle cx="41" cy="33" r="2.2" fill="#FFFFFF"/>
+              </svg>
+            </div>
+            <span class="text-[12.5px] sm:text-[13px] font-medium text-white/95 text-center truncate mt-2 tracking-normal w-full drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)] group-hover:text-white transition-colors">
+              Dompet
+            </span>
+          </button>
+
         </div>
 
       </div>
@@ -551,6 +571,23 @@
                   <rect x="14" y="14" width="36" height="36" rx="8" fill="#FFFFFF"/>
                   <circle cx="32" cy="27" r="5" fill="#4F46E5"/>
                   <path d="M23 43 C23 38 27 35 32 35 C37 35 41 38 41 43" fill="#4F46E5"/>
+                </svg>
+              </div>
+            `
+          },
+          {
+            id: 'dompet',
+            name: 'ShedapDompet',
+            badge: 'FINANCE',
+            subtitle: 'Catat Pengeluaran, Budget Bulanan & Split Bill Patungan',
+            action: () => openApp('dompet'),
+            keywords: ['dompet', 'wallet', 'keuangan', 'uang', 'pengeluaran', 'pemasukan', 'catat', 'budget', 'split', 'bill', 'patungan', 'hemat', 'transaksi', 'finance'],
+            iconHtml: `
+              <div class="w-11 h-11 rounded-full bg-gradient-to-b from-[#34D399] via-[#10B981] to-[#047857] shadow-md border border-white/10 flex items-center justify-center shrink-0 overflow-hidden">
+                <svg viewBox="0 0 64 64" class="w-6 h-6" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="13" y="18" width="38" height="28" rx="7" fill="#FFFFFF"/>
+                  <rect x="36" y="28" width="17" height="10" rx="5" fill="#059669"/>
+                  <circle cx="41" cy="33" r="2.2" fill="#FFFFFF"/>
                 </svg>
               </div>
             `
