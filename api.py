@@ -2322,10 +2322,17 @@ def _resolve_dompet_user_id(data: Optional[dict] = None) -> str:
     return "default"
 
 
+def _dompet_json(payload: dict, status_code: int = 200):
+    resp = make_response(jsonify(payload), status_code)
+    resp.headers["Cache-Control"] = "no-store, no-cache, must-revalidate, max-age=0"
+    resp.headers["Pragma"] = "no-cache"
+    return resp
+
+
 @app.route("/api/dompet/categories", methods=["GET"])
 def api_dompet_categories():
     """Mengembalikan daftar kategori pengeluaran dan pemasukan ShedapDompet."""
-    return jsonify({
+    return _dompet_json({
         "status": "ok",
         "expense": DOMPET_EXPENSE_CATEGORIES,
         "income": DOMPET_INCOME_CATEGORIES,
@@ -2339,10 +2346,10 @@ def api_dompet_summary():
         uid = _resolve_dompet_user_id()
         month = request.args.get("month")
         summary = dompet_get_monthly_summary(uid, month=month)
-        return jsonify({"status": "ok", "summary": summary})
+        return _dompet_json({"status": "ok", "summary": summary})
     except Exception as e:
         logger.error(f"[DOMPET] Error summary: {e}", exc_info=True)
-        return jsonify({"status": "error", "error": str(e)}), 500
+        return _dompet_json({"status": "error", "error": str(e)}, 500)
 
 
 @app.route("/api/dompet/transactions", methods=["GET"])
@@ -2355,10 +2362,10 @@ def api_dompet_list_transactions():
         category = request.args.get("category")
         q = request.args.get("q")
         txs = dompet_list_transactions(uid, month=month, tx_type=tx_type, category=category, q=q)
-        return jsonify({"status": "ok", "transactions": txs})
+        return _dompet_json({"status": "ok", "transactions": txs})
     except Exception as e:
         logger.error(f"[DOMPET] Error list transactions: {e}", exc_info=True)
-        return jsonify({"status": "error", "error": str(e)}), 500
+        return _dompet_json({"status": "error", "error": str(e)}, 500)
 
 
 @app.route("/api/dompet/transactions", methods=["POST"])
@@ -2373,13 +2380,13 @@ def api_dompet_create_transaction():
     tx_date = data.get("tx_date")
 
     if tx_type not in ("expense", "income"):
-        return jsonify({"status": "error", "error": "Tipe transaksi tidak valid."}), 400
+        return _dompet_json({"status": "error", "error": "Tipe transaksi tidak valid."}, 400)
     try:
         amt_int = int(amount)
     except (TypeError, ValueError):
-        return jsonify({"status": "error", "error": "Nominal transaksi harus berupa angka."}), 400
+        return _dompet_json({"status": "error", "error": "Nominal transaksi harus berupa angka."}, 400)
     if amt_int <= 0:
-        return jsonify({"status": "error", "error": "Nominal harus lebih besar dari 0."}), 400
+        return _dompet_json({"status": "error", "error": "Nominal harus lebih besar dari 0."}, 400)
 
     try:
         tx = dompet_add_transaction(
@@ -2390,10 +2397,12 @@ def api_dompet_create_transaction():
             note=note,
             tx_date=tx_date,
         )
-        return jsonify({"status": "ok", "transaction": tx}), 201
+        tx_month = (tx.get("tx_date") or "")[:7] or None
+        summary = dompet_get_monthly_summary(uid, month=tx_month)
+        return _dompet_json({"status": "ok", "transaction": tx, "summary": summary}, 201)
     except Exception as e:
         logger.error(f"[DOMPET] Error create transaction: {e}", exc_info=True)
-        return jsonify({"status": "error", "error": str(e)}), 500
+        return _dompet_json({"status": "error", "error": str(e)}, 500)
 
 
 @app.route("/api/dompet/transactions/<int:tx_id>", methods=["PUT"])
@@ -2407,9 +2416,9 @@ def api_dompet_update_transaction(tx_id):
         try:
             amount_val = int(data["amount"])
             if amount_val <= 0:
-                return jsonify({"status": "error", "error": "Nominal harus lebih besar dari 0."}), 400
+                return _dompet_json({"status": "error", "error": "Nominal harus lebih besar dari 0."}, 400)
         except (TypeError, ValueError):
-            return jsonify({"status": "error", "error": "Nominal tidak valid."}), 400
+            return _dompet_json({"status": "error", "error": "Nominal tidak valid."}, 400)
 
     try:
         updated = dompet_update_transaction(
@@ -2422,11 +2431,13 @@ def api_dompet_update_transaction(tx_id):
             tx_date=data.get("tx_date"),
         )
         if not updated:
-            return jsonify({"status": "error", "error": "Transaksi tidak ditemukan."}), 404
-        return jsonify({"status": "ok", "transaction": updated})
+            return _dompet_json({"status": "error", "error": "Transaksi tidak ditemukan."}, 404)
+        tx_month = (updated.get("tx_date") or "")[:7] or None
+        summary = dompet_get_monthly_summary(uid, month=tx_month)
+        return _dompet_json({"status": "ok", "transaction": updated, "summary": summary})
     except Exception as e:
         logger.error(f"[DOMPET] Error update transaction: {e}", exc_info=True)
-        return jsonify({"status": "error", "error": str(e)}), 500
+        return _dompet_json({"status": "error", "error": str(e)}, 500)
 
 
 @app.route("/api/dompet/transactions/<int:tx_id>", methods=["DELETE"])
@@ -2434,14 +2445,16 @@ def api_dompet_delete_transaction(tx_id):
     """Menghapus transaksi ShedapDompet berdasarkan ID."""
     data = request.get_json(silent=True) or {}
     uid = _resolve_dompet_user_id(data)
+    month = request.args.get("month") or data.get("month")
     try:
         ok = dompet_delete_transaction(uid, tx_id)
         if not ok:
-            return jsonify({"status": "error", "error": "Transaksi tidak ditemukan."}), 404
-        return jsonify({"status": "ok", "deleted_id": tx_id})
+            return _dompet_json({"status": "error", "error": "Transaksi tidak ditemukan."}, 404)
+        summary = dompet_get_monthly_summary(uid, month=month)
+        return _dompet_json({"status": "ok", "deleted_id": tx_id, "summary": summary})
     except Exception as e:
         logger.error(f"[DOMPET] Error delete transaction: {e}", exc_info=True)
-        return jsonify({"status": "error", "error": str(e)}), 500
+        return _dompet_json({"status": "error", "error": str(e)}, 500)
 
 
 @app.route("/api/dompet/budget", methods=["POST"])
@@ -2453,16 +2466,17 @@ def api_dompet_set_budget():
     try:
         limit_val = int(data.get("monthly_limit", 0))
     except (TypeError, ValueError):
-        return jsonify({"status": "error", "error": "Batas budget harus berupa angka."}), 400
+        return _dompet_json({"status": "error", "error": "Batas budget harus berupa angka."}, 400)
     if limit_val < 0:
-        return jsonify({"status": "error", "error": "Batas budget tidak boleh negatif."}), 400
+        return _dompet_json({"status": "error", "error": "Batas budget tidak boleh negatif."}, 400)
 
     try:
         result = dompet_set_budget(uid, limit_val, month=month)
-        return jsonify({"status": "ok", "budget": result})
+        summary = dompet_get_monthly_summary(uid, month=result.get("month") or month)
+        return _dompet_json({"status": "ok", "budget": result, "summary": summary})
     except Exception as e:
         logger.error(f"[DOMPET] Error set budget: {e}", exc_info=True)
-        return jsonify({"status": "error", "error": str(e)}), 500
+        return _dompet_json({"status": "error", "error": str(e)}, 500)
 
 
 @app.route("/api/dompet/export", methods=["GET"])

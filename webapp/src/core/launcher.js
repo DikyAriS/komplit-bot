@@ -578,11 +578,11 @@
         currentActiveApp = 'dompet';
         document.title = 'ShedapDompet — Catatan Keuangan & Split Bill';
         document.body.classList.remove('spotify-mode');
-        document.body.style.backgroundColor = '#0B0D12';
-        document.body.style.color = '#FFFFFF';
+        document.body.style.backgroundColor = '#F5F6F8';
+        document.body.style.color = '#0F172A';
         if (tg) {
-          if (tg.setHeaderColor) tg.setHeaderColor('#0B0D12');
-          if (tg.setBackgroundColor) tg.setBackgroundColor('#0B0D12');
+          if (tg.setHeaderColor) tg.setHeaderColor('#F5F6F8');
+          if (tg.setBackgroundColor) tg.setBackgroundColor('#F5F6F8');
         }
         if (screenHome) screenHome.classList.add('hidden');
         if (screenMusic) screenMusic.classList.add('hidden');
