@@ -414,6 +414,33 @@
 
         </div>
 
+        <!-- Baris 4: Bisnis & Produktivitas (ShedapInvoice) -->
+        <div class="grid grid-cols-3 gap-x-4 justify-items-center mt-5">
+
+          <!-- App 10: ShedapInvoice (Swiss Executive Stationery Ledger Emblem) -->
+          <button
+            type="button"
+            data-app-id="invoice"
+            data-keywords="invoice nota kwitansi tagihan billing tanda tangan pdf usaha bisnis umkm"
+            onclick="hapticFeedback('light'); openApp('invoice')"
+            class="home-desktop-app flex flex-col items-center w-full max-w-[88px] group focus:outline-none select-none transition-all duration-200">
+            <div class="relative w-[68px] h-[68px] sm:w-[72px] sm:h-[72px] rounded-full bg-gradient-to-b from-[#165B47] via-[#0D3B2E] to-[#07261D] shadow-[0_8px_20px_rgba(0,0,0,0.55),0_2px_6px_rgba(0,0,0,0.35),inset_0_1px_1px_rgba(255,255,255,0.22)] border border-[#D97757]/40 flex items-center justify-center android-icon overflow-hidden transition-all duration-150 group-hover:scale-105 active:scale-90">
+              <svg viewBox="0 0 64 64" class="w-10 h-10 select-none" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M18 12 H38 L47 21 V50 C47 52, 45.5 53.5, 43.5 53.5 H18 C16 53.5, 14.5 52, 14.5 50 V15.5 C14.5 13.5, 16 12, 18 12 Z" fill="#FAF9F6"/>
+                <path d="M38 12 V21 H47 Z" fill="#D1DDD6"/>
+                <rect x="20" y="21" width="14" height="3.2" rx="1.6" fill="#0D3B2E"/>
+                <rect x="20" y="28" width="20" height="2.6" rx="1.3" fill="#94A39B"/>
+                <rect x="20" y="34" width="14" height="2.6" rx="1.3" fill="#94A39B"/>
+                <path d="M22 45 C26 41, 31 46, 36 42 C39 40, 41 43, 42 44" stroke="#D97757" stroke-width="2.6" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <span class="text-[12.5px] sm:text-[13px] font-medium text-white/95 text-center truncate mt-2 tracking-normal w-full drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)] group-hover:text-white transition-colors">
+              Invoice
+            </span>
+          </button>
+
+        </div>
+
       </div>
 
 
@@ -456,6 +483,7 @@
           "Cari nama aplikasi... (contoh: Konversi)",
           "Cari nama aplikasi... (contoh: Kompresi)",
           "Cari nama aplikasi... (contoh: ShedapQR)",
+          "Cari nama aplikasi... (contoh: Invoice)",
           "Tempel tautan video/audio apa saja...",
           "Ketik nama aplikasi lalu tekan Enter ↵"
         ];
@@ -632,6 +660,24 @@
                   <rect x="13" y="35" width="16" height="16" rx="4" stroke="#E2C584" stroke-width="3.6"/>
                   <circle cx="43" cy="43" r="7" stroke="#FAF9F6" stroke-width="3"/>
                   <circle cx="43" cy="43" r="2.6" fill="#C69C4B"/>
+                </svg>
+              </div>
+            `
+          },
+          {
+            id: 'invoice',
+            name: 'ShedapInvoice',
+            badge: 'BISNIS',
+            subtitle: 'Buat Invoice, Nota, Kwitansi & Tanda Tangan Digital PDF/PNG',
+            action: () => openApp('invoice'),
+            keywords: ['invoice', 'nota', 'kwitansi', 'tagihan', 'billing', 'tanda tangan', 'pdf', 'usaha', 'bisnis', 'umkm'],
+            iconHtml: `
+              <div class="w-11 h-11 rounded-full bg-gradient-to-b from-[#165B47] via-[#0D3B2E] to-[#07261D] shadow-md border border-[#D97757]/40 flex items-center justify-center shrink-0 overflow-hidden">
+                <svg viewBox="0 0 64 64" class="w-6 h-6" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M18 12 H38 L47 21 V50 C47 52, 45.5 53.5, 43.5 53.5 H18 C16 53.5, 14.5 52, 14.5 50 V15.5 C14.5 13.5, 16 12, 18 12 Z" fill="#FAF9F6"/>
+                  <rect x="20" y="21" width="14" height="3.2" rx="1.6" fill="#0D3B2E"/>
+                  <rect x="20" y="28" width="20" height="2.6" rx="1.3" fill="#94A39B"/>
+                  <path d="M22 44 C26 40, 31 45, 36 41 C39 39, 41 42, 42 43" stroke="#D97757" stroke-width="2.8" stroke-linecap="round"/>
                 </svg>
               </div>
             `

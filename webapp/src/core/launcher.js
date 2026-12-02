@@ -254,7 +254,7 @@
 
       // 4. Adaptasi Tema Solid (Tanpa Transparansi)
       const isSpotify = document.body.classList.contains('spotify-mode');
-      const isLightScreen = (typeof currentActiveApp !== 'undefined' && (currentActiveApp === 'transcribe' || currentActiveApp === 'converter' || currentActiveApp === 'qr'));
+      const isLightScreen = (typeof currentActiveApp !== 'undefined' && (currentActiveApp === 'transcribe' || currentActiveApp === 'converter' || currentActiveApp === 'qr' || currentActiveApp === 'invoice'));
 
       if (toastBody) {
         if (isLightScreen && !isSpotify) {
@@ -426,6 +426,7 @@
       const screenSdb = document.getElementById('screen-shedapbackground');
       const screenDompet = document.getElementById('screen-dompet');
       const screenQr = document.getElementById('screen-qr');
+      const screenInvoice = document.getElementById('screen-invoice');
 
       if (appName !== 'qr' && window.ShedapQR && window.ShedapQR.stopCamera) {
         window.ShedapQR.stopCamera();
@@ -450,6 +451,7 @@
         if (screenSdb) screenSdb.classList.add('hidden');
         if (screenDompet) screenDompet.classList.add('hidden');
         if (screenQr) screenQr.classList.add('hidden');
+        if (screenInvoice) screenInvoice.classList.add('hidden');
         if (screenMusic) screenMusic.classList.remove('hidden');
 
         switchMusicTab(activeMusicTab || 'home');
@@ -476,6 +478,7 @@
         if (screenSdb) screenSdb.classList.add('hidden');
         if (screenDompet) screenDompet.classList.add('hidden');
         if (screenQr) screenQr.classList.add('hidden');
+        if (screenInvoice) screenInvoice.classList.add('hidden');
         if (screenConv) screenConv.classList.remove('hidden');
         renderFormatChips();
         if (typeof updateFlowIndicator === 'function') updateFlowIndicator();
@@ -498,6 +501,7 @@
         if (screenSdb) screenSdb.classList.add('hidden');
         if (screenDompet) screenDompet.classList.add('hidden');
         if (screenQr) screenQr.classList.add('hidden');
+        if (screenInvoice) screenInvoice.classList.add('hidden');
         if (screenKomp) screenKomp.classList.remove('hidden');
       } else if (appName === 'english') {
         currentActiveApp = 'english';
@@ -521,6 +525,7 @@
         if (screenSdb) screenSdb.classList.add('hidden');
         if (screenDompet) screenDompet.classList.add('hidden');
         if (screenQr) screenQr.classList.add('hidden');
+        if (screenInvoice) screenInvoice.classList.add('hidden');
         if (screenEng) screenEng.classList.remove('hidden');
         if (typeof initEnglishApp === 'function') initEnglishApp();
       } else if (appName === 'downloader') {
@@ -542,6 +547,7 @@
         if (screenSdb) screenSdb.classList.add('hidden');
         if (screenDompet) screenDompet.classList.add('hidden');
         if (screenQr) screenQr.classList.add('hidden');
+        if (screenInvoice) screenInvoice.classList.add('hidden');
         if (screenDown) screenDown.classList.remove('hidden');
         if (typeof initDownloaderApp === 'function') initDownloaderApp();
       } else if (appName === 'transcribe') {
@@ -564,6 +570,7 @@
         if (screenSdb) screenSdb.classList.add('hidden');
         if (screenDompet) screenDompet.classList.add('hidden');
         if (screenQr) screenQr.classList.add('hidden');
+        if (screenInvoice) screenInvoice.classList.add('hidden');
         if (typeof trInitApp === 'function') trInitApp();
       } else if (appName === 'shedapbackground') {
         currentActiveApp = 'shedapbackground';
@@ -585,6 +592,7 @@
         if (screenSdb) screenSdb.classList.remove('hidden');
         if (screenDompet) screenDompet.classList.add('hidden');
         if (screenQr) screenQr.classList.add('hidden');
+        if (screenInvoice) screenInvoice.classList.add('hidden');
         if (typeof sdbInitApp === 'function') sdbInitApp();
       } else if (appName === 'dompet') {
         currentActiveApp = 'dompet';
@@ -606,6 +614,7 @@
         if (screenSdb) screenSdb.classList.add('hidden');
         if (screenDompet) screenDompet.classList.remove('hidden');
         if (screenQr) screenQr.classList.add('hidden');
+        if (screenInvoice) screenInvoice.classList.add('hidden');
         if (typeof dmInitApp === 'function') dmInitApp();
       } else if (appName === 'qr') {
         currentActiveApp = 'qr';
@@ -627,7 +636,30 @@
         if (screenSdb) screenSdb.classList.add('hidden');
         if (screenDompet) screenDompet.classList.add('hidden');
         if (screenQr) screenQr.classList.remove('hidden');
+        if (screenInvoice) screenInvoice.classList.add('hidden');
         if (typeof qrInitApp === 'function') qrInitApp();
+      } else if (appName === 'invoice') {
+        currentActiveApp = 'invoice';
+        document.title = 'ShedapInvoice — Nota, Invoice & Kwitansi Digital';
+        document.body.classList.remove('spotify-mode');
+        document.body.style.backgroundColor = '#F2F5F3';
+        document.body.style.color = '#0D3B2E';
+        if (tg) {
+          if (tg.setHeaderColor) tg.setHeaderColor('#F2F5F3');
+          if (tg.setBackgroundColor) tg.setBackgroundColor('#F2F5F3');
+        }
+        if (screenHome) screenHome.classList.add('hidden');
+        if (screenMusic) screenMusic.classList.add('hidden');
+        if (screenConv) screenConv.classList.add('hidden');
+        if (screenEng) screenEng.classList.add('hidden');
+        if (screenKomp) screenKomp.classList.add('hidden');
+        if (screenDown) screenDown.classList.add('hidden');
+        if (screenTrans) screenTrans.classList.add('hidden');
+        if (screenSdb) screenSdb.classList.add('hidden');
+        if (screenDompet) screenDompet.classList.add('hidden');
+        if (screenQr) screenQr.classList.add('hidden');
+        if (screenInvoice) screenInvoice.classList.remove('hidden');
+        if (typeof invInitApp === 'function') invInitApp();
       }
 
       updateHomeMiniBar();
@@ -657,6 +689,7 @@
       const screenSdb = document.getElementById('screen-shedapbackground');
       const screenDompet = document.getElementById('screen-dompet');
       const screenQr = document.getElementById('screen-qr');
+      const screenInvoice = document.getElementById('screen-invoice');
 
       if (window.ShedapQR && window.ShedapQR.stopCamera) {
         window.ShedapQR.stopCamera();
@@ -671,6 +704,7 @@
       if (screenSdb) screenSdb.classList.add('hidden');
       if (screenDompet) screenDompet.classList.add('hidden');
       if (screenQr) screenQr.classList.add('hidden');
+      if (screenInvoice) screenInvoice.classList.add('hidden');
       if (typeof DuoLeaderboard !== 'undefined' && DuoLeaderboard.stopLiveSync) {
         DuoLeaderboard.stopLiveSync();
       }

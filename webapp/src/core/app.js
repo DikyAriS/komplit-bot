@@ -108,6 +108,8 @@
           openApp('dompet');
         } else if (appToOpen === 'qr') {
           openApp('qr');
+        } else if (appToOpen === 'invoice') {
+          openApp('invoice');
         } else {
           goHome();
         }

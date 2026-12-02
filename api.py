@@ -141,6 +141,25 @@ from modules.qr.service import (
     delete_item as qr_delete_item,
 )
 
+# Modul SHEDAPINVOICE (Invoice, Nota & Kwitansi Digital)
+from modules.invoice.constants import (
+    format_rupiah as inv_format_rupiah,
+)
+from modules.invoice.service import (
+    get_profile as inv_get_profile,
+    save_profile as inv_save_profile,
+    generate_next_doc_number as inv_next_doc_number,
+    get_summary as inv_get_summary,
+    list_invoices as inv_list_invoices,
+    get_invoice as inv_get_invoice,
+    create_invoice as inv_create_invoice,
+    update_invoice as inv_update_invoice,
+    delete_invoice as inv_delete_invoice,
+    render_invoice_pdf as inv_render_pdf,
+    render_invoice_png as inv_render_png,
+    _build_draft_render_payload as inv_build_draft_payload,
+)
+
 # Konfigurasi Logging
 logging.basicConfig(
     format="%(asctime)s - [ShedapAPI] - %(levelname)s - %(message)s",
@@ -2829,6 +2848,296 @@ def api_qr_send_telegram():
     except Exception as e:
         logger.error(f"[QR] Error send-telegram: {e}", exc_info=True)
         return _qr_json({"status": "error", "error": str(e)}, 500)
+
+
+# ==============================================================================
+# SHEDAP INVOICE: Invoice, Nota & Kwitansi REST Endpoints
+# ==============================================================================
+def _resolve_inv_user_id(data: Optional[dict] = None) -> str:
+    uid = (
+        request.args.get("user_id")
+        or (data.get("user_id") if isinstance(data, dict) else None)
+        or request.headers.get("X-User-Id")
+    )
+    if uid is not None and str(uid).strip():
+        return str(uid).strip()
+    active_cid = dompet_get_active_chat_id()
+    if active_cid is not None:
+        return str(active_cid)
+    return "default"
+
+
+def _inv_json(payload: dict, status_code: int = 200):
+    resp = make_response(jsonify(payload), status_code)
+    resp.headers["Cache-Control"] = "no-store, no-cache, must-revalidate, max-age=0"
+    resp.headers["Pragma"] = "no-cache"
+    return resp
+
+
+@app.route("/api/invoice/profile", methods=["GET"])
+def api_invoice_get_profile():
+    """Mengambil profil bisnis ShedapInvoice pengguna."""
+    try:
+        uid = _resolve_inv_user_id()
+        profile = inv_get_profile(uid)
+        return _inv_json({"status": "ok", "profile": profile})
+    except Exception as e:
+        logger.error(f"[INVOICE] Error get profile: {e}", exc_info=True)
+        return _inv_json({"status": "error", "error": str(e)}, 500)
+
+
+@app.route("/api/invoice/profile", methods=["PUT"])
+def api_invoice_save_profile():
+    """Menyimpan profil bisnis, logo, dan tanda tangan default ShedapInvoice."""
+    data = request.get_json(silent=True) or {}
+    uid = _resolve_inv_user_id(data)
+    try:
+        profile = inv_save_profile(uid, data)
+        return _inv_json({"status": "ok", "profile": profile})
+    except Exception as e:
+        logger.error(f"[INVOICE] Error save profile: {e}", exc_info=True)
+        return _inv_json({"status": "error", "error": str(e)}, 500)
+
+
+@app.route("/api/invoice/next-number", methods=["GET"])
+def api_invoice_next_number():
+    """Menghasilkan nomor dokumen otomatis berikutnya sesuai tipe dokumen."""
+    try:
+        uid = _resolve_inv_user_id()
+        doc_type = str(request.args.get("doc_type") or "invoice").strip().lower()
+        doc_num = inv_next_doc_number(uid, doc_type=doc_type)
+        return _inv_json({"status": "ok", "doc_number": doc_num})
+    except Exception as e:
+        return _inv_json({"status": "error", "error": str(e)}, 500)
+
+
+@app.route("/api/invoice/items", methods=["GET"])
+def api_invoice_list_items():
+    """Mengambil daftar invoice/nota/kwitansi, ringkasan kas, dan profil bisnis."""
+    try:
+        uid = _resolve_inv_user_id()
+        status = request.args.get("status")
+        doc_type = request.args.get("doc_type")
+        search = request.args.get("search")
+        limit = int(request.args.get("limit") or 120)
+        items = inv_list_invoices(uid, status=status, doc_type=doc_type, search=search, limit=limit)
+        summary = inv_get_summary(uid)
+        profile = inv_get_profile(uid)
+        return _inv_json({"status": "ok", "items": items, "summary": summary, "profile": profile})
+    except Exception as e:
+        logger.error(f"[INVOICE] Error list items: {e}", exc_info=True)
+        return _inv_json({"status": "error", "error": str(e)}, 500)
+
+
+@app.route("/api/invoice/items", methods=["POST"])
+def api_invoice_create_item():
+    """Membuat dokumen invoice/nota/kwitansi baru."""
+    data = request.get_json(silent=True) or {}
+    uid = _resolve_inv_user_id(data)
+    try:
+        item = inv_create_invoice(uid, data)
+        summary = inv_get_summary(uid)
+        return _inv_json({"status": "ok", "item": item, "summary": summary}, 201)
+    except ValueError as ve:
+        return _inv_json({"status": "error", "error": str(ve)}, 400)
+    except Exception as e:
+        logger.error(f"[INVOICE] Error create item: {e}", exc_info=True)
+        return _inv_json({"status": "error", "error": str(e)}, 500)
+
+
+@app.route("/api/invoice/items/<int:item_id>", methods=["PUT"])
+def api_invoice_update_item(item_id: int):
+    """Memperbarui dokumen invoice/nota/kwitansi."""
+    data = request.get_json(silent=True) or {}
+    uid = _resolve_inv_user_id(data)
+    try:
+        updated = inv_update_invoice(uid, item_id, data)
+        if not updated:
+            return _inv_json({"status": "error", "error": "Dokumen tidak ditemukan."}, 404)
+        summary = inv_get_summary(uid)
+        return _inv_json({"status": "ok", "item": updated, "summary": summary})
+    except ValueError as ve:
+        return _inv_json({"status": "error", "error": str(ve)}, 400)
+    except Exception as e:
+        logger.error(f"[INVOICE] Error update item: {e}", exc_info=True)
+        return _inv_json({"status": "error", "error": str(e)}, 500)
+
+
+@app.route("/api/invoice/items/<int:item_id>", methods=["DELETE"])
+def api_invoice_delete_item(item_id: int):
+    """Menghapus dokumen invoice/nota/kwitansi."""
+    uid = _resolve_inv_user_id()
+    try:
+        deleted = inv_delete_invoice(uid, item_id)
+        if not deleted:
+            return _inv_json({"status": "error", "error": "Dokumen tidak ditemukan."}, 404)
+        summary = inv_get_summary(uid)
+        return _inv_json({"status": "ok", "deleted_id": item_id, "summary": summary})
+    except Exception as e:
+        logger.error(f"[INVOICE] Error delete item: {e}", exc_info=True)
+        return _inv_json({"status": "error", "error": str(e)}, 500)
+
+
+@app.route("/api/invoice/items/<int:item_id>/pdf", methods=["GET"])
+def api_invoice_download_pdf(item_id: int):
+    """Mengunduh PDF A4 dokumen tersimpan."""
+    uid = _resolve_inv_user_id()
+    item = inv_get_invoice(uid, item_id)
+    if not item:
+        return _inv_json({"status": "error", "error": "Dokumen tidak ditemukan."}, 404)
+    profile = inv_get_profile(uid)
+    pdf_bytes = inv_render_pdf(item, profile)
+    safe_no = re.sub(r"[^a-zA-Z0-9_-]+", "_", item.get("doc_number") or "invoice")
+    resp = make_response(
+        send_file(
+            io.BytesIO(pdf_bytes),
+            as_attachment=True,
+            download_name=f"{safe_no}.pdf",
+            mimetype="application/pdf",
+        )
+    )
+    resp.headers["Cache-Control"] = "no-store, no-cache, must-revalidate, max-age=0"
+    return resp
+
+
+@app.route("/api/invoice/items/<int:item_id>/png", methods=["GET"])
+def api_invoice_download_png(item_id: int):
+    """Mengunduh PNG HD dokumen tersimpan."""
+    uid = _resolve_inv_user_id()
+    item = inv_get_invoice(uid, item_id)
+    if not item:
+        return _inv_json({"status": "error", "error": "Dokumen tidak ditemukan."}, 404)
+    profile = inv_get_profile(uid)
+    png_bytes = inv_render_png(item, profile)
+    safe_no = re.sub(r"[^a-zA-Z0-9_-]+", "_", item.get("doc_number") or "invoice")
+    resp = make_response(
+        send_file(
+            io.BytesIO(png_bytes),
+            as_attachment=True,
+            download_name=f"{safe_no}.png",
+            mimetype="image/png",
+        )
+    )
+    resp.headers["Cache-Control"] = "no-store, no-cache, must-revalidate, max-age=0"
+    return resp
+
+
+@app.route("/api/invoice/preview-pdf", methods=["POST"])
+def api_invoice_preview_pdf():
+    """Merender PDF A4 langsung dari draft form tanpa harus menyimpan ke DB."""
+    data = request.get_json(silent=True) or {}
+    uid = _resolve_inv_user_id(data)
+    profile = inv_get_profile(uid)
+    draft = inv_build_draft_payload(data, profile)
+    if not draft["items"]:
+        return _inv_json({"status": "error", "error": "Tambahkan minimal 1 item untuk mengunduh PDF."}, 400)
+    pdf_bytes = inv_render_pdf(draft, profile)
+    safe_no = re.sub(r"[^a-zA-Z0-9_-]+", "_", draft.get("doc_number") or "invoice")
+    resp = make_response(
+        send_file(
+            io.BytesIO(pdf_bytes),
+            as_attachment=True,
+            download_name=f"{safe_no}.pdf",
+            mimetype="application/pdf",
+        )
+    )
+    resp.headers["Cache-Control"] = "no-store, no-cache, must-revalidate, max-age=0"
+    return resp
+
+
+@app.route("/api/invoice/preview-png", methods=["POST"])
+def api_invoice_preview_png():
+    """Merender PNG HD langsung dari draft form tanpa harus menyimpan ke DB."""
+    data = request.get_json(silent=True) or {}
+    uid = _resolve_inv_user_id(data)
+    profile = inv_get_profile(uid)
+    draft = inv_build_draft_payload(data, profile)
+    if not draft["items"]:
+        return _inv_json({"status": "error", "error": "Tambahkan minimal 1 item untuk mengunduh PNG."}, 400)
+    png_bytes = inv_render_png(draft, profile)
+    safe_no = re.sub(r"[^a-zA-Z0-9_-]+", "_", draft.get("doc_number") or "invoice")
+    resp = make_response(
+        send_file(
+            io.BytesIO(png_bytes),
+            as_attachment=True,
+            download_name=f"{safe_no}.png",
+            mimetype="image/png",
+        )
+    )
+    resp.headers["Cache-Control"] = "no-store, no-cache, must-revalidate, max-age=0"
+    return resp
+
+
+@app.route("/api/invoice/send-telegram", methods=["POST"])
+def api_invoice_send_telegram():
+    """Mengirim dokumen Invoice/Kwitansi/Nota (PDF atau PNG) langsung ke chat Telegram pengguna."""
+    data = request.get_json(silent=True) or {}
+    uid = _resolve_inv_user_id(data)
+    fmt = str(data.get("format") or "pdf").strip().lower()
+    if fmt not in ("pdf", "png"):
+        fmt = "pdf"
+
+    if uid.lstrip("-").isdigit():
+        chat_id = int(uid)
+    else:
+        chat_id = dompet_get_active_chat_id()
+
+    if not chat_id:
+        return _inv_json({
+            "status": "error",
+            "error": "Chat Telegram belum terdeteksi. Ketik /start dulu di bot Telegram Anda.",
+        }, 400)
+
+    profile = inv_get_profile(uid)
+    item_id = data.get("item_id")
+    if item_id is not None:
+        doc = inv_get_invoice(uid, int(item_id))
+        if not doc:
+            return _inv_json({"status": "error", "error": "Dokumen tidak ditemukan."}, 404)
+    else:
+        draft_in = data.get("invoice") if isinstance(data.get("invoice"), dict) else data
+        doc = inv_build_draft_payload(draft_in, profile)
+        if not doc["items"]:
+            return _inv_json({"status": "error", "error": "Minimal harus ada 1 baris item untuk dikirim."}, 400)
+
+    try:
+        from config import BOT_TOKEN
+        safe_no = re.sub(r"[^a-zA-Z0-9_-]+", "_", doc.get("doc_number") or "invoice")
+        doc_title = html_lib.escape(str(doc.get("doc_number") or "Dokumen"))
+        client_safe = html_lib.escape(str(doc.get("client_name") or "-"))
+        total_safe = html_lib.escape(inv_format_rupiah(int(doc.get("grand_total") or 0)))
+
+        caption = (
+            f"🧾 <b>{doc_title}</b>\n"
+            f"👤 <b>Klien:</b> {client_safe}\n"
+            f"💰 <b>Total:</b> <code>{total_safe}</code>\n\n"
+            f"<i>Dibuat dengan ShedapInvoice</i>"
+        )
+
+        if fmt == "png":
+            file_bytes = inv_render_png(doc, profile)
+            filename = f"{safe_no}.png"
+            url = f"https://api.telegram.org/bot{BOT_TOKEN}/sendPhoto"
+            files = {"photo": (filename, file_bytes, "image/png")}
+        else:
+            file_bytes = inv_render_pdf(doc, profile)
+            filename = f"{safe_no}.pdf"
+            url = f"https://api.telegram.org/bot{BOT_TOKEN}/sendDocument"
+            files = {"document": (filename, file_bytes, "application/pdf")}
+
+        resp = requests.post(
+            url,
+            data={"chat_id": chat_id, "caption": caption, "parse_mode": "HTML"},
+            files=files,
+            timeout=30,
+        )
+        res_json = resp.json()
+        if res_json.get("ok"):
+            return _inv_json({"status": "ok", "filename": filename, "format": fmt})
+        return _inv_json({"status": "error", "error": res_json.get("description", "Gagal mengirim ke Telegram.")}, 500)
+    except Exception as e:
+        logger.error(f"[INVOICE] Error send-telegram: {e}", exc_info=True)
+        return _inv_json({"status": "error", "error": str(e)}, 500)
 
 
 # ==============================================================================
