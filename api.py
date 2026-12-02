@@ -160,6 +160,20 @@ from modules.invoice.service import (
     _build_draft_render_payload as inv_build_draft_payload,
 )
 
+# Modul SHEDAPCV (ATS-Friendly CV & Cover Letter Studio)
+from modules.cv.service import (
+    get_stats as cv_get_stats,
+    list_cvs as cv_list_cvs,
+    get_cv as cv_get_cv,
+    create_cv as cv_create_cv,
+    update_cv as cv_update_cv,
+    delete_cv as cv_delete_cv,
+    render_cv_pdf as cv_render_pdf,
+    render_cv_docx as cv_render_docx,
+    render_cover_letter_pdf as cv_render_letter_pdf,
+    render_cover_letter_docx as cv_render_letter_docx,
+)
+
 # Konfigurasi Logging
 logging.basicConfig(
     format="%(asctime)s - [ShedapAPI] - %(levelname)s - %(message)s",
@@ -3138,6 +3152,268 @@ def api_invoice_send_telegram():
     except Exception as e:
         logger.error(f"[INVOICE] Error send-telegram: {e}", exc_info=True)
         return _inv_json({"status": "error", "error": str(e)}, 500)
+
+
+# ==============================================================================
+# SHEDAP CV: ATS CV & Cover Letter REST Endpoints
+# ==============================================================================
+def _resolve_cv_user_id(data: Optional[dict] = None) -> str:
+    uid = (
+        request.args.get("user_id")
+        or (data.get("user_id") if isinstance(data, dict) else None)
+        or request.headers.get("X-User-Id")
+    )
+    if uid is not None and str(uid).strip():
+        return str(uid).strip()
+    active_cid = dompet_get_active_chat_id()
+    if active_cid is not None:
+        return str(active_cid)
+    return "default"
+
+
+def _cv_json(payload: dict, status_code: int = 200):
+    resp = make_response(jsonify(payload), status_code)
+    resp.headers["Cache-Control"] = "no-store, no-cache, must-revalidate, max-age=0"
+    resp.headers["Pragma"] = "no-cache"
+    return resp
+
+
+@app.route("/api/cv/items", methods=["GET"])
+def api_cv_list_items():
+    """Mengambil daftar CV ATS tersimpan dan statistik pengguna."""
+    try:
+        uid = _resolve_cv_user_id()
+        search = request.args.get("search")
+        limit = int(request.args.get("limit") or 80)
+        items = cv_list_cvs(uid, search=search, limit=limit)
+        stats = cv_get_stats(uid)
+        return _cv_json({"status": "ok", "items": items, "stats": stats})
+    except Exception as e:
+        logger.error(f"[CV] Error list items: {e}", exc_info=True)
+        return _cv_json({"status": "error", "error": str(e)}, 500)
+
+
+@app.route("/api/cv/items", methods=["POST"])
+def api_cv_create_item():
+    """Menyimpan profil CV ATS baru."""
+    data = request.get_json(silent=True) or {}
+    uid = _resolve_cv_user_id(data)
+    try:
+        item = cv_create_cv(uid, data)
+        stats = cv_get_stats(uid)
+        return _cv_json({"status": "ok", "item": item, "stats": stats}, 201)
+    except ValueError as ve:
+        return _cv_json({"status": "error", "error": str(ve)}, 400)
+    except Exception as e:
+        logger.error(f"[CV] Error create item: {e}", exc_info=True)
+        return _cv_json({"status": "error", "error": str(e)}, 500)
+
+
+@app.route("/api/cv/items/<int:item_id>", methods=["PUT"])
+def api_cv_update_item(item_id: int):
+    """Memperbarui profil CV ATS tersimpan."""
+    data = request.get_json(silent=True) or {}
+    uid = _resolve_cv_user_id(data)
+    try:
+        updated = cv_update_cv(uid, item_id, data)
+        if not updated:
+            return _cv_json({"status": "error", "error": "Data CV tidak ditemukan."}, 404)
+        stats = cv_get_stats(uid)
+        return _cv_json({"status": "ok", "item": updated, "stats": stats})
+    except ValueError as ve:
+        return _cv_json({"status": "error", "error": str(ve)}, 400)
+    except Exception as e:
+        logger.error(f"[CV] Error update item: {e}", exc_info=True)
+        return _cv_json({"status": "error", "error": str(e)}, 500)
+
+
+@app.route("/api/cv/items/<int:item_id>", methods=["DELETE"])
+def api_cv_delete_item(item_id: int):
+    """Menghapus CV dari arsip pengguna."""
+    uid = _resolve_cv_user_id()
+    try:
+        deleted = cv_delete_cv(uid, item_id)
+        if not deleted:
+            return _cv_json({"status": "error", "error": "Data CV tidak ditemukan."}, 404)
+        stats = cv_get_stats(uid)
+        return _cv_json({"status": "ok", "deleted_id": item_id, "stats": stats})
+    except Exception as e:
+        logger.error(f"[CV] Error delete item: {e}", exc_info=True)
+        return _cv_json({"status": "error", "error": str(e)}, 500)
+
+
+def _cv_send_doc_response(raw_bytes: bytes, filename: str, mimetype: str):
+    resp = make_response(
+        send_file(
+            io.BytesIO(raw_bytes),
+            as_attachment=True,
+            download_name=filename,
+            mimetype=mimetype,
+        )
+    )
+    resp.headers["Cache-Control"] = "no-store, no-cache, must-revalidate, max-age=0"
+    return resp
+
+
+@app.route("/api/cv/items/<int:item_id>/pdf", methods=["GET"])
+def api_cv_download_pdf(item_id: int):
+    """Mengunduh PDF ATS-Friendly dari CV tersimpan."""
+    uid = _resolve_cv_user_id()
+    item = cv_get_cv(uid, item_id)
+    if not item:
+        return _cv_json({"status": "error", "error": "Data CV tidak ditemukan."}, 404)
+    pdf_bytes = cv_render_pdf(item)
+    slug = re.sub(r"[^a-zA-Z0-9_-]+", "_", item.get("full_name") or "CV_ATS")[:40] or "CV_ATS"
+    return _cv_send_doc_response(pdf_bytes, f"CV_{slug}.pdf", "application/pdf")
+
+
+@app.route("/api/cv/items/<int:item_id>/docx", methods=["GET"])
+def api_cv_download_docx(item_id: int):
+    """Mengunduh Word DOCX ATS-Friendly dari CV tersimpan."""
+    uid = _resolve_cv_user_id()
+    item = cv_get_cv(uid, item_id)
+    if not item:
+        return _cv_json({"status": "error", "error": "Data CV tidak ditemukan."}, 404)
+    docx_bytes = cv_render_docx(item)
+    slug = re.sub(r"[^a-zA-Z0-9_-]+", "_", item.get("full_name") or "CV_ATS")[:40] or "CV_ATS"
+    return _cv_send_doc_response(
+        docx_bytes,
+        f"CV_{slug}.docx",
+        "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    )
+
+
+@app.route("/api/cv/preview-pdf", methods=["POST"])
+def api_cv_preview_pdf():
+    """Merender PDF CV ATS langsung dari draft editor."""
+    data = request.get_json(silent=True) or {}
+    if not str(data.get("full_name") or "").strip():
+        return _cv_json({"status": "error", "error": "Isi nama lengkap Anda terlebih dahulu."}, 400)
+    pdf_bytes = cv_render_pdf(data)
+    slug = re.sub(r"[^a-zA-Z0-9_-]+", "_", data.get("full_name") or "CV_ATS")[:40] or "CV_ATS"
+    return _cv_send_doc_response(pdf_bytes, f"CV_{slug}.pdf", "application/pdf")
+
+
+@app.route("/api/cv/preview-docx", methods=["POST"])
+def api_cv_preview_docx():
+    """Merender Word DOCX CV ATS langsung dari draft editor."""
+    data = request.get_json(silent=True) or {}
+    if not str(data.get("full_name") or "").strip():
+        return _cv_json({"status": "error", "error": "Isi nama lengkap Anda terlebih dahulu."}, 400)
+    docx_bytes = cv_render_docx(data)
+    slug = re.sub(r"[^a-zA-Z0-9_-]+", "_", data.get("full_name") or "CV_ATS")[:40] or "CV_ATS"
+    return _cv_send_doc_response(
+        docx_bytes,
+        f"CV_{slug}.docx",
+        "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    )
+
+
+@app.route("/api/cv/cover-letter/pdf", methods=["POST"])
+def api_cv_letter_pdf():
+    """Merender PDF Surat Lamaran Kerja A4."""
+    data = request.get_json(silent=True) or {}
+    if not str(data.get("body") or "").strip():
+        return _cv_json({"status": "error", "error": "Isi surat lamaran belum boleh kosong."}, 400)
+    pdf_bytes = cv_render_letter_pdf(data)
+    slug = re.sub(r"[^a-zA-Z0-9_-]+", "_", data.get("company") or "Lamaran")[:40] or "Lamaran"
+    return _cv_send_doc_response(pdf_bytes, f"Surat_Lamaran_{slug}.pdf", "application/pdf")
+
+
+@app.route("/api/cv/cover-letter/docx", methods=["POST"])
+def api_cv_letter_docx():
+    """Merender Word DOCX Surat Lamaran Kerja."""
+    data = request.get_json(silent=True) or {}
+    if not str(data.get("body") or "").strip():
+        return _cv_json({"status": "error", "error": "Isi surat lamaran belum boleh kosong."}, 400)
+    docx_bytes = cv_render_letter_docx(data)
+    slug = re.sub(r"[^a-zA-Z0-9_-]+", "_", data.get("company") or "Lamaran")[:40] or "Lamaran"
+    return _cv_send_doc_response(
+        docx_bytes,
+        f"Surat_Lamaran_{slug}.docx",
+        "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    )
+
+
+@app.route("/api/cv/send-telegram", methods=["POST"])
+def api_cv_send_telegram():
+    """Mengirim dokumen CV ATS atau Surat Lamaran (PDF/DOCX) ke chat Telegram pengguna."""
+    data = request.get_json(silent=True) or {}
+    uid = _resolve_cv_user_id(data)
+    kind = str(data.get("kind") or "cv").strip().lower()
+    fmt = str(data.get("format") or "pdf").strip().lower()
+    if fmt not in ("pdf", "docx"):
+        fmt = "pdf"
+
+    if uid.lstrip("-").isdigit():
+        chat_id = int(uid)
+    else:
+        chat_id = dompet_get_active_chat_id()
+
+    if not chat_id:
+        return _cv_json({
+            "status": "error",
+            "error": "Chat Telegram belum terdeteksi. Ketik /start dulu di bot Telegram Anda.",
+        }, 400)
+
+    try:
+        from config import BOT_TOKEN
+        if kind == "cover_letter":
+            letter_data = data.get("letter") if isinstance(data.get("letter"), dict) else data
+            if not str(letter_data.get("body") or "").strip():
+                return _cv_json({"status": "error", "error": "Isi surat lamaran masih kosong."}, 400)
+            slug = re.sub(r"[^a-zA-Z0-9_-]+", "_", letter_data.get("company") or "Lamaran")[:36] or "Lamaran"
+            if fmt == "docx":
+                file_bytes = cv_render_letter_docx(letter_data)
+                filename = f"Surat_Lamaran_{slug}.docx"
+                mime = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+            else:
+                file_bytes = cv_render_letter_pdf(letter_data)
+                filename = f"Surat_Lamaran_{slug}.pdf"
+                mime = "application/pdf"
+            caption = (
+                f"✉️ <b>Surat Lamaran Kerja</b> ({html_lib.escape(str(letter_data.get('company') or '-'))})\n"
+                f"<i>Dibuat dengan ShedapCV</i>"
+            )
+        else:
+            item_id = data.get("item_id")
+            if item_id is not None:
+                cv_doc = cv_get_cv(uid, int(item_id))
+                if not cv_doc:
+                    return _cv_json({"status": "error", "error": "Data CV tidak ditemukan."}, 404)
+            else:
+                cv_doc = data.get("cv") if isinstance(data.get("cv"), dict) else data
+            if not str(cv_doc.get("full_name") or "").strip():
+                return _cv_json({"status": "error", "error": "Isi nama lengkap pada CV Anda."}, 400)
+            slug = re.sub(r"[^a-zA-Z0-9_-]+", "_", cv_doc.get("full_name") or "CV_ATS")[:36] or "CV_ATS"
+            if fmt == "docx":
+                file_bytes = cv_render_docx(cv_doc)
+                filename = f"CV_{slug}.docx"
+                mime = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+            else:
+                file_bytes = cv_render_pdf(cv_doc)
+                filename = f"CV_{slug}.pdf"
+                mime = "application/pdf"
+            caption = (
+                f"📄 <b>CV ATS-Friendly — {html_lib.escape(str(cv_doc.get('full_name') or '-'))}</b>\n"
+                f"💼 <i>{html_lib.escape(str(cv_doc.get('target_role') or 'Kandidat'))}</i>\n"
+                f"<i>Dibuat dengan ShedapCV</i>"
+            )
+
+        url = f"https://api.telegram.org/bot{BOT_TOKEN}/sendDocument"
+        resp = requests.post(
+            url,
+            data={"chat_id": chat_id, "caption": caption, "parse_mode": "HTML"},
+            files={"document": (filename, file_bytes, mime)},
+            timeout=30,
+        )
+        res_json = resp.json()
+        if res_json.get("ok"):
+            return _cv_json({"status": "ok", "filename": filename, "format": fmt})
+        return _cv_json({"status": "error", "error": res_json.get("description", "Gagal mengirim ke Telegram.")}, 500)
+    except Exception as e:
+        logger.error(f"[CV] Error send-telegram: {e}", exc_info=True)
+        return _cv_json({"status": "error", "error": str(e)}, 500)
 
 
 # ==============================================================================

@@ -110,6 +110,8 @@
           openApp('qr');
         } else if (appToOpen === 'invoice') {
           openApp('invoice');
+        } else if (appToOpen === 'cv') {
+          openApp('cv');
         } else {
           goHome();
         }

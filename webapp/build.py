@@ -31,6 +31,7 @@ SECTIONS = [
     SRC_DIR / "apps" / "dompet" / "dompet.html",
     SRC_DIR / "apps" / "qr" / "qr.html",
     SRC_DIR / "apps" / "invoice" / "invoice.html",
+    SRC_DIR / "apps" / "cv" / "cv.html",
 
     # 3. Modals & Sheet Overlays Global
     SRC_DIR / "core" / "modals.html",
@@ -50,6 +51,7 @@ SECTIONS = [
     SRC_DIR / "apps" / "dompet" / "dompet.js",
     SRC_DIR / "apps" / "qr" / "qr.js",
     SRC_DIR / "apps" / "invoice" / "invoice.js",
+    SRC_DIR / "apps" / "cv" / "cv.js",
     SRC_DIR / "core" / "app.js",
 
     # 6. Penutup Tag Script & HTML

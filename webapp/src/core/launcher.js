@@ -254,7 +254,7 @@
 
       // 4. Adaptasi Tema Solid (Tanpa Transparansi)
       const isSpotify = document.body.classList.contains('spotify-mode');
-      const isLightScreen = (typeof currentActiveApp !== 'undefined' && (currentActiveApp === 'transcribe' || currentActiveApp === 'converter' || currentActiveApp === 'qr' || currentActiveApp === 'invoice'));
+      const isLightScreen = (typeof currentActiveApp !== 'undefined' && (currentActiveApp === 'transcribe' || currentActiveApp === 'converter' || currentActiveApp === 'qr' || currentActiveApp === 'invoice' || currentActiveApp === 'cv'));
 
       if (toastBody) {
         if (isLightScreen && !isSpotify) {
@@ -427,6 +427,7 @@
       const screenDompet = document.getElementById('screen-dompet');
       const screenQr = document.getElementById('screen-qr');
       const screenInvoice = document.getElementById('screen-invoice');
+      const screenCv = document.getElementById('screen-cv');
 
       if (appName !== 'qr' && window.ShedapQR && window.ShedapQR.stopCamera) {
         window.ShedapQR.stopCamera();
@@ -452,6 +453,7 @@
         if (screenDompet) screenDompet.classList.add('hidden');
         if (screenQr) screenQr.classList.add('hidden');
         if (screenInvoice) screenInvoice.classList.add('hidden');
+        if (screenCv) screenCv.classList.add('hidden');
         if (screenMusic) screenMusic.classList.remove('hidden');
 
         switchMusicTab(activeMusicTab || 'home');
@@ -479,6 +481,7 @@
         if (screenDompet) screenDompet.classList.add('hidden');
         if (screenQr) screenQr.classList.add('hidden');
         if (screenInvoice) screenInvoice.classList.add('hidden');
+        if (screenCv) screenCv.classList.add('hidden');
         if (screenConv) screenConv.classList.remove('hidden');
         renderFormatChips();
         if (typeof updateFlowIndicator === 'function') updateFlowIndicator();
@@ -502,6 +505,7 @@
         if (screenDompet) screenDompet.classList.add('hidden');
         if (screenQr) screenQr.classList.add('hidden');
         if (screenInvoice) screenInvoice.classList.add('hidden');
+        if (screenCv) screenCv.classList.add('hidden');
         if (screenKomp) screenKomp.classList.remove('hidden');
       } else if (appName === 'english') {
         currentActiveApp = 'english';
@@ -526,6 +530,7 @@
         if (screenDompet) screenDompet.classList.add('hidden');
         if (screenQr) screenQr.classList.add('hidden');
         if (screenInvoice) screenInvoice.classList.add('hidden');
+        if (screenCv) screenCv.classList.add('hidden');
         if (screenEng) screenEng.classList.remove('hidden');
         if (typeof initEnglishApp === 'function') initEnglishApp();
       } else if (appName === 'downloader') {
@@ -548,6 +553,7 @@
         if (screenDompet) screenDompet.classList.add('hidden');
         if (screenQr) screenQr.classList.add('hidden');
         if (screenInvoice) screenInvoice.classList.add('hidden');
+        if (screenCv) screenCv.classList.add('hidden');
         if (screenDown) screenDown.classList.remove('hidden');
         if (typeof initDownloaderApp === 'function') initDownloaderApp();
       } else if (appName === 'transcribe') {
@@ -571,6 +577,7 @@
         if (screenDompet) screenDompet.classList.add('hidden');
         if (screenQr) screenQr.classList.add('hidden');
         if (screenInvoice) screenInvoice.classList.add('hidden');
+        if (screenCv) screenCv.classList.add('hidden');
         if (typeof trInitApp === 'function') trInitApp();
       } else if (appName === 'shedapbackground') {
         currentActiveApp = 'shedapbackground';
@@ -593,6 +600,7 @@
         if (screenDompet) screenDompet.classList.add('hidden');
         if (screenQr) screenQr.classList.add('hidden');
         if (screenInvoice) screenInvoice.classList.add('hidden');
+        if (screenCv) screenCv.classList.add('hidden');
         if (typeof sdbInitApp === 'function') sdbInitApp();
       } else if (appName === 'dompet') {
         currentActiveApp = 'dompet';
@@ -615,6 +623,7 @@
         if (screenDompet) screenDompet.classList.remove('hidden');
         if (screenQr) screenQr.classList.add('hidden');
         if (screenInvoice) screenInvoice.classList.add('hidden');
+        if (screenCv) screenCv.classList.add('hidden');
         if (typeof dmInitApp === 'function') dmInitApp();
       } else if (appName === 'qr') {
         currentActiveApp = 'qr';
@@ -637,6 +646,7 @@
         if (screenDompet) screenDompet.classList.add('hidden');
         if (screenQr) screenQr.classList.remove('hidden');
         if (screenInvoice) screenInvoice.classList.add('hidden');
+        if (screenCv) screenCv.classList.add('hidden');
         if (typeof qrInitApp === 'function') qrInitApp();
       } else if (appName === 'invoice') {
         currentActiveApp = 'invoice';
@@ -659,7 +669,31 @@
         if (screenDompet) screenDompet.classList.add('hidden');
         if (screenQr) screenQr.classList.add('hidden');
         if (screenInvoice) screenInvoice.classList.remove('hidden');
+        if (screenCv) screenCv.classList.add('hidden');
         if (typeof invInitApp === 'function') invInitApp();
+      } else if (appName === 'cv') {
+        currentActiveApp = 'cv';
+        document.title = 'ShedapCV — ATS-Friendly CV & Cover Letter Studio';
+        document.body.classList.remove('spotify-mode');
+        document.body.style.backgroundColor = '#F3F4F8';
+        document.body.style.color = '#152447';
+        if (tg) {
+          if (tg.setHeaderColor) tg.setHeaderColor('#F3F4F8');
+          if (tg.setBackgroundColor) tg.setBackgroundColor('#F3F4F8');
+        }
+        if (screenHome) screenHome.classList.add('hidden');
+        if (screenMusic) screenMusic.classList.add('hidden');
+        if (screenConv) screenConv.classList.add('hidden');
+        if (screenEng) screenEng.classList.add('hidden');
+        if (screenKomp) screenKomp.classList.add('hidden');
+        if (screenDown) screenDown.classList.add('hidden');
+        if (screenTrans) screenTrans.classList.add('hidden');
+        if (screenSdb) screenSdb.classList.add('hidden');
+        if (screenDompet) screenDompet.classList.add('hidden');
+        if (screenQr) screenQr.classList.add('hidden');
+        if (screenInvoice) screenInvoice.classList.add('hidden');
+        if (screenCv) screenCv.classList.remove('hidden');
+        if (typeof cvInitApp === 'function') cvInitApp();
       }
 
       updateHomeMiniBar();
@@ -690,6 +724,7 @@
       const screenDompet = document.getElementById('screen-dompet');
       const screenQr = document.getElementById('screen-qr');
       const screenInvoice = document.getElementById('screen-invoice');
+      const screenCv = document.getElementById('screen-cv');
 
       if (window.ShedapQR && window.ShedapQR.stopCamera) {
         window.ShedapQR.stopCamera();
@@ -705,6 +740,7 @@
       if (screenDompet) screenDompet.classList.add('hidden');
       if (screenQr) screenQr.classList.add('hidden');
       if (screenInvoice) screenInvoice.classList.add('hidden');
+      if (screenCv) screenCv.classList.add('hidden');
       if (typeof DuoLeaderboard !== 'undefined' && DuoLeaderboard.stopLiveSync) {
         DuoLeaderboard.stopLiveSync();
       }
