@@ -2452,6 +2452,21 @@ body.dark,
             </span>
           </button>
 
+          <!-- App 15: ShedapHabit -->
+          <button data-app-id="habit" onclick="openApp('habit')" class="app-icon-btn group flex flex-col items-center w-[76px] sm:w-[82px] cursor-pointer focus:outline-none">
+            <div class="app-icon-box relative w-[64px] h-[64px] sm:w-[70px] sm:h-[70px] rounded-full bg-gradient-to-b from-[#658B37] via-[#4D6B2A] to-[#2B3F15] shadow-[0_12px_26px_rgba(77,107,42,0.5),inset_0_1.5px_1.5px_rgba(255,255,255,0.3)] border border-white/25 flex items-center justify-center overflow-hidden">
+              <div class="absolute inset-0 bg-[radial-gradient(circle_at_30%_22%,rgba(255,255,255,0.24),transparent_60%)]"></div>
+              <svg viewBox="0 0 64 64" class="relative z-10 w-[34px] h-[34px] drop-shadow-[0_2px_4px_rgba(0,0,0,0.35)]" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="32" cy="32" r="17" stroke="#F9F6EE" stroke-width="4"/>
+                <path d="M24 32.5L29.5 38L41 26" stroke="#F9F6EE" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="46" cy="18" r="5" fill="#F59E0B" stroke="#FFFFFF" stroke-width="1.5"/>
+              </svg>
+            </div>
+            <span class="text-[12.5px] sm:text-[13px] font-medium text-white/95 text-center truncate mt-2 tracking-normal w-full drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)] group-hover:text-white transition-colors">
+              ShedapHabit
+            </span>
+          </button>
+
         </div>
 
       </div>
@@ -2501,6 +2516,7 @@ body.dark,
           "Cari nama aplikasi... (contoh: ShedapPDF)",
           "Cari nama aplikasi... (contoh: ShedapKartu)",
           "Cari nama aplikasi... (contoh: PasFoto)",
+          "Cari nama aplikasi... (contoh: ShedapHabit)",
           "Tempel tautan video/audio apa saja...",
           "Ketik nama aplikasi lalu tekan Enter ↵"
         ];
@@ -2771,6 +2787,23 @@ body.dark,
                   <circle cx="32" cy="27" r="5" fill="#EFF3F6"/>
                   <path d="M22 45C23 39 27 36 32 36C37 36 41 39 42 45" fill="#EFF3F6"/>
                   <circle cx="44" cy="19" r="4" fill="#E04F33"/>
+                </svg>
+              </div>
+            `
+          },
+          {
+            id: 'habit',
+            name: 'ShedapHabit',
+            badge: 'RUTINITAS',
+            subtitle: 'Pelacak Kebiasaan Harian, Streak, Heatmap & Pengingat Telegram',
+            action: () => openApp('habit'),
+            keywords: ['habit', 'kebiasaan', 'rutinitas', 'reminder', 'pengingat', 'alarm', 'streak', 'jadwal', 'harian'],
+            iconHtml: `
+              <div class="w-11 h-11 rounded-full bg-gradient-to-b from-[#658B37] via-[#4D6B2A] to-[#2B3F15] shadow-md border border-white/25 flex items-center justify-center shrink-0 overflow-hidden">
+                <svg viewBox="0 0 64 64" class="w-6 h-6" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="32" cy="32" r="17" stroke="#F9F6EE" stroke-width="4"/>
+                  <path d="M24 32.5L29.5 38L41 26" stroke="#F9F6EE" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="46" cy="18" r="5" fill="#F59E0B"/>
                 </svg>
               </div>
             `
@@ -14580,6 +14613,371 @@ body.dark,
     </div>
   </div>
 </div>
+<!-- ========================================================================
+     APP 15: SHEDAPHABIT (NORDIC SUNLIT TERRARIUM & HONEY-OLIVE RITUAL JOURNAL)
+     ======================================================================== -->
+<div id="screen-habit" class="hidden min-h-[100dvh] w-full pb-24">
+  <style>
+    #screen-habit {
+      --hb-canvas: #F9F6EE;
+      --hb-surface: #FFFFFF;
+      --hb-ink: #26231C;
+      --hb-muted: #6C6556;
+      --hb-olive: #4D6B2A;
+      --hb-olive-dark: #384F1E;
+      --hb-honey: #D98218;
+      --hb-rose: #C2412D;
+      --hb-border: #E8E1CF;
+      --hb-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+      --hb-ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+      background-color: var(--hb-canvas);
+      color: var(--hb-ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: contain;
+    }
+
+    #screen-habit .hb-press {
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+      transition: transform 160ms var(--hb-ease-out), background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+    }
+    #screen-habit .hb-press:active {
+      transform: scale(0.97);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      #screen-habit .hb-hover-surface:hover {
+        background-color: #F1ECE0;
+        border-color: #D7CEB8;
+      }
+      #screen-habit .hb-hover-olive:hover {
+        background-color: var(--hb-olive-dark);
+      }
+    }
+
+    #screen-habit .hb-journal-card {
+      background-color: var(--hb-surface);
+      border: 1px solid var(--hb-border);
+      box-shadow: 0 3px 12px rgba(38, 35, 28, 0.05);
+    }
+
+    #screen-habit .hb-input {
+      width: 100%;
+      background-color: #FCFBF7;
+      border: 1px solid var(--hb-border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13.5px;
+      color: var(--hb-ink);
+      outline: none;
+      transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+    }
+    #screen-habit .hb-input:focus {
+      background-color: #FFFFFF;
+      border-color: var(--hb-olive);
+      box-shadow: 0 0 0 3px rgba(77, 107, 42, 0.14);
+    }
+    @media (pointer: coarse) {
+      #screen-habit .hb-input {
+        font-size: 16px;
+      }
+    }
+
+    #screen-habit .hb-primary-btn {
+      background: linear-gradient(180deg, #5F8235 0%, #4D6B2A 100%);
+      color: #FFFFFF;
+      border: 1px solid #354C1B;
+      box-shadow: 0 8px 20px rgba(77, 107, 42, 0.24), 0 1px 0 rgba(255, 255, 255, 0.22) inset;
+    }
+
+    #screen-habit .hb-heat-0 { background-color: #F1ECE0; }
+    #screen-habit .hb-heat-1 { background-color: #D5E2BD; }
+    #screen-habit .hb-heat-2 { background-color: #A6C37A; }
+    #screen-habit .hb-heat-3 { background-color: #749A44; }
+    #screen-habit .hb-heat-4 { background-color: #4D6B2A; }
+
+    #screen-habit .hb-sheet-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    #screen-habit .hb-sheet-modal.hb-open {
+      display: flex;
+    }
+    #screen-habit .hb-sheet-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(38, 35, 28, 0.48);
+      opacity: 0;
+      transition: opacity 220ms var(--hb-ease-out);
+    }
+    #screen-habit .hb-sheet-modal.hb-visible .hb-sheet-backdrop {
+      opacity: 1;
+    }
+    #screen-habit .hb-sheet-panel {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 560px;
+      max-height: 88dvh;
+      background-color: var(--hb-canvas);
+      border-top-left-radius: 24px;
+      border-top-right-radius: 24px;
+      border-top: 1px solid var(--hb-border);
+      box-shadow: 0 -16px 40px rgba(38, 35, 28, 0.2);
+      transform: translateY(100%);
+      transition: transform 280ms var(--hb-ease-drawer);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    #screen-habit .hb-sheet-modal.hb-visible .hb-sheet-panel {
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #screen-habit *,
+      #screen-habit *::before,
+      #screen-habit *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+
+  <!-- Sticky Sunlit Header -->
+  <header class="sticky top-0 z-30 border-b border-[#E8E1CF] bg-[#F9F6EE]/95 backdrop-blur-sm px-4 pt-3 pb-3">
+    <div class="max-w-xl mx-auto flex items-center justify-between gap-2.5">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <button type="button" onclick="goHome()" aria-label="Kembali ke Beranda" class="hb-press hb-hover-surface w-9 h-9 rounded-xl bg-white border border-[#E8E1CF] flex items-center justify-center shrink-0">
+          <svg viewBox="0 0 24 24" class="w-4 h-4 text-[#26231C]" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 18l-6-6 6-6"/>
+          </svg>
+        </button>
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-b from-[#658B37] to-[#354C1B] border border-[#2B3F15] shadow-sm flex items-center justify-center shrink-0">
+          <svg viewBox="0 0 36 36" class="w-5 h-5" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="18" cy="18" r="10.5" stroke="#F9F6EE" stroke-width="2.6"/>
+            <path d="M13 18.2l3.4 3.4L23.5 14" stroke="#F9F6EE" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="26.5" cy="9.5" r="3" fill="#D98218"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-[16px] font-extrabold tracking-tight text-[#26231C] leading-tight truncate">ShedapHabit</h1>
+          <p class="text-[11px] font-medium text-[#6C6556] truncate">Ritual Harian &amp; Pengingat</p>
+        </div>
+      </div>
+
+      <button id="hb-summary-btn" type="button" onclick="habit.sendSummaryTelegram()" class="hb-press hb-hover-surface inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white border border-[#E8E1CF] text-[11.5px] font-bold text-[#26231C] shrink-0">
+        <svg viewBox="0 0 20 20" class="w-4 h-4 text-[#4D6B2A]" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m17 3-7 14-2.5-5.5L2 9 17 3Z"/>
+        </svg>
+        <span>Kirim Rekap</span>
+      </button>
+    </div>
+
+    <!-- Interactive 7-Day Ribbon -->
+    <div id="hb-week-strip" class="max-w-xl mx-auto mt-3 grid grid-cols-7 gap-1.5"></div>
+  </header>
+
+  <main class="max-w-xl mx-auto px-4 pt-4 space-y-4">
+
+    <!-- CIRCULAR DAILY PROGRESS RING HERO CARD -->
+    <section id="hb-hero-card" class="hb-journal-card rounded-2xl p-4 space-y-3.5">
+      <div class="flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3.5 min-w-0">
+          <div class="relative w-16 h-16 shrink-0 flex items-center justify-center">
+            <svg viewBox="0 0 64 64" class="w-16 h-16 -rotate-90">
+              <circle cx="32" cy="32" r="26" stroke="#ECE6D5" stroke-width="6" fill="none"/>
+              <circle id="hb-ring-progress" cx="32" cy="32" r="26" stroke="#4D6B2A" stroke-width="6" stroke-linecap="round" fill="none" stroke-dasharray="163.36" stroke-dashoffset="163.36" style="transition: stroke-dashoffset 280ms cubic-bezier(0.23,1,0.32,1);"/>
+            </svg>
+            <span id="hb-ring-pct" class="absolute text-[13px] font-extrabold text-[#26231C]">0%</span>
+          </div>
+          <div class="min-w-0">
+            <span id="hb-date-label" class="text-[11px] font-extrabold text-[#D98218] uppercase tracking-wider">Hari Ini</span>
+            <h2 id="hb-ring-ratio" class="text-[16px] font-extrabold text-[#26231C]">0 dari 0 kebiasaan</h2>
+            <p id="hb-best-streak" class="text-[12px] text-[#6C6556]">Streak terbaik: 0 hari</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2-Mode Switcher -->
+      <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-[#EFE9D8] border border-[#E4DEC9]">
+        <button id="hb-tab-habits" type="button" onclick="habit.switchTab('habits')" class="hb-press py-2 px-3 rounded-lg bg-[#26231C] text-white text-[12px] font-extrabold">Kebiasaan Harian</button>
+        <button id="hb-tab-reminders" type="button" onclick="habit.switchTab('reminders')" class="hb-press py-2 px-3 rounded-lg text-[#6C6556] text-[12px] font-bold inline-flex items-center justify-center gap-1.5">
+          <span>Pengingat Telegram</span>
+          <span id="hb-rem-badge" class="px-1.5 py-0.5 rounded-full bg-[#D98218] text-white text-[10px] font-extrabold">0</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 1: KEBIASAAN HARIAN ==================== -->
+    <section id="hb-view-habits" class="space-y-4">
+      <div class="flex items-center justify-between gap-2">
+        <h3 class="text-[14px] font-extrabold text-[#26231C]">Daftar Kebiasaan</h3>
+        <button type="button" onclick="habit.openCreateHabitSheet()" class="hb-press hb-primary-btn hb-hover-olive py-2 px-3.5 rounded-xl text-[12px] font-extrabold inline-flex items-center gap-1.5">
+          <svg viewBox="0 0 16 16" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 3v10M3 8h10"/></svg>
+          <span>Kebiasaan Baru</span>
+        </button>
+      </div>
+
+      <!-- Quick Presets Bar -->
+      <div id="hb-presets-bar" class="flex gap-2 overflow-x-auto pb-1" style="touch-action: pan-x;"></div>
+
+      <div id="hb-habits-list" class="space-y-2.5"></div>
+      <div id="hb-habits-empty" class="hidden hb-journal-card rounded-2xl p-6 text-center space-y-1.5">
+        <p class="text-[13.5px] font-extrabold text-[#26231C]">Belum ada kebiasaan harian</p>
+        <p class="text-[12px] text-[#6C6556]">Tambahkan kebiasaan baru atau ketuk salah satu preset sehat di atas.</p>
+      </div>
+
+      <!-- 28-Day Consistency Heatmap Card -->
+      <div class="hb-journal-card rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h3 class="text-[13.5px] font-extrabold text-[#26231C]">Peta Konsistensi 28 Hari</h3>
+            <p class="text-[11px] text-[#6C6556]">Setiap kotak mewakili satu hari aktivitas ritual Anda.</p>
+          </div>
+          <div class="flex items-center gap-1 text-[10px] font-bold text-[#6C6556]">
+            <span>Sedikit</span>
+            <span class="w-2.5 h-2.5 rounded-sm hb-heat-0"></span>
+            <span class="w-2.5 h-2.5 rounded-sm hb-heat-2"></span>
+            <span class="w-2.5 h-2.5 rounded-sm hb-heat-4"></span>
+            <span>Penuh</span>
+          </div>
+        </div>
+        <div id="hb-heatmap-grid" class="grid grid-cols-7 gap-1.5"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: PENGINGAT TELEGRAM ==================== -->
+    <section id="hb-view-reminders" class="hidden space-y-4">
+      <div class="hb-journal-card rounded-2xl p-4 space-y-3">
+        <div>
+          <h3 class="text-[14px] font-extrabold text-[#26231C]">Jadwalkan Pengingat Chat Telegram</h3>
+          <p class="text-[11.5px] text-[#6C6556]">Bot akan mengirim pesan tepat pada waktunya langsung ke chat Anda.</p>
+        </div>
+
+        <div>
+          <label for="hb-rem-title" class="block text-[11.5px] font-bold text-[#26231C] mb-1">Judul Pengingat</label>
+          <input id="hb-rem-title" type="text" class="hb-input" placeholder="Contoh: Rapat evaluasi proyek / Minum vitamin"/>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2">
+          <div>
+            <label for="hb-rem-date" class="block text-[11px] font-bold text-[#26231C] mb-1">Tanggal</label>
+            <input id="hb-rem-date" type="date" class="hb-input"/>
+          </div>
+          <div>
+            <label for="hb-rem-time" class="block text-[11px] font-bold text-[#26231C] mb-1">Jam</label>
+            <input id="hb-rem-time" type="time" value="08:00" class="hb-input"/>
+          </div>
+          <div>
+            <label for="hb-rem-repeat" class="block text-[11px] font-bold text-[#26231C] mb-1">Ulangi</label>
+            <select id="hb-rem-repeat" class="hb-input">
+              <option value="once">Sekali</option>
+              <option value="daily">Tiap Hari</option>
+              <option value="weekdays">Hari Kerja</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="hb-rem-note" class="block text-[11.5px] font-bold text-[#6C6556] mb-1">Catatan Tambahan (Opsional)</label>
+          <input id="hb-rem-note" type="text" class="hb-input" placeholder="Detail singkat agar mudah diingat..."/>
+        </div>
+
+        <button type="button" onclick="habit.createReminder()" class="hb-press hb-primary-btn hb-hover-olive w-full py-3 px-4 rounded-xl text-[13px] font-extrabold">Simpan Pengingat Telegram</button>
+      </div>
+
+      <div class="space-y-2.5">
+        <h3 class="text-[14px] font-extrabold text-[#26231C]">Jadwal Pengingat Anda</h3>
+        <div id="hb-reminders-list" class="space-y-2.5"></div>
+        <div id="hb-reminders-empty" class="hidden hb-journal-card rounded-2xl p-6 text-center space-y-1">
+          <p class="text-[13px] font-extrabold text-[#26231C]">Belum ada pengingat terjadwal</p>
+          <p class="text-[11.5px] text-[#6C6556]">Buat di form atas atau ketik /ingatkan 08:30 Pesan langsung di Telegram.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- CREATE / EDIT HABIT BOTTOM SHEET -->
+  <div id="hb-habit-sheet" class="hb-sheet-modal" role="dialog" aria-modal="true" aria-label="Buat atau Ubah Kebiasaan">
+    <div class="hb-sheet-backdrop" onclick="habit.closeHabitSheet()"></div>
+    <div class="hb-sheet-panel">
+      <div id="hb-habit-drag-handle" class="pt-2.5 pb-3 px-5 flex flex-col items-center cursor-grab active:cursor-grabbing border-b border-[#E8E1CF] bg-[#F9F6EE]">
+        <div class="w-10 h-1 rounded-full bg-[#D2C9B3] mb-2.5"></div>
+        <div class="w-full flex items-center justify-between">
+          <h3 id="hb-hm-sheet-title" class="text-[15px] font-extrabold text-[#26231C]">Kebiasaan Baru</h3>
+          <button type="button" onclick="habit.closeHabitSheet()" class="hb-press hb-hover-surface w-8 h-8 rounded-xl bg-white border border-[#E8E1CF] flex items-center justify-center text-[#26231C]">
+            <svg viewBox="0 0 20 20" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 5l10 10M15 5L5 15"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="p-5 space-y-3.5 overflow-y-auto">
+        <div>
+          <label for="hb-hm-title" class="block text-[11.5px] font-bold text-[#26231C] mb-1">Nama Kebiasaan</label>
+          <input id="hb-hm-title" type="text" class="hb-input" placeholder="Contoh: Olahraga pagi 20 menit"/>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label for="hb-hm-cat" class="block text-[11.5px] font-bold text-[#26231C] mb-1">Kategori</label>
+            <select id="hb-hm-cat" class="hb-input">
+              <option value="Kesehatan">Kesehatan</option>
+              <option value="Produktivitas">Produktivitas</option>
+              <option value="Belajar">Belajar</option>
+              <option value="Ibadah & Jiwa">Ibadah &amp; Jiwa</option>
+              <option value="Keuangan">Keuangan</option>
+            </select>
+          </div>
+          <div>
+            <span class="block text-[11.5px] font-bold text-[#26231C] mb-1.5">Warna Penanda</span>
+            <div class="flex items-center gap-1.5 pt-1">
+              <button type="button" data-hb-color="#4D6B2A" onclick="habit.selectHabitColor('#4D6B2A')" class="hb-press hb-color-swatch w-6 h-6 rounded-full bg-[#4D6B2A] ring-2 ring-offset-2 ring-[#26231C]" aria-label="Olive"></button>
+              <button type="button" data-hb-color="#D98218" onclick="habit.selectHabitColor('#D98218')" class="hb-press hb-color-swatch w-6 h-6 rounded-full bg-[#D98218]" aria-label="Honey"></button>
+              <button type="button" data-hb-color="#0B7A8A" onclick="habit.selectHabitColor('#0B7A8A')" class="hb-press hb-color-swatch w-6 h-6 rounded-full bg-[#0B7A8A]" aria-label="Teal"></button>
+              <button type="button" data-hb-color="#5B46E8" onclick="habit.selectHabitColor('#5B46E8')" class="hb-press hb-color-swatch w-6 h-6 rounded-full bg-[#5B46E8]" aria-label="Indigo"></button>
+              <button type="button" data-hb-color="#C2412D" onclick="habit.selectHabitColor('#C2412D')" class="hb-press hb-color-swatch w-6 h-6 rounded-full bg-[#C2412D]" aria-label="Rose"></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-white border border-[#E8E1CF] p-3.5 flex items-center justify-between gap-3">
+          <label class="inline-flex items-center gap-2 text-[12.5px] font-bold text-[#26231C] cursor-pointer select-none">
+            <input id="hb-hm-rem-enabled" type="checkbox" class="w-4 h-4 accent-[#4D6B2A]"/>
+            <span>Ingatkan lewat Telegram</span>
+          </label>
+          <input id="hb-hm-rem-time" type="time" value="08:00" class="hb-input w-28 py-1.5"/>
+        </div>
+
+        <button type="button" onclick="habit.saveHabit()" class="hb-press hb-primary-btn hb-hover-olive w-full py-3 px-4 rounded-xl text-[13.5px] font-extrabold">Simpan Kebiasaan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- NATIVE DELETE CONFIRMATION MODAL -->
+  <div id="hb-delete-modal" class="fixed inset-0 z-[90] hidden items-center justify-center p-4" role="alertdialog" aria-modal="true" aria-label="Konfirmasi Hapus">
+    <div class="fixed inset-0 bg-[#26231C]/50" onclick="habit.closeDeleteConfirm()"></div>
+    <div class="relative z-10 w-full max-w-sm rounded-2xl bg-white border border-[#E8E1CF] p-5 shadow-2xl">
+      <div class="w-10 h-10 rounded-xl bg-[#FEF2F2] text-[#C2412D] flex items-center justify-center mb-3">
+        <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+        </svg>
+      </div>
+      <h4 class="text-[15px] font-extrabold text-[#26231C]">Konfirmasi Hapus</h4>
+      <p id="hb-delete-desc" class="text-[12.5px] text-[#6C6556] mt-1 leading-relaxed">Item yang dipilih akan dihapus permanen.</p>
+      <div class="grid grid-cols-2 gap-2.5 mt-4">
+        <button type="button" onclick="habit.closeDeleteConfirm()" class="hb-press hb-hover-surface py-2.5 px-3 rounded-xl bg-[#F9F6EE] border border-[#E8E1CF] text-[12.5px] font-bold text-[#26231C]">Tidak, Batal</button>
+        <button type="button" onclick="habit.confirmDelete()" class="hb-press py-2.5 px-3 rounded-xl bg-[#C2412D] text-white text-[12.5px] font-extrabold">Ya, Hapus</button>
+      </div>
+    </div>
+  </div>
+</div>
   <div id="now-playing-modal" class="fixed inset-0 z-50 bg-[#121212] flex flex-col justify-between p-6 transition-transform duration-300 translate-y-full select-none overflow-y-auto no-scrollbar text-white">
     
     <!-- Top Header -->
@@ -15199,7 +15597,7 @@ body.dark,
 
       // 4. Adaptasi Tema Solid (Tanpa Transparansi)
       const isSpotify = document.body.classList.contains('spotify-mode');
-      const isLightScreen = (typeof currentActiveApp !== 'undefined' && (currentActiveApp === 'transcribe' || currentActiveApp === 'converter' || currentActiveApp === 'qr' || currentActiveApp === 'invoice' || currentActiveApp === 'cv' || currentActiveApp === 'pdf' || currentActiveApp === 'kartu' || currentActiveApp === 'pasfoto'));
+      const isLightScreen = (typeof currentActiveApp !== 'undefined' && (currentActiveApp === 'transcribe' || currentActiveApp === 'converter' || currentActiveApp === 'qr' || currentActiveApp === 'invoice' || currentActiveApp === 'cv' || currentActiveApp === 'pdf' || currentActiveApp === 'kartu' || currentActiveApp === 'pasfoto' || currentActiveApp === 'habit'));
 
       if (toastBody) {
         if (isLightScreen && !isSpotify) {
@@ -15376,6 +15774,7 @@ body.dark,
       const screenPdf = document.getElementById('screen-pdf');
       const screenKartu = document.getElementById('screen-kartu');
       const screenPasfoto = document.getElementById('screen-pasfoto');
+      const screenHabit = document.getElementById('screen-habit');
 
       if (appName !== 'qr' && window.ShedapQR && window.ShedapQR.stopCamera) {
         window.ShedapQR.stopCamera();
@@ -15405,6 +15804,7 @@ body.dark,
         if (screenPdf) screenPdf.classList.add('hidden');
         if (screenKartu) screenKartu.classList.add('hidden');
         if (screenPasfoto) screenPasfoto.classList.add('hidden');
+        if (screenHabit) screenHabit.classList.add('hidden');
         if (screenMusic) screenMusic.classList.remove('hidden');
 
         switchMusicTab(activeMusicTab || 'home');
@@ -15436,6 +15836,7 @@ body.dark,
         if (screenPdf) screenPdf.classList.add('hidden');
         if (screenKartu) screenKartu.classList.add('hidden');
         if (screenPasfoto) screenPasfoto.classList.add('hidden');
+        if (screenHabit) screenHabit.classList.add('hidden');
         if (screenConv) screenConv.classList.remove('hidden');
         renderFormatChips();
         if (typeof updateFlowIndicator === 'function') updateFlowIndicator();
@@ -15463,6 +15864,7 @@ body.dark,
         if (screenPdf) screenPdf.classList.add('hidden');
         if (screenKartu) screenKartu.classList.add('hidden');
         if (screenPasfoto) screenPasfoto.classList.add('hidden');
+        if (screenHabit) screenHabit.classList.add('hidden');
         if (screenKomp) screenKomp.classList.remove('hidden');
       } else if (appName === 'english') {
         currentActiveApp = 'english';
@@ -15491,6 +15893,7 @@ body.dark,
         if (screenPdf) screenPdf.classList.add('hidden');
         if (screenKartu) screenKartu.classList.add('hidden');
         if (screenPasfoto) screenPasfoto.classList.add('hidden');
+        if (screenHabit) screenHabit.classList.add('hidden');
         if (screenEng) screenEng.classList.remove('hidden');
         if (typeof initEnglishApp === 'function') initEnglishApp();
       } else if (appName === 'downloader') {
@@ -15517,6 +15920,7 @@ body.dark,
         if (screenPdf) screenPdf.classList.add('hidden');
         if (screenKartu) screenKartu.classList.add('hidden');
         if (screenPasfoto) screenPasfoto.classList.add('hidden');
+        if (screenHabit) screenHabit.classList.add('hidden');
         if (screenDown) screenDown.classList.remove('hidden');
         if (typeof initDownloaderApp === 'function') initDownloaderApp();
       } else if (appName === 'transcribe') {
@@ -15544,6 +15948,7 @@ body.dark,
         if (screenPdf) screenPdf.classList.add('hidden');
         if (screenKartu) screenKartu.classList.add('hidden');
         if (screenPasfoto) screenPasfoto.classList.add('hidden');
+        if (screenHabit) screenHabit.classList.add('hidden');
         if (typeof trInitApp === 'function') trInitApp();
       } else if (appName === 'shedapbackground') {
         currentActiveApp = 'shedapbackground';
@@ -15570,6 +15975,7 @@ body.dark,
         if (screenPdf) screenPdf.classList.add('hidden');
         if (screenKartu) screenKartu.classList.add('hidden');
         if (screenPasfoto) screenPasfoto.classList.add('hidden');
+        if (screenHabit) screenHabit.classList.add('hidden');
         if (typeof sdbInitApp === 'function') sdbInitApp();
       } else if (appName === 'dompet') {
         currentActiveApp = 'dompet';
@@ -15596,6 +16002,7 @@ body.dark,
         if (screenPdf) screenPdf.classList.add('hidden');
         if (screenKartu) screenKartu.classList.add('hidden');
         if (screenPasfoto) screenPasfoto.classList.add('hidden');
+        if (screenHabit) screenHabit.classList.add('hidden');
         if (typeof dmInitApp === 'function') dmInitApp();
       } else if (appName === 'qr') {
         currentActiveApp = 'qr';
@@ -15622,6 +16029,7 @@ body.dark,
         if (screenPdf) screenPdf.classList.add('hidden');
         if (screenKartu) screenKartu.classList.add('hidden');
         if (screenPasfoto) screenPasfoto.classList.add('hidden');
+        if (screenHabit) screenHabit.classList.add('hidden');
         if (typeof qrInitApp === 'function') qrInitApp();
       } else if (appName === 'invoice') {
         currentActiveApp = 'invoice';
@@ -15648,6 +16056,7 @@ body.dark,
         if (screenPdf) screenPdf.classList.add('hidden');
         if (screenKartu) screenKartu.classList.add('hidden');
         if (screenPasfoto) screenPasfoto.classList.add('hidden');
+        if (screenHabit) screenHabit.classList.add('hidden');
         if (typeof invInitApp === 'function') invInitApp();
       } else if (appName === 'cv') {
         currentActiveApp = 'cv';
@@ -15674,6 +16083,7 @@ body.dark,
         if (screenPdf) screenPdf.classList.add('hidden');
         if (screenKartu) screenKartu.classList.add('hidden');
         if (screenPasfoto) screenPasfoto.classList.add('hidden');
+        if (screenHabit) screenHabit.classList.add('hidden');
         if (typeof cvInitApp === 'function') cvInitApp();
       } else if (appName === 'pdf') {
         currentActiveApp = 'pdf';
@@ -15700,6 +16110,7 @@ body.dark,
         if (screenPdf) screenPdf.classList.remove('hidden');
         if (screenKartu) screenKartu.classList.add('hidden');
         if (screenPasfoto) screenPasfoto.classList.add('hidden');
+        if (screenHabit) screenHabit.classList.add('hidden');
         if (typeof pdfInitApp === 'function') pdfInitApp();
       } else if (appName === 'kartu') {
         currentActiveApp = 'kartu';
@@ -15726,6 +16137,7 @@ body.dark,
         if (screenPdf) screenPdf.classList.add('hidden');
         if (screenKartu) screenKartu.classList.remove('hidden');
         if (screenPasfoto) screenPasfoto.classList.add('hidden');
+        if (screenHabit) screenHabit.classList.add('hidden');
         if (typeof kartuInitApp === 'function') kartuInitApp();
       } else if (appName === 'pasfoto') {
         currentActiveApp = 'pasfoto';
@@ -15752,7 +16164,35 @@ body.dark,
         if (screenPdf) screenPdf.classList.add('hidden');
         if (screenKartu) screenKartu.classList.add('hidden');
         if (screenPasfoto) screenPasfoto.classList.remove('hidden');
+        if (screenHabit) screenHabit.classList.add('hidden');
         if (typeof pasfotoInitApp === 'function') pasfotoInitApp();
+      } else if (appName === 'habit') {
+        currentActiveApp = 'habit';
+        document.title = 'ShedapHabit — Ritual Harian & Pengingat Telegram';
+        document.body.classList.remove('spotify-mode');
+        document.body.style.backgroundColor = '#F9F6EE';
+        document.body.style.color = '#26231C';
+        if (tg) {
+          if (tg.setHeaderColor) tg.setHeaderColor('#F9F6EE');
+          if (tg.setBackgroundColor) tg.setBackgroundColor('#F9F6EE');
+        }
+        if (screenHome) screenHome.classList.add('hidden');
+        if (screenMusic) screenMusic.classList.add('hidden');
+        if (screenConv) screenConv.classList.add('hidden');
+        if (screenEng) screenEng.classList.add('hidden');
+        if (screenKomp) screenKomp.classList.add('hidden');
+        if (screenDown) screenDown.classList.add('hidden');
+        if (screenTrans) screenTrans.classList.add('hidden');
+        if (screenSdb) screenSdb.classList.add('hidden');
+        if (screenDompet) screenDompet.classList.add('hidden');
+        if (screenQr) screenQr.classList.add('hidden');
+        if (screenInvoice) screenInvoice.classList.add('hidden');
+        if (screenCv) screenCv.classList.add('hidden');
+        if (screenPdf) screenPdf.classList.add('hidden');
+        if (screenKartu) screenKartu.classList.add('hidden');
+        if (screenPasfoto) screenPasfoto.classList.add('hidden');
+        if (screenHabit) screenHabit.classList.remove('hidden');
+        if (typeof habitInitApp === 'function') habitInitApp();
       }
 
       updateHomeMiniBar();
@@ -15787,6 +16227,7 @@ body.dark,
       const screenPdf = document.getElementById('screen-pdf');
       const screenKartu = document.getElementById('screen-kartu');
       const screenPasfoto = document.getElementById('screen-pasfoto');
+      const screenHabit = document.getElementById('screen-habit');
 
       if (window.ShedapQR && window.ShedapQR.stopCamera) {
         window.ShedapQR.stopCamera();
@@ -15806,6 +16247,7 @@ body.dark,
       if (screenPdf) screenPdf.classList.add('hidden');
       if (screenKartu) screenKartu.classList.add('hidden');
       if (screenPasfoto) screenPasfoto.classList.add('hidden');
+      if (screenHabit) screenHabit.classList.add('hidden');
       if (typeof DuoLeaderboard !== 'undefined' && DuoLeaderboard.stopLiveSync) {
         DuoLeaderboard.stopLiveSync();
       }
@@ -43786,6 +44228,807 @@ body.dark,
     pasfoto.init();
   };
 })();
+(function () {
+  'use strict';
+
+  const todayIso = () => new Date().toISOString().slice(0, 10);
+
+  const state = {
+    initialized: false,
+    userId: 'default',
+    tab: 'habits', // 'habits' | 'reminders'
+    targetDate: todayIso(),
+    habits: [],
+    reminders: [],
+    presets: [],
+    weekStrip: [],
+    heatmap28d: [],
+    stats: { completed_count: 0, total_habits: 0, pct: 0, best_streak: 0, active_reminders: 0 },
+    editingHabitId: null,
+    modalColor: '#4D6B2A',
+    pendingDelete: null, // { kind: 'habit'|'reminder', id }
+  };
+
+  let tempHabitSeq = -1;
+  let tempRemSeq = -1;
+
+  function resolveUserId() {
+    try {
+      const tgUser = window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initDataUnsafe && window.Telegram.WebApp.initDataUnsafe.user;
+      if (tgUser && tgUser.id) return String(tgUser.id);
+    } catch (e) {}
+    return 'default';
+  }
+
+  function withUserId(url) {
+    const uid = encodeURIComponent(state.userId || 'default');
+    const sep = url.includes('?') ? '&' : '?';
+    return `${url}${sep}user_id=${uid}`;
+  }
+
+  function escHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function haptic(level) {
+    try {
+      const hf = window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.HapticFeedback;
+      if (hf && hf.impactOccurred) hf.impactOccurred(level || 'light');
+    } catch (e) {}
+  }
+
+  function notify(msg) {
+    if (typeof window.showToast === 'function') {
+      window.showToast(msg);
+    }
+  }
+
+  function getVal(id) {
+    const el = document.getElementById(id);
+    return el ? String(el.value || '') : '';
+  }
+
+  function setVal(id, val) {
+    const el = document.getElementById(id);
+    if (el) el.value = String(val == null ? '' : val);
+  }
+
+  function setText(id, txt) {
+    const el = document.getElementById(id);
+    if (el) el.innerText = String(txt == null ? '' : txt);
+  }
+
+  async function apiJson(url, opts) {
+    const options = Object.assign({ cache: 'no-store' }, opts || {});
+    let finalUrl = withUserId(url);
+    if (!options.method || options.method.toUpperCase() === 'GET') {
+      finalUrl += `&_t=${Date.now()}`;
+    }
+    const resp = await fetch(finalUrl, options);
+    const data = await resp.json().catch(() => ({}));
+    if (!resp.ok || data.status === 'error') {
+      throw new Error(data.error || 'Terjadi kesalahan pada server.');
+    }
+    return data;
+  }
+
+  function recomputeLocalProgress() {
+    const total = state.habits.length;
+    const completed = state.habits.filter((h) => !!h.done_on_date).length;
+    const pct = total > 0 ? Math.round((completed / total) * 100) : 0;
+    const best = state.habits.reduce((mx, h) => Math.max(mx, Number(h.streak || 0)), 0);
+    const activeRem = state.reminders.filter((r) => !!r.is_active).length;
+    state.stats = {
+      completed_count: completed,
+      total_habits: total,
+      pct,
+      best_streak: best,
+      active_reminders: activeRem,
+    };
+  }
+
+  function applyOverview(ov) {
+    if (!ov) return;
+    if (ov.target_date) state.targetDate = ov.target_date;
+    if (Array.isArray(ov.habits)) state.habits = ov.habits;
+    if (Array.isArray(ov.reminders)) state.reminders = ov.reminders;
+    if (Array.isArray(ov.presets)) state.presets = ov.presets;
+    if (Array.isArray(ov.week_strip)) state.weekStrip = ov.week_strip;
+    if (Array.isArray(ov.heatmap_28d)) state.heatmap28d = ov.heatmap_28d;
+    if (ov.stats) state.stats = ov.stats;
+    renderAll();
+  }
+
+  function renderWeekStrip() {
+    const el = document.getElementById('hb-week-strip');
+    if (!el) return;
+    if (!state.weekStrip.length) {
+      el.innerHTML = '';
+      return;
+    }
+    el.innerHTML = state.weekStrip
+      .map((d) => {
+        const selected = d.date === state.targetDate;
+        const hasDone = Number(d.completed || 0) > 0;
+        const cls = selected
+          ? 'hb-press rounded-xl py-1.5 px-1 bg-[#26231C] text-white flex flex-col items-center gap-0.5'
+          : 'hb-press hb-hover-surface rounded-xl py-1.5 px-1 bg-white border border-[#E8E1CF] text-[#26231C] flex flex-col items-center gap-0.5';
+        const dotColor = selected ? (hasDone ? '#D98218' : 'rgba(255,255,255,0.35)') : (hasDone ? '#4D6B2A' : '#E8E1CF');
+        return `
+          <button type="button" onclick="habit.selectDate('${escHtml(d.date)}')" class="${cls}">
+            <span class="text-[9.5px] font-bold opacity-75">${escHtml(d.day_short)}</span>
+            <span class="text-[12.5px] font-extrabold">${Number(d.day_num)}</span>
+            <span class="w-1.5 h-1.5 rounded-full" style="background-color: ${dotColor}"></span>
+          </button>
+        `;
+      })
+      .join('');
+  }
+
+  function renderHeroStats() {
+    const st = state.stats || {};
+    const pct = Math.max(0, Math.min(100, Number(st.pct || 0)));
+    const circ = 163.36;
+    const offset = circ * (1 - pct / 100);
+    const ring = document.getElementById('hb-ring-progress');
+    if (ring) ring.style.strokeDashoffset = String(offset.toFixed(2));
+
+    setText('hb-ring-pct', `${pct}%`);
+    setText('hb-ring-ratio', `${Number(st.completed_count || 0)} dari ${Number(st.total_habits || 0)} kebiasaan`);
+    setText('hb-best-streak', `Streak terbaik: ${Number(st.best_streak || 0)} hari`);
+    setText('hb-date-label', state.targetDate === todayIso() ? 'Hari Ini' : state.targetDate);
+    setText('hb-rem-badge', String(Number(st.active_reminders || 0)));
+  }
+
+  function renderPresets() {
+    const bar = document.getElementById('hb-presets-bar');
+    if (!bar) return;
+    if (!state.presets.length) {
+      bar.innerHTML = '';
+      return;
+    }
+    bar.innerHTML = state.presets
+      .map((p) => {
+        return `<button type="button" onclick="habit.installPreset('${escHtml(p.id)}')" class="hb-press hb-hover-surface shrink-0 px-3 py-1.5 rounded-full bg-white border border-[#E8E1CF] text-[11px] font-bold text-[#26231C]">+ ${escHtml(p.title)}</button>`;
+      })
+      .join('');
+  }
+
+  function renderHabitsList() {
+    const listEl = document.getElementById('hb-habits-list');
+    const emptyEl = document.getElementById('hb-habits-empty');
+    if (!listEl || !emptyEl) return;
+
+    if (!state.habits.length) {
+      listEl.innerHTML = '';
+      emptyEl.classList.remove('hidden');
+      return;
+    }
+
+    emptyEl.classList.add('hidden');
+    listEl.innerHTML = state.habits
+      .map((h) => {
+        const done = !!h.done_on_date;
+        const accent = h.color || '#4D6B2A';
+        const dots = (Array.isArray(h.week_dots) ? h.week_dots : [false, false, false, false, false, false, done])
+          .map((on) => `<span class="w-2 h-2 rounded-full" style="background-color: ${on ? escHtml(accent) : '#E8E1CF'}"></span>`)
+          .join('');
+        const remTag = h.reminder_enabled && h.reminder_time
+          ? `<span class="px-1.5 py-0.5 rounded bg-[#FFF7E6] text-[#D98218] text-[10px] font-extrabold">${escHtml(h.reminder_time)}</span>`
+          : '';
+        return `
+          <article class="hb-journal-card rounded-2xl p-3.5 flex items-center justify-between gap-3" style="border-left: 5px solid ${escHtml(accent)}">
+            <div class="flex items-center gap-3 min-w-0 flex-1">
+              <button type="button" onclick="habit.toggleHabit(${Number(h.id)})" aria-label="Tandai ${escHtml(h.title)}" class="hb-press w-9 h-9 rounded-full flex items-center justify-center shrink-0 border-2" style="background-color: ${done ? escHtml(accent) : '#FFFFFF'}; border-color: ${escHtml(accent)}; color: ${done ? '#FFFFFF' : escHtml(accent)}">
+                ${done ? '<svg viewBox="0 0 20 20" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 10.5 8.2 14.2 15.5 6.5"/></svg>' : ''}
+              </button>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="text-[10.5px] font-extrabold text-[#6C6556]">${escHtml(h.category || 'Kesehatan')}</span>
+                  ${remTag}
+                  <span class="text-[10.5px] font-extrabold text-[#4D6B2A]">${Number(h.streak || 0)}h streak</span>
+                </div>
+                <h4 class="text-[14px] font-extrabold text-[#26231C] truncate ${done ? 'line-through opacity-65' : ''}">${escHtml(h.title)}</h4>
+                <div class="flex items-center gap-1 mt-1">${dots}</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" onclick="habit.openEditHabitSheet(${Number(h.id)})" class="hb-press w-8 h-8 rounded-xl bg-[#F9F6EE] text-[#26231C] flex items-center justify-center" aria-label="Edit kebiasaan">
+                <svg viewBox="0 0 20 20" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 3.5a2.1 2.1 0 0 1 3 3L6.5 16.5l-4 1 1-4 10-10Z"/></svg>
+              </button>
+              <button type="button" onclick="habit.openDeleteConfirm('habit', ${Number(h.id)})" class="hb-press w-8 h-8 rounded-xl bg-[#FEF2F2] text-[#C2412D] flex items-center justify-center" aria-label="Hapus kebiasaan">
+                <svg viewBox="0 0 20 20" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 5.5h13M8 3.5h4M5.5 5.5l.8 10.5a1.5 1.5 0 0 0 1.5 1.4h4.4a1.5 1.5 0 0 0 1.5-1.4l.8-10.5"/></svg>
+              </button>
+            </div>
+          </article>
+        `;
+      })
+      .join('');
+  }
+
+  function renderHeatmap() {
+    const grid = document.getElementById('hb-heatmap-grid');
+    if (!grid) return;
+    if (!state.heatmap28d.length) {
+      grid.innerHTML = '';
+      return;
+    }
+    grid.innerHTML = state.heatmap28d
+      .map((cell) => {
+        const lvl = Math.max(0, Math.min(4, Number(cell.level || 0)));
+        return `<div title="${escHtml(cell.date)}: ${Number(cell.count || 0)} selesai" class="h-6 rounded-md hb-heat-${lvl}"></div>`;
+      })
+      .join('');
+  }
+
+  function renderRemindersList() {
+    const listEl = document.getElementById('hb-reminders-list');
+    const emptyEl = document.getElementById('hb-reminders-empty');
+    if (!listEl || !emptyEl) return;
+
+    if (!state.reminders.length) {
+      listEl.innerHTML = '';
+      emptyEl.classList.remove('hidden');
+      return;
+    }
+
+    emptyEl.classList.add('hidden');
+    const repMap = { once: 'Sekali', daily: 'Tiap Hari', weekdays: 'Hari Kerja' };
+    listEl.innerHTML = state.reminders
+      .map((r) => {
+        const active = !!r.is_active;
+        return `
+          <article class="hb-journal-card rounded-2xl p-3.5 space-y-2.5 ${active ? '' : 'opacity-65'}">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="px-2 py-0.5 rounded-md bg-[#F9F6EE] border border-[#E8E1CF] text-[10.5px] font-extrabold text-[#4D6B2A]">${escHtml(r.remind_time)}</span>
+                  <span class="text-[11px] font-bold text-[#6C6556]">${escHtml(r.remind_date)} - ${escHtml(repMap[r.repeat_mode] || r.repeat_mode)}</span>
+                </div>
+                <h4 class="text-[14px] font-extrabold text-[#26231C] truncate mt-1">${escHtml(r.title)}</h4>
+                ${r.note ? `<p class="text-[11.5px] text-[#6C6556] truncate">${escHtml(r.note)}</p>` : ''}
+              </div>
+              <button type="button" onclick="habit.openDeleteConfirm('reminder', ${Number(r.id)})" class="hb-press w-8 h-8 rounded-xl bg-[#FEF2F2] text-[#C2412D] flex items-center justify-center shrink-0" aria-label="Hapus pengingat">
+                <svg viewBox="0 0 20 20" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 5.5h13M8 3.5h4M5.5 5.5l.8 10.5a1.5 1.5 0 0 0 1.5 1.4h4.4a1.5 1.5 0 0 0 1.5-1.4l.8-10.5"/></svg>
+              </button>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" onclick="habit.toggleReminderActive(${Number(r.id)})" class="hb-press hb-hover-surface py-2 px-3 rounded-xl border border-[#E8E1CF] text-[11.5px] font-extrabold ${active ? 'bg-[#ECFCCB] text-[#384F1E]' : 'bg-[#F9F6EE] text-[#6C6556]'}">${active ? 'Aktif (Ketuk untuk Jeda)' : 'Dijeda (Ketuk untuk Aktifkan)'}</button>
+              <button type="button" onclick="habit.testReminderTelegram(${Number(r.id)})" class="hb-press hb-hover-surface py-2 px-3 rounded-xl bg-white border border-[#E8E1CF] text-[11.5px] font-bold text-[#26231C]">Tes ke Telegram</button>
+            </div>
+          </article>
+        `;
+      })
+      .join('');
+  }
+
+  function renderAll() {
+    renderWeekStrip();
+    renderHeroStats();
+    renderPresets();
+    renderHabitsList();
+    renderHeatmap();
+    renderRemindersList();
+  }
+
+  async function fetchOverview() {
+    try {
+      const ov = await apiJson(`/api/habit/overview?date=${encodeURIComponent(state.targetDate)}`, { method: 'GET' });
+      applyOverview(ov);
+    } catch (e) {}
+  }
+
+  // ==================== SHEET & SWIPE ====================
+  function openSheet(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.classList.add('hb-open');
+    requestAnimationFrame(() => el.classList.add('hb-visible'));
+  }
+
+  function closeSheet(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.classList.remove('hb-visible');
+    setTimeout(() => {
+      el.classList.remove('hb-open');
+      const panel = el.querySelector('.hb-sheet-panel');
+      const backdrop = el.querySelector('.hb-sheet-backdrop');
+      if (panel) {
+        panel.style.transition = '';
+        panel.style.transform = '';
+      }
+      if (backdrop) {
+        backdrop.style.transition = '';
+        backdrop.style.opacity = '';
+      }
+    }, 220);
+  }
+
+  function attachSwipeDismiss(handleId, closeFn) {
+    const handle = document.getElementById(handleId);
+    if (!handle || handle.dataset.hbSwipeBound) return;
+    handle.dataset.hbSwipeBound = '1';
+    let startY = 0;
+    let startTime = 0;
+    let lastDy = 0;
+    let tracking = false;
+
+    const getLayers = () => {
+      const modal = handle.closest('.hb-sheet-modal');
+      return {
+        panel: modal ? modal.querySelector('.hb-sheet-panel') : null,
+        backdrop: modal ? modal.querySelector('.hb-sheet-backdrop') : null,
+      };
+    };
+
+    handle.addEventListener('touchstart', (e) => {
+      if (e.touches.length !== 1) return;
+      startY = e.touches[0].clientY;
+      startTime = Date.now();
+      lastDy = 0;
+      tracking = true;
+      const { panel, backdrop } = getLayers();
+      if (panel) panel.style.transition = 'none';
+      if (backdrop) backdrop.style.transition = 'none';
+    }, { passive: true });
+
+    handle.addEventListener('touchmove', (e) => {
+      if (!tracking || e.touches.length !== 1) return;
+      const dy = Math.max(0, e.touches[0].clientY - startY);
+      lastDy = dy;
+      const { panel, backdrop } = getLayers();
+      if (panel) panel.style.transform = `translateY(${dy}px)`;
+      if (backdrop) backdrop.style.opacity = String(Math.max(0.15, 1 - dy / 280));
+    }, { passive: true });
+
+    const finish = () => {
+      if (!tracking) return;
+      tracking = false;
+      const { panel, backdrop } = getLayers();
+      if (panel) panel.style.transition = '';
+      if (backdrop) backdrop.style.transition = '';
+      const vel = lastDy / Math.max(16, Date.now() - startTime);
+      if (lastDy > 75 || (lastDy > 20 && vel > 0.45)) {
+        if (panel) panel.style.transform = 'translateY(100%)';
+        if (backdrop) backdrop.style.opacity = '0';
+        haptic('light');
+        closeFn();
+      } else {
+        if (panel) panel.style.transform = '';
+        if (backdrop) backdrop.style.opacity = '';
+      }
+    };
+    handle.addEventListener('touchend', finish, { passive: true });
+    handle.addEventListener('touchcancel', finish, { passive: true });
+  }
+
+  // ==================== PUBLIC CONTROLLER ====================
+  const habit = {
+    init() {
+      state.userId = resolveUserId();
+      if (!state.initialized) {
+        state.initialized = true;
+        setVal('hb-rem-date', todayIso());
+        attachSwipeDismiss('hb-habit-drag-handle', () => habit.closeHabitSheet());
+      }
+      fetchOverview();
+    },
+
+    switchTab(tab) {
+      if (!['habits', 'reminders'].includes(tab)) return;
+      state.tab = tab;
+      haptic('light');
+      const isHabits = tab === 'habits';
+      const vH = document.getElementById('hb-view-habits');
+      const vR = document.getElementById('hb-view-reminders');
+      const bH = document.getElementById('hb-tab-habits');
+      const bR = document.getElementById('hb-tab-reminders');
+      if (vH) vH.classList.toggle('hidden', !isHabits);
+      if (vR) vR.classList.toggle('hidden', isHabits);
+      if (bH) {
+        bH.className = isHabits
+          ? 'hb-press py-2 px-3 rounded-lg bg-[#26231C] text-white text-[12px] font-extrabold'
+          : 'hb-press py-2 px-3 rounded-lg text-[#6C6556] text-[12px] font-bold';
+      }
+      if (bR) {
+        bR.className = !isHabits
+          ? 'hb-press py-2 px-3 rounded-lg bg-[#26231C] text-white text-[12px] font-extrabold inline-flex items-center justify-center gap-1.5'
+          : 'hb-press py-2 px-3 rounded-lg text-[#6C6556] text-[12px] font-bold inline-flex items-center justify-center gap-1.5';
+      }
+    },
+
+    selectDate(dateStr) {
+      state.targetDate = dateStr || todayIso();
+      haptic('light');
+      renderWeekStrip();
+      renderHeroStats();
+      fetchOverview();
+    },
+
+    // 0ms Optimistic Habit Check/Uncheck
+    toggleHabit(habitId) {
+      if (Number(habitId) < 0) {
+        notify('Menunggu sinkronisasi server...');
+        return;
+      }
+      const idx = state.habits.findIndex((h) => h.id === habitId);
+      if (idx < 0) return;
+      const item = state.habits[idx];
+      const prevDone = !!item.done_on_date;
+      const prevStreak = Number(item.streak || 0);
+
+      item.done_on_date = !prevDone;
+      item.streak = !prevDone ? prevStreak + 1 : Math.max(0, prevStreak - 1);
+      recomputeLocalProgress();
+      renderHeroStats();
+      renderHabitsList();
+      haptic('medium');
+
+      apiJson(`/api/habit/habits/${habitId}/toggle`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ date: state.targetDate }),
+      })
+        .then((res) => {
+          if (res && res.overview) applyOverview(res.overview);
+        })
+        .catch((err) => {
+          item.done_on_date = prevDone;
+          item.streak = prevStreak;
+          recomputeLocalProgress();
+          renderHeroStats();
+          renderHabitsList();
+          notify(err.message || 'Gagal mencatat kebiasaan');
+        });
+    },
+
+    openCreateHabitSheet() {
+      state.editingHabitId = null;
+      setText('hb-hm-sheet-title', 'Kebiasaan Baru');
+      setVal('hb-hm-title', '');
+      setVal('hb-hm-cat', 'Kesehatan');
+      habit.selectHabitColor('#4D6B2A');
+      const remCb = document.getElementById('hb-hm-rem-enabled');
+      if (remCb) remCb.checked = false;
+      setVal('hb-hm-rem-time', '08:00');
+      openSheet('hb-habit-sheet');
+      haptic('light');
+    },
+
+    openEditHabitSheet(habitId) {
+      if (Number(habitId) < 0) {
+        notify('Menunggu sinkronisasi server...');
+        return;
+      }
+      const item = state.habits.find((h) => h.id === habitId);
+      if (!item) return;
+      state.editingHabitId = habitId;
+      setText('hb-hm-sheet-title', 'Edit Kebiasaan');
+      setVal('hb-hm-title', item.title || '');
+      setVal('hb-hm-cat', item.category || 'Kesehatan');
+      habit.selectHabitColor(item.color || '#4D6B2A');
+      const remCb = document.getElementById('hb-hm-rem-enabled');
+      if (remCb) remCb.checked = !!item.reminder_enabled;
+      setVal('hb-hm-rem-time', item.reminder_time || '08:00');
+      openSheet('hb-habit-sheet');
+      haptic('light');
+    },
+
+    closeHabitSheet() {
+      closeSheet('hb-habit-sheet');
+    },
+
+    selectHabitColor(hex) {
+      state.modalColor = hex;
+      const swatches = document.querySelectorAll('#screen-habit .hb-color-swatch');
+      if (swatches && swatches.forEach) {
+        swatches.forEach((btn) => {
+          const isMatch = btn.dataset && btn.dataset.hbColor === hex;
+          btn.classList.toggle('ring-2', isMatch);
+          btn.classList.toggle('ring-offset-2', isMatch);
+          btn.classList.toggle('ring-[#26231C]', isMatch);
+        });
+      }
+    },
+
+    saveHabit() {
+      const title = getVal('hb-hm-title').trim();
+      if (!title) {
+        notify('Nama kebiasaan wajib diisi');
+        return;
+      }
+      const remCb = document.getElementById('hb-hm-rem-enabled');
+      const payload = {
+        title,
+        category: getVal('hb-hm-cat') || 'Kesehatan',
+        color: state.modalColor || '#4D6B2A',
+        reminder_enabled: !!(remCb && remCb.checked),
+        reminder_time: getVal('hb-hm-rem-time') || '08:00',
+        target_date: state.targetDate,
+      };
+      habit.closeHabitSheet();
+      haptic('medium');
+
+      if (state.editingHabitId) {
+        const targetId = state.editingHabitId;
+        const idx = state.habits.findIndex((h) => h.id === targetId);
+        const backup = idx >= 0 ? Object.assign({}, state.habits[idx]) : null;
+        if (idx >= 0) {
+          state.habits[idx] = Object.assign({}, state.habits[idx], payload);
+          renderHabitsList();
+        }
+        notify('Kebiasaan diperbarui');
+        apiJson(`/api/habit/habits/${targetId}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        })
+          .then((res) => {
+            if (res && res.overview) applyOverview(res.overview);
+          })
+          .catch((err) => {
+            if (backup && idx >= 0) state.habits[idx] = backup;
+            renderHabitsList();
+            notify(err.message || 'Gagal memperbarui kebiasaan');
+          });
+        return;
+      }
+
+      // 0ms Optimistic Create with negative temp ID guard
+      const tempId = tempHabitSeq--;
+      const optimisticHabit = Object.assign({}, payload, {
+        id: tempId,
+        done_on_date: false,
+        streak: 0,
+        week_dots: [false, false, false, false, false, false, false],
+      });
+      state.habits.unshift(optimisticHabit);
+      recomputeLocalProgress();
+      renderHeroStats();
+      renderHabitsList();
+      notify('Kebiasaan ditambahkan');
+
+      apiJson('/api/habit/habits', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      })
+        .then((res) => {
+          if (res && res.overview) {
+            applyOverview(res.overview);
+          } else if (res && res.habit) {
+            const idx = state.habits.findIndex((h) => h.id === tempId);
+            if (idx >= 0) state.habits[idx] = Object.assign({}, res.habit, { done_on_date: false, streak: 0 });
+            renderHabitsList();
+          }
+        })
+        .catch((err) => {
+          state.habits = state.habits.filter((h) => h.id !== tempId);
+          recomputeLocalProgress();
+          renderHeroStats();
+          renderHabitsList();
+          notify(err.message || 'Gagal menambahkan kebiasaan');
+        });
+    },
+
+    installPreset(presetId) {
+      const preset = state.presets.find((p) => p.id === presetId);
+      if (!preset) return;
+      state.editingHabitId = null;
+      setVal('hb-hm-title', preset.title);
+      setVal('hb-hm-cat', preset.category);
+      state.modalColor = preset.color || '#4D6B2A';
+      const remCb = document.getElementById('hb-hm-rem-enabled');
+      if (remCb) remCb.checked = true;
+      setVal('hb-hm-rem-time', preset.reminder_time || '08:00');
+      habit.saveHabit();
+    },
+
+    // Reminders
+    createReminder() {
+      const title = getVal('hb-rem-title').trim();
+      if (!title) {
+        notify('Judul pengingat wajib diisi');
+        return;
+      }
+      const payload = {
+        title,
+        remind_date: getVal('hb-rem-date') || todayIso(),
+        remind_time: getVal('hb-rem-time') || '08:00',
+        repeat_mode: getVal('hb-rem-repeat') || 'once',
+        note: getVal('hb-rem-note').trim(),
+      };
+
+      const tempId = tempRemSeq--;
+      const optimisticRem = Object.assign({}, payload, { id: tempId, is_active: true });
+      state.reminders.unshift(optimisticRem);
+      setVal('hb-rem-title', '');
+      setVal('hb-rem-note', '');
+      recomputeLocalProgress();
+      renderHeroStats();
+      renderRemindersList();
+      haptic('medium');
+      notify('Pengingat dijadwalkan');
+
+      apiJson('/api/habit/reminders', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      })
+        .then((res) => {
+          if (res && res.overview) applyOverview(res.overview);
+        })
+        .catch((err) => {
+          state.reminders = state.reminders.filter((r) => r.id !== tempId);
+          recomputeLocalProgress();
+          renderHeroStats();
+          renderRemindersList();
+          notify(err.message || 'Gagal menyimpan pengingat');
+        });
+    },
+
+    toggleReminderActive(remId) {
+      if (Number(remId) < 0) {
+        notify('Menunggu sinkronisasi server...');
+        return;
+      }
+      const idx = state.reminders.findIndex((r) => r.id === remId);
+      if (idx < 0) return;
+      const item = state.reminders[idx];
+      const prev = !!item.is_active;
+      item.is_active = !prev;
+      recomputeLocalProgress();
+      renderHeroStats();
+      renderRemindersList();
+      haptic('light');
+
+      apiJson(`/api/habit/reminders/${remId}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ is_active: !prev }),
+      })
+        .then((res) => {
+          if (res && res.overview) applyOverview(res.overview);
+        })
+        .catch((err) => {
+          item.is_active = prev;
+          recomputeLocalProgress();
+          renderHeroStats();
+          renderRemindersList();
+          notify(err.message || 'Gagal mengubah status pengingat');
+        });
+    },
+
+    async testReminderTelegram(remId) {
+      if (Number(remId) < 0) return;
+      try {
+        notify('Mengirim notifikasi tes...');
+        await apiJson(`/api/habit/reminders/${remId}/test-telegram`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({}),
+        });
+        haptic('medium');
+        notify('Pesan tes berhasil dikirim ke Telegram');
+      } catch (err) {
+        notify(err.message || 'Gagal mengirim pesan tes');
+      }
+    },
+
+    // Delete Modal (Habit or Reminder)
+    openDeleteConfirm(kind, id) {
+      if (Number(id) < 0) {
+        notify('Memproses sinkronisasi server, coba sesaat lagi');
+        return;
+      }
+      state.pendingDelete = { kind, id };
+      let label = 'item ini';
+      if (kind === 'habit') {
+        const h = state.habits.find((x) => x.id === id);
+        if (!h) return;
+        label = `kebiasaan "${h.title}"`;
+      } else {
+        const r = state.reminders.find((x) => x.id === id);
+        if (!r) return;
+        label = `pengingat "${r.title}"`;
+      }
+      setText('hb-delete-desc', `Anda yakin ingin menghapus ${label} secara permanen?`);
+      const modal = document.getElementById('hb-delete-modal');
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+      haptic('light');
+    },
+
+    closeDeleteConfirm() {
+      state.pendingDelete = null;
+      const modal = document.getElementById('hb-delete-modal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    },
+
+    async confirmDelete() {
+      const target = state.pendingDelete;
+      habit.closeDeleteConfirm();
+      if (!target) return;
+
+      if (target.kind === 'habit') {
+        const idx = state.habits.findIndex((h) => h.id === target.id);
+        if (idx < 0) return;
+        const removed = state.habits[idx];
+        state.habits.splice(idx, 1);
+        recomputeLocalProgress();
+        renderHeroStats();
+        renderHabitsList();
+        haptic('medium');
+        notify('Kebiasaan dihapus');
+
+        try {
+          const res = await apiJson(`/api/habit/habits/${target.id}?date=${encodeURIComponent(state.targetDate)}`, { method: 'DELETE' });
+          if (res && res.overview) applyOverview(res.overview);
+        } catch (err) {
+          state.habits.splice(idx, 0, removed);
+          recomputeLocalProgress();
+          renderHeroStats();
+          renderHabitsList();
+          notify(err.message || 'Gagal menghapus kebiasaan');
+        }
+        return;
+      }
+
+      const idx = state.reminders.findIndex((r) => r.id === target.id);
+      if (idx < 0) return;
+      const removedRem = state.reminders[idx];
+      state.reminders.splice(idx, 1);
+      recomputeLocalProgress();
+      renderHeroStats();
+      renderRemindersList();
+      haptic('medium');
+      notify('Pengingat dihapus');
+
+      try {
+        const res = await apiJson(`/api/habit/reminders/${target.id}`, { method: 'DELETE' });
+        if (res && res.overview) applyOverview(res.overview);
+      } catch (err) {
+        state.reminders.splice(idx, 0, removedRem);
+        recomputeLocalProgress();
+        renderHeroStats();
+        renderRemindersList();
+        notify(err.message || 'Gagal menghapus pengingat');
+      }
+    },
+
+    async sendSummaryTelegram() {
+      try {
+        notify('Mengirim rekap ritual ke Telegram...');
+        await apiJson('/api/habit/send-summary', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ date: state.targetDate }),
+        });
+        haptic('medium');
+        notify('Rekap harian berhasil dikirim ke Telegram');
+      } catch (err) {
+        notify(err.message || 'Gagal mengirim rekap ke Telegram');
+      }
+    },
+  };
+
+  window.habit = habit;
+  window.ShedapHabit = habit;
+  window.habitInitApp = function () {
+    habit.init();
+  };
+})();
 })();
     // ==================== 16. TOUCH GESTURES & KEYBOARD SHORTCUTS ====================
     function initTouchGestures() {
@@ -43906,6 +45149,8 @@ body.dark,
           openApp('kartu');
         } else if (appToOpen === 'pasfoto') {
           openApp('pasfoto');
+        } else if (appToOpen === 'habit') {
+          openApp('habit');
         } else {
           goHome();
         }

@@ -64,6 +64,8 @@ from modules.cv.handlers import cv_command
 from modules.pdf.handlers import pdf_command
 from modules.kartu.handlers import kartu_command
 from modules.pasfoto.handlers import pasfoto_command
+from modules.habit.handlers import habit_command, ingatkan_command, habit_done_callback
+from modules.habit.service import start_reminder_worker as start_habit_reminder_worker
 
 # Konfigurasi Logging
 logging.basicConfig(
@@ -89,6 +91,8 @@ async def post_init(application):
         BotCommand("pdf", "📕 Studio PDF: Gabung, Pisah, Watermark & Kunci (ShedapPDF)"),
         BotCommand("kartu", "🗂️ Flashcard & Kuis Pintar SRS (ShedapKartu)"),
         BotCommand("pasfoto", "🪪 Studio Pas Foto 2x3, 3x4, 4x6 & Cetak 4R/A4 (ShedapPasFoto)"),
+        BotCommand("habit", "🌿 Pelacak Kebiasaan & Pengingat Telegram (ShedapHabit)"),
+        BotCommand("ingatkan", "⏰ Set Pengingat Cepat ke Chat Telegram"),
         BotCommand("status", "🛠️ Status Server & Sistem"),
         BotCommand("help", "📖 Panduan Penggunaan"),
     ]
@@ -114,6 +118,11 @@ async def post_init(application):
         logger.info("Banner grafis dinamis berhasil disiapkan di folder cache.")
     except Exception as e:
         logger.warning(f"Gagal pra-generate banner di post_init: {e}")
+
+    try:
+        start_habit_reminder_worker()
+    except Exception as e:
+        logger.warning(f"Gagal memulai ShedapHabit reminder worker: {e}")
 
 
 async def track_user_middleware(update: Update, context: ContextTypes.DEFAULT_TYPE):
@@ -317,6 +326,8 @@ def main():
     app.add_handler(CommandHandler(["pdf", "pdfstudio", "gabungpdf"], pdf_command))
     app.add_handler(CommandHandler(["kartu", "flashcard", "kuis"], kartu_command))
     app.add_handler(CommandHandler(["pasfoto", "foto"], pasfoto_command))
+    app.add_handler(CommandHandler(["habit", "kebiasaan", "pengingat"], habit_command))
+    app.add_handler(CommandHandler(["ingatkan", "remind"], ingatkan_command))
     app.add_handler(CommandHandler(["batal", "cancel"], cancel_music_search))
 
     # --- 2. CALLBACK QUERY HANDLERS (PEMUTAR MUSIK & NAVIGASI) ---
@@ -346,6 +357,7 @@ def main():
 
     # --- 4. CALLBACK QUERY HANDLERS (MENU UTAMA & SHEDAPDOMPET) ---
     app.add_handler(CallbackQueryHandler(dompet_undo_callback, pattern="^dompet_undo:"))
+    app.add_handler(CallbackQueryHandler(habit_done_callback, pattern="^habit_done:"))
     app.add_handler(CallbackQueryHandler(main_menu_callback, pattern="^menu_"))
 
     # --- 5. MEDIA UPLOAD HANDLER (FILE CONVERTER) ---

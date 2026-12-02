@@ -118,6 +118,8 @@
           openApp('kartu');
         } else if (appToOpen === 'pasfoto') {
           openApp('pasfoto');
+        } else if (appToOpen === 'habit') {
+          openApp('habit');
         } else {
           goHome();
         }

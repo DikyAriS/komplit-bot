@@ -518,6 +518,21 @@
             </span>
           </button>
 
+          <!-- App 15: ShedapHabit -->
+          <button data-app-id="habit" onclick="openApp('habit')" class="app-icon-btn group flex flex-col items-center w-[76px] sm:w-[82px] cursor-pointer focus:outline-none">
+            <div class="app-icon-box relative w-[64px] h-[64px] sm:w-[70px] sm:h-[70px] rounded-full bg-gradient-to-b from-[#658B37] via-[#4D6B2A] to-[#2B3F15] shadow-[0_12px_26px_rgba(77,107,42,0.5),inset_0_1.5px_1.5px_rgba(255,255,255,0.3)] border border-white/25 flex items-center justify-center overflow-hidden">
+              <div class="absolute inset-0 bg-[radial-gradient(circle_at_30%_22%,rgba(255,255,255,0.24),transparent_60%)]"></div>
+              <svg viewBox="0 0 64 64" class="relative z-10 w-[34px] h-[34px] drop-shadow-[0_2px_4px_rgba(0,0,0,0.35)]" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="32" cy="32" r="17" stroke="#F9F6EE" stroke-width="4"/>
+                <path d="M24 32.5L29.5 38L41 26" stroke="#F9F6EE" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="46" cy="18" r="5" fill="#F59E0B" stroke="#FFFFFF" stroke-width="1.5"/>
+              </svg>
+            </div>
+            <span class="text-[12.5px] sm:text-[13px] font-medium text-white/95 text-center truncate mt-2 tracking-normal w-full drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)] group-hover:text-white transition-colors">
+              ShedapHabit
+            </span>
+          </button>
+
         </div>
 
       </div>
@@ -567,6 +582,7 @@
           "Cari nama aplikasi... (contoh: ShedapPDF)",
           "Cari nama aplikasi... (contoh: ShedapKartu)",
           "Cari nama aplikasi... (contoh: PasFoto)",
+          "Cari nama aplikasi... (contoh: ShedapHabit)",
           "Tempel tautan video/audio apa saja...",
           "Ketik nama aplikasi lalu tekan Enter ↵"
         ];
@@ -837,6 +853,23 @@
                   <circle cx="32" cy="27" r="5" fill="#EFF3F6"/>
                   <path d="M22 45C23 39 27 36 32 36C37 36 41 39 42 45" fill="#EFF3F6"/>
                   <circle cx="44" cy="19" r="4" fill="#E04F33"/>
+                </svg>
+              </div>
+            `
+          },
+          {
+            id: 'habit',
+            name: 'ShedapHabit',
+            badge: 'RUTINITAS',
+            subtitle: 'Pelacak Kebiasaan Harian, Streak, Heatmap & Pengingat Telegram',
+            action: () => openApp('habit'),
+            keywords: ['habit', 'kebiasaan', 'rutinitas', 'reminder', 'pengingat', 'alarm', 'streak', 'jadwal', 'harian'],
+            iconHtml: `
+              <div class="w-11 h-11 rounded-full bg-gradient-to-b from-[#658B37] via-[#4D6B2A] to-[#2B3F15] shadow-md border border-white/25 flex items-center justify-center shrink-0 overflow-hidden">
+                <svg viewBox="0 0 64 64" class="w-6 h-6" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="32" cy="32" r="17" stroke="#F9F6EE" stroke-width="4"/>
+                  <path d="M24 32.5L29.5 38L41 26" stroke="#F9F6EE" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="46" cy="18" r="5" fill="#F59E0B"/>
                 </svg>
               </div>
             `

@@ -35,6 +35,7 @@ SECTIONS = [
     SRC_DIR / "apps" / "pdf" / "pdf.html",
     SRC_DIR / "apps" / "kartu" / "kartu.html",
     SRC_DIR / "apps" / "pasfoto" / "pasfoto.html",
+    SRC_DIR / "apps" / "habit" / "habit.html",
 
     # 3. Modals & Sheet Overlays Global
     SRC_DIR / "core" / "modals.html",
@@ -58,6 +59,7 @@ SECTIONS = [
     SRC_DIR / "apps" / "pdf" / "pdf.js",
     SRC_DIR / "apps" / "kartu" / "kartu.js",
     SRC_DIR / "apps" / "pasfoto" / "pasfoto.js",
+    SRC_DIR / "apps" / "habit" / "habit.js",
     SRC_DIR / "core" / "app.js",
 
     # 6. Penutup Tag Script & HTML

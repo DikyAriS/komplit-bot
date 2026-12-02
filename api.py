@@ -233,6 +233,23 @@ from modules.pasfoto.service import (
     get_stats as pf_get_stats,
 )
 
+# Modul SHEDAPHABIT (Pelacak Kebiasaan Harian, Heatmap & Pengingat Telegram)
+from modules.habit.constants import HABIT_PRESETS
+from modules.habit.service import (
+    get_overview as habit_get_overview,
+    create_habit as habit_create_habit,
+    update_habit as habit_update_habit,
+    delete_habit as habit_delete_habit,
+    toggle_habit_log as habit_toggle_log,
+    create_reminder as habit_create_reminder,
+    update_reminder as habit_update_reminder,
+    delete_reminder as habit_delete_reminder,
+    get_reminder as habit_get_reminder,
+    send_telegram_text as habit_send_telegram_text,
+    format_reminder_message as habit_format_reminder_message,
+    start_reminder_worker as habit_start_worker,
+)
+
 # Konfigurasi Logging
 logging.basicConfig(
     format="%(asctime)s - [ShedapAPI] - %(levelname)s - %(message)s",
@@ -4351,6 +4368,215 @@ def api_pasfoto_send_telegram():
 
 
 # ==============================================================================
+# 6G. SHEDAPHABIT REST API (Ritual Harian, Heatmap 28 Hari & Pengingat Telegram)
+# ==============================================================================
+def _resolve_habit_user_id(data: dict = None) -> str:
+    raw = data.get("user_id") if isinstance(data, dict) else None
+    if not raw:
+        raw = request.args.get("user_id")
+    if raw is not None and str(raw).strip() and str(raw).strip() != "default":
+        return str(raw).strip()
+    active_cid = dompet_get_active_chat_id()
+    if active_cid:
+        return str(active_cid)
+    return "default"
+
+
+def _habit_json(payload: dict, status_code: int = 200):
+    resp = make_response(jsonify(payload), status_code)
+    resp.headers["Cache-Control"] = "no-store, no-cache, must-revalidate, max-age=0"
+    resp.headers["Pragma"] = "no-cache"
+    return resp
+
+
+@app.route("/api/habit/overview", methods=["GET"])
+def api_habit_overview():
+    """Mengambil kebiasaan, progres 7 hari, heatmap 28 hari, pengingat, dan preset."""
+    try:
+        uid = _resolve_habit_user_id()
+        target_date = request.args.get("date")
+        ov = habit_get_overview(uid, target_date=target_date)
+        return _habit_json({"status": "ok", "presets": HABIT_PRESETS, **ov})
+    except ValueError as ve:
+        return _habit_json({"status": "error", "error": str(ve)}, 400)
+    except Exception as e:
+        logger.error(f"[Habit] Error overview: {e}", exc_info=True)
+        return _habit_json({"status": "error", "error": str(e)}, 500)
+
+
+@app.route("/api/habit/habits", methods=["POST"])
+def api_habit_create():
+    """Menambahkan kebiasaan harian baru."""
+    data = request.get_json(silent=True) or {}
+    uid = _resolve_habit_user_id(data)
+    try:
+        habit = habit_create_habit(uid, data)
+        ov = habit_get_overview(uid, target_date=data.get("target_date"))
+        return _habit_json({"status": "ok", "habit": habit, "overview": ov}, 201)
+    except ValueError as ve:
+        return _habit_json({"status": "error", "error": str(ve)}, 400)
+    except Exception as e:
+        logger.error(f"[Habit] Error create habit: {e}", exc_info=True)
+        return _habit_json({"status": "error", "error": str(e)}, 500)
+
+
+@app.route("/api/habit/habits/<int:habit_id>", methods=["PUT"])
+def api_habit_update(habit_id: int):
+    """Memperbarui kebiasaan harian."""
+    data = request.get_json(silent=True) or {}
+    uid = _resolve_habit_user_id(data)
+    try:
+        habit = habit_update_habit(uid, habit_id, data)
+        if not habit:
+            return _habit_json({"status": "error", "error": "Kebiasaan tidak ditemukan."}, 404)
+        ov = habit_get_overview(uid, target_date=data.get("target_date"))
+        return _habit_json({"status": "ok", "habit": habit, "overview": ov})
+    except ValueError as ve:
+        return _habit_json({"status": "error", "error": str(ve)}, 400)
+    except Exception as e:
+        logger.error(f"[Habit] Error update habit: {e}", exc_info=True)
+        return _habit_json({"status": "error", "error": str(e)}, 500)
+
+
+@app.route("/api/habit/habits/<int:habit_id>", methods=["DELETE"])
+def api_habit_delete(habit_id: int):
+    """Menghapus kebiasaan harian beserta seluruh log-nya."""
+    uid = _resolve_habit_user_id()
+    try:
+        deleted = habit_delete_habit(uid, habit_id)
+        if not deleted:
+            return _habit_json({"status": "error", "error": "Kebiasaan tidak ditemukan."}, 404)
+        ov = habit_get_overview(uid, target_date=request.args.get("date"))
+        return _habit_json({"status": "ok", "deleted_id": habit_id, "overview": ov})
+    except Exception as e:
+        logger.error(f"[Habit] Error delete habit: {e}", exc_info=True)
+        return _habit_json({"status": "error", "error": str(e)}, 500)
+
+
+@app.route("/api/habit/habits/<int:habit_id>/toggle", methods=["POST"])
+def api_habit_toggle(habit_id: int):
+    """Mengubah status centang kebiasaan pada tanggal target."""
+    data = request.get_json(silent=True) or {}
+    uid = _resolve_habit_user_id(data)
+    try:
+        log_date = data.get("date")
+        res = habit_toggle_log(uid, habit_id, log_date=log_date)
+        ov = habit_get_overview(uid, target_date=log_date)
+        return _habit_json({"status": "ok", **res, "overview": ov})
+    except ValueError as ve:
+        return _habit_json({"status": "error", "error": str(ve)}, 400)
+    except Exception as e:
+        logger.error(f"[Habit] Error toggle habit: {e}", exc_info=True)
+        return _habit_json({"status": "error", "error": str(e)}, 500)
+
+
+@app.route("/api/habit/reminders", methods=["POST"])
+def api_habit_create_reminder():
+    """Membuat jadwal pengingat chat Telegram baru."""
+    data = request.get_json(silent=True) or {}
+    uid = _resolve_habit_user_id(data)
+    try:
+        rem = habit_create_reminder(uid, data)
+        ov = habit_get_overview(uid)
+        return _habit_json({"status": "ok", "reminder": rem, "overview": ov}, 201)
+    except ValueError as ve:
+        return _habit_json({"status": "error", "error": str(ve)}, 400)
+    except Exception as e:
+        logger.error(f"[Habit] Error create reminder: {e}", exc_info=True)
+        return _habit_json({"status": "error", "error": str(e)}, 500)
+
+
+@app.route("/api/habit/reminders/<int:reminder_id>", methods=["PUT"])
+def api_habit_update_reminder(reminder_id: int):
+    """Memperbarui atau menjeda pengingat Telegram."""
+    data = request.get_json(silent=True) or {}
+    uid = _resolve_habit_user_id(data)
+    try:
+        rem = habit_update_reminder(uid, reminder_id, data)
+        if not rem:
+            return _habit_json({"status": "error", "error": "Pengingat tidak ditemukan."}, 404)
+        ov = habit_get_overview(uid)
+        return _habit_json({"status": "ok", "reminder": rem, "overview": ov})
+    except ValueError as ve:
+        return _habit_json({"status": "error", "error": str(ve)}, 400)
+    except Exception as e:
+        logger.error(f"[Habit] Error update reminder: {e}", exc_info=True)
+        return _habit_json({"status": "error", "error": str(e)}, 500)
+
+
+@app.route("/api/habit/reminders/<int:reminder_id>", methods=["DELETE"])
+def api_habit_delete_reminder(reminder_id: int):
+    """Menghapus jadwal pengingat."""
+    uid = _resolve_habit_user_id()
+    try:
+        deleted = habit_delete_reminder(uid, reminder_id)
+        if not deleted:
+            return _habit_json({"status": "error", "error": "Pengingat tidak ditemukan."}, 404)
+        ov = habit_get_overview(uid)
+        return _habit_json({"status": "ok", "deleted_id": reminder_id, "overview": ov})
+    except Exception as e:
+        logger.error(f"[Habit] Error delete reminder: {e}", exc_info=True)
+        return _habit_json({"status": "error", "error": str(e)}, 500)
+
+
+@app.route("/api/habit/reminders/<int:reminder_id>/test-telegram", methods=["POST"])
+def api_habit_test_reminder(reminder_id: int):
+    """Mengirim notifikasi tes langsung ke chat Telegram untuk memastikan koneksi."""
+    data = request.get_json(silent=True) or {}
+    uid = _resolve_habit_user_id(data)
+    rem = habit_get_reminder(uid, reminder_id)
+    if not rem:
+        return _habit_json({"status": "error", "error": "Pengingat tidak ditemukan."}, 404)
+
+    chat_id = int(uid) if uid.lstrip("-").isdigit() else dompet_get_active_chat_id()
+    if not chat_id:
+        return _habit_json({
+            "status": "error",
+            "error": "Chat Telegram belum terdeteksi. Ketik /start dulu di bot Telegram Anda.",
+        }, 400)
+
+    msg = habit_format_reminder_message(rem["title"], rem.get("note") or "", rem["remind_time"], rem["repeat_mode"])
+    ok, err = habit_send_telegram_text(int(chat_id), f"🔔 <i>(Tes Pengingat)</i>\n{msg}")
+    if ok:
+        return _habit_json({"status": "ok"})
+    return _habit_json({"status": "error", "error": err}, 500)
+
+
+@app.route("/api/habit/send-summary", methods=["POST"])
+def api_habit_send_summary():
+    """Mengirim rekap kebiasaan harian & streak terbaik ke chat Telegram."""
+    data = request.get_json(silent=True) or {}
+    uid = _resolve_habit_user_id(data)
+    chat_id = int(uid) if uid.lstrip("-").isdigit() else dompet_get_active_chat_id()
+    if not chat_id:
+        return _habit_json({
+            "status": "error",
+            "error": "Chat Telegram belum terdeteksi. Ketik /start dulu di bot Telegram Anda.",
+        }, 400)
+
+    try:
+        ov = habit_get_overview(uid, target_date=data.get("date"))
+        st = ov["stats"]
+        lines = [
+            f"🌿 <b>Rekap Ritual Harian ({html_lib.escape(ov['target_date'])})</b>",
+            f"✅ Selesai: <code>{int(st['completed_count'])}/{int(st['total_habits'])}</code> (<code>{int(st['pct'])}%</code>)",
+            f"🔥 Streak Terbaik: <code>{int(st['best_streak'])} hari</code>",
+            "",
+        ]
+        for h in ov["habits"][:15]:
+            mark = "✅" if h.get("done_on_date") else "⬜"
+            lines.append(f"{mark} {html_lib.escape(str(h['title']))} <i>({int(h.get('streak') or 0)}h)</i>")
+        lines.append("\n<i>Dikirim dari ShedapHabit</i>")
+        ok, err = habit_send_telegram_text(int(chat_id), "\n".join(lines)[:4000])
+        if ok:
+            return _habit_json({"status": "ok"})
+        return _habit_json({"status": "error", "error": err}, 500)
+    except Exception as e:
+        logger.error(f"[Habit] Error send summary: {e}", exc_info=True)
+        return _habit_json({"status": "error", "error": str(e)}, 500)
+
+
+# ==============================================================================
 # 7. WebApp UI Frontend Serving (Single-Port Experience)
 # ==============================================================================
 @app.route("/", methods=["GET"])
@@ -4411,6 +4637,11 @@ if __name__ == "__main__":
         build_webapp_if_needed(silent=False)
     except Exception as e:
         logger.warning(f"Gagal melakukan initial webapp build: {e}")
+
+    try:
+        habit_start_worker()
+    except Exception as e:
+        logger.warning(f"Gagal memulai ShedapHabit worker: {e}")
 
     port = int(os.getenv("PORT", 5000))
     host = os.getenv("HOST", "0.0.0.0")
