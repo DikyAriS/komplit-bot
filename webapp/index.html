@@ -42,6 +42,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 
   <script>
     tailwind.config = {
@@ -12043,442 +12044,841 @@ body.dark,
     </div>
   </div>
 </div>
-<!-- ========================================================================
-     APP 14: SHEDAPPASFOTO (LEICA APERTURE & CYANOTYPE PHOTO LAB 300 DPI)
-     ======================================================================== -->
-<div id="screen-pasfoto" class="hidden min-h-[100dvh] w-full pb-24">
+<!-- ============================================================================== -->
+<!-- SCREEN: SHEDAP PAS FOTO (ATELIER OPTIK 300 DPI)                                -->
+<!-- ============================================================================== -->
+<div id="screen-pasfoto" class="hidden min-h-screen w-full relative overflow-x-clip">
   <style>
     #screen-pasfoto {
-      --pf-canvas: #EFF3F6;
-      --pf-surface: #FFFFFF;
-      --pf-ink: #0F1D2B;
-      --pf-muted: #526577;
-      --pf-teal: #0B7A8A;
-      --pf-teal-dark: #075B68;
-      --pf-coral: #E04F33;
-      --pf-border: #D8E2EA;
-      --pf-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-      --pf-ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+      --pf-canvas: #E6E8EC;
+      --pf-deck: #F4F5F7;
+      --pf-well: #DCDFE5;
+      --pf-chamber: #111317;
+      --pf-chamber-edge: #232730;
+      --pf-ink: #111317;
+      --pf-ink-muted: #5A616E;
+      --pf-ink-subtle: #7C8492;
+      --pf-border: rgba(17, 20, 26, 0.10);
+      --pf-border-strong: rgba(17, 20, 26, 0.18);
+      --pf-accent: #E5431F;
+      --pf-accent-hover: #CC3716;
+      --pf-accent-soft: rgba(229, 67, 31, 0.10);
+      --pf-ready: #0F8A5F;
+      --pf-font-display: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+      --pf-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
       background-color: var(--pf-canvas);
       color: var(--pf-ink);
-      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
-      -webkit-tap-highlight-color: transparent;
-      overscroll-behavior-y: contain;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
-    #screen-pasfoto .pf-press {
-      user-select: none;
-      -webkit-user-select: none;
-      touch-action: manipulation;
-      transition: transform 160ms var(--pf-ease-out), background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+    #screen-pasfoto .pf-display {
+      font-family: var(--pf-font-display);
+      letter-spacing: -0.025em;
     }
-    #screen-pasfoto .pf-press:active {
+
+    #screen-pasfoto .pf-mono {
+      font-family: var(--pf-font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Hardware Machined Deck */
+    #screen-pasfoto .pf-deck {
+      background-color: var(--pf-deck);
+      border: 1px solid var(--pf-border);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.85),
+        0 1px 2px rgba(17, 20, 26, 0.04);
+    }
+
+    /* Tactile Button Physics */
+    #screen-pasfoto .pf-btn {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.15s cubic-bezier(0.22, 1, 0.36, 1),
+                  background-color 0.15s ease,
+                  border-color 0.15s ease,
+                  color 0.15s ease,
+                  opacity 0.15s ease;
+    }
+    #screen-pasfoto .pf-btn:active:not(:disabled) {
       transform: scale(0.97);
     }
 
     @media (hover: hover) and (pointer: fine) {
-      #screen-pasfoto .pf-hover-surface:hover {
-        background-color: #E6EDF2;
-        border-color: #BFCFD9;
+      #screen-pasfoto .pf-hover-deck:hover {
+        background-color: #FFFFFF;
+        border-color: var(--pf-border-strong);
       }
-      #screen-pasfoto .pf-hover-teal:hover {
-        background-color: var(--pf-teal-dark);
+      #screen-pasfoto .pf-hover-chamber:hover {
+        background-color: rgba(255, 255, 255, 0.13);
       }
-    }
-
-    #screen-pasfoto .pf-lab-card {
-      background-color: var(--pf-surface);
-      border: 1px solid var(--pf-border);
-      box-shadow: 0 3px 12px rgba(15, 29, 43, 0.05);
-    }
-
-    #screen-pasfoto .pf-input {
-      width: 100%;
-      background-color: #F6F9FB;
-      border: 1px solid var(--pf-border);
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 13.5px;
-      color: var(--pf-ink);
-      outline: none;
-      transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
-    }
-    #screen-pasfoto .pf-input:focus {
-      background-color: #FFFFFF;
-      border-color: var(--pf-teal);
-      box-shadow: 0 0 0 3px rgba(11, 122, 138, 0.14);
-    }
-    @media (pointer: coarse) {
-      #screen-pasfoto .pf-input {
-        font-size: 16px;
+      #screen-pasfoto .pf-hover-accent:hover:not(:disabled) {
+        background-color: var(--pf-accent-hover);
+      }
+      #screen-pasfoto .pf-hover-ink:hover:not(:disabled) {
+        background-color: #20242C;
       }
     }
 
-    #screen-pasfoto .pf-primary-btn {
-      background: linear-gradient(180deg, #1193A5 0%, #0B7A8A 100%);
-      color: #FFFFFF;
-      border: 1px solid #064D57;
-      box-shadow: 0 8px 20px rgba(11, 122, 138, 0.25), 0 1px 0 rgba(255, 255, 255, 0.24) inset;
+    /* Recessed Darkroom Optical Chamber */
+    #screen-pasfoto .pf-chamber {
+      background: radial-gradient(circle at 50% 35%, #1A1D24 0%, #111317 75%);
+      border: 1px solid #262B35;
+      box-shadow:
+        inset 0 2px 10px rgba(0, 0, 0, 0.55),
+        0 14px 32px -18px rgba(17, 20, 26, 0.45);
     }
 
-    #screen-pasfoto .pf-viewfinder-well {
-      background-color: #0F1D2B;
+    /* Subtle viewfinder reticle background grid */
+    #screen-pasfoto .pf-chamber-grid {
       background-image:
-        radial-gradient(circle at 20% 20%, rgba(11, 122, 138, 0.24), transparent 55%),
-        linear-gradient(45deg, rgba(255,255,255,0.03) 25%, transparent 25%, transparent 75%, rgba(255,255,255,0.03) 75%),
-        linear-gradient(45deg, rgba(255,255,255,0.03) 25%, transparent 25%, transparent 75%, rgba(255,255,255,0.03) 75%);
-      background-size: 100% 100%, 24px 24px, 24px 24px;
-      background-position: 0 0, 0 0, 12px 12px;
-      border-radius: 18px;
-      padding: 18px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+        linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+      background-size: 20px 20px;
     }
 
-    #screen-pasfoto .pf-frame-stage {
+    /* Interactive Portrait Frame */
+    #screen-pasfoto #pf-stage-frame {
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      transition: width 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+                  height 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+                  background-color 0.2s ease,
+                  border-color 0.2s ease;
+      box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.14);
+    }
+
+    #screen-pasfoto #pf-stage-frame.pf-is-panning #pf-guide-overlay {
+      opacity: 0.95;
+    }
+
+    #screen-pasfoto #pf-guide-overlay {
+      opacity: 0.62;
+      transition: opacity 0.18s ease;
+    }
+
+    /* Segmented Hardware Tabs */
+    #screen-pasfoto .pf-tabs-rail {
       position: relative;
-      width: 176px;
-      height: 240px;
-      border-radius: 10px;
-      overflow: hidden;
-      background-color: #CC1B2B;
-      border: 2px solid rgba(255, 255, 255, 0.85);
-      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.42);
-      transition: width 220ms var(--pf-ease-out), height 220ms var(--pf-ease-out), background-color 180ms ease;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background-color: var(--pf-well);
+      border: 1px solid var(--pf-border);
+      padding: 4px;
+      border-radius: 16px;
     }
 
+    #screen-pasfoto #pf-tab-indicator {
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      width: calc((100% - 8px) / 3);
+      height: calc(100% - 8px);
+      border-radius: 12px;
+      background-color: #FFFFFF;
+      border: 1px solid rgba(17, 20, 26, 0.06);
+      box-shadow: 0 2px 6px rgba(17, 20, 26, 0.08);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    /* Optical Range Sliders */
+    #screen-pasfoto input[type=range].pf-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: #D4D8E0;
+      outline: none;
+      cursor: pointer;
+    }
+    #screen-pasfoto input[type=range].pf-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #111317;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 2px 6px rgba(17, 20, 26, 0.30);
+      transition: transform 0.14s ease, background-color 0.14s ease;
+    }
+    #screen-pasfoto input[type=range].pf-slider:active::-webkit-slider-thumb {
+      transform: scale(1.12);
+      background: var(--pf-accent);
+    }
+    #screen-pasfoto input[type=range].pf-slider::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #111317;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 2px 6px rgba(17, 20, 26, 0.30);
+      cursor: pointer;
+    }
+
+    /* Size Option Cards */
+    #screen-pasfoto .pf-size-card {
+      background-color: #FFFFFF;
+      border: 1px solid var(--pf-border);
+      color: var(--pf-ink);
+    }
+    #screen-pasfoto .pf-size-card.pf-active {
+      background-color: #111317;
+      border-color: #111317;
+      color: #FFFFFF;
+      box-shadow: 0 8px 18px -8px rgba(17, 20, 26, 0.45);
+    }
+
+    /* Swatch Rings */
+    #screen-pasfoto .pf-swatch-btn {
+      border: 1px solid var(--pf-border);
+      background-color: #FFFFFF;
+    }
+    #screen-pasfoto .pf-swatch-btn.pf-active {
+      border-color: var(--pf-accent);
+      box-shadow: 0 0 0 2px rgba(229, 67, 31, 0.22);
+      background-color: #FFFFFF;
+    }
+
+    /* Paper & Copy Chips */
+    #screen-pasfoto .pf-chip {
+      background-color: #FFFFFF;
+      border: 1px solid var(--pf-border);
+      color: var(--pf-ink);
+    }
+    #screen-pasfoto .pf-chip.pf-active {
+      background-color: #111317;
+      border-color: #111317;
+      color: #FFFFFF;
+    }
+
+    /* Toggle Switch */
+    #screen-pasfoto .pf-switch-track {
+      width: 44px;
+      height: 26px;
+      border-radius: 999px;
+      background-color: #C9CED8;
+      padding: 3px;
+      transition: background-color 0.18s ease;
+    }
+    #screen-pasfoto input:checked + .pf-switch-track {
+      background-color: var(--pf-ink);
+    }
+    #screen-pasfoto .pf-switch-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background-color: #FFFFFF;
+      box-shadow: 0 1px 3px rgba(17, 20, 26, 0.28);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #screen-pasfoto input:checked + .pf-switch-track .pf-switch-thumb {
+      transform: translateX(18px);
+    }
+
+    /* Safe Area & Sticky Dock */
+    #screen-pasfoto .pf-sticky-dock {
+      background: rgba(244, 245, 247, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid var(--pf-border);
+      padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    }
+    #screen-pasfoto .pf-main-pad {
+      padding-bottom: calc(108px + env(safe-area-inset-bottom, 0px));
+    }
+
+    /* Bottom Sheets (1:1 Swipeable) */
     #screen-pasfoto .pf-sheet-modal {
-      position: fixed;
-      inset: 0;
-      z-index: 80;
       display: none;
-      align-items: flex-end;
-      justify-content: center;
     }
     #screen-pasfoto .pf-sheet-modal.pf-open {
       display: flex;
     }
     #screen-pasfoto .pf-sheet-backdrop {
-      position: absolute;
-      inset: 0;
-      background: rgba(15, 29, 43, 0.5);
       opacity: 0;
-      transition: opacity 220ms var(--pf-ease-out);
+      transition: opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #screen-pasfoto .pf-sheet-panel {
+      transform: translateY(100%);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      background-color: var(--pf-deck);
+      border-top: 1px solid rgba(255, 255, 255, 0.75);
+      padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
     }
     #screen-pasfoto .pf-sheet-modal.pf-visible .pf-sheet-backdrop {
       opacity: 1;
-    }
-    #screen-pasfoto .pf-sheet-panel {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      max-width: 560px;
-      max-height: 88dvh;
-      background-color: var(--pf-canvas);
-      border-top-left-radius: 24px;
-      border-top-right-radius: 24px;
-      border-top: 1px solid var(--pf-border);
-      box-shadow: 0 -16px 40px rgba(15, 29, 43, 0.22);
-      transform: translateY(100%);
-      transition: transform 280ms var(--pf-ease-drawer);
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
     }
     #screen-pasfoto .pf-sheet-modal.pf-visible .pf-sheet-panel {
       transform: translateY(0);
     }
 
-    #screen-pasfoto input[type="range"] {
-      accent-color: var(--pf-teal);
+    #screen-pasfoto .pf-sheet-handle {
+      touch-action: none;
+      cursor: grab;
+    }
+
+    /* Confirm Modal (0.96 -> 1) */
+    #screen-pasfoto .pf-dialog-card {
+      transform: scale(0.96);
+      opacity: 0;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease;
+    }
+    #screen-pasfoto #pf-confirm-modal.pf-visible .pf-dialog-card {
+      transform: scale(1);
+      opacity: 1;
+    }
+
+    /* Inputs */
+    #screen-pasfoto #pf-title-input {
+      font-size: 16px;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    /* Skeleton Pulse */
+    @keyframes pf-shimmer {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 0.9; }
+    }
+    #screen-pasfoto .pf-skeleton {
+      animation: pf-shimmer 1.2s ease-in-out infinite;
     }
 
     @media (prefers-reduced-motion: reduce) {
-      #screen-pasfoto *,
-      #screen-pasfoto *::before,
-      #screen-pasfoto *::after {
+      #screen-pasfoto * {
         transition-duration: 0.01ms !important;
         animation-duration: 0.01ms !important;
       }
     }
   </style>
 
-  <!-- Sticky Optical Photo Lab Header -->
-  <header class="sticky top-0 z-30 border-b border-[#D8E2EA] bg-[#EFF3F6]/95 backdrop-blur-sm px-4 pt-3 pb-3">
-    <div class="max-w-xl mx-auto flex items-center justify-between gap-2.5">
-      <div class="flex items-center gap-2.5 min-w-0">
-        <button type="button" onclick="goHome()" aria-label="Kembali ke Beranda" class="pf-press pf-hover-surface w-9 h-9 rounded-xl bg-white border border-[#D8E2EA] flex items-center justify-center shrink-0">
-          <svg viewBox="0 0 24 24" class="w-4 h-4 text-[#0F1D2B]" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M15 18l-6-6 6-6"/>
-          </svg>
-        </button>
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-b from-[#139BB0] to-[#064D57] border border-[#053B43] shadow-sm flex items-center justify-center shrink-0">
-          <svg viewBox="0 0 36 36" class="w-5 h-5" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="7" y="9" width="22" height="18" rx="3.5" fill="#EFF3F6"/>
-            <circle cx="18" cy="18" r="5" fill="#0B7A8A"/>
-            <circle cx="18" cy="18" r="2.1" fill="#FFFFFF"/>
-            <circle cx="24.8" cy="13.2" r="1.6" fill="#E04F33"/>
-          </svg>
-        </div>
-        <div class="min-w-0">
-          <h1 class="text-[16px] font-extrabold tracking-tight text-[#0F1D2B] leading-tight truncate">ShedapPasFoto</h1>
-          <p class="text-[11px] font-medium text-[#526577] truncate">Studio Cetak 300 DPI</p>
-        </div>
+  <!-- Sticky Precision Header -->
+  <header class="sticky top-0 z-30 border-b border-[var(--pf-border)] bg-[#E6E8EC]/90 backdrop-blur-md">
+    <div class="max-w-xl mx-auto px-4 h-14 flex items-center justify-between gap-2">
+      <button type="button" onclick="goHome()" class="pf-btn pf-deck pf-hover-deck w-9 h-9 rounded-xl flex items-center justify-center shrink-0 text-[#111317]" aria-label="Kembali ke Beranda">
+        <svg viewBox="0 0 20 20" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg>
+      </button>
+
+      <div class="min-w-0 flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-[#E5431F] shrink-0" aria-hidden="true"></span>
+        <span class="pf-display text-[17px] font-bold text-[#111317] truncate">PasFoto</span>
+        <span class="text-[#9AA2AF]" aria-hidden="true">·</span>
+        <span id="pf-top-spec" class="pf-mono text-[12px] font-medium text-[#5A616E] truncate">3×4 cm · 300 DPI</span>
       </div>
 
-      <button id="pf-open-gallery-btn" type="button" onclick="pasfoto.openGallerySheet()" class="pf-press pf-hover-surface inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white border border-[#D8E2EA] text-[12px] font-bold text-[#0F1D2B] shrink-0">
-        <svg viewBox="0 0 20 20" class="w-4 h-4 text-[#0B7A8A]" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3" y="4" width="14" height="12" rx="2"/>
-          <circle cx="7.5" cy="8.5" r="1.1"/>
-          <path d="m4.5 14 3.5-3 2.5 2 2.5-2.8 2.5 3.8"/>
-        </svg>
-        <span>Galeri</span>
-        <span id="pf-gallery-badge" class="min-w-[20px] h-5 px-1.5 rounded-full bg-[#0F1D2B] text-white text-[10.5px] font-extrabold inline-flex items-center justify-center">0</span>
+      <button type="button" onclick="pasfoto.openArchive()" class="pf-btn pf-deck pf-hover-deck h-9 px-3 rounded-xl flex items-center gap-1.5 shrink-0 text-[12.5px] font-semibold text-[#111317]">
+        <svg viewBox="0 0 20 20" class="w-4 h-4 text-[#5A616E]" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="14" height="12" rx="2.5"/><circle cx="7.5" cy="8.5" r="1.2"/><path d="m4.5 14 3.5-3.5 2.5 2.5 2.2-2.2 2.8 3.2"/></svg>
+        <span>Arsip</span>
+        <span id="pf-archive-count" class="pf-mono text-[11px] font-semibold px-1.5 py-0.5 rounded-md bg-[#111317] text-white min-w-[20px] text-center leading-none">0</span>
       </button>
     </div>
   </header>
 
-  <main class="max-w-xl mx-auto px-4 pt-4 space-y-4">
+  <!-- Main Workspace -->
+  <main class="max-w-xl mx-auto px-4 pt-3.5 pf-main-pad space-y-3.5">
 
-    <!-- LIVE OPTICAL VIEWFINDER STAGE -->
-    <section id="pf-viewfinder-card" class="pf-lab-card rounded-2xl p-4 space-y-3">
-      <div class="flex items-center justify-between gap-2 flex-wrap">
-        <div class="flex items-center gap-2">
-          <span class="w-2 h-2 rounded-full bg-[#E04F33]"></span>
-          <span id="pf-viewfinder-spec" class="text-[12px] font-extrabold text-[#0F1D2B]">3x4 cm (330x450 px - 300 DPI)</span>
+    <!-- Hidden File Input -->
+    <input id="pf-file-input" type="file" accept="image/jpeg,image/png,image/webp" class="hidden" onchange="pasfoto.onFilePicked(this.files)" />
+
+    <!-- HERO: Darkroom Optical Viewfinder Chamber -->
+    <section id="pf-chamber" class="pf-chamber rounded-[24px] p-3.5 text-white relative overflow-hidden">
+      <!-- Top Optical HUD -->
+      <div class="flex items-center justify-between gap-2 pb-2.5">
+        <div class="min-w-0 flex items-center gap-2">
+          <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-white/[0.08] border border-white/10 text-[11px] pf-mono text-[#E5E7EB]">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#22C55E]"></span>
+            <span id="pf-hud-spec">330×450 px · 300 DPI</span>
+          </span>
         </div>
-        <div class="flex items-center gap-1.5">
-          <button type="button" onclick="document.getElementById('pf-file-input').click()" class="pf-press pf-hover-surface px-2.5 py-1 rounded-lg bg-[#EFF3F6] border border-[#D8E2EA] text-[11px] font-bold text-[#0F1D2B]">Ganti Foto</button>
-          <button type="button" onclick="pasfoto.toggleGuide()" class="pf-press pf-hover-surface px-2.5 py-1 rounded-lg bg-[#EFF3F6] border border-[#D8E2EA] text-[11px] font-bold text-[#0B7A8A]">Panduan Wajah</button>
-          <button type="button" onclick="pasfoto.resetFraming()" class="pf-press pf-hover-surface px-2.5 py-1 rounded-lg bg-[#EFF3F6] border border-[#D8E2EA] text-[11px] font-bold text-[#526577]">Reset</button>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <span id="pf-hud-zoom" class="pf-mono text-[11px] font-medium px-2 py-0.5 rounded-md bg-white/[0.07] text-[#D1D5DB]">1.00×</span>
+          <span id="pf-hud-bg" class="text-[11px] font-medium px-2 py-0.5 rounded-md bg-white/[0.07] text-[#D1D5DB]">Merah</span>
         </div>
       </div>
 
-      <input id="pf-file-input" type="file" accept="image/*" class="hidden" onchange="pasfoto.onFilePicked(this.files); this.value='';"/>
+      <!-- Optical Stage Aperture -->
+      <div
+        id="pf-chamber-stage"
+        ondragover="event.preventDefault(); this.classList.add('ring-2','ring-[#E5431F]')"
+        ondragleave="this.classList.remove('ring-2','ring-[#E5431F]')"
+        ondrop="event.preventDefault(); this.classList.remove('ring-2','ring-[#E5431F]'); pasfoto.onFilePicked(event.dataTransfer && event.dataTransfer.files)"
+        class="pf-chamber-grid rounded-2xl border border-white/[0.08] py-4 px-3 flex flex-col items-center justify-center relative min-h-[258px]">
 
-      <div class="pf-viewfinder-well">
-        <div id="pf-frame-box" class="pf-frame-stage" onclick="if(!document.getElementById('pf-preview-img').src) document.getElementById('pf-file-input').click()">
-          <img id="pf-preview-img" alt="Pratinjau Pas Foto" class="hidden w-full h-full object-cover pointer-events-none select-none"/>
-
-          <!-- Empty Viewfinder Prompt -->
-          <div id="pf-empty-viewfinder" class="absolute inset-0 flex flex-col items-center justify-center p-4 text-center cursor-pointer bg-[#142536]">
-            <div class="w-11 h-11 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center text-white mb-2">
-              <svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 5v14M5 12h14"/>
-              </svg>
+        <!-- Calibrated Portrait Frame -->
+        <div id="pf-stage-frame" class="relative overflow-hidden rounded-[6px] bg-[#CC1B2B]" style="width: 170px; height: 232px;">
+          <!-- Empty Aperture State -->
+          <div id="pf-empty-stage" onclick="pasfoto.triggerUpload()" role="button" tabindex="0" class="w-full h-full flex flex-col items-center justify-center p-3 text-center cursor-pointer bg-[#191D24]/90 border border-dashed border-white/25 rounded-[6px]">
+            <div class="w-11 h-11 rounded-full bg-white/[0.09] border border-white/15 flex items-center justify-center mb-2.5 text-white">
+              <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"/><path d="M5.5 20a6.5 6.5 0 0 1 13 0"/><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/></svg>
             </div>
-            <span class="text-[12.5px] font-extrabold text-white">Pilih Foto Potret</span>
-            <span class="text-[10.5px] text-white/70 mt-0.5">JPG / PNG dari galeri HP</span>
+            <span class="pf-display text-[13.5px] font-semibold text-white leading-snug">Pilih Foto Potret</span>
+            <span class="text-[11px] text-[#9CA3AF] mt-1 leading-tight">Ketuk atau seret foto ke sini</span>
+            <span class="mt-2.5 px-2.5 py-1 rounded-full bg-[#E5431F] text-white text-[11px] font-semibold">Unggah JPG / PNG</span>
           </div>
 
-          <!-- Optical Head & Shoulder Alignment Guide SVG -->
-          <svg id="pf-guide-overlay" viewBox="0 0 180 240" class="absolute inset-0 w-full h-full pointer-events-none" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <line x1="90" y1="8" x2="90" y2="232" stroke="rgba(255,255,255,0.4)" stroke-width="1" stroke-dasharray="4 4"/>
-            <line x1="12" y1="95" x2="168" y2="95" stroke="rgba(255,255,255,0.35)" stroke-width="1" stroke-dasharray="4 4"/>
-            <ellipse cx="90" cy="96" rx="44" ry="58" stroke="rgba(255,255,255,0.82)" stroke-width="1.6" stroke-dasharray="5 4"/>
-            <path d="M26 232C32 186 58 168 90 168C122 168 148 186 154 232" stroke="rgba(255,255,255,0.72)" stroke-width="1.5" stroke-dasharray="5 4"/>
+          <!-- Active Portrait Canvas (Direct Drag + Pinch Zoom) -->
+          <img id="pf-preview-img" src="" alt="Pratinjau pas foto" class="hidden w-full h-full object-cover pointer-events-none select-none origin-center" draggable="false" />
+
+          <!-- Biometric Proportion Guide SVG -->
+          <svg id="pf-guide-overlay" viewBox="0 0 100 136" preserveAspectRatio="none" class="hidden absolute inset-0 w-full h-full pointer-events-none">
+            <!-- Rule of thirds / axis hairlines -->
+            <line x1="50" y1="6" x2="50" y2="130" stroke="rgba(255,255,255,0.45)" stroke-width="0.6" stroke-dasharray="2 2"/>
+            <!-- Eye level line (~40%) -->
+            <line x1="6" y1="54" x2="94" y2="54" stroke="rgba(229,67,31,0.85)" stroke-width="0.7" stroke-dasharray="2.5 2"/>
+            <!-- Crown & Shoulder bounds -->
+            <line x1="20" y1="16" x2="80" y2="16" stroke="rgba(255,255,255,0.55)" stroke-width="0.6"/>
+            <line x1="12" y1="106" x2="88" y2="106" stroke="rgba(255,255,255,0.45)" stroke-width="0.6" stroke-dasharray="2 2"/>
+            <!-- Biometric head oval -->
+            <ellipse cx="50" cy="54" rx="23" ry="31" fill="none" stroke="rgba(255,255,255,0.72)" stroke-width="0.85" stroke-dasharray="3 2.5"/>
+            <!-- Shoulders arc -->
+            <path d="M16 136 Q22 104 50 102 Q78 104 84 136" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="0.75" stroke-dasharray="2.5 2.5"/>
           </svg>
+
+          <!-- Precision Corner Brackets -->
+          <span class="pointer-events-none absolute top-1.5 left-1.5 w-3 h-3 border-t-2 border-l-2 border-white/75 rounded-tl-[2px]"></span>
+          <span class="pointer-events-none absolute top-1.5 right-1.5 w-3 h-3 border-t-2 border-r-2 border-white/75 rounded-tr-[2px]"></span>
+          <span class="pointer-events-none absolute bottom-1.5 left-1.5 w-3 h-3 border-b-2 border-l-2 border-white/75 rounded-bl-[2px]"></span>
+          <span class="pointer-events-none absolute bottom-1.5 right-1.5 w-3 h-3 border-b-2 border-r-2 border-white/75 rounded-br-[2px]"></span>
+        </div>
+
+        <!-- Direct Manipulation Hint -->
+        <p id="pf-gesture-hint" class="hidden text-[11px] text-[#9CA3AF] mt-2.5 text-center">
+          Geser foto langsung di bingkai · cubit / gulir untuk zoom
+        </p>
+      </div>
+
+      <!-- Chamber Action Strip -->
+      <div class="pt-2.5 flex items-center justify-between gap-2 flex-wrap">
+        <div class="min-w-0 flex items-center gap-1.5 flex-1">
+          <button type="button" onclick="pasfoto.triggerUpload()" class="pf-btn pf-hover-chamber px-2.5 py-1.5 rounded-lg bg-white/10 border border-white/12 text-[12px] font-semibold text-white flex items-center gap-1.5 shrink-0">
+            <svg viewBox="0 0 20 20" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13V4M6.5 7.5 10 4l3.5 3.5M4 14.5v1a1.5 1.5 0 0 0 1.5 1.5h9a1.5 1.5 0 0 0 1.5-1.5v-1"/></svg>
+            <span id="pf-upload-btn-label">Pilih Foto</span>
+          </button>
+          <span id="pf-file-meta" class="pf-mono text-[11px] text-[#9CA3AF] truncate min-w-0">Belum ada foto</span>
+        </div>
+
+        <div class="flex items-center gap-1 shrink-0">
+          <button type="button" onclick="pasfoto.nudgeZoom(-0.1)" class="pf-btn pf-hover-chamber w-8 h-8 rounded-lg bg-white/[0.08] border border-white/10 text-white text-[14px] font-semibold flex items-center justify-center" aria-label="Perkecil Zoom">−</button>
+          <button type="button" onclick="pasfoto.nudgeZoom(0.1)" class="pf-btn pf-hover-chamber w-8 h-8 rounded-lg bg-white/[0.08] border border-white/10 text-white text-[14px] font-semibold flex items-center justify-center" aria-label="Perbesar Zoom">+</button>
+          <button id="pf-guide-btn" type="button" onclick="pasfoto.toggleGuide()" class="pf-btn pf-hover-chamber h-8 px-2.5 rounded-lg bg-white/15 border border-white/20 text-[11.5px] font-semibold text-white">
+            Panduan
+          </button>
+          <button id="pf-reset-chip" type="button" onclick="pasfoto.resetFraming()" class="hidden pf-btn pf-hover-chamber h-8 px-2.5 rounded-lg bg-[#E5431F]/20 border border-[#E5431F]/40 text-[11.5px] font-semibold text-[#FF9D85]">
+            Reset
+          </button>
         </div>
       </div>
 
-      <p id="pf-source-name" class="text-[11.5px] text-[#526577] text-center truncate">Belum ada foto dipilih</p>
+      <!-- Honest AI Background Indicator -->
+      <div id="pf-bg-note-bar" class="mt-2 pt-2 border-t border-white/[0.08] flex items-center justify-between gap-2 text-[11px] text-[#9CA3AF]">
+        <span id="pf-bg-note-text" class="truncate">Latar Merah Resmi diganti otomatis oleh AI U2NET saat proses 300 DPI.</span>
+        <span id="pf-bg-dot" class="w-3.5 h-3.5 rounded-full border border-white/30 shrink-0" style="background-color: #CC1B2B;"></span>
+      </div>
     </section>
 
-    <!-- STUDIO CONTROL DECK -->
-    <section class="pf-lab-card rounded-2xl p-4 sm:p-5 space-y-4">
-      <!-- 1. Ukuran Pas Foto -->
-      <div>
-        <span class="block text-[12px] font-extrabold text-[#0F1D2B] mb-2">1. Pilih Ukuran Resmi (300 DPI)</span>
-        <div id="pf-size-pills" class="grid grid-cols-3 sm:grid-cols-5 gap-1.5">
-          <button type="button" data-pf-size="2x3" onclick="pasfoto.selectSize('2x3')" class="pf-press pf-size-btn py-2 px-2 rounded-xl border border-[#D8E2EA] bg-[#F6F9FB] text-center">
-            <div class="text-[12px] font-extrabold text-[#0F1D2B]">2x3</div>
-            <div class="text-[9.5px] font-semibold text-[#526577]">Pelajar</div>
-          </button>
-          <button type="button" data-pf-size="3x4" onclick="pasfoto.selectSize('3x4')" class="pf-press pf-size-btn py-2 px-2 rounded-xl border border-[#0B7A8A] bg-[#0F1D2B] text-white text-center">
-            <div class="text-[12px] font-extrabold">3x4</div>
-            <div class="text-[9.5px] font-semibold opacity-80">KTP/CPNS</div>
-          </button>
-          <button type="button" data-pf-size="4x6" onclick="pasfoto.selectSize('4x6')" class="pf-press pf-size-btn py-2 px-2 rounded-xl border border-[#D8E2EA] bg-[#F6F9FB] text-center">
-            <div class="text-[12px] font-extrabold text-[#0F1D2B]">4x6</div>
-            <div class="text-[9.5px] font-semibold text-[#526577]">Lamaran</div>
-          </button>
-          <button type="button" data-pf-size="35x45" onclick="pasfoto.selectSize('35x45')" class="pf-press pf-size-btn py-2 px-2 rounded-xl border border-[#D8E2EA] bg-[#F6F9FB] text-center">
-            <div class="text-[12px] font-extrabold text-[#0F1D2B]">3.5x4.5</div>
-            <div class="text-[9.5px] font-semibold text-[#526577]">Paspor</div>
-          </button>
-          <button type="button" data-pf-size="5x5" onclick="pasfoto.selectSize('5x5')" class="pf-press pf-size-btn py-2 px-2 rounded-xl border border-[#D8E2EA] bg-[#F6F9FB] text-center">
-            <div class="text-[12px] font-extrabold text-[#0F1D2B]">5x5</div>
-            <div class="text-[9.5px] font-semibold text-[#526577]">Visa AS</div>
-          </button>
-        </div>
+    <!-- HARDWARE CONTROL DECK (3 Segmented Tabs) -->
+    <section class="pf-deck rounded-[22px] p-3.5 space-y-3.5">
+      <!-- Sliding Pill Tab Switcher -->
+      <div class="pf-tabs-rail" role="tablist" aria-label="Kontrol Pas Foto">
+        <div id="pf-tab-indicator" style="transform: translateX(0%);"></div>
+        <button type="button" role="tab" data-pf-tab="format" onclick="pasfoto.switchTab('format')" class="pf-btn pf-tab-btn relative z-10 py-2 px-1 text-[12.5px] font-bold text-[#111317] truncate">
+          Ukuran &amp; Latar
+        </button>
+        <button type="button" role="tab" data-pf-tab="frame" onclick="pasfoto.switchTab('frame')" class="pf-btn pf-tab-btn relative z-10 py-2 px-1 text-[12.5px] font-semibold text-[#5A616E] truncate">
+          Bingkai &amp; Cahaya
+        </button>
+        <button type="button" role="tab" data-pf-tab="print" onclick="pasfoto.switchTab('print')" class="pf-btn pf-tab-btn relative z-10 py-2 px-1 text-[12.5px] font-semibold text-[#5A616E] truncate">
+          Cetak 4R / A4
+        </button>
       </div>
 
-      <!-- 2. Warna Latar AI -->
-      <div>
-        <div class="flex items-center justify-between gap-2 mb-2">
-          <span class="text-[12px] font-extrabold text-[#0F1D2B]">2. Latar Belakang (Segmentasi AI Lokal)</span>
-          <input id="pf-custom-bg" type="color" value="#CC1B2B" onchange="pasfoto.onCustomBgChange(this.value)" class="w-7 h-7 rounded-lg border border-[#D8E2EA] cursor-pointer bg-white p-0.5" aria-label="Pilih warna latar kustom"/>
-        </div>
-        <div id="pf-bg-pills" class="grid grid-cols-3 sm:grid-cols-6 gap-1.5">
-          <button type="button" data-pf-bg="keep" onclick="pasfoto.selectBg('keep')" class="pf-press pf-bg-btn py-2 px-2 rounded-xl border border-[#D8E2EA] bg-[#F6F9FB] text-[11px] font-bold text-[#0F1D2B]">Asli</button>
-          <button type="button" data-pf-bg="red" onclick="pasfoto.selectBg('red')" class="pf-press pf-bg-btn py-2 px-2 rounded-xl border-2 border-[#0F1D2B] bg-[#CC1B2B] text-[11px] font-extrabold text-white">Merah</button>
-          <button type="button" data-pf-bg="blue" onclick="pasfoto.selectBg('blue')" class="pf-press pf-bg-btn py-2 px-2 rounded-xl border border-[#D8E2EA] bg-[#0B4EA2] text-[11px] font-bold text-white">Biru</button>
-          <button type="button" data-pf-bg="white" onclick="pasfoto.selectBg('white')" class="pf-press pf-bg-btn py-2 px-2 rounded-xl border border-[#D8E2EA] bg-white text-[11px] font-bold text-[#0F1D2B]">Putih</button>
-          <button type="button" data-pf-bg="gray" onclick="pasfoto.selectBg('gray')" class="pf-press pf-bg-btn py-2 px-2 rounded-xl border border-[#D8E2EA] bg-[#E5E7EB] text-[11px] font-bold text-[#0F1D2B]">Abu</button>
-          <button type="button" data-pf-bg="custom" onclick="pasfoto.selectBg('custom')" class="pf-press pf-bg-btn py-2 px-2 rounded-xl border border-[#D8E2EA] bg-[#F6F9FB] text-[11px] font-bold text-[#0F1D2B]">Kustom</button>
-        </div>
-      </div>
-
-      <!-- 3. Framing & Retouch Sliders -->
-      <div class="rounded-2xl bg-[#F6F9FB] border border-[#D8E2EA] p-3.5 space-y-2.5">
-        <span class="block text-[11.5px] font-extrabold text-[#0F1D2B]">3. Atur Posisi Wajah &amp; Pencahayaan</span>
-
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-          <div>
-            <div class="flex justify-between text-[11px] font-bold text-[#526577]">
-              <span>Zoom</span><span id="pf-val-zoom">1.00x</span>
-            </div>
-            <input id="pf-zoom" type="range" min="1.0" max="2.4" step="0.05" value="1.0" class="w-full" oninput="pasfoto.updateFraming()"/>
+      <!-- TAB 1: UKURAN & LATAR -->
+      <div id="pf-panel-format" class="space-y-4">
+        <!-- Preset Ukuran Resmi -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <h2 class="pf-display text-[14px] font-bold text-[#111317]">Standar Ukuran Resmi</h2>
+            <span id="pf-size-desc-label" class="text-[11.5px] font-medium text-[#5A616E] truncate max-w-[190px]">KTP, Ijazah, CPNS &amp; SKCK</span>
           </div>
-          <div>
-            <div class="flex justify-between text-[11px] font-bold text-[#526577]">
-              <span>Geser Vertikal</span><span id="pf-val-y">0%</span>
-            </div>
-            <input id="pf-offset-y" type="range" min="-0.40" max="0.40" step="0.02" value="0" class="w-full" oninput="pasfoto.updateFraming()"/>
-          </div>
-          <div>
-            <div class="flex justify-between text-[11px] font-bold text-[#526577]">
-              <span>Geser Horizontal</span><span id="pf-val-x">0%</span>
-            </div>
-            <input id="pf-offset-x" type="range" min="-0.40" max="0.40" step="0.02" value="0" class="w-full" oninput="pasfoto.updateFraming()"/>
+
+          <div class="grid grid-cols-5 gap-1.5">
+            <button type="button" data-pf-size="2x3" onclick="pasfoto.selectSize('2x3')" class="pf-btn pf-size-card rounded-xl p-2 flex flex-col items-center gap-1.5 text-center">
+              <span class="w-4 h-5 rounded-[2px] border border-current opacity-75"></span>
+              <span class="pf-mono text-[11.5px] font-semibold leading-none">2×3</span>
+              <span class="text-[10px] opacity-70 truncate w-full">Kartu</span>
+            </button>
+            <button type="button" data-pf-size="3x4" onclick="pasfoto.selectSize('3x4')" class="pf-btn pf-size-card pf-active rounded-xl p-2 flex flex-col items-center gap-1.5 text-center">
+              <span class="w-4 h-[22px] rounded-[2px] border border-current opacity-85"></span>
+              <span class="pf-mono text-[11.5px] font-semibold leading-none">3×4</span>
+              <span class="text-[10px] opacity-75 truncate w-full">KTP · CPNS</span>
+            </button>
+            <button type="button" data-pf-size="4x6" onclick="pasfoto.selectSize('4x6')" class="pf-btn pf-size-card rounded-xl p-2 flex flex-col items-center gap-1.5 text-center">
+              <span class="w-[15px] h-[22px] rounded-[2px] border border-current opacity-75"></span>
+              <span class="pf-mono text-[11.5px] font-semibold leading-none">4×6</span>
+              <span class="text-[10px] opacity-70 truncate w-full">Nikah · CV</span>
+            </button>
+            <button type="button" data-pf-size="35x45" onclick="pasfoto.selectSize('35x45')" class="pf-btn pf-size-card rounded-xl p-2 flex flex-col items-center gap-1.5 text-center">
+              <span class="w-[17px] h-[22px] rounded-[2px] border border-current opacity-75"></span>
+              <span class="pf-mono text-[11px] font-semibold leading-none">3.5×4.5</span>
+              <span class="text-[10px] opacity-70 truncate w-full">Paspor</span>
+            </button>
+            <button type="button" data-pf-size="5x5" onclick="pasfoto.selectSize('5x5')" class="pf-btn pf-size-card rounded-xl p-2 flex flex-col items-center gap-1.5 text-center">
+              <span class="w-5 h-5 rounded-[2px] border border-current opacity-75"></span>
+              <span class="pf-mono text-[11.5px] font-semibold leading-none">5×5</span>
+              <span class="text-[10px] opacity-70 truncate w-full">Visa AS</span>
+            </button>
           </div>
         </div>
 
-        <div class="grid grid-cols-2 gap-3 pt-1">
-          <div>
-            <div class="flex justify-between text-[11px] font-bold text-[#526577]">
-              <span>Kecerahan</span><span id="pf-val-bright">100%</span>
-            </div>
-            <input id="pf-brightness" type="range" min="0.80" max="1.25" step="0.02" value="1.0" class="w-full" oninput="pasfoto.updateFraming()"/>
+        <!-- Warna Latar Belakang -->
+        <div class="space-y-2 pt-1 border-t border-[var(--pf-border)]">
+          <div class="flex items-center justify-between">
+            <h2 class="pf-display text-[14px] font-bold text-[#111317]">Latar Belakang AI</h2>
+            <span id="pf-bg-code-label" class="pf-mono text-[11.5px] font-medium text-[#5A616E]">Merah Resmi · #CC1B2B</span>
           </div>
-          <div>
-            <div class="flex justify-between text-[11px] font-bold text-[#526577]">
-              <span>Kontras</span><span id="pf-val-contrast">100%</span>
-            </div>
-            <input id="pf-contrast" type="range" min="0.85" max="1.25" step="0.02" value="1.0" class="w-full" oninput="pasfoto.updateFraming()"/>
+
+          <div class="grid grid-cols-6 gap-1.5">
+            <button type="button" data-pf-bg="keep" onclick="pasfoto.selectBg('keep')" class="pf-btn pf-swatch-btn rounded-xl py-2 px-1 flex flex-col items-center gap-1.5">
+              <span class="w-7 h-7 rounded-full border border-black/15 flex items-center justify-center bg-gradient-to-br from-[#374151] to-[#111827] text-white">
+                <svg viewBox="0 0 16 16" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="5"/><path d="m4.5 11.5 7-7"/></svg>
+              </span>
+              <span class="text-[11px] font-semibold text-[#111317] truncate w-full text-center">Asli</span>
+            </button>
+
+            <button type="button" data-pf-bg="red" onclick="pasfoto.selectBg('red')" class="pf-btn pf-swatch-btn pf-active rounded-xl py-2 px-1 flex flex-col items-center gap-1.5">
+              <span class="w-7 h-7 rounded-full bg-[#CC1B2B] border border-black/10 shadow-inner"></span>
+              <span class="text-[11px] font-semibold text-[#111317] truncate w-full text-center">Merah</span>
+            </button>
+
+            <button type="button" data-pf-bg="blue" onclick="pasfoto.selectBg('blue')" class="pf-btn pf-swatch-btn rounded-xl py-2 px-1 flex flex-col items-center gap-1.5">
+              <span class="w-7 h-7 rounded-full bg-[#0B4EA2] border border-black/10 shadow-inner"></span>
+              <span class="text-[11px] font-semibold text-[#111317] truncate w-full text-center">Biru</span>
+            </button>
+
+            <button type="button" data-pf-bg="white" onclick="pasfoto.selectBg('white')" class="pf-btn pf-swatch-btn rounded-xl py-2 px-1 flex flex-col items-center gap-1.5">
+              <span class="w-7 h-7 rounded-full bg-white border border-black/20"></span>
+              <span class="text-[11px] font-semibold text-[#111317] truncate w-full text-center">Putih</span>
+            </button>
+
+            <button type="button" data-pf-bg="gray" onclick="pasfoto.selectBg('gray')" class="pf-btn pf-swatch-btn rounded-xl py-2 px-1 flex flex-col items-center gap-1.5">
+              <span class="w-7 h-7 rounded-full bg-[#E5E7EB] border border-black/15"></span>
+              <span class="text-[11px] font-semibold text-[#111317] truncate w-full text-center">Abu</span>
+            </button>
+
+            <label class="pf-btn pf-swatch-btn rounded-xl py-2 px-1 flex flex-col items-center gap-1.5 cursor-pointer" data-pf-bg="custom">
+              <span id="pf-custom-dot" class="w-7 h-7 rounded-full border border-black/15" style="background: conic-gradient(#EF4444, #F59E0B, #10B981, #3B82F6, #EC4899, #EF4444);"></span>
+              <span class="text-[11px] font-semibold text-[#111317] truncate w-full text-center">Kustom</span>
+              <input id="pf-custom-color" type="color" value="#CC1B2B" oninput="pasfoto.onCustomBgChange(this.value)" class="sr-only" />
+            </label>
           </div>
         </div>
       </div>
 
-      <!-- 4. Lembar Cetak 4R / A4 -->
-      <div class="grid grid-cols-2 gap-2.5">
-        <div>
-          <label for="pf-sheet-key" class="block text-[11.5px] font-bold text-[#0F1D2B] mb-1">Kertas Cetak</label>
-          <select id="pf-sheet-key" class="pf-input">
-            <option value="4r">4R (10x15 cm)</option>
-            <option value="a4">A4 (21x29.7 cm)</option>
-          </select>
+      <!-- TAB 2: BINGKAI & CAHAYA -->
+      <div id="pf-panel-frame" class="hidden space-y-3.5">
+        <div class="flex items-center justify-between gap-2">
+          <p class="text-[12px] text-[#5A616E]">Geser langsung di viewfinder atau kalibrasi di sini.</p>
+          <button type="button" onclick="pasfoto.resetFraming()" class="pf-btn px-2.5 py-1 rounded-lg bg-white border border-[var(--pf-border)] text-[11.5px] font-semibold text-[#111317] shrink-0">
+            Reset Dial
+          </button>
         </div>
-        <div>
-          <label for="pf-copies" class="block text-[11.5px] font-bold text-[#0F1D2B] mb-1">Jumlah Foto di Kertas</label>
-          <select id="pf-copies" class="pf-input">
-            <option value="0">Otomatis Penuh</option>
-            <option value="4">4 Foto</option>
-            <option value="8">8 Foto</option>
-            <option value="12">12 Foto</option>
-          </select>
+
+        <div class="bg-white rounded-2xl border border-[var(--pf-border)] p-3.5 space-y-3.5">
+          <div>
+            <div class="flex items-center justify-between text-[12.5px] mb-1.5">
+              <label for="pf-zoom" class="font-semibold text-[#111317]">Perbesaran Lensa (Zoom)</label>
+              <span id="pf-zoom-val" class="pf-mono font-semibold text-[#E5431F]">1.00×</span>
+            </div>
+            <input id="pf-zoom" type="range" min="1.0" max="2.4" step="0.02" value="1.0" oninput="pasfoto.onControlChange()" class="pf-slider" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 pt-1 border-t border-[var(--pf-border)]">
+            <div>
+              <div class="flex items-center justify-between text-[12px] mb-1.5">
+                <label for="pf-offset-x" class="font-semibold text-[#111317]">Geser X</label>
+                <span id="pf-ox-val" class="pf-mono font-medium text-[#5A616E]">0%</span>
+              </div>
+              <input id="pf-offset-x" type="range" min="-0.40" max="0.40" step="0.01" value="0" oninput="pasfoto.onControlChange()" class="pf-slider" />
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between text-[12px] mb-1.5">
+                <label for="pf-offset-y" class="font-semibold text-[#111317]">Geser Y</label>
+                <span id="pf-oy-val" class="pf-mono font-medium text-[#5A616E]">0%</span>
+              </div>
+              <input id="pf-offset-y" type="range" min="-0.40" max="0.40" step="0.01" value="0" oninput="pasfoto.onControlChange()" class="pf-slider" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 pt-1 border-t border-[var(--pf-border)]">
+            <div>
+              <div class="flex items-center justify-between text-[12px] mb-1.5">
+                <label for="pf-brightness" class="font-semibold text-[#111317]">Kecerahan</label>
+                <span id="pf-bright-val" class="pf-mono font-medium text-[#5A616E]">100%</span>
+              </div>
+              <input id="pf-brightness" type="range" min="0.80" max="1.25" step="0.01" value="1.0" oninput="pasfoto.onControlChange()" class="pf-slider" />
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between text-[12px] mb-1.5">
+                <label for="pf-contrast" class="font-semibold text-[#111317]">Kontras</label>
+                <span id="pf-contrast-val" class="pf-mono font-medium text-[#5A616E]">100%</span>
+              </div>
+              <input id="pf-contrast" type="range" min="0.85" max="1.25" step="0.01" value="1.0" oninput="pasfoto.onControlChange()" class="pf-slider" />
+            </div>
+          </div>
         </div>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 items-center">
-        <div>
-          <label for="pf-title" class="block text-[11.5px] font-bold text-[#0F1D2B] mb-1">Label Proyek (Opsional)</label>
-          <input id="pf-title" type="text" class="pf-input" placeholder="Contoh: Pas Foto CPNS"/>
-        </div>
-        <label class="inline-flex items-center gap-2 pt-4 text-[12px] font-bold text-[#0F1D2B] cursor-pointer select-none">
-          <input id="pf-cut-lines" type="checkbox" checked class="w-4 h-4 accent-[#0B7A8A]"/>
-          <span>Tambahkan garis potong tipis</span>
-        </label>
-      </div>
+      <!-- TAB 3: CETAK 4R / A4 -->
+      <div id="pf-panel-print" class="hidden space-y-3.5">
+        <!-- Live Print Blueprint + Controls -->
+        <div class="bg-white rounded-2xl border border-[var(--pf-border)] p-3.5 flex items-center gap-3.5">
+          <!-- Proportional Paper Blueprint -->
+          <div id="pf-sheet-blueprint-wrap" class="w-[104px] shrink-0 flex items-center justify-center bg-[#E6E8EC]/70 rounded-xl p-2 border border-[var(--pf-border)]">
+            <div id="pf-sheet-blueprint" class="bg-white border border-[#B8C0CC] shadow-sm relative overflow-hidden" style="width: 82px; height: 122px;">
+              <!-- Rendered dynamically by JS -->
+            </div>
+          </div>
 
-      <button id="pf-btn-generate" type="button" onclick="pasfoto.generate()" class="pf-press pf-primary-btn pf-hover-teal w-full py-3.5 px-4 rounded-xl text-[13.5px] font-extrabold flex items-center justify-center gap-2">
-        <svg viewBox="0 0 20 20" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="10" cy="10" r="7"/>
-          <circle cx="10" cy="10" r="2.5"/>
-        </svg>
-        <span>Proses Pas Foto 300 DPI</span>
-      </button>
+          <div class="min-w-0 flex-1 space-y-2.5">
+            <div>
+              <span class="pf-display text-[13.5px] font-bold text-[#111317] block">Pratinjau Kertas Cetak</span>
+              <span id="pf-blueprint-summary" class="pf-mono text-[11.5px] text-[#5A616E] block mt-0.5">4R (10×15 cm) · 3×3 (9 foto)</span>
+            </div>
+
+            <!-- Kertas Selector -->
+            <div class="grid grid-cols-2 gap-1.5">
+              <button type="button" data-pf-sheet="4r" onclick="pasfoto.selectSheet('4r')" class="pf-btn pf-chip pf-active rounded-xl py-2 px-2 text-left">
+                <span class="block text-[12px] font-bold leading-tight">Kertas 4R</span>
+                <span class="pf-mono text-[10px] opacity-75">10×15 cm</span>
+              </button>
+              <button type="button" data-pf-sheet="a4" onclick="pasfoto.selectSheet('a4')" class="pf-btn pf-chip rounded-xl py-2 px-2 text-left">
+                <span class="block text-[12px] font-bold leading-tight">Kertas A4</span>
+                <span class="pf-mono text-[10px] opacity-75">21×29.7 cm</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Jumlah Salinan & Garis Potong -->
+        <div class="bg-white rounded-2xl border border-[var(--pf-border)] p-3.5 space-y-3">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-[12.5px] font-semibold text-[#111317]">Jumlah Foto per Lembar</span>
+              <span id="pf-copies-caption" class="pf-mono text-[11px] font-medium text-[#0F8A5F]">Otomatis Penuh</span>
+            </div>
+            <div class="grid grid-cols-5 gap-1.5">
+              <button type="button" data-pf-copies="0" onclick="pasfoto.selectCopies(0)" class="pf-btn pf-chip pf-active rounded-xl py-2 text-[11.5px] font-semibold">Penuh</button>
+              <button type="button" data-pf-copies="4" onclick="pasfoto.selectCopies(4)" class="pf-btn pf-chip rounded-xl py-2 pf-mono text-[12px] font-semibold">4×</button>
+              <button type="button" data-pf-copies="8" onclick="pasfoto.selectCopies(8)" class="pf-btn pf-chip rounded-xl py-2 pf-mono text-[12px] font-semibold">8×</button>
+              <button type="button" data-pf-copies="12" onclick="pasfoto.selectCopies(12)" class="pf-btn pf-chip rounded-xl py-2 pf-mono text-[12px] font-semibold">12×</button>
+              <button type="button" data-pf-copies="16" onclick="pasfoto.selectCopies(16)" class="pf-btn pf-chip rounded-xl py-2 pf-mono text-[12px] font-semibold">16×</button>
+            </div>
+          </div>
+
+          <label class="pt-2.5 border-t border-[var(--pf-border)] flex items-center justify-between gap-3 cursor-pointer">
+            <div class="min-w-0">
+              <span class="block text-[13px] font-semibold text-[#111317]">Garis potong penggaris</span>
+              <span class="block text-[11px] text-[#5A616E]">Bingkai tipis di sekeliling tiap foto untuk pemotongan rapi</span>
+            </div>
+            <span class="relative inline-flex items-center shrink-0">
+              <input id="pf-cut-lines" type="checkbox" checked onchange="pasfoto.onCutLinesChange()" class="sr-only" />
+              <span class="pf-switch-track flex items-center">
+                <span class="pf-switch-thumb"></span>
+              </span>
+            </span>
+          </label>
+        </div>
+
+        <!-- Label Arsip Opsional -->
+        <div class="bg-white rounded-2xl border border-[var(--pf-border)] px-3.5 py-2.5 flex items-center gap-2.5">
+          <svg viewBox="0 0 20 20" class="w-4 h-4 text-[#7C8492] shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h5.1a1.5 1.5 0 0 1 1.06.44l4.4 4.4a1.5 1.5 0 0 1 0 2.12l-4.6 4.6a1.5 1.5 0 0 1-2.12 0l-4.4-4.4A1.5 1.5 0 0 1 4 10.1V5.5Z"/><circle cx="7.5" cy="7.5" r="1"/></svg>
+          <input id="pf-title-input" type="text" maxlength="80" placeholder="Label arsip (misal: CPNS 2026)" class="w-full bg-transparent text-[#111317] placeholder:text-[#8E96A4] focus:outline-none" />
+        </div>
+      </div>
     </section>
 
-    <!-- OUTPUT READY CARD -->
-    <section id="pf-result-card" class="hidden pf-lab-card rounded-2xl p-4 sm:p-5 space-y-3.5 border-l-4 border-l-[#0B7A8A]">
-      <div class="flex items-center justify-between gap-2 flex-wrap">
-        <div>
-          <span class="text-[10.5px] font-extrabold text-[#0B7A8A] uppercase tracking-wider">Hasil Cetak 300 DPI Siap</span>
-          <h3 id="pf-result-title" class="text-[14.5px] font-extrabold text-[#0F1D2B]">-</h3>
-          <p id="pf-result-meta" class="text-[11.5px] text-[#526577]">-</p>
-        </div>
-        <div class="inline-flex p-1 rounded-xl bg-[#EFF3F6] border border-[#D8E2EA]">
-          <button id="pf-res-tab-single" type="button" onclick="pasfoto.switchResultPreview('single')" class="pf-press px-2.5 py-1 rounded-lg bg-[#0F1D2B] text-white text-[11px] font-extrabold">Satuan</button>
-          <button id="pf-res-tab-sheet" type="button" onclick="pasfoto.switchResultPreview('sheet')" class="pf-press px-2.5 py-1 rounded-lg text-[#526577] text-[11px] font-bold">Lembar Cetak</button>
-        </div>
+    <!-- Latest Proof Banner (Quick Re-open when available) -->
+    <button id="pf-last-proof-btn" type="button" onclick="pasfoto.openCurrentResult()" class="hidden w-full pf-btn pf-deck pf-hover-deck rounded-2xl p-3 flex items-center gap-3 text-left">
+      <img id="pf-last-proof-thumb" src="" alt="Hasil terakhir" class="w-10 h-[52px] rounded-md object-cover border border-[var(--pf-border)] shrink-0 bg-white" />
+      <div class="min-w-0 flex-1">
+        <span class="block pf-display text-[13.5px] font-bold text-[#111317] truncate" id="pf-last-proof-title">Hasil Pas Foto 300 DPI</span>
+        <span class="block pf-mono text-[11px] text-[#0F8A5F] truncate mt-0.5" id="pf-last-proof-sub">Siap unduh JPG &amp; PDF 1:1</span>
       </div>
-
-      <div class="rounded-xl bg-[#0F1D2B] p-3 flex items-center justify-center">
-        <img id="pf-result-img" alt="Hasil Pas Foto" class="max-h-64 rounded-lg shadow-lg object-contain"/>
-      </div>
-
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-        <button type="button" onclick="pasfoto.downloadResult('single')" class="pf-press py-2.5 px-2.5 rounded-xl bg-[#0F1D2B] text-white text-[11.5px] font-bold">Unduh Satuan</button>
-        <button type="button" onclick="pasfoto.downloadResult('sheet')" class="pf-press pf-hover-surface py-2.5 px-2.5 rounded-xl bg-[#EFF3F6] border border-[#D8E2EA] text-[#0F1D2B] text-[11.5px] font-bold">Unduh Lembar</button>
-        <button type="button" onclick="pasfoto.downloadResult('pdf')" class="pf-press pf-hover-surface py-2.5 px-2.5 rounded-xl bg-white border border-[#D8E2EA] text-[#E04F33] text-[11.5px] font-extrabold">Unduh PDF</button>
-        <button type="button" onclick="pasfoto.sendTelegram(null, 'sheet')" class="pf-press pf-hover-surface py-2.5 px-2.5 rounded-xl bg-white border border-[#D8E2EA] text-[#0B7A8A] text-[11.5px] font-extrabold">Telegram</button>
-      </div>
-    </section>
+      <span class="px-2.5 py-1 rounded-lg bg-[#111317] text-white text-[11.5px] font-semibold shrink-0">Buka Hasil</span>
+    </button>
   </main>
 
-  <!-- GALLERY BOTTOM SHEET -->
-  <div id="pf-gallery-sheet" class="pf-sheet-modal" role="dialog" aria-modal="true" aria-label="Galeri Pas Foto">
-    <div class="pf-sheet-backdrop" onclick="pasfoto.closeGallerySheet()"></div>
-    <div class="pf-sheet-panel">
-      <div id="pf-gallery-drag-handle" class="pt-2.5 pb-3 px-5 flex flex-col items-center cursor-grab active:cursor-grabbing border-b border-[#D8E2EA] bg-[#EFF3F6]">
-        <div class="w-10 h-1 rounded-full bg-[#B9C8D4] mb-2.5"></div>
-        <div class="w-full flex items-center justify-between">
-          <div>
-            <h3 class="text-[15px] font-extrabold text-[#0F1D2B]">Galeri Pas Foto Tersimpan</h3>
-            <p id="pf-stat-count" class="text-[11px] text-[#526577]">0 proyek tersimpan lokal</p>
-          </div>
-          <button type="button" onclick="pasfoto.closeGallerySheet()" class="pf-press pf-hover-surface w-8 h-8 rounded-xl bg-white border border-[#D8E2EA] flex items-center justify-center text-[#0F1D2B]">
-            <svg viewBox="0 0 20 20" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 5l10 10M15 5L5 15"/></svg>
-          </button>
-        </div>
+  <!-- STICKY SHUTTER DOCK -->
+  <div class="fixed bottom-0 left-0 right-0 z-20 pf-sticky-dock">
+    <div class="max-w-xl mx-auto px-4 pt-2.5 flex items-center justify-between gap-3">
+      <div class="min-w-0 flex-1">
+        <p id="pf-dock-summary" class="pf-display text-[13.5px] font-bold text-[#111317] truncate">3×4 cm · Merah Resmi</p>
+        <p id="pf-dock-sub" class="pf-mono text-[11px] text-[#5A616E] truncate">4R · 9 foto · 300 DPI</p>
       </div>
 
-      <div class="flex-1 overflow-y-auto p-4 space-y-2.5">
-        <div id="pf-gallery-list" class="space-y-2.5"></div>
-        <div id="pf-gallery-empty" class="hidden py-10 text-center">
-          <p class="text-[13px] font-bold text-[#0F1D2B]">Belum ada pas foto diproses</p>
-          <p class="text-[11.5px] text-[#526577] mt-0.5">Unggah potret Anda dan tekan Proses Pas Foto 300 DPI.</p>
+      <button id="pf-generate-btn" type="button" onclick="pasfoto.generate()" class="pf-btn pf-hover-accent h-11 px-4 rounded-xl bg-[#E5431F] text-white flex items-center gap-2 shrink-0 shadow-[0_6px_16px_-6px_rgba(229,67,31,0.55)]">
+        <span id="pf-generate-icon" class="w-5 h-5 rounded-full bg-white/20 flex items-center justify-center shrink-0">
+          <svg viewBox="0 0 20 20" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6.5"/><circle cx="10" cy="10" r="2.2" fill="currentColor" stroke="none"/></svg>
+        </span>
+        <span id="pf-generate-label" class="pf-display text-[13.5px] font-bold">Proses 300 DPI</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- RESULT PROOF LIGHTBOX SHEET (1:1 Swipeable) -->
+  <div id="pf-result-sheet" class="pf-sheet-modal fixed inset-0 z-50 flex-col justify-end" aria-hidden="true">
+    <div onclick="pasfoto.closeResultSheet()" class="pf-sheet-backdrop absolute inset-0 bg-[#0B0D11]/65 backdrop-blur-[2px]"></div>
+
+    <div class="pf-sheet-panel relative z-10 w-full max-w-xl mx-auto rounded-t-[26px] shadow-2xl max-h-[90vh] flex flex-col overflow-hidden">
+      <div id="pf-result-drag" class="pf-sheet-handle pt-2.5 pb-2 px-4 flex flex-col items-center">
+        <div class="w-10 h-1 rounded-full bg-[#B9C0CC]"></div>
+      </div>
+
+      <!-- Result Header -->
+      <div class="px-4 pb-3 border-b border-[var(--pf-border)] flex items-center justify-between gap-3">
+        <div class="min-w-0 flex-1">
+          <h3 id="pf-res-title" class="pf-display text-[16px] font-bold text-[#111317] truncate">Pas Foto 300 DPI</h3>
+          <p id="pf-res-meta" class="pf-mono text-[11px] text-[#5A616E] truncate mt-0.5">3×4 cm · 330×450 px · 9 foto</p>
+        </div>
+        <button type="button" onclick="pasfoto.closeResultSheet()" class="pf-btn w-8 h-8 rounded-full bg-white border border-[var(--pf-border)] flex items-center justify-center text-[#111317] shrink-0" aria-label="Tutup hasil">
+          <svg viewBox="0 0 20 20" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l10 10M15 5 5 15"/></svg>
+        </button>
+      </div>
+
+      <!-- Scrollable Body -->
+      <div class="p-4 overflow-y-auto space-y-3.5">
+        <!-- Segmented Proof Mode Switcher -->
+        <div class="grid grid-cols-2 gap-1 p-1 rounded-xl bg-[#DCDFE5] border border-[var(--pf-border)]">
+          <button id="pf-proof-tab-single" type="button" onclick="pasfoto.switchResultVariant('single')" class="pf-btn py-1.5 px-2 rounded-lg text-[12px] font-bold bg-white text-[#111317] shadow-sm">
+            Satuan 300 DPI
+          </button>
+          <button id="pf-proof-tab-sheet" type="button" onclick="pasfoto.switchResultVariant('sheet')" class="pf-btn py-1.5 px-2 rounded-lg text-[12px] font-semibold text-[#5A616E]">
+            Lembar Cetak
+          </button>
+        </div>
+
+        <!-- Darkroom Proof Frame -->
+        <div class="pf-chamber rounded-2xl p-4 flex flex-col items-center justify-center min-h-[220px] relative">
+          <div id="pf-proof-loading" class="hidden absolute inset-0 flex items-center justify-center bg-[#111317]/60 rounded-2xl z-10">
+            <span class="w-6 h-6 rounded-full border-2 border-white/25 border-t-[#E5431F] animate-spin"></span>
+          </div>
+          <img id="pf-proof-img" src="" alt="Hasil cetak pas foto" class="max-h-[250px] w-auto rounded-[6px] shadow-[0_14px_32px_rgba(0,0,0,0.65)] bg-white object-contain" />
+        </div>
+
+        <!-- Download Grid -->
+        <div class="grid grid-cols-3 gap-2">
+          <button type="button" onclick="pasfoto.downloadActive('single')" class="pf-btn pf-hover-ink rounded-xl py-2.5 px-2 bg-[#111317] text-white text-center">
+            <span class="block text-[12.5px] font-bold">Satuan JPG</span>
+            <span id="pf-res-single-size" class="pf-mono block text-[10px] text-white/70 mt-0.5">—</span>
+          </button>
+          <button type="button" onclick="pasfoto.downloadActive('sheet')" class="pf-btn pf-hover-deck rounded-xl py-2.5 px-2 bg-white border border-[var(--pf-border)] text-[#111317] text-center">
+            <span class="block text-[12.5px] font-bold">Lembar JPG</span>
+            <span id="pf-res-sheet-size" class="pf-mono block text-[10px] text-[#5A616E] mt-0.5">—</span>
+          </button>
+          <button type="button" onclick="pasfoto.downloadActive('pdf')" class="pf-btn pf-hover-accent rounded-xl py-2.5 px-2 bg-[#E5431F] text-white text-center">
+            <span class="block text-[12.5px] font-bold">PDF 1:1</span>
+            <span class="pf-mono block text-[10px] text-white/80 mt-0.5">Siap Cetak</span>
+          </button>
+        </div>
+
+        <!-- Telegram Direct Document Export -->
+        <div class="bg-white rounded-2xl border border-[var(--pf-border)] p-3 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <span class="block text-[12.5px] font-bold text-[#111317]">Kirim ke Chat Telegram</span>
+            <span class="block text-[11px] text-[#5A616E]">Dikirim sebagai dokumen asli tanpa kompresi</span>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" onclick="pasfoto.sendActive('single')" class="pf-btn pf-hover-deck px-2.5 py-1.5 rounded-lg bg-[#E6E8EC] text-[11.5px] font-bold text-[#111317]">Satuan</button>
+            <button type="button" onclick="pasfoto.sendActive('sheet')" class="pf-btn pf-hover-deck px-2.5 py-1.5 rounded-lg bg-[#E6E8EC] text-[11.5px] font-bold text-[#111317]">Lembar</button>
+            <button type="button" onclick="pasfoto.sendActive('pdf')" class="pf-btn pf-hover-ink px-2.5 py-1.5 rounded-lg bg-[#111317] text-[11.5px] font-bold text-white">PDF</button>
+          </div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- NATIVE DELETE MODAL -->
-  <div id="pf-delete-modal" class="fixed inset-0 z-[90] hidden items-center justify-center p-4" role="alertdialog" aria-modal="true" aria-label="Konfirmasi Hapus Pas Foto">
-    <div class="fixed inset-0 bg-[#0F1D2B]/50" onclick="pasfoto.closeDeleteConfirm()"></div>
-    <div class="relative z-10 w-full max-w-sm rounded-2xl bg-white border border-[#D8E2EA] p-5 shadow-2xl">
-      <div class="w-10 h-10 rounded-xl bg-[#FFF1EE] text-[#E04F33] flex items-center justify-center mb-3">
-        <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
-        </svg>
+  <!-- ARCHIVE VAULT SHEET (1:1 Swipeable) -->
+  <div id="pf-archive-sheet" class="pf-sheet-modal fixed inset-0 z-50 flex-col justify-end" aria-hidden="true">
+    <div onclick="pasfoto.closeArchive()" class="pf-sheet-backdrop absolute inset-0 bg-[#0B0D11]/65 backdrop-blur-[2px]"></div>
+
+    <div class="pf-sheet-panel relative z-10 w-full max-w-xl mx-auto rounded-t-[26px] shadow-2xl h-[82vh] flex flex-col overflow-hidden">
+      <div id="pf-archive-drag" class="pf-sheet-handle pt-2.5 pb-2 px-4 flex flex-col items-center">
+        <div class="w-10 h-1 rounded-full bg-[#B9C0CC]"></div>
       </div>
-      <h4 class="text-[15px] font-extrabold text-[#0F1D2B]">Hapus Proyek Pas Foto?</h4>
-      <p id="pf-delete-desc" class="text-[12.5px] text-[#526577] mt-1 leading-relaxed">Hasil pas foto satuan dan lembar cetak akan dihapus permanen.</p>
-      <div class="grid grid-cols-2 gap-2.5 mt-4">
-        <button type="button" onclick="pasfoto.closeDeleteConfirm()" class="pf-press pf-hover-surface py-2.5 px-3 rounded-xl bg-[#EFF3F6] border border-[#D8E2EA] text-[12.5px] font-bold text-[#0F1D2B]">Tidak, Batal</button>
-        <button type="button" onclick="pasfoto.confirmDeleteItem()" class="pf-press py-2.5 px-3 rounded-xl bg-[#E04F33] text-white text-[12.5px] font-extrabold">Ya, Hapus</button>
+
+      <div class="px-4 pb-3 border-b border-[var(--pf-border)] flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <h3 class="pf-display text-[17px] font-bold text-[#111317]">Arsip Studio</h3>
+          <p id="pf-archive-stats" class="pf-mono text-[11.5px] text-[#5A616E] mt-0.5 truncate">Memuat arsip…</p>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" onclick="pasfoto.reloadArchive()" class="pf-btn pf-hover-deck h-8 px-2.5 rounded-lg bg-white border border-[var(--pf-border)] text-[11.5px] font-semibold text-[#111317]">
+            Segarkan
+          </button>
+          <button type="button" onclick="pasfoto.closeArchive()" class="pf-btn w-8 h-8 rounded-full bg-white border border-[var(--pf-border)] flex items-center justify-center text-[#111317]" aria-label="Tutup arsip">
+            <svg viewBox="0 0 20 20" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l10 10M15 5 5 15"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="pf-archive-body" class="flex-1 overflow-y-auto p-4">
+        <!-- Loading State -->
+        <div id="pf-archive-loading" class="hidden grid grid-cols-2 gap-3">
+          <div class="rounded-2xl bg-white p-3 border border-[var(--pf-border)] space-y-2.5 pf-skeleton">
+            <div class="w-full aspect-[3/4] rounded-xl bg-[#E6E8EC]"></div>
+            <div class="h-3.5 w-3/4 rounded bg-[#E6E8EC]"></div>
+            <div class="h-3 w-1/2 rounded bg-[#E6E8EC]"></div>
+          </div>
+          <div class="rounded-2xl bg-white p-3 border border-[var(--pf-border)] space-y-2.5 pf-skeleton">
+            <div class="w-full aspect-[3/4] rounded-xl bg-[#E6E8EC]"></div>
+            <div class="h-3.5 w-3/4 rounded bg-[#E6E8EC]"></div>
+            <div class="h-3 w-1/2 rounded bg-[#E6E8EC]"></div>
+          </div>
+        </div>
+
+        <!-- Error State -->
+        <div id="pf-archive-error" class="hidden py-12 px-4 text-center space-y-3">
+          <p id="pf-archive-error-msg" class="text-[13.5px] font-semibold text-[#111317]">Gagal memuat arsip pas foto.</p>
+          <button type="button" onclick="pasfoto.reloadArchive()" class="pf-btn px-4 py-2 rounded-xl bg-[#111317] text-white text-[12.5px] font-semibold">
+            Coba Lagi
+          </button>
+        </div>
+
+        <!-- Empty State -->
+        <div id="pf-archive-empty" class="hidden py-14 px-4 text-center space-y-2">
+          <div class="w-12 h-12 mx-auto rounded-2xl bg-white border border-[var(--pf-border)] flex items-center justify-center text-[#5A616E]">
+            <svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m5 17 4.5-4.5 3 3 3-3 3.5 4.5"/></svg>
+          </div>
+          <p class="pf-display text-[15px] font-bold text-[#111317]">Belum Ada Pas Foto Tersimpan</p>
+          <p class="text-[12.5px] text-[#5A616E] max-w-[260px] mx-auto">Hasil foto 300 DPI dan lembar cetak 4R/A4 yang Anda proses akan muncul di sini.</p>
+        </div>
+
+        <!-- Archive Grid -->
+        <div id="pf-archive-grid" class="grid grid-cols-2 gap-3"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CUSTOM DELETE CONFIRM MODAL -->
+  <div id="pf-confirm-modal" class="hidden fixed inset-0 z-[60] items-center justify-center p-5 bg-[#0B0D11]/65 backdrop-blur-[2px]">
+    <div class="pf-dialog-card w-full max-w-xs rounded-[22px] bg-[#F4F5F7] border border-white/70 p-4 shadow-2xl space-y-3.5">
+      <div class="space-y-1">
+        <h4 class="pf-display text-[16px] font-bold text-[#111317]">Hapus dari Arsip?</h4>
+        <p id="pf-confirm-desc" class="text-[12.5px] text-[#5A616E] leading-relaxed">Berkas pas foto akan dihapus permanen dari penyimpanan lokal.</p>
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <button type="button" onclick="pasfoto.closeDeleteConfirm()" class="pf-btn pf-hover-deck py-2.5 rounded-xl bg-white border border-[var(--pf-border)] text-[13px] font-semibold text-[#111317]">
+          Batal
+        </button>
+        <button type="button" onclick="pasfoto.confirmDelete()" class="pf-btn pf-hover-accent py-2.5 rounded-xl bg-[#E5431F] text-[13px] font-bold text-white">
+          Hapus
+        </button>
       </div>
     </div>
   </div>
@@ -13897,13 +14297,13 @@ body.dark,
         if (typeof pdfInitApp === 'function') pdfInitApp();
       } else if (appName === 'pasfoto') {
         currentActiveApp = 'pasfoto';
-        document.title = 'ShedapPasFoto — Studio Pas Foto 300 DPI';
+        document.title = 'ShedapPasFoto — Atelier Optik 300 DPI';
         document.body.classList.remove('spotify-mode');
-        document.body.style.backgroundColor = '#EFF3F6';
-        document.body.style.color = '#0F1D2B';
+        document.body.style.backgroundColor = '#E6E8EC';
+        document.body.style.color = '#111317';
         if (tg) {
-          if (tg.setHeaderColor) tg.setHeaderColor('#EFF3F6');
-          if (tg.setBackgroundColor) tg.setBackgroundColor('#EFF3F6');
+          if (tg.setHeaderColor) tg.setHeaderColor('#E6E8EC');
+          if (tg.setBackgroundColor) tg.setBackgroundColor('#E6E8EC');
         }
         if (screenHome) screenHome.classList.add('hidden');
         if (screenMusic) screenMusic.classList.add('hidden');
@@ -38005,42 +38405,68 @@ body.dark,
 (function () {
   'use strict';
 
-  const SIZE_META = {
-    '2x3': { label: '2x3 cm', wPx: 255, hPx: 330, boxW: 158, boxH: 204 },
-    '3x4': { label: '3x4 cm', wPx: 330, hPx: 450, boxW: 176, boxH: 240 },
-    '4x6': { label: '4x6 cm', wPx: 450, hPx: 660, boxW: 164, boxH: 240 },
-    '35x45': { label: '3.5x4.5 cm', wPx: 413, hPx: 531, boxW: 186, boxH: 240 },
-    '5x5': { label: '5x5 cm', wPx: 600, hPx: 600, boxW: 210, boxH: 210 },
+  const DEFAULT_SIZES = {
+    '2x3': { id: '2x3', label: '2x3 cm', disp: '2×3 cm', desc: 'Kartu Anggota & Pelajar', w_px: 255, h_px: 330 },
+    '3x4': { id: '3x4', label: '3x4 cm', disp: '3×4 cm', desc: 'KTP, Ijazah, CPNS & SKCK', w_px: 330, h_px: 450 },
+    '4x6': { id: '4x6', label: '4x6 cm', disp: '4×6 cm', desc: 'Lamaran Kerja & Buku Nikah', w_px: 450, h_px: 660 },
+    '35x45': { id: '35x45', label: '3.5x4.5 cm', disp: '3.5×4.5 cm', desc: 'Paspor & Visa Schengen', w_px: 413, h_px: 531 },
+    '5x5': { id: '5x5', label: '5x5 cm', disp: '5×5 cm', desc: 'Visa AS & Internasional', w_px: 600, h_px: 600 },
   };
 
-  const BG_HEX = {
-    keep: '#142536',
-    red: '#CC1B2B',
-    blue: '#0B4EA2',
-    white: '#FFFFFF',
-    gray: '#E5E7EB',
+  const DEFAULT_BGS = {
+    keep: { id: 'keep', label: 'Asli', hex: '' },
+    red: { id: 'red', label: 'Merah Resmi', hex: '#CC1B2B' },
+    blue: { id: 'blue', label: 'Biru Resmi', hex: '#0B4EA2' },
+    white: { id: 'white', label: 'Putih Visa', hex: '#FFFFFF' },
+    gray: { id: 'gray', label: 'Abu Studio', hex: '#E5E7EB' },
   };
+
+  const DEFAULT_SHEETS = {
+    '4r': { id: '4r', label: 'Kertas 4R (10x15 cm)', shortLabel: '4R (10×15 cm)', w_px: 1205, h_px: 1795 },
+    a4: { id: 'a4', label: 'Kertas A4 (21x29.7 cm)', shortLabel: 'A4 (21×29.7 cm)', w_px: 2480, h_px: 3508 },
+  };
+
+  const TAB_INDEX = { format: 0, frame: 1, print: 2 };
 
   const state = {
     initialized: false,
     userId: 'default',
     busy: false,
+    activeTab: 'format',
     sourceFile: null,
     previewObjectUrl: '',
+    sizes: Object.assign({}, DEFAULT_SIZES),
+    backgrounds: Object.assign({}, DEFAULT_BGS),
+    sheets: Object.assign({}, DEFAULT_SHEETS),
     sizeKey: '3x4',
     bgKey: 'red',
     customBgHex: '#CC1B2B',
+    sheetKey: '4r',
+    copies: 0,
+    cutLines: true,
+    zoom: 1.0,
+    offsetX: 0.0,
+    offsetY: 0.0,
+    brightness: 1.0,
+    contrast: 1.0,
     showGuide: true,
     resultVariant: 'single',
-    currentResult: null,
+    activeResult: null,
     items: [],
     stats: { total_count: 0, total_size_label: '0 B' },
+    archiveStatus: 'idle', // 'idle' | 'loading' | 'ready' | 'error'
+    archiveError: '',
+    archiveAbort: null,
     pendingDeleteId: null,
   };
 
   function resolveUserId() {
     try {
-      const tgUser = window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initDataUnsafe && window.Telegram.WebApp.initDataUnsafe.user;
+      const tgUser =
+        window.Telegram &&
+        window.Telegram.WebApp &&
+        window.Telegram.WebApp.initDataUnsafe &&
+        window.Telegram.WebApp.initDataUnsafe.user;
       if (tgUser && tgUser.id) return String(tgUser.id);
     } catch (e) {}
     return 'default';
@@ -38053,12 +38479,25 @@ body.dark,
   }
 
   function escHtml(str) {
-    return String(str || '')
+    return String(str == null ? '' : str)
       .replace(/&/g, '&amp;')
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;')
       .replace(/'/g, '&#39;');
+  }
+
+  function middleTruncate(text, maxLen) {
+    const s = String(text || '');
+    const limit = maxLen || 28;
+    if (s.length <= limit) return s;
+    const head = Math.ceil((limit - 1) * 0.58);
+    const tail = Math.floor((limit - 1) * 0.42);
+    return `${s.slice(0, head)}…${s.slice(s.length - tail)}`;
+  }
+
+  function clamp(val, min, max) {
+    return Math.min(max, Math.max(min, val));
   }
 
   function haptic(level) {
@@ -38074,9 +38513,9 @@ body.dark,
     }
   }
 
-  function getVal(id) {
+  function setText(id, txt) {
     const el = document.getElementById(id);
-    return el ? String(el.value || '') : '';
+    if (el) el.innerText = String(txt == null ? '' : txt);
   }
 
   function setVal(id, val) {
@@ -38084,9 +38523,9 @@ body.dark,
     if (el) el.value = String(val == null ? '' : val);
   }
 
-  function setText(id, txt) {
+  function getVal(id) {
     const el = document.getElementById(id);
-    if (el) el.innerText = String(txt == null ? '' : txt);
+    return el ? String(el.value || '') : '';
   }
 
   async function apiJson(url, opts) {
@@ -38096,9 +38535,15 @@ body.dark,
       finalUrl += `&_t=${Date.now()}`;
     }
     const resp = await fetch(finalUrl, options);
-    const data = await resp.json().catch(() => ({}));
+    const rawText = await resp.text();
+    let data = {};
+    try {
+      data = rawText ? JSON.parse(rawText) : {};
+    } catch (e) {
+      data = {};
+    }
     if (!resp.ok || data.status === 'error') {
-      throw new Error(data.error || 'Terjadi kesalahan pada server.');
+      throw new Error(data.error || `Gagal terhubung ke server (${resp.status}).`);
     }
     return data;
   }
@@ -38108,114 +38553,284 @@ body.dark,
     return `${withUserId(`/api/pasfoto/items/${itemId}/file/${variant}`)}${dlParam}&_t=${Date.now()}`;
   }
 
-  function updateViewfinderVisuals() {
-    const meta = SIZE_META[state.sizeKey] || SIZE_META['3x4'];
-    setText('pf-viewfinder-spec', `${meta.label} (${meta.wPx}x${meta.hPx} px - 300 DPI)`);
-
-    const box = document.getElementById('pf-frame-box');
-    if (box) {
-      box.style.width = `${meta.boxW}px`;
-      box.style.height = `${meta.boxH}px`;
-      const hex = state.bgKey === 'custom' ? state.customBgHex : (BG_HEX[state.bgKey] || '#CC1B2B');
-      box.style.backgroundColor = hex;
+  function getActiveBgInfo() {
+    if (state.bgKey === 'custom') {
+      const hex = String(state.customBgHex || '#CC1B2B').toUpperCase();
+      return { id: 'custom', label: 'Kustom', shortLabel: 'Kustom', hex };
     }
-
-    const zoom = Number(getVal('pf-zoom') || 1.0);
-    const ox = Number(getVal('pf-offset-x') || 0);
-    const oy = Number(getVal('pf-offset-y') || 0);
-    const bright = Number(getVal('pf-brightness') || 1.0);
-    const cont = Number(getVal('pf-contrast') || 1.0);
-
-    setText('pf-val-zoom', `${zoom.toFixed(2)}x`);
-    setText('pf-val-x', `${Math.round(ox * 100)}%`);
-    setText('pf-val-y', `${Math.round(oy * 100)}%`);
-    setText('pf-val-bright', `${Math.round(bright * 100)}%`);
-    setText('pf-val-contrast', `${Math.round(cont * 100)}%`);
-
-    const img = document.getElementById('pf-preview-img');
-    if (img) {
-      const txPct = Math.round(-ox * 45);
-      const tyPct = Math.round(-oy * 45);
-      img.style.transform = `translate(${txPct}%, ${tyPct}%) scale(${zoom})`;
-      img.style.filter = `brightness(${bright}) contrast(${cont})`;
-    }
+    const base = state.backgrounds[state.bgKey] || DEFAULT_BGS.red;
+    const shortMap = {
+      keep: 'Asli',
+      red: 'Merah',
+      blue: 'Biru',
+      white: 'Putih',
+      gray: 'Abu',
+    };
+    return {
+      id: base.id,
+      label: base.label,
+      shortLabel: shortMap[base.id] || base.label,
+      hex: base.hex || '#191D24',
+    };
   }
 
-  function renderResultCard() {
-    const card = document.getElementById('pf-result-card');
-    if (!card) return;
-    if (!state.currentResult) {
-      card.classList.add('hidden');
-      return;
+  function computeSheetLayout(photoW, photoH, sheetKey, copies) {
+    const sheet = state.sheets[sheetKey] || DEFAULT_SHEETS['4r'];
+    const sheetW = Number(sheet.w_px || 1205);
+    const sheetH = Number(sheet.h_px || 1795);
+    const gap = 24;
+    const margin = 44;
+    const footerReserved = 54;
+
+    const usableW = Math.max(photoW, sheetW - 2 * margin);
+    const usableH = Math.max(photoH, sheetH - 2 * margin - footerReserved);
+    const cols = Math.max(1, Math.floor((usableW + gap) / (photoW + gap)));
+    const rows = Math.max(1, Math.floor((usableH + gap) / (photoH + gap)));
+    const maxCopies = cols * rows;
+
+    const req = Number(copies || 0);
+    const count = req <= 0 ? maxCopies : Math.min(maxCopies, req);
+
+    const gridW = cols * photoW + (cols - 1) * gap;
+    const usedRows = Math.max(1, Math.ceil(count / cols));
+    const gridH = usedRows * photoH + (usedRows - 1) * gap;
+    const startX = Math.max(margin, Math.floor((sheetW - gridW) / 2));
+    const availTop = sheetH - footerReserved;
+    const startY = Math.max(margin, Math.floor((availTop - gridH) / 2));
+
+    const positions = [];
+    for (let i = 0; i < count; i += 1) {
+      const r = Math.floor(i / cols);
+      const c = i % cols;
+      positions.push({
+        x: startX + c * (photoW + gap),
+        y: startY + r * (photoH + gap),
+      });
     }
-    const item = state.currentResult;
-    card.classList.remove('hidden');
-    setText('pf-result-title', item.title || `Pas Foto ${item.size_label}`);
+
+    return {
+      sheetW,
+      sheetH,
+      cols,
+      rows,
+      maxCopies,
+      count,
+      positions,
+      shortLabel: sheet.shortLabel || (sheetKey === 'a4' ? 'A4 (21×29.7 cm)' : '4R (10×15 cm)'),
+    };
+  }
+
+  function syncSlidersFromState() {
+    setVal('pf-zoom', state.zoom.toFixed(2));
+    setVal('pf-offset-x', state.offsetX.toFixed(2));
+    setVal('pf-offset-y', state.offsetY.toFixed(2));
+    setVal('pf-brightness', state.brightness.toFixed(2));
+    setVal('pf-contrast', state.contrast.toFixed(2));
+
+    setText('pf-zoom-val', `${state.zoom.toFixed(2)}×`);
+    setText('pf-ox-val', `${Math.round(state.offsetX * 100)}%`);
+    setText('pf-oy-val', `${Math.round(state.offsetY * 100)}%`);
+    setText('pf-bright-val', `${Math.round(state.brightness * 100)}%`);
+    setText('pf-contrast-val', `${Math.round(state.contrast * 100)}%`);
+  }
+
+  function renderBlueprintPreview() {
+    const size = state.sizes[state.sizeKey] || DEFAULT_SIZES['3x4'];
+    const bg = getActiveBgInfo();
+    const layout = computeSheetLayout(size.w_px, size.h_px, state.sheetKey, state.copies);
+
+    const bp = document.getElementById('pf-sheet-blueprint');
+    if (bp) {
+      const targetH = state.sheetKey === 'a4' ? 124 : 122;
+      const targetW = Math.round((targetH * layout.sheetW) / layout.sheetH);
+      bp.style.width = `${targetW}px`;
+      bp.style.height = `${targetH}px`;
+
+      const scale = targetW / layout.sheetW;
+      const cellW = Math.max(4, size.w_px * scale);
+      const cellH = Math.max(4, size.h_px * scale);
+
+      const slotsHtml = layout.positions
+        .map((pos) => {
+          const left = (pos.x * scale).toFixed(2);
+          const top = (pos.y * scale).toFixed(2);
+          const borderStyle = state.cutLines
+            ? '1px solid rgba(100,116,139,0.55)'
+            : '1px solid rgba(17,20,26,0.12)';
+          const fillColor = state.bgKey === 'keep' ? '#252B36' : bg.hex;
+          const imgHtml = state.previewObjectUrl
+            ? `<img src="${escHtml(state.previewObjectUrl)}" alt="" style="width:100%;height:100%;object-fit:cover;display:block;opacity:0.92;" />`
+            : `<span style="display:block;width:44%;height:44%;border-radius:999px;background:rgba(255,255,255,0.45);margin:auto;"></span>`;
+          return `<div style="position:absolute;left:${left}px;top:${top}px;width:${cellW.toFixed(2)}px;height:${cellH.toFixed(2)}px;background:${escHtml(fillColor)};border:${borderStyle};display:flex;align-items:center;overflow:hidden;box-sizing:border-box;">${imgHtml}</div>`;
+        })
+        .join('');
+
+      bp.innerHTML = `
+        ${slotsHtml}
+        <div style="position:absolute;left:5px;right:5px;bottom:2px;height:2px;border-radius:2px;background:#CBD5E1;"></div>
+      `;
+    }
+
+    const sheetUpper = state.sheetKey.toUpperCase();
     setText(
-      'pf-result-meta',
-      `${item.size_label} (${item.width_px}x${item.height_px} px) - ${item.sheet_label} (${item.copies} foto) - Latar ${item.bg_label}`
+      'pf-blueprint-summary',
+      `${sheetUpper} · ${layout.cols}×${layout.rows} (${layout.count} foto${state.copies === 0 ? ' penuh' : ''})`
+    );
+    setText(
+      'pf-copies-caption',
+      state.copies === 0 ? `Penuh ${layout.maxCopies}×` : `${layout.count} dari maks ${layout.maxCopies}×`
     );
 
-    const singleBtn = document.getElementById('pf-res-tab-single');
-    const sheetBtn = document.getElementById('pf-res-tab-sheet');
-    const isSingle = state.resultVariant !== 'sheet';
-    if (singleBtn) {
-      singleBtn.className = isSingle
-        ? 'pf-press px-2.5 py-1 rounded-lg bg-[#0F1D2B] text-white text-[11px] font-extrabold'
-        : 'pf-press px-2.5 py-1 rounded-lg text-[#526577] text-[11px] font-bold';
-    }
-    if (sheetBtn) {
-      sheetBtn.className = !isSingle
-        ? 'pf-press px-2.5 py-1 rounded-lg bg-[#0F1D2B] text-white text-[11px] font-extrabold'
-        : 'pf-press px-2.5 py-1 rounded-lg text-[#526577] text-[11px] font-bold';
+    const sizeDisp = size.disp || size.label;
+    setText('pf-dock-summary', `${sizeDisp} · ${bg.label}`);
+    setText('pf-dock-sub', `${sheetUpper} · ${layout.count} foto · 300 DPI`);
+  }
+
+  function updateViewfinder() {
+    const size = state.sizes[state.sizeKey] || DEFAULT_SIZES['3x4'];
+    const bg = getActiveBgInfo();
+    const sizeDisp = size.disp || size.label;
+
+    setText('pf-top-spec', `${sizeDisp} · 300 DPI`);
+    setText('pf-hud-spec', `${size.w_px}×${size.h_px} px · 300 DPI`);
+    setText('pf-hud-zoom', `${state.zoom.toFixed(2)}×`);
+    setText('pf-hud-bg', bg.shortLabel);
+    setText('pf-size-desc-label', size.desc || '');
+
+    const codeText =
+      state.bgKey === 'keep' ? 'Latar Asli Foto' : `${bg.label} · ${String(bg.hex).toUpperCase()}`;
+    setText('pf-bg-code-label', codeText);
+
+    const bgDot = document.getElementById('pf-bg-dot');
+    if (bgDot) {
+      bgDot.style.background =
+        state.bgKey === 'keep'
+          ? 'linear-gradient(135deg, #374151, #111827)'
+          : bg.hex;
     }
 
-    const resImg = document.getElementById('pf-result-img');
-    if (resImg && item.id) {
-      resImg.src = fileUrl(item.id, isSingle ? 'single' : 'sheet', false);
+    const customDot = document.getElementById('pf-custom-dot');
+    if (customDot && state.bgKey === 'custom') {
+      customDot.style.background = state.customBgHex;
+    }
+
+    setText(
+      'pf-bg-note-text',
+      state.bgKey === 'keep'
+        ? 'Latar asli foto dipertahankan tanpa segmentasi AI.'
+        : `Latar ${bg.label} (${bg.hex}) diganti otomatis AI U2NET saat proses 300 DPI.`
+    );
+
+    const frame = document.getElementById('pf-stage-frame');
+    if (frame) {
+      const scale = Math.min(204 / size.w_px, 232 / size.h_px);
+      frame.style.width = `${Math.round(size.w_px * scale)}px`;
+      frame.style.height = `${Math.round(size.h_px * scale)}px`;
+      frame.style.backgroundColor = state.bgKey === 'keep' ? '#191D24' : bg.hex;
+    }
+
+    const img = document.getElementById('pf-preview-img');
+    const empty = document.getElementById('pf-empty-stage');
+    const guide = document.getElementById('pf-guide-overlay');
+    const hint = document.getElementById('pf-gesture-hint');
+    const hasPhoto = Boolean(state.previewObjectUrl);
+
+    if (img) {
+      img.classList.toggle('hidden', !hasPhoto);
+      const txPct = (-state.offsetX * 45).toFixed(2);
+      const tyPct = (-state.offsetY * 45).toFixed(2);
+      img.style.transform = `translate(${txPct}%, ${tyPct}%) scale(${state.zoom.toFixed(3)})`;
+      img.style.filter = `brightness(${state.brightness.toFixed(2)}) contrast(${state.contrast.toFixed(2)})`;
+    }
+    if (empty) empty.classList.toggle('hidden', hasPhoto);
+    if (guide) guide.classList.toggle('hidden', !(hasPhoto && state.showGuide));
+    if (hint) hint.classList.toggle('hidden', !hasPhoto);
+
+    const guideBtn = document.getElementById('pf-guide-btn');
+    if (guideBtn) {
+      guideBtn.className = state.showGuide
+        ? 'pf-btn pf-hover-chamber h-8 px-2.5 rounded-lg bg-white/18 border border-white/25 text-[11.5px] font-semibold text-white'
+        : 'pf-btn pf-hover-chamber h-8 px-2.5 rounded-lg bg-white/[0.06] border border-white/10 text-[11.5px] font-semibold text-[#9CA3AF]';
+    }
+
+    const isModified =
+      Math.abs(state.zoom - 1.0) > 0.01 ||
+      Math.abs(state.offsetX) > 0.005 ||
+      Math.abs(state.offsetY) > 0.005 ||
+      Math.abs(state.brightness - 1.0) > 0.01 ||
+      Math.abs(state.contrast - 1.0) > 0.01;
+    const resetChip = document.getElementById('pf-reset-chip');
+    if (resetChip) resetChip.classList.toggle('hidden', !isModified);
+
+    syncSlidersFromState();
+    renderBlueprintPreview();
+  }
+
+  function updateArchiveMeta() {
+    const total = Number(state.items.length || 0);
+    setText('pf-archive-count', String(total));
+    const sizeLabel = (state.stats && state.stats.total_size_label) || '0 B';
+    if (state.archiveStatus === 'loading' && !total) {
+      setText('pf-archive-stats', 'Memuat arsip dari server…');
+    } else {
+      setText('pf-archive-stats', `${total} proyek tersimpan · ${sizeLabel}`);
     }
   }
 
-  function updateGalleryBadges() {
-    setText('pf-gallery-badge', String(state.items.length));
-    setText('pf-stat-count', `${state.items.length} proyek tersimpan lokal (${state.stats.total_size_label || '0 B'})`);
-  }
+  function renderArchive() {
+    updateArchiveMeta();
+    const loadingEl = document.getElementById('pf-archive-loading');
+    const errorEl = document.getElementById('pf-archive-error');
+    const emptyEl = document.getElementById('pf-archive-empty');
+    const gridEl = document.getElementById('pf-archive-grid');
+    if (!gridEl) return;
 
-  function renderGalleryList() {
-    const listEl = document.getElementById('pf-gallery-list');
-    const emptyEl = document.getElementById('pf-gallery-empty');
-    if (!listEl || !emptyEl) return;
+    const showLoading = state.archiveStatus === 'loading' && !state.items.length;
+    const showError = state.archiveStatus === 'error' && !state.items.length;
+    const showEmpty = !showLoading && !showError && !state.items.length;
 
-    if (!state.items.length) {
-      listEl.innerHTML = '';
-      emptyEl.classList.remove('hidden');
+    if (loadingEl) loadingEl.classList.toggle('hidden', !showLoading);
+    if (errorEl) {
+      errorEl.classList.toggle('hidden', !showError);
+      if (showError) setText('pf-archive-error-msg', state.archiveError || 'Gagal memuat arsip pas foto.');
+    }
+    if (emptyEl) emptyEl.classList.toggle('hidden', !showEmpty);
+
+    if (showLoading || showError || showEmpty) {
+      gridEl.innerHTML = '';
       return;
     }
 
-    emptyEl.classList.add('hidden');
-    listEl.innerHTML = state.items
+    gridEl.innerHTML = state.items
       .map((item) => {
-        const thumbSrc = fileUrl(item.id, 'single', false);
+        const thumbUrl = fileUrl(item.id, 'single', false);
+        const sizeLabel = item.size_label || item.size_key || '3x4 cm';
+        const sheetKey = String(item.sheet_key || '4r').toUpperCase();
+        const title = middleTruncate(item.title || `Pas Foto ${sizeLabel}`, 34);
         return `
-          <article class="rounded-2xl bg-white border border-[#D8E2EA] p-3.5 space-y-2.5">
-            <div class="flex items-start gap-3">
-              <img src="${escHtml(thumbSrc)}" alt="${escHtml(item.title)}" class="w-12 h-16 rounded-lg object-cover border border-[#D8E2EA] shrink-0"/>
-              <div class="min-w-0 flex-1">
-                <div class="flex items-center gap-1.5 flex-wrap">
-                  <span class="px-2 py-0.5 rounded-md bg-[#EFF3F6] text-[10px] font-extrabold text-[#0B7A8A]">${escHtml(item.size_label || item.size_key)}</span>
-                  <span class="text-[11px] font-semibold text-[#526577]">${Number(item.copies || 0)}x (${escHtml(item.sheet_key || '4r').toUpperCase()})</span>
-                </div>
-                <h4 class="text-[13.5px] font-extrabold text-[#0F1D2B] truncate mt-1">${escHtml(item.title)}</h4>
-                <p class="text-[11px] text-[#526577]">Latar ${escHtml(item.bg_label || '-')} - ${escHtml(item.sheet_size_label || '-')}</p>
-              </div>
-              <button type="button" onclick="pasfoto.openDeleteConfirm(${Number(item.id)})" class="pf-press w-8 h-8 rounded-xl bg-[#FFF1EE] text-[#E04F33] flex items-center justify-center shrink-0" aria-label="Hapus item">
-                <svg viewBox="0 0 20 20" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 5.5h13M8 3.5h4M5.5 5.5l.8 10.5a1.5 1.5 0 0 0 1.5 1.4h4.4a1.5 1.5 0 0 0 1.5-1.4l.8-10.5"/></svg>
-              </button>
+          <article class="rounded-2xl bg-white border border-[var(--pf-border)] p-2.5 flex flex-col gap-2 shadow-sm">
+            <button type="button" onclick="pasfoto.openArchiveItem(${Number(item.id)})" class="pf-btn relative w-full aspect-[3/4] rounded-xl overflow-hidden bg-[#111317] border border-[var(--pf-border)] block text-left">
+              <img src="${escHtml(thumbUrl)}" alt="${escHtml(title)}" loading="lazy" class="w-full h-full object-cover" />
+              <span class="pf-mono absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded-md bg-[#111317]/80 text-white text-[10px] font-semibold">
+                ${escHtml(sizeLabel)}
+              </span>
+              <span class="pf-mono absolute bottom-1.5 right-1.5 px-1.5 py-0.5 rounded-md bg-white/90 text-[#111317] text-[10px] font-semibold">
+                ${Number(item.copies || 1)}× ${escHtml(sheetKey)}
+              </span>
+            </button>
+
+            <div class="min-w-0 px-0.5">
+              <h4 class="text-[12.5px] font-bold text-[#111317] truncate">${escHtml(title)}</h4>
+              <p class="pf-mono text-[10.5px] text-[#5A616E] truncate mt-0.5">Latar ${escHtml(item.bg_label || '-')}</p>
             </div>
-            <div class="grid grid-cols-3 gap-1.5">
-              <button type="button" onclick="pasfoto.downloadItem(${Number(item.id)}, 'single')" class="pf-press py-2 px-2 rounded-xl bg-[#0F1D2B] text-white text-[11px] font-bold">Satuan</button>
-              <button type="button" onclick="pasfoto.downloadItem(${Number(item.id)}, 'pdf')" class="pf-press pf-hover-surface py-2 px-2 rounded-xl bg-[#EFF3F6] border border-[#D8E2EA] text-[#E04F33] text-[11px] font-extrabold">PDF Cetak</button>
-              <button type="button" onclick="pasfoto.sendTelegram(${Number(item.id)}, 'sheet')" class="pf-press pf-hover-surface py-2 px-2 rounded-xl bg-white border border-[#D8E2EA] text-[#0B7A8A] text-[11px] font-extrabold">Telegram</button>
+
+            <div class="flex items-center gap-1.5 pt-0.5">
+              <button type="button" onclick="pasfoto.openArchiveItem(${Number(item.id)})" class="pf-btn pf-hover-ink flex-1 py-1.5 px-2 rounded-lg bg-[#111317] text-white text-[11px] font-semibold">
+                Buka
+              </button>
+              <button type="button" onclick="pasfoto.openDeleteConfirm(${Number(item.id)})" class="pf-btn w-8 h-7 rounded-lg bg-[#FDECE8] text-[#E5431F] flex items-center justify-center shrink-0" aria-label="Hapus item">
+                <svg viewBox="0 0 20 20" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 5.5h13M8 3.5h4M5.5 5.5l.8 10.5a1.5 1.5 0 0 0 1.5 1.4h4.4a1.5 1.5 0 0 0 1.5-1.4l.8-10.5"/></svg>
+              </button>
             </div>
           </article>
         `;
@@ -38223,19 +38838,68 @@ body.dark,
       .join('');
   }
 
-  async function fetchItems() {
-    try {
-      const res = await apiJson('/api/pasfoto/items?limit=40', { method: 'GET' });
-      state.items = Array.isArray(res.items) ? res.items : [];
-      if (res.stats) state.stats = res.stats;
-      updateGalleryBadges();
-      renderGalleryList();
-    } catch (e) {}
+  function renderLastProofBanner() {
+    const btn = document.getElementById('pf-last-proof-btn');
+    if (!btn) return;
+    if (!state.activeResult || !state.activeResult.id) {
+      btn.classList.add('hidden');
+      return;
+    }
+    const item = state.activeResult;
+    btn.classList.remove('hidden');
+    const thumb = document.getElementById('pf-last-proof-thumb');
+    if (thumb) thumb.src = fileUrl(item.id, 'single', false);
+    setText('pf-last-proof-title', middleTruncate(item.title || `Pas Foto ${item.size_label}`, 36));
+    setText(
+      'pf-last-proof-sub',
+      `${item.size_label} · ${Number(item.copies || 1)}× ${String(item.sheet_key || '4r').toUpperCase()} · 300 DPI`
+    );
+  }
+
+  function renderResultSheetContent() {
+    const item = state.activeResult;
+    if (!item) return;
+
+    setText('pf-res-title', middleTruncate(item.title || `Pas Foto ${item.size_label}`, 40));
+    setText(
+      'pf-res-meta',
+      `${item.size_label} (${item.width_px}×${item.height_px} px) · ${Number(item.copies || 1)} foto · Latar ${item.bg_label || '-'}`
+    );
+    setText('pf-res-single-size', item.single_size_label || '300 DPI');
+    setText('pf-res-sheet-size', item.sheet_size_label || String(item.sheet_key || '4r').toUpperCase());
+
+    const isSingle = state.resultVariant !== 'sheet';
+    const tabSingle = document.getElementById('pf-proof-tab-single');
+    const tabSheet = document.getElementById('pf-proof-tab-sheet');
+    if (tabSingle) {
+      tabSingle.className = isSingle
+        ? 'pf-btn py-1.5 px-2 rounded-lg text-[12px] font-bold bg-white text-[#111317] shadow-sm'
+        : 'pf-btn py-1.5 px-2 rounded-lg text-[12px] font-semibold text-[#5A616E]';
+    }
+    if (tabSheet) {
+      tabSheet.className = !isSingle
+        ? 'pf-btn py-1.5 px-2 rounded-lg text-[12px] font-bold bg-white text-[#111317] shadow-sm'
+        : 'pf-btn py-1.5 px-2 rounded-lg text-[12px] font-semibold text-[#5A616E]';
+    }
+
+    const img = document.getElementById('pf-proof-img');
+    const loader = document.getElementById('pf-proof-loading');
+    if (img && item.id) {
+      if (loader) loader.classList.remove('hidden');
+      img.onload = () => {
+        if (loader) loader.classList.add('hidden');
+      };
+      img.onerror = () => {
+        if (loader) loader.classList.add('hidden');
+      };
+      img.src = fileUrl(item.id, isSingle ? 'single' : 'sheet', false);
+    }
   }
 
   function openSheet(id) {
     const el = document.getElementById(id);
     if (!el) return;
+    el.setAttribute('aria-hidden', 'false');
     el.classList.add('pf-open');
     requestAnimationFrame(() => el.classList.add('pf-visible'));
   }
@@ -38243,6 +38907,7 @@ body.dark,
   function closeSheet(id) {
     const el = document.getElementById(id);
     if (!el) return;
+    el.setAttribute('aria-hidden', 'true');
     el.classList.remove('pf-visible');
     setTimeout(() => {
       el.classList.remove('pf-open');
@@ -38256,17 +38921,18 @@ body.dark,
         backdrop.style.transition = '';
         backdrop.style.opacity = '';
       }
-    }, 220);
+    }, 240);
   }
 
-  function attachSwipeDismiss(handleId, closeFn) {
+  function bindSheetDrag(handleId, closeFn) {
     const handle = document.getElementById(handleId);
-    if (!handle || handle.dataset.pfSwipeBound) return;
-    handle.dataset.pfSwipeBound = '1';
+    if (!handle || handle.dataset.pfDragBound) return;
+    handle.dataset.pfDragBound = '1';
+
+    let pointerId = null;
     let startY = 0;
     let startTime = 0;
     let lastDy = 0;
-    let tracking = false;
 
     const getLayers = () => {
       const modal = handle.closest('.pf-sheet-modal');
@@ -38276,34 +38942,37 @@ body.dark,
       };
     };
 
-    handle.addEventListener('touchstart', (e) => {
-      if (e.touches.length !== 1) return;
-      startY = e.touches[0].clientY;
+    handle.addEventListener('pointerdown', (e) => {
+      if (e.button && e.button !== 0) return;
+      pointerId = e.pointerId;
+      startY = e.clientY;
       startTime = Date.now();
       lastDy = 0;
-      tracking = true;
+      if (handle.setPointerCapture) {
+        try { handle.setPointerCapture(pointerId); } catch (err) {}
+      }
       const { panel, backdrop } = getLayers();
       if (panel) panel.style.transition = 'none';
       if (backdrop) backdrop.style.transition = 'none';
-    }, { passive: true });
+    });
 
-    handle.addEventListener('touchmove', (e) => {
-      if (!tracking || e.touches.length !== 1) return;
-      const dy = Math.max(0, e.touches[0].clientY - startY);
+    handle.addEventListener('pointermove', (e) => {
+      if (pointerId !== e.pointerId) return;
+      const dy = Math.max(0, e.clientY - startY);
       lastDy = dy;
       const { panel, backdrop } = getLayers();
       if (panel) panel.style.transform = `translateY(${dy}px)`;
-      if (backdrop) backdrop.style.opacity = String(Math.max(0.15, 1 - dy / 280));
-    }, { passive: true });
+      if (backdrop) backdrop.style.opacity = String(Math.max(0.15, 1 - dy / 300));
+    });
 
-    const finish = () => {
-      if (!tracking) return;
-      tracking = false;
+    const finish = (e) => {
+      if (pointerId !== e.pointerId) return;
+      pointerId = null;
       const { panel, backdrop } = getLayers();
       if (panel) panel.style.transition = '';
       if (backdrop) backdrop.style.transition = '';
       const vel = lastDy / Math.max(16, Date.now() - startTime);
-      if (lastDy > 75 || (lastDy > 20 && vel > 0.45)) {
+      if (lastDy > 85 || (lastDy > 24 && vel > 0.45)) {
         if (panel) panel.style.transform = 'translateY(100%)';
         if (backdrop) backdrop.style.opacity = '0';
         haptic('light');
@@ -38313,8 +38982,165 @@ body.dark,
         if (backdrop) backdrop.style.opacity = '';
       }
     };
-    handle.addEventListener('touchend', finish, { passive: true });
-    handle.addEventListener('touchcancel', finish, { passive: true });
+
+    handle.addEventListener('pointerup', finish);
+    handle.addEventListener('pointercancel', finish);
+  }
+
+  function bindViewfinderGestures() {
+    const frame = document.getElementById('pf-stage-frame');
+    if (!frame || frame.dataset.pfGestureBound) return;
+    frame.dataset.pfGestureBound = '1';
+
+    const activePointers = new Map();
+    let mode = 'idle'; // 'pan' | 'pinch'
+    let startPanX = 0;
+    let startPanY = 0;
+    let startOx = 0;
+    let startOy = 0;
+    let startPinchDist = 0;
+    let startZoom = 1.0;
+    let lastTapAt = 0;
+
+    function getPairDist() {
+      const pts = Array.from(activePointers.values());
+      if (pts.length < 2) return 0;
+      const dx = pts[0].x - pts[1].x;
+      const dy = pts[0].y - pts[1].y;
+      return Math.hypot(dx, dy);
+    }
+
+    frame.addEventListener('pointerdown', (e) => {
+      if (!state.previewObjectUrl) return;
+      if (e.button && e.button !== 0) return;
+
+      activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (frame.setPointerCapture) {
+        try { frame.setPointerCapture(e.pointerId); } catch (err) {}
+      }
+
+      if (activePointers.size === 1) {
+        mode = 'pan';
+        startPanX = e.clientX;
+        startPanY = e.clientY;
+        startOx = state.offsetX;
+        startOy = state.offsetY;
+        frame.classList.add('pf-is-panning');
+      } else if (activePointers.size === 2) {
+        mode = 'pinch';
+        startPinchDist = Math.max(10, getPairDist());
+        startZoom = state.zoom;
+      }
+    });
+
+    frame.addEventListener('pointermove', (e) => {
+      if (!activePointers.has(e.pointerId) || !state.previewObjectUrl) return;
+      activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+      if (mode === 'pinch' && activePointers.size >= 2) {
+        const dist = getPairDist();
+        if (dist > 0 && startPinchDist > 0) {
+          state.zoom = clamp(startZoom * (dist / startPinchDist), 1.0, 2.4);
+          updateViewfinder();
+        }
+      } else if (mode === 'pan' && activePointers.size === 1) {
+        const rect = frame.getBoundingClientRect();
+        const fw = Math.max(120, rect.width || 170);
+        const fh = Math.max(140, rect.height || 232);
+        const dx = e.clientX - startPanX;
+        const dy = e.clientY - startPanY;
+        // Drag kanan -> foto bergeser ke kanan -> offsetX mengecil agar backend crop konsisten
+        const factor = 0.45 * Math.max(1.0, state.zoom);
+        state.offsetX = clamp(startOx - dx / (fw * factor), -0.40, 0.40);
+        state.offsetY = clamp(startOy - dy / (fh * factor), -0.40, 0.40);
+        updateViewfinder();
+      }
+    });
+
+    const endPointer = (e) => {
+      if (!activePointers.has(e.pointerId)) return;
+      activePointers.delete(e.pointerId);
+
+      if (activePointers.size === 1) {
+        const remaining = Array.from(activePointers.values())[0];
+        mode = 'pan';
+        startPanX = remaining.x;
+        startPanY = remaining.y;
+        startOx = state.offsetX;
+        startOy = state.offsetY;
+      } else if (activePointers.size === 0) {
+        if (mode === 'pan' && state.previewObjectUrl) {
+          const moved = Math.hypot(e.clientX - startPanX, e.clientY - startPanY);
+          if (moved < 6) {
+            const now = Date.now();
+            if (now - lastTapAt < 280) {
+              pasfoto.resetFraming();
+              lastTapAt = 0;
+            } else {
+              lastTapAt = now;
+            }
+          }
+        }
+        mode = 'idle';
+        frame.classList.remove('pf-is-panning');
+      }
+    };
+
+    frame.addEventListener('pointerup', endPointer);
+    frame.addEventListener('pointercancel', endPointer);
+
+    frame.addEventListener(
+      'wheel',
+      (e) => {
+        if (!state.previewObjectUrl) return;
+        e.preventDefault();
+        const delta = e.deltaY < 0 ? 0.06 : -0.06;
+        state.zoom = clamp(state.zoom + delta, 1.0, 2.4);
+        updateViewfinder();
+      },
+      { passive: false }
+    );
+  }
+
+  async function fetchItems() {
+    if (state.archiveAbort) {
+      try { state.archiveAbort.abort(); } catch (e) {}
+    }
+    const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    state.archiveAbort = ctrl;
+    state.archiveStatus = 'loading';
+    state.archiveError = '';
+    renderArchive();
+
+    try {
+      const res = await apiJson('/api/pasfoto/items?limit=40', {
+        method: 'GET',
+        signal: ctrl ? ctrl.signal : undefined,
+      });
+      if (res.sizes && typeof res.sizes === 'object') {
+        Object.keys(res.sizes).forEach((k) => {
+          state.sizes[k] = Object.assign({}, DEFAULT_SIZES[k] || {}, res.sizes[k]);
+        });
+      }
+      if (res.backgrounds && typeof res.backgrounds === 'object') {
+        state.backgrounds = Object.assign({}, DEFAULT_BGS, res.backgrounds);
+      }
+      if (res.sheets && typeof res.sheets === 'object') {
+        Object.keys(res.sheets).forEach((k) => {
+          state.sheets[k] = Object.assign({}, DEFAULT_SHEETS[k] || {}, res.sheets[k]);
+        });
+      }
+      state.items = Array.isArray(res.items) ? res.items : [];
+      if (res.stats) state.stats = res.stats;
+      state.archiveStatus = 'ready';
+      renderArchive();
+      updateViewfinder();
+    } catch (err) {
+      if (err && err.name === 'AbortError') return;
+      state.archiveStatus = 'error';
+      state.archiveError = (err && err.message) || 'Gagal memuat arsip.';
+      renderArchive();
+    }
   }
 
   function triggerBlobDownload(blob, filename) {
@@ -38328,115 +39154,176 @@ body.dark,
     setTimeout(() => URL.revokeObjectURL(url), 1500);
   }
 
-  // ==================== PUBLIC CONTROLLER ====================
   const pasfoto = {
     init() {
       state.userId = resolveUserId();
       if (!state.initialized) {
         state.initialized = true;
-        updateViewfinderVisuals();
-        attachSwipeDismiss('pf-gallery-drag-handle', () => pasfoto.closeGallerySheet());
+        bindViewfinderGestures();
+        bindSheetDrag('pf-result-drag', () => pasfoto.closeResultSheet());
+        bindSheetDrag('pf-archive-drag', () => pasfoto.closeArchive());
+        updateViewfinder();
       }
       fetchItems();
     },
 
+    triggerUpload() {
+      const input = document.getElementById('pf-file-input');
+      if (input) input.click();
+    },
+
     onFilePicked(fileList) {
-      const f = fileList && fileList[0];
-      if (!f) return;
-      state.sourceFile = f;
+      const file = fileList && fileList[0];
+      if (!file) return;
+      if (file.type && !file.type.startsWith('image/')) {
+        notify('Pilih berkas gambar JPG, PNG, atau WebP');
+        return;
+      }
+
+      state.sourceFile = file;
       if (state.previewObjectUrl && typeof URL !== 'undefined' && URL.revokeObjectURL) {
         try { URL.revokeObjectURL(state.previewObjectUrl); } catch (e) {}
         state.previewObjectUrl = '';
       }
       try {
         if (typeof URL !== 'undefined' && URL.createObjectURL) {
-          state.previewObjectUrl = URL.createObjectURL(f);
+          state.previewObjectUrl = URL.createObjectURL(file);
         }
       } catch (e) {}
 
       const img = document.getElementById('pf-preview-img');
-      const emptyBox = document.getElementById('pf-empty-viewfinder');
-      if (img) {
-        img.src = state.previewObjectUrl;
-        img.classList.remove('hidden');
-      }
-      if (emptyBox) emptyBox.classList.add('hidden');
-      setText('pf-source-name', f.name || 'Foto Terpilih');
+      if (img) img.src = state.previewObjectUrl;
+
+      setText('pf-upload-btn-label', 'Ganti Foto');
+      const mb = file.size ? ` · ${(file.size / (1024 * 1024)).toFixed(file.size >= 1024 * 1024 ? 1 : 2)} MB` : '';
+      setText('pf-file-meta', `${middleTruncate(file.name || 'foto.jpg', 24)}${mb}`);
       haptic('light');
-      updateViewfinderVisuals();
+      updateViewfinder();
+    },
+
+    switchTab(tabKey) {
+      if (!Object.prototype.hasOwnProperty.call(TAB_INDEX, tabKey)) return;
+      state.activeTab = tabKey;
+      haptic('light');
+
+      const ind = document.getElementById('pf-tab-indicator');
+      if (ind) ind.style.transform = `translateX(${TAB_INDEX[tabKey] * 100}%)`;
+
+      const tabBtns = document.querySelectorAll('#screen-pasfoto .pf-tab-btn');
+      tabBtns.forEach((btn) => {
+        const active = btn.dataset && btn.dataset.pfTab === tabKey;
+        btn.classList.toggle('font-bold', active);
+        btn.classList.toggle('font-semibold', !active);
+        btn.classList.toggle('text-[#111317]', active);
+        btn.classList.toggle('text-[#5A616E]', !active);
+      });
+
+      ['format', 'frame', 'print'].forEach((k) => {
+        const panel = document.getElementById(`pf-panel-${k}`);
+        if (panel) panel.classList.toggle('hidden', k !== tabKey);
+      });
     },
 
     selectSize(sizeKey) {
-      if (!SIZE_META[sizeKey]) return;
+      if (!state.sizes[sizeKey]) return;
       state.sizeKey = sizeKey;
       haptic('light');
-      const btns = document.querySelectorAll('#screen-pasfoto .pf-size-btn');
-      if (btns && btns.forEach) {
-        btns.forEach((btn) => {
-          const active = btn.dataset && btn.dataset.pfSize === sizeKey;
-          btn.className = active
-            ? 'pf-press pf-size-btn py-2 px-2 rounded-xl border border-[#0B7A8A] bg-[#0F1D2B] text-white text-center'
-            : 'pf-press pf-size-btn py-2 px-2 rounded-xl border border-[#D8E2EA] bg-[#F6F9FB] text-center';
-        });
-      }
-      updateViewfinderVisuals();
+      document.querySelectorAll('#screen-pasfoto .pf-size-card').forEach((btn) => {
+        const active = btn.dataset && btn.dataset.pfSize === sizeKey;
+        btn.classList.toggle('pf-active', active);
+      });
+      updateViewfinder();
     },
 
     selectBg(bgKey) {
       state.bgKey = bgKey;
       haptic('light');
-      const btns = document.querySelectorAll('#screen-pasfoto .pf-bg-btn');
-      if (btns && btns.forEach) {
-        btns.forEach((btn) => {
-          const active = btn.dataset && btn.dataset.pfBg === bgKey;
-          btn.classList.toggle('border-2', active);
-          btn.classList.toggle('border-[#0F1D2B]', active);
-        });
-      }
-      updateViewfinderVisuals();
+      document.querySelectorAll('#screen-pasfoto .pf-swatch-btn').forEach((btn) => {
+        const active = btn.dataset && btn.dataset.pfBg === bgKey;
+        btn.classList.toggle('pf-active', active);
+      });
+      updateViewfinder();
     },
 
     onCustomBgChange(hex) {
-      state.customBgHex = String(hex || '#CC1B2B');
+      state.customBgHex = String(hex || '#CC1B2B').toUpperCase();
       pasfoto.selectBg('custom');
+    },
+
+    selectSheet(sheetKey) {
+      if (!state.sheets[sheetKey]) return;
+      state.sheetKey = sheetKey;
+      haptic('light');
+      document.querySelectorAll('#screen-pasfoto [data-pf-sheet]').forEach((btn) => {
+        btn.classList.toggle('pf-active', btn.dataset.pfSheet === sheetKey);
+      });
+      renderBlueprintPreview();
+    },
+
+    selectCopies(count) {
+      state.copies = Number(count || 0);
+      haptic('light');
+      document.querySelectorAll('#screen-pasfoto [data-pf-copies]').forEach((btn) => {
+        btn.classList.toggle('pf-active', Number(btn.dataset.pfCopies) === state.copies);
+      });
+      renderBlueprintPreview();
+    },
+
+    onCutLinesChange() {
+      const el = document.getElementById('pf-cut-lines');
+      state.cutLines = Boolean(el && el.checked);
+      haptic('light');
+      renderBlueprintPreview();
+    },
+
+    onControlChange() {
+      state.zoom = clamp(Number(getVal('pf-zoom') || 1.0), 1.0, 2.4);
+      state.offsetX = clamp(Number(getVal('pf-offset-x') || 0), -0.40, 0.40);
+      state.offsetY = clamp(Number(getVal('pf-offset-y') || 0), -0.40, 0.40);
+      state.brightness = clamp(Number(getVal('pf-brightness') || 1.0), 0.80, 1.25);
+      state.contrast = clamp(Number(getVal('pf-contrast') || 1.0), 0.85, 1.25);
+      updateViewfinder();
+    },
+
+    nudgeZoom(delta) {
+      state.zoom = clamp(Number((state.zoom + delta).toFixed(2)), 1.0, 2.4);
+      haptic('light');
+      updateViewfinder();
     },
 
     toggleGuide() {
       state.showGuide = !state.showGuide;
-      const g = document.getElementById('pf-guide-overlay');
-      if (g) g.classList.toggle('hidden', !state.showGuide);
       haptic('light');
+      updateViewfinder();
     },
 
     resetFraming() {
-      setVal('pf-zoom', '1.0');
-      setVal('pf-offset-x', '0');
-      setVal('pf-offset-y', '0');
-      setVal('pf-brightness', '1.0');
-      setVal('pf-contrast', '1.0');
+      state.zoom = 1.0;
+      state.offsetX = 0.0;
+      state.offsetY = 0.0;
+      state.brightness = 1.0;
+      state.contrast = 1.0;
       haptic('light');
-      updateViewfinderVisuals();
-    },
-
-    updateFraming() {
-      updateViewfinderVisuals();
+      updateViewfinder();
     },
 
     async generate() {
       if (state.busy) return;
       if (!state.sourceFile) {
         notify('Pilih foto potret terlebih dahulu');
+        pasfoto.triggerUpload();
         return;
       }
 
-      const btn = document.getElementById('pf-btn-generate');
-      const btnSpan = btn ? btn.querySelector('span') : null;
+      const btn = document.getElementById('pf-generate-btn');
+      const labelEl = document.getElementById('pf-generate-label');
       state.busy = true;
       if (btn) {
         btn.disabled = true;
-        btn.style.opacity = '0.7';
+        btn.style.opacity = '0.72';
       }
-      if (btnSpan) btnSpan.innerText = 'Memproses AI & 300 DPI...';
+      if (labelEl) labelEl.innerText = 'Memproses AI…';
+      haptic('medium');
 
       try {
         const fd = new FormData();
@@ -38444,52 +39331,74 @@ body.dark,
         fd.append('size_key', state.sizeKey);
         fd.append('bg_key', state.bgKey);
         if (state.bgKey === 'custom') fd.append('custom_bg_hex', state.customBgHex);
-        fd.append('zoom', getVal('pf-zoom') || '1.0');
-        fd.append('offset_x', getVal('pf-offset-x') || '0');
-        fd.append('offset_y', getVal('pf-offset-y') || '0');
-        fd.append('brightness', getVal('pf-brightness') || '1.0');
-        fd.append('contrast', getVal('pf-contrast') || '1.0');
-        fd.append('sheet_key', getVal('pf-sheet-key') || '4r');
-        fd.append('copies', getVal('pf-copies') || '0');
-        const cutEl = document.getElementById('pf-cut-lines');
-        fd.append('add_cut_lines', cutEl && cutEl.checked ? '1' : '0');
-        if (getVal('pf-title').trim()) fd.append('title', getVal('pf-title').trim());
+        fd.append('zoom', state.zoom.toFixed(2));
+        fd.append('offset_x', state.offsetX.toFixed(3));
+        fd.append('offset_y', state.offsetY.toFixed(3));
+        fd.append('brightness', state.brightness.toFixed(2));
+        fd.append('contrast', state.contrast.toFixed(2));
+        fd.append('sheet_key', state.sheetKey);
+        fd.append('copies', String(state.copies || 0));
+        fd.append('add_cut_lines', state.cutLines ? '1' : '0');
+
+        const titleVal = getVal('pf-title-input').trim();
+        if (titleVal) fd.append('title', titleVal);
 
         const res = await apiJson('/api/pasfoto/generate', { method: 'POST', body: fd });
         if (res && res.item) {
-          state.currentResult = res.item;
+          state.activeResult = res.item;
           state.resultVariant = 'single';
-          // 0ms update: prepend item langsung ke riwayat tanpa fetch GET ulang
           state.items = [res.item, ...state.items.filter((x) => x.id !== res.item.id)];
           if (res.stats) state.stats = res.stats;
-          updateGalleryBadges();
-          renderGalleryList();
-          renderResultCard();
+          state.archiveStatus = 'ready';
+          renderArchive();
+          renderLastProofBanner();
+          pasfoto.openCurrentResult();
         }
         haptic('medium');
-        notify('Pas foto 300 DPI siap diunduh');
+        notify('Pas foto 300 DPI siap');
       } catch (err) {
-        notify(err.message || 'Gagal memproses pas foto');
+        notify((err && err.message) || 'Gagal memproses pas foto');
       } finally {
         state.busy = false;
         if (btn) {
           btn.disabled = false;
           btn.style.opacity = '1';
         }
-        if (btnSpan) btnSpan.innerText = 'Proses Pas Foto 300 DPI';
+        if (labelEl) labelEl.innerText = 'Proses 300 DPI';
       }
     },
 
-    switchResultPreview(variant) {
+    openCurrentResult() {
+      if (!state.activeResult) return;
+      renderResultSheetContent();
+      openSheet('pf-result-sheet');
+      haptic('light');
+    },
+
+    openArchiveItem(itemId) {
+      const found = state.items.find((x) => Number(x.id) === Number(itemId));
+      if (!found) return;
+      state.activeResult = found;
+      state.resultVariant = 'single';
+      renderLastProofBanner();
+      closeSheet('pf-archive-sheet');
+      setTimeout(() => pasfoto.openCurrentResult(), 120);
+    },
+
+    closeResultSheet() {
+      closeSheet('pf-result-sheet');
+    },
+
+    switchResultVariant(variant) {
       state.resultVariant = variant === 'sheet' ? 'sheet' : 'single';
       haptic('light');
-      renderResultCard();
+      renderResultSheetContent();
     },
 
     async downloadItem(itemId, variant) {
       const varKey = variant || 'single';
       try {
-        notify('Menyiapkan unduhan 300 DPI...');
+        notify('Menyiapkan unduhan 300 DPI…');
         const resp = await fetch(fileUrl(itemId, varKey, true), { method: 'GET', cache: 'no-store' });
         if (!resp.ok) {
           const err = await resp.json().catch(() => ({}));
@@ -38501,95 +39410,106 @@ body.dark,
         triggerBlobDownload(blob, fname);
         notify('Berkas berhasil diunduh');
       } catch (err) {
-        notify(err.message || 'Gagal mengunduh berkas');
+        notify((err && err.message) || 'Gagal mengunduh berkas');
       }
     },
 
-    downloadResult(variant) {
-      if (!state.currentResult || !state.currentResult.id) return;
-      pasfoto.downloadItem(state.currentResult.id, variant);
+    downloadActive(variant) {
+      if (!state.activeResult || !state.activeResult.id) return;
+      pasfoto.downloadItem(state.activeResult.id, variant);
     },
 
     async sendTelegram(itemId, variant) {
-      const targetId = itemId || (state.currentResult && state.currentResult.id);
+      const targetId = itemId || (state.activeResult && state.activeResult.id);
       if (!targetId) return;
       try {
-        notify('Mengirim ke Telegram tanpa kompresi...');
+        notify('Mengirim ke Telegram tanpa kompresi…');
         await apiJson('/api/pasfoto/send-telegram', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ item_id: targetId, variant: variant || 'sheet' }),
         });
         haptic('medium');
-        notify('Pas foto berhasil dikirim ke chat Telegram');
+        notify('Pas foto terkirim ke chat Telegram');
       } catch (err) {
-        notify(err.message || 'Gagal mengirim ke Telegram');
+        notify((err && err.message) || 'Gagal mengirim ke Telegram');
       }
     },
 
-    openGallerySheet() {
+    sendActive(variant) {
+      if (!state.activeResult || !state.activeResult.id) return;
+      pasfoto.sendTelegram(state.activeResult.id, variant);
+    },
+
+    openArchive() {
       haptic('light');
-      updateGalleryBadges();
-      renderGalleryList();
-      openSheet('pf-gallery-sheet');
+      renderArchive();
+      openSheet('pf-archive-sheet');
       fetchItems();
     },
 
-    closeGallerySheet() {
-      closeSheet('pf-gallery-sheet');
+    reloadArchive() {
+      haptic('light');
+      fetchItems();
+    },
+
+    closeArchive() {
+      closeSheet('pf-archive-sheet');
     },
 
     openDeleteConfirm(itemId) {
-      const item = state.items.find((x) => x.id === itemId);
+      const item = state.items.find((x) => Number(x.id) === Number(itemId));
       if (!item) return;
-      state.pendingDeleteId = itemId;
-      setText('pf-delete-desc', `Proyek "${item.title}" akan dihapus permanen.`);
-      const modal = document.getElementById('pf-delete-modal');
+      state.pendingDeleteId = Number(itemId);
+      setText('pf-confirm-desc', `Proyek "${middleTruncate(item.title, 34)}" akan dihapus permanen.`);
+      const modal = document.getElementById('pf-confirm-modal');
       if (modal) {
         modal.classList.remove('hidden');
         modal.classList.add('flex');
+        requestAnimationFrame(() => modal.classList.add('pf-visible'));
       }
       haptic('light');
     },
 
     closeDeleteConfirm() {
       state.pendingDeleteId = null;
-      const modal = document.getElementById('pf-delete-modal');
+      const modal = document.getElementById('pf-confirm-modal');
       if (modal) {
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
+        modal.classList.remove('pf-visible');
+        setTimeout(() => {
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+        }, 180);
       }
     },
 
-    async confirmDeleteItem() {
+    async confirmDelete() {
       const targetId = state.pendingDeleteId;
       pasfoto.closeDeleteConfirm();
       if (!targetId) return;
 
-      const idx = state.items.findIndex((x) => x.id === targetId);
+      const idx = state.items.findIndex((x) => Number(x.id) === Number(targetId));
       if (idx < 0) return;
       const removed = state.items[idx];
 
-      // 0ms optimistic removal
       state.items.splice(idx, 1);
-      if (state.currentResult && state.currentResult.id === targetId) {
-        state.currentResult = null;
-        renderResultCard();
+      if (state.activeResult && Number(state.activeResult.id) === Number(targetId)) {
+        state.activeResult = null;
+        renderLastProofBanner();
+        closeSheet('pf-result-sheet');
       }
-      updateGalleryBadges();
-      renderGalleryList();
+      renderArchive();
       haptic('medium');
       notify('Proyek pas foto dihapus');
 
       try {
         const res = await apiJson(`/api/pasfoto/items/${targetId}`, { method: 'DELETE' });
         if (res && res.stats) state.stats = res.stats;
-        updateGalleryBadges();
+        updateArchiveMeta();
       } catch (err) {
         state.items.splice(idx, 0, removed);
-        updateGalleryBadges();
-        renderGalleryList();
-        notify(err.message || 'Gagal menghapus item');
+        renderArchive();
+        notify((err && err.message) || 'Gagal menghapus item');
       }
     },
   };

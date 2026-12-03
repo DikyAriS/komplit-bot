@@ -684,13 +684,13 @@
         if (typeof pdfInitApp === 'function') pdfInitApp();
       } else if (appName === 'pasfoto') {
         currentActiveApp = 'pasfoto';
-        document.title = 'ShedapPasFoto — Studio Pas Foto 300 DPI';
+        document.title = 'ShedapPasFoto — Atelier Optik 300 DPI';
         document.body.classList.remove('spotify-mode');
-        document.body.style.backgroundColor = '#EFF3F6';
-        document.body.style.color = '#0F1D2B';
+        document.body.style.backgroundColor = '#E6E8EC';
+        document.body.style.color = '#111317';
         if (tg) {
-          if (tg.setHeaderColor) tg.setHeaderColor('#EFF3F6');
-          if (tg.setBackgroundColor) tg.setBackgroundColor('#EFF3F6');
+          if (tg.setHeaderColor) tg.setHeaderColor('#E6E8EC');
+          if (tg.setBackgroundColor) tg.setBackgroundColor('#E6E8EC');
         }
         if (screenHome) screenHome.classList.add('hidden');
         if (screenMusic) screenMusic.classList.add('hidden');
