@@ -15,6 +15,7 @@ from .service import (
     delete_history_item,
     get_history_file_bytes,
     get_history_item,
+    get_history_thumbnail_bytes,
     get_stats,
     inspect_pdf,
     list_history,
@@ -46,6 +47,7 @@ __all__ = [
     "list_history",
     "get_history_item",
     "get_history_file_bytes",
+    "get_history_thumbnail_bytes",
     "delete_history_item",
     "get_stats",
 ]

@@ -435,25 +435,7 @@
             </span>
           </button>
 
-          <!-- App 11: ShedapKartu -->
-          <button data-app-id="kartu" onclick="openApp('kartu')" class="app-icon-btn group flex flex-col items-center w-[76px] sm:w-[82px] cursor-pointer focus:outline-none">
-            <div class="app-icon-box relative w-[64px] h-[64px] sm:w-[70px] sm:h-[70px] rounded-full bg-gradient-to-b from-[#725DF2] via-[#5B46E8] to-[#34239C] shadow-[0_12px_26px_rgba(91,70,232,0.5),inset_0_1.5px_1.5px_rgba(255,255,255,0.3)] border border-white/25 flex items-center justify-center overflow-hidden">
-              <div class="absolute inset-0 bg-[radial-gradient(circle_at_30%_22%,rgba(255,255,255,0.24),transparent_60%)]"></div>
-              <svg viewBox="0 0 64 64" class="relative z-10 w-[34px] h-[34px] drop-shadow-[0_2px_4px_rgba(0,0,0,0.35)]" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <rect x="12" y="18" width="26" height="32" rx="4.5" transform="rotate(-9 12 18)" fill="#C7BEFB"/>
-                <rect x="20" y="13" width="28" height="35" rx="5" fill="#F4F3FA"/>
-                <rect x="25" y="21" width="16" height="3.2" rx="1.6" fill="#5B46E8"/>
-                <rect x="25" y="28" width="12" height="2.8" rx="1.4" fill="#1E1B3A" opacity="0.8"/>
-                <circle cx="43" cy="41" r="7" fill="#0F9D7A"/>
-                <path d="M40 41L42.2 43.2L46.2 39" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <span class="text-[12.5px] sm:text-[13px] font-medium text-white/95 text-center truncate mt-2 tracking-normal w-full drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)] group-hover:text-white transition-colors">
-              ShedapKartu
-            </span>
-          </button>
-
-          <!-- App 12: ShedapPasFoto -->
+          <!-- App 11: ShedapPasFoto -->
           <button data-app-id="pasfoto" onclick="openApp('pasfoto')" class="app-icon-btn group flex flex-col items-center w-[76px] sm:w-[82px] cursor-pointer focus:outline-none">
             <div class="app-icon-box relative w-[64px] h-[64px] sm:w-[70px] sm:h-[70px] rounded-full bg-gradient-to-b from-[#139BB0] via-[#0B7A8A] to-[#064450] shadow-[0_12px_26px_rgba(11,122,138,0.5),inset_0_1.5px_1.5px_rgba(255,255,255,0.3)] border border-white/25 flex items-center justify-center overflow-hidden">
               <div class="absolute inset-0 bg-[radial-gradient(circle_at_30%_22%,rgba(255,255,255,0.24),transparent_60%)]"></div>
@@ -470,12 +452,7 @@
             </span>
           </button>
 
-        </div>
-
-        <!-- Baris 5 (App 13) -->
-        <div class="grid grid-cols-3 gap-x-4 justify-items-center mt-5">
-
-          <!-- App 13: ShedapHabit -->
+          <!-- App 12: ShedapHabit -->
           <button data-app-id="habit" onclick="openApp('habit')" class="app-icon-btn group flex flex-col items-center w-[76px] sm:w-[82px] cursor-pointer focus:outline-none">
             <div class="app-icon-box relative w-[64px] h-[64px] sm:w-[70px] sm:h-[70px] rounded-full bg-gradient-to-b from-[#658B37] via-[#4D6B2A] to-[#2B3F15] shadow-[0_12px_26px_rgba(77,107,42,0.5),inset_0_1.5px_1.5px_rgba(255,255,255,0.3)] border border-white/25 flex items-center justify-center overflow-hidden">
               <div class="absolute inset-0 bg-[radial-gradient(circle_at_30%_22%,rgba(255,255,255,0.24),transparent_60%)]"></div>
@@ -535,7 +512,6 @@
           "Cari nama aplikasi... (contoh: Kompresi)",
           "Cari nama aplikasi... (contoh: ShedapQR)",
           "Cari nama aplikasi... (contoh: ShedapPDF)",
-          "Cari nama aplikasi... (contoh: ShedapKartu)",
           "Cari nama aplikasi... (contoh: PasFoto)",
           "Cari nama aplikasi... (contoh: ShedapHabit)",
           "Tempel tautan video/audio apa saja...",
@@ -733,24 +709,6 @@
                   <rect x="20" y="25" width="21" height="3.2" rx="1.6" fill="#18181B"/>
                   <rect x="20" y="32" width="16" height="2.8" rx="1.4" fill="#B45309"/>
                   <rect x="20" y="39" width="19" height="7" rx="2.5" fill="#C8232C"/>
-                </svg>
-              </div>
-            `
-          },
-          {
-            id: 'kartu',
-            name: 'ShedapKartu',
-            badge: 'BELAJAR',
-            subtitle: 'Flashcard 3D SRS & Kuis Pintar Multi-Pelajaran',
-            action: () => openApp('kartu'),
-            keywords: ['kartu', 'flashcard', 'srs', 'kuis', 'quiz', 'belajar', 'hafalan', 'ujian', 'cpns', 'anki'],
-            iconHtml: `
-              <div class="w-11 h-11 rounded-full bg-gradient-to-b from-[#725DF2] via-[#5B46E8] to-[#34239C] shadow-md border border-white/25 flex items-center justify-center shrink-0 overflow-hidden">
-                <svg viewBox="0 0 64 64" class="w-6 h-6" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <rect x="13" y="18" width="25" height="31" rx="4" transform="rotate(-8 13 18)" fill="#C7BEFB"/>
-                  <rect x="21" y="13" width="27" height="34" rx="4.5" fill="#F4F3FA"/>
-                  <rect x="26" y="21" width="15" height="3" rx="1.5" fill="#5B46E8"/>
-                  <circle cx="43" cy="41" r="6.5" fill="#0F9D7A"/>
                 </svg>
               </div>
             `

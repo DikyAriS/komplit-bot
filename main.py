@@ -60,7 +60,6 @@ from modules.dompet.handlers import (
 )
 from modules.qr.handlers import qr_command
 from modules.pdf.handlers import pdf_command
-from modules.kartu.handlers import kartu_command
 from modules.pasfoto.handlers import pasfoto_command
 from modules.habit.handlers import habit_command, ingatkan_command, habit_done_callback
 from modules.habit.service import start_reminder_worker as start_habit_reminder_worker
@@ -85,7 +84,6 @@ async def post_init(application):
         BotCommand("catat", "⚡ Catat Pengeluaran/Pemasukan Kilat"),
         BotCommand("qr", "🔳 Buat & Pindai QR Code (ShedapQR)"),
         BotCommand("pdf", "📕 Studio PDF: Gabung, Pisah, Watermark & Kunci (ShedapPDF)"),
-        BotCommand("kartu", "🗂️ Flashcard & Kuis Pintar SRS (ShedapKartu)"),
         BotCommand("pasfoto", "🪪 Studio Pas Foto 2x3, 3x4, 4x6 & Cetak 4R/A4 (ShedapPasFoto)"),
         BotCommand("habit", "🌿 Pelacak Kebiasaan & Pengingat Telegram (ShedapHabit)"),
         BotCommand("ingatkan", "⏰ Set Pengingat Cepat ke Chat Telegram"),
@@ -318,7 +316,6 @@ def main():
     app.add_handler(CommandHandler(["catat", "log"], catat_command))
     app.add_handler(CommandHandler(["qr", "qrcode"], qr_command))
     app.add_handler(CommandHandler(["pdf", "pdfstudio", "gabungpdf"], pdf_command))
-    app.add_handler(CommandHandler(["kartu", "flashcard", "kuis"], kartu_command))
     app.add_handler(CommandHandler(["pasfoto", "foto"], pasfoto_command))
     app.add_handler(CommandHandler(["habit", "kebiasaan", "pengingat"], habit_command))
     app.add_handler(CommandHandler(["ingatkan", "remind"], ingatkan_command))

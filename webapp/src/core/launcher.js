@@ -254,7 +254,7 @@
 
       // 4. Adaptasi Tema Solid (Tanpa Transparansi)
       const isSpotify = document.body.classList.contains('spotify-mode');
-      const isLightScreen = (typeof currentActiveApp !== 'undefined' && (currentActiveApp === 'transcribe' || currentActiveApp === 'converter' || currentActiveApp === 'qr' || currentActiveApp === 'pdf' || currentActiveApp === 'kartu' || currentActiveApp === 'pasfoto' || currentActiveApp === 'habit'));
+      const isLightScreen = (typeof currentActiveApp !== 'undefined' && (currentActiveApp === 'transcribe' || currentActiveApp === 'converter' || currentActiveApp === 'qr' || currentActiveApp === 'pasfoto' || currentActiveApp === 'habit'));
 
       if (toastBody) {
         if (isLightScreen && !isSpotify) {
@@ -427,7 +427,6 @@
       const screenDompet = document.getElementById('screen-dompet');
       const screenQr = document.getElementById('screen-qr');
       const screenPdf = document.getElementById('screen-pdf');
-      const screenKartu = document.getElementById('screen-kartu');
       const screenPasfoto = document.getElementById('screen-pasfoto');
       const screenHabit = document.getElementById('screen-habit');
 
@@ -455,7 +454,6 @@
         if (screenDompet) screenDompet.classList.add('hidden');
         if (screenQr) screenQr.classList.add('hidden');
         if (screenPdf) screenPdf.classList.add('hidden');
-        if (screenKartu) screenKartu.classList.add('hidden');
         if (screenPasfoto) screenPasfoto.classList.add('hidden');
         if (screenHabit) screenHabit.classList.add('hidden');
         if (screenMusic) screenMusic.classList.remove('hidden');
@@ -485,7 +483,6 @@
         if (screenDompet) screenDompet.classList.add('hidden');
         if (screenQr) screenQr.classList.add('hidden');
         if (screenPdf) screenPdf.classList.add('hidden');
-        if (screenKartu) screenKartu.classList.add('hidden');
         if (screenPasfoto) screenPasfoto.classList.add('hidden');
         if (screenHabit) screenHabit.classList.add('hidden');
         if (screenConv) screenConv.classList.remove('hidden');
@@ -511,7 +508,6 @@
         if (screenDompet) screenDompet.classList.add('hidden');
         if (screenQr) screenQr.classList.add('hidden');
         if (screenPdf) screenPdf.classList.add('hidden');
-        if (screenKartu) screenKartu.classList.add('hidden');
         if (screenPasfoto) screenPasfoto.classList.add('hidden');
         if (screenHabit) screenHabit.classList.add('hidden');
         if (screenKomp) screenKomp.classList.remove('hidden');
@@ -538,7 +534,6 @@
         if (screenDompet) screenDompet.classList.add('hidden');
         if (screenQr) screenQr.classList.add('hidden');
         if (screenPdf) screenPdf.classList.add('hidden');
-        if (screenKartu) screenKartu.classList.add('hidden');
         if (screenPasfoto) screenPasfoto.classList.add('hidden');
         if (screenHabit) screenHabit.classList.add('hidden');
         if (screenEng) screenEng.classList.remove('hidden');
@@ -563,7 +558,6 @@
         if (screenDompet) screenDompet.classList.add('hidden');
         if (screenQr) screenQr.classList.add('hidden');
         if (screenPdf) screenPdf.classList.add('hidden');
-        if (screenKartu) screenKartu.classList.add('hidden');
         if (screenPasfoto) screenPasfoto.classList.add('hidden');
         if (screenHabit) screenHabit.classList.add('hidden');
         if (screenDown) screenDown.classList.remove('hidden');
@@ -589,7 +583,6 @@
         if (screenDompet) screenDompet.classList.add('hidden');
         if (screenQr) screenQr.classList.add('hidden');
         if (screenPdf) screenPdf.classList.add('hidden');
-        if (screenKartu) screenKartu.classList.add('hidden');
         if (screenPasfoto) screenPasfoto.classList.add('hidden');
         if (screenHabit) screenHabit.classList.add('hidden');
         if (typeof trInitApp === 'function') trInitApp();
@@ -614,7 +607,6 @@
         if (screenDompet) screenDompet.classList.add('hidden');
         if (screenQr) screenQr.classList.add('hidden');
         if (screenPdf) screenPdf.classList.add('hidden');
-        if (screenKartu) screenKartu.classList.add('hidden');
         if (screenPasfoto) screenPasfoto.classList.add('hidden');
         if (screenHabit) screenHabit.classList.add('hidden');
         if (typeof sdbInitApp === 'function') sdbInitApp();
@@ -639,7 +631,6 @@
         if (screenDompet) screenDompet.classList.remove('hidden');
         if (screenQr) screenQr.classList.add('hidden');
         if (screenPdf) screenPdf.classList.add('hidden');
-        if (screenKartu) screenKartu.classList.add('hidden');
         if (screenPasfoto) screenPasfoto.classList.add('hidden');
         if (screenHabit) screenHabit.classList.add('hidden');
         if (typeof dmInitApp === 'function') dmInitApp();
@@ -664,19 +655,18 @@
         if (screenDompet) screenDompet.classList.add('hidden');
         if (screenQr) screenQr.classList.remove('hidden');
         if (screenPdf) screenPdf.classList.add('hidden');
-        if (screenKartu) screenKartu.classList.add('hidden');
         if (screenPasfoto) screenPasfoto.classList.add('hidden');
         if (screenHabit) screenHabit.classList.add('hidden');
         if (typeof qrInitApp === 'function') qrInitApp();
       } else if (appName === 'pdf') {
         currentActiveApp = 'pdf';
-        document.title = 'ShedapPDF — Studio Dokumen & Bindery';
+        document.title = 'ShedapPDF — Bordeaux Atelier';
         document.body.classList.remove('spotify-mode');
-        document.body.style.backgroundColor = '#F7F5F0';
-        document.body.style.color = '#18181B';
+        document.body.style.backgroundColor = '#160C10';
+        document.body.style.color = '#F9F2F4';
         if (tg) {
-          if (tg.setHeaderColor) tg.setHeaderColor('#F7F5F0');
-          if (tg.setBackgroundColor) tg.setBackgroundColor('#F7F5F0');
+          if (tg.setHeaderColor) tg.setHeaderColor('#160C10');
+          if (tg.setBackgroundColor) tg.setBackgroundColor('#160C10');
         }
         if (screenHome) screenHome.classList.add('hidden');
         if (screenMusic) screenMusic.classList.add('hidden');
@@ -689,35 +679,9 @@
         if (screenDompet) screenDompet.classList.add('hidden');
         if (screenQr) screenQr.classList.add('hidden');
         if (screenPdf) screenPdf.classList.remove('hidden');
-        if (screenKartu) screenKartu.classList.add('hidden');
         if (screenPasfoto) screenPasfoto.classList.add('hidden');
         if (screenHabit) screenHabit.classList.add('hidden');
         if (typeof pdfInitApp === 'function') pdfInitApp();
-      } else if (appName === 'kartu') {
-        currentActiveApp = 'kartu';
-        document.title = 'ShedapKartu — Flashcard & Kuis Pintar SRS';
-        document.body.classList.remove('spotify-mode');
-        document.body.style.backgroundColor = '#F4F3FA';
-        document.body.style.color = '#1E1B3A';
-        if (tg) {
-          if (tg.setHeaderColor) tg.setHeaderColor('#F4F3FA');
-          if (tg.setBackgroundColor) tg.setBackgroundColor('#F4F3FA');
-        }
-        if (screenHome) screenHome.classList.add('hidden');
-        if (screenMusic) screenMusic.classList.add('hidden');
-        if (screenConv) screenConv.classList.add('hidden');
-        if (screenEng) screenEng.classList.add('hidden');
-        if (screenKomp) screenKomp.classList.add('hidden');
-        if (screenDown) screenDown.classList.add('hidden');
-        if (screenTrans) screenTrans.classList.add('hidden');
-        if (screenSdb) screenSdb.classList.add('hidden');
-        if (screenDompet) screenDompet.classList.add('hidden');
-        if (screenQr) screenQr.classList.add('hidden');
-        if (screenPdf) screenPdf.classList.add('hidden');
-        if (screenKartu) screenKartu.classList.remove('hidden');
-        if (screenPasfoto) screenPasfoto.classList.add('hidden');
-        if (screenHabit) screenHabit.classList.add('hidden');
-        if (typeof kartuInitApp === 'function') kartuInitApp();
       } else if (appName === 'pasfoto') {
         currentActiveApp = 'pasfoto';
         document.title = 'ShedapPasFoto — Studio Pas Foto 300 DPI';
@@ -739,7 +703,6 @@
         if (screenDompet) screenDompet.classList.add('hidden');
         if (screenQr) screenQr.classList.add('hidden');
         if (screenPdf) screenPdf.classList.add('hidden');
-        if (screenKartu) screenKartu.classList.add('hidden');
         if (screenPasfoto) screenPasfoto.classList.remove('hidden');
         if (screenHabit) screenHabit.classList.add('hidden');
         if (typeof pasfotoInitApp === 'function') pasfotoInitApp();
@@ -764,7 +727,6 @@
         if (screenDompet) screenDompet.classList.add('hidden');
         if (screenQr) screenQr.classList.add('hidden');
         if (screenPdf) screenPdf.classList.add('hidden');
-        if (screenKartu) screenKartu.classList.add('hidden');
         if (screenPasfoto) screenPasfoto.classList.add('hidden');
         if (screenHabit) screenHabit.classList.remove('hidden');
         if (typeof habitInitApp === 'function') habitInitApp();
@@ -798,7 +760,6 @@
       const screenDompet = document.getElementById('screen-dompet');
       const screenQr = document.getElementById('screen-qr');
       const screenPdf = document.getElementById('screen-pdf');
-      const screenKartu = document.getElementById('screen-kartu');
       const screenPasfoto = document.getElementById('screen-pasfoto');
       const screenHabit = document.getElementById('screen-habit');
 
@@ -816,7 +777,6 @@
       if (screenDompet) screenDompet.classList.add('hidden');
       if (screenQr) screenQr.classList.add('hidden');
       if (screenPdf) screenPdf.classList.add('hidden');
-      if (screenKartu) screenKartu.classList.add('hidden');
       if (screenPasfoto) screenPasfoto.classList.add('hidden');
       if (screenHabit) screenHabit.classList.add('hidden');
       if (typeof DuoLeaderboard !== 'undefined' && DuoLeaderboard.stopLiveSync) {

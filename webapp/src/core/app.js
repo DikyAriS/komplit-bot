@@ -110,8 +110,6 @@
           openApp('qr');
         } else if (appToOpen === 'pdf') {
           openApp('pdf');
-        } else if (appToOpen === 'kartu') {
-          openApp('kartu');
         } else if (appToOpen === 'pasfoto') {
           openApp('pasfoto');
         } else if (appToOpen === 'habit') {

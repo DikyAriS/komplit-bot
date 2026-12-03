@@ -3,10 +3,13 @@ Layanan inti ShedapPDF: SQLite WAL history, inspeksi halaman, Merge, Split, Reor
 Foto ke PDF, Watermark (pypdf 7 compatible), dan Proteksi/Buka Password.
 """
 
+import base64
 import io
 import os
 import re
 import sqlite3
+import subprocess
+import tempfile
 import threading
 import uuid
 from datetime import datetime
@@ -29,6 +32,7 @@ from .constants import (
 
 PDF_DIR = Path(__file__).resolve().parent.parent.parent / "cache" / "pdf"
 PDF_FILES_DIR = PDF_DIR / "files"
+PDF_THUMBS_DIR = PDF_DIR / "thumbs"
 PDF_DB_PATH = PDF_DIR / "shedappdf.db"
 
 FONT_BOLD_PATH = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
@@ -44,6 +48,7 @@ def _now_str() -> str:
 def _get_conn() -> sqlite3.Connection:
     PDF_DIR.mkdir(parents=True, exist_ok=True)
     PDF_FILES_DIR.mkdir(parents=True, exist_ok=True)
+    PDF_THUMBS_DIR.mkdir(parents=True, exist_ok=True)
     conn = sqlite3.connect(str(PDF_DB_PATH), check_same_thread=False, timeout=15.0)
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA journal_mode=WAL;")
@@ -113,8 +118,71 @@ def _open_reader(raw_bytes: bytes, password: str = "") -> pypdf.PdfReader:
     return reader
 
 
-def inspect_pdf(raw_bytes: bytes, password: str = "") -> Dict:
-    """Memeriksa metadata, status enkripsi, jumlah halaman, serta ukuran tiap halaman PDF."""
+def _render_pdf_thumbnails_b64(
+    raw_bytes: bytes,
+    password: str = "",
+    max_pages: int = 24,
+    scale_px: int = 240,
+) -> Dict[int, str]:
+    """Merender thumbnail JPEG halaman 1..max_pages PDF ke data URL base64 menggunakan pdftoppm."""
+    max_p = max(1, min(24, int(max_pages or 24)))
+    scale = max(120, min(360, int(scale_px or 240)))
+    thumbs: Dict[int, str] = {}
+    try:
+        with tempfile.TemporaryDirectory(prefix="shedap_pdf_th_") as tmpdir:
+            tmp = Path(tmpdir)
+            in_pdf = tmp / "input.pdf"
+            in_pdf.write_bytes(raw_bytes)
+            out_prefix = str(tmp / "page")
+            cmd = [
+                "pdftoppm",
+                "-jpeg",
+                "-jpegopt",
+                "quality=72",
+                "-scale-to",
+                str(scale),
+                "-f",
+                "1",
+                "-l",
+                str(max_p),
+            ]
+            if password:
+                cmd.extend(["-upw", str(password)])
+            cmd.extend([str(in_pdf), out_prefix])
+            proc = subprocess.run(cmd, capture_output=True, timeout=12, check=False)
+            if proc.returncode != 0:
+                return {}
+            for img_path in sorted(tmp.glob("page-*.jpg")):
+                m = re.search(r"-(\d+)\.jpg$", img_path.name)
+                if not m:
+                    continue
+                pg_num = int(m.group(1))
+                b64 = base64.b64encode(img_path.read_bytes()).decode("ascii")
+                thumbs[pg_num] = f"data:image/jpeg;base64,{b64}"
+    except Exception:
+        return {}
+    return thumbs
+
+
+def _delete_thumb_file(stored_name: str) -> None:
+    if not stored_name:
+        return
+    try:
+        thumb_path = (PDF_THUMBS_DIR / f"{stored_name}.jpg").resolve()
+        if thumb_path.parent == PDF_THUMBS_DIR.resolve() and thumb_path.exists():
+            thumb_path.unlink()
+    except OSError:
+        pass
+
+
+def inspect_pdf(
+    raw_bytes: bytes,
+    password: str = "",
+    include_thumbs: bool = False,
+    max_thumbs: int = 24,
+    scale_px: int = 240,
+) -> Dict:
+    """Memeriksa metadata, status enkripsi, jumlah halaman, ukuran, dan opsional thumbnail halaman PDF."""
     _validate_pdf_bytes(raw_bytes)
     try:
         reader = pypdf.PdfReader(io.BytesIO(raw_bytes))
@@ -132,6 +200,7 @@ def inspect_pdf(raw_bytes: bytes, password: str = "") -> Dict:
                 "file_size": len(raw_bytes),
                 "file_size_label": format_bytes(len(raw_bytes)),
                 "pages": [],
+                "thumbs_rendered": 0,
             }
         try:
             res = reader.decrypt(pwd)
@@ -141,21 +210,31 @@ def inspect_pdf(raw_bytes: bytes, password: str = "") -> Dict:
             raise ValueError("Password PDF salah.")
 
     total = len(reader.pages)
+    thumbs: Dict[int, str] = {}
+    if include_thumbs and total > 0:
+        thumbs = _render_pdf_thumbnails_b64(
+            raw_bytes,
+            password=password if is_enc else "",
+            max_pages=min(total, max_thumbs),
+            scale_px=scale_px,
+        )
+
     pages: List[Dict] = []
     for idx, page in enumerate(reader.pages[:200]):
         w_pt = round(float(page.mediabox.width), 1)
         h_pt = round(float(page.mediabox.height), 1)
         rot = int(page.get("/Rotate") or 0) % 360
         eff_w, eff_h = (h_pt, w_pt) if rot in (90, 270) else (w_pt, h_pt)
-        pages.append(
-            {
-                "page": idx + 1,
-                "width_pt": w_pt,
-                "height_pt": h_pt,
-                "rotation": rot,
-                "orientation": "landscape" if eff_w > eff_h else "portrait",
-            }
-        )
+        page_entry = {
+            "page": idx + 1,
+            "width_pt": w_pt,
+            "height_pt": h_pt,
+            "rotation": rot,
+            "orientation": "landscape" if eff_w > eff_h else "portrait",
+        }
+        if include_thumbs:
+            page_entry["thumb"] = thumbs.get(idx + 1, "")
+        pages.append(page_entry)
 
     return {
         "is_encrypted": is_enc,
@@ -164,6 +243,7 @@ def inspect_pdf(raw_bytes: bytes, password: str = "") -> Dict:
         "file_size": len(raw_bytes),
         "file_size_label": format_bytes(len(raw_bytes)),
         "pages": pages,
+        "thumbs_rendered": len(thumbs),
     }
 
 
@@ -537,6 +617,7 @@ def save_result(
                         old_path.unlink()
                     except OSError:
                         pass
+                _delete_thumb_file(str(r["stored_name"]))
                 conn.execute("DELETE FROM pdf_history WHERE id = ?", (int(r["id"]),))
 
             conn.commit()
@@ -593,6 +674,77 @@ def get_history_file_bytes(user_id: str, item_id: int) -> Optional[Tuple[bytes, 
     return target.read_bytes(), item
 
 
+def get_history_thumbnail_bytes(user_id: str, item_id: int) -> Optional[bytes]:
+    """Mengambil atau merender thumbnail JPEG halaman 1 untuk item riwayat PDF (dengan cache disk)."""
+    _ensure_db()
+    item = get_history_item(user_id, item_id)
+    if not item:
+        return None
+    stored_name = str(item.get("stored_name") or "")
+    if not stored_name:
+        return None
+
+    PDF_THUMBS_DIR.mkdir(parents=True, exist_ok=True)
+    thumb_path = (PDF_THUMBS_DIR / f"{stored_name}.jpg").resolve()
+    if thumb_path.parent != PDF_THUMBS_DIR.resolve():
+        return None
+    if thumb_path.exists():
+        try:
+            return thumb_path.read_bytes()
+        except OSError:
+            pass
+
+    loaded = get_history_file_bytes(user_id, item_id)
+    if not loaded:
+        return None
+    raw_bytes, _ = loaded
+    try:
+        reader = pypdf.PdfReader(io.BytesIO(raw_bytes))
+        if reader.is_encrypted or len(reader.pages) == 0:
+            return None
+    except Exception:
+        return None
+
+    try:
+        with tempfile.TemporaryDirectory(prefix="shedap_pdf_hist_") as tmpdir:
+            tmp = Path(tmpdir)
+            in_pdf = tmp / "input.pdf"
+            in_pdf.write_bytes(raw_bytes)
+            out_prefix = str(tmp / "cover")
+            proc = subprocess.run(
+                [
+                    "pdftoppm",
+                    "-jpeg",
+                    "-jpegopt",
+                    "quality=76",
+                    "-scale-to",
+                    "260",
+                    "-f",
+                    "1",
+                    "-l",
+                    "1",
+                    str(in_pdf),
+                    out_prefix,
+                ],
+                capture_output=True,
+                timeout=12,
+                check=False,
+            )
+            if proc.returncode != 0:
+                return None
+            imgs = sorted(tmp.glob("cover-*.jpg"))
+            if not imgs:
+                return None
+            jpg_bytes = imgs[0].read_bytes()
+            try:
+                thumb_path.write_bytes(jpg_bytes)
+            except OSError:
+                pass
+            return jpg_bytes
+    except Exception:
+        return None
+
+
 def delete_history_item(user_id: str, item_id: int) -> bool:
     """Menghapus entri riwayat dan berkas fisiknya."""
     _ensure_db()
@@ -611,6 +763,7 @@ def delete_history_item(user_id: str, item_id: int) -> bool:
                     target.unlink()
                 except OSError:
                     pass
+            _delete_thumb_file(str(row["stored_name"]))
             cur = conn.execute("DELETE FROM pdf_history WHERE id = ? AND user_id = ?", (int(item_id), uid))
             conn.commit()
             return cur.rowcount > 0
