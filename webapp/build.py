@@ -30,13 +30,10 @@ SECTIONS = [
     SRC_DIR / "apps" / "shedapbackground" / "shedapbackground.html",
     SRC_DIR / "apps" / "dompet" / "dompet.html",
     SRC_DIR / "apps" / "qr" / "qr.html",
-    SRC_DIR / "apps" / "invoice" / "invoice.html",
-    SRC_DIR / "apps" / "cv" / "cv.html",
     SRC_DIR / "apps" / "pdf" / "pdf.html",
     SRC_DIR / "apps" / "kartu" / "kartu.html",
     SRC_DIR / "apps" / "pasfoto" / "pasfoto.html",
     SRC_DIR / "apps" / "habit" / "habit.html",
-    SRC_DIR / "apps" / "brankas" / "brankas.html",
 
     # 3. Modals & Sheet Overlays Global
     SRC_DIR / "core" / "modals.html",
@@ -55,13 +52,10 @@ SECTIONS = [
     SRC_DIR / "apps" / "shedapbackground" / "shedapbackground.js",
     SRC_DIR / "apps" / "dompet" / "dompet.js",
     SRC_DIR / "apps" / "qr" / "qr.js",
-    SRC_DIR / "apps" / "invoice" / "invoice.js",
-    SRC_DIR / "apps" / "cv" / "cv.js",
     SRC_DIR / "apps" / "pdf" / "pdf.js",
     SRC_DIR / "apps" / "kartu" / "kartu.js",
     SRC_DIR / "apps" / "pasfoto" / "pasfoto.js",
     SRC_DIR / "apps" / "habit" / "habit.js",
-    SRC_DIR / "apps" / "brankas" / "brankas.js",
     SRC_DIR / "core" / "app.js",
 
     # 6. Penutup Tag Script & HTML

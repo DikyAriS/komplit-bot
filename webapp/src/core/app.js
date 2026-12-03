@@ -108,10 +108,6 @@
           openApp('dompet');
         } else if (appToOpen === 'qr') {
           openApp('qr');
-        } else if (appToOpen === 'invoice') {
-          openApp('invoice');
-        } else if (appToOpen === 'cv') {
-          openApp('cv');
         } else if (appToOpen === 'pdf') {
           openApp('pdf');
         } else if (appToOpen === 'kartu') {
@@ -120,8 +116,6 @@
           openApp('pasfoto');
         } else if (appToOpen === 'habit') {
           openApp('habit');
-        } else if (appToOpen === 'brankas') {
-          openApp('brankas');
         } else {
           goHome();
         }

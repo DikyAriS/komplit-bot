@@ -59,14 +59,11 @@ from modules.dompet.handlers import (
     dompet_undo_callback,
 )
 from modules.qr.handlers import qr_command
-from modules.invoice.handlers import invoice_command
-from modules.cv.handlers import cv_command
 from modules.pdf.handlers import pdf_command
 from modules.kartu.handlers import kartu_command
 from modules.pasfoto.handlers import pasfoto_command
 from modules.habit.handlers import habit_command, ingatkan_command, habit_done_callback
 from modules.habit.service import start_reminder_worker as start_habit_reminder_worker
-from modules.brankas.handlers import brankas_command, simpan_command
 
 # Konfigurasi Logging
 logging.basicConfig(
@@ -87,15 +84,11 @@ async def post_init(application):
         BotCommand("dompet", "💸 Buka ShedapDompet & Ringkasan"),
         BotCommand("catat", "⚡ Catat Pengeluaran/Pemasukan Kilat"),
         BotCommand("qr", "🔳 Buat & Pindai QR Code (ShedapQR)"),
-        BotCommand("invoice", "🧾 Buat Invoice, Nota & Kwitansi (ShedapInvoice)"),
-        BotCommand("cv", "📄 Buat CV ATS & Surat Lamaran (ShedapCV)"),
         BotCommand("pdf", "📕 Studio PDF: Gabung, Pisah, Watermark & Kunci (ShedapPDF)"),
         BotCommand("kartu", "🗂️ Flashcard & Kuis Pintar SRS (ShedapKartu)"),
         BotCommand("pasfoto", "🪪 Studio Pas Foto 2x3, 3x4, 4x6 & Cetak 4R/A4 (ShedapPasFoto)"),
         BotCommand("habit", "🌿 Pelacak Kebiasaan & Pengingat Telegram (ShedapHabit)"),
         BotCommand("ingatkan", "⏰ Set Pengingat Cepat ke Chat Telegram"),
-        BotCommand("brankas", "🔐 Second Brain: Simpan Link, Catatan & Dokumen (ShedapBrankas)"),
-        BotCommand("simpan", "📌 Simpan Cepat Link/Catatan ke Brankas"),
         BotCommand("status", "🛠️ Status Server & Sistem"),
         BotCommand("help", "📖 Panduan Penggunaan"),
     ]
@@ -324,15 +317,11 @@ def main():
     app.add_handler(CommandHandler(["dompet", "wallet", "keuangan"], dompet_command))
     app.add_handler(CommandHandler(["catat", "log"], catat_command))
     app.add_handler(CommandHandler(["qr", "qrcode"], qr_command))
-    app.add_handler(CommandHandler(["invoice", "nota", "kwitansi"], invoice_command))
-    app.add_handler(CommandHandler(["cv", "resume", "lamaran"], cv_command))
     app.add_handler(CommandHandler(["pdf", "pdfstudio", "gabungpdf"], pdf_command))
     app.add_handler(CommandHandler(["kartu", "flashcard", "kuis"], kartu_command))
     app.add_handler(CommandHandler(["pasfoto", "foto"], pasfoto_command))
     app.add_handler(CommandHandler(["habit", "kebiasaan", "pengingat"], habit_command))
     app.add_handler(CommandHandler(["ingatkan", "remind"], ingatkan_command))
-    app.add_handler(CommandHandler(["brankas", "vault", "catatan"], brankas_command))
-    app.add_handler(CommandHandler(["simpan", "save"], simpan_command))
     app.add_handler(CommandHandler(["batal", "cancel"], cancel_music_search))
 
     # --- 2. CALLBACK QUERY HANDLERS (PEMUTAR MUSIK & NAVIGASI) ---
