@@ -8,7 +8,7 @@ load_dotenv(override=True)
 # Direktori utama bot
 BASE_DIR = Path(__file__).resolve().parent
 
-# Token Telegram Bot (bisa diisi di .env atau fallback default)
+# Token Telegram Bot (wajib diisi melalui file .env)
 BOT_TOKEN = os.getenv("BOT_TOKEN", "")
 
 # Direktori penyimpanan audio/unduhan

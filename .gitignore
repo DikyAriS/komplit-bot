@@ -28,3 +28,8 @@ backups/
 
 # Node dependencies
 node_modules/
+
+# Cookies & sesi browser downloader
+modules/downloader/cookies.txt
+modules/downloader/_temp_cookies_*.txt
+cloudflared.log
