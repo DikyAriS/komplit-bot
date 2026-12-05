@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -e
 
-PROJECT_DIR="/home/kaii/project/shedapbot"
+PROJECT_DIR="/home/kaii/project/komplit-bot"
 cd "$PROJECT_DIR"
 
 echo "=================================================="
