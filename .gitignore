@@ -19,3 +19,9 @@ env/
 
 # Logs
 *.log
+
+# Backup files
+backups/
+*.bak
+*.bak_*
+*.redesign_backup
