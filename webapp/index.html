@@ -39,7 +39,7 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 
   <!-- Pre-compiled Tailwind CSS -->
-  <link rel="stylesheet" href="/assets/tailwind.min.css?v=9c3e6149">
+  <link rel="stylesheet" href="/assets/tailwind.min.css?v=70d40284">
 
   <style>
     * {
@@ -2504,7 +2504,7 @@ body.dark,
               </svg>
             </div>
             <span class="text-[12px] sm:text-[12.5px] font-medium text-white/95 text-center truncate mt-2 tracking-normal w-full drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)] group-hover:text-white transition-colors">
-              ShedapQR
+              QR Code
             </span>
           </button>
 
@@ -2549,7 +2549,7 @@ body.dark,
               </svg>
             </div>
             <span class="text-[12px] sm:text-[12.5px] font-medium text-white/95 text-center truncate mt-2 tracking-normal w-full drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)] group-hover:text-white transition-colors">
-              ShedapPDF
+              PDF
             </span>
           </button>
 
@@ -2590,7 +2590,7 @@ body.dark,
               </svg>
             </div>
             <span class="text-[12px] sm:text-[12.5px] font-medium text-white/95 text-center truncate mt-2 tracking-normal w-full drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)] group-hover:text-white transition-colors">
-              ShedapPasFoto
+              Pas Foto
             </span>
           </button>
 
@@ -2626,7 +2626,7 @@ body.dark,
               </svg>
             </div>
             <span class="text-[12px] sm:text-[12.5px] font-medium text-white/95 text-center truncate mt-2 tracking-normal w-full drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)] group-hover:text-white transition-colors">
-              ShedapHabit
+              Habit
             </span>
           </button>
 
@@ -2673,10 +2673,10 @@ body.dark,
           "Cari nama aplikasi... (contoh: Downloader)",
           "Cari nama aplikasi... (contoh: Konversi)",
           "Cari nama aplikasi... (contoh: Kompresi)",
-          "Cari nama aplikasi... (contoh: ShedapQR)",
-          "Cari nama aplikasi... (contoh: ShedapPDF)",
-          "Cari nama aplikasi... (contoh: PasFoto)",
-          "Cari nama aplikasi... (contoh: ShedapHabit)",
+          "Cari nama aplikasi... (contoh: QR Code)",
+          "Cari nama aplikasi... (contoh: PDF)",
+          "Cari nama aplikasi... (contoh: Pas Foto)",
+          "Cari nama aplikasi... (contoh: Habit)",
           "Tempel tautan video/audio apa saja...",
           "Ketik nama aplikasi lalu tekan Enter ↵"
         ];
@@ -2772,7 +2772,7 @@ body.dark,
           },
           {
             id: 'dompet',
-            name: 'ShedapDompet',
+            name: 'Dompet',
             badge: 'FINANCE',
             subtitle: 'Catat Pengeluaran, Budget Bulanan & Split Bill Patungan',
             action: () => openApp('dompet'),
@@ -2781,7 +2781,7 @@ body.dark,
           },
           {
             id: 'qr',
-            name: 'ShedapQR',
+            name: 'QR Code',
             badge: 'ATELIER',
             subtitle: 'Buat QR Code Custom, Wi-Fi, vCard & Pemindai Optik',
             action: () => openApp('qr'),
@@ -2790,7 +2790,7 @@ body.dark,
           },
           {
             id: 'pdf',
-            name: 'ShedapPDF',
+            name: 'PDF',
             badge: 'DOKUMEN',
             subtitle: 'Gabung, Pisah, Atur Halaman, Foto ke PDF, Watermark & Kunci',
             action: () => openApp('pdf'),
@@ -2799,7 +2799,7 @@ body.dark,
           },
           {
             id: 'pasfoto',
-            name: 'ShedapPasFoto',
+            name: 'Pas Foto',
             badge: 'STUDIO',
             subtitle: 'Pas Foto 2x3, 3x4, 4x6, Ganti Latar AI & Lembar Cetak 4R/A4',
             action: () => openApp('pasfoto'),
@@ -2808,7 +2808,7 @@ body.dark,
           },
           {
             id: 'habit',
-            name: 'ShedapHabit',
+            name: 'Habit',
             badge: 'RUTINITAS',
             subtitle: 'Pelacak Kebiasaan Harian, Streak, Heatmap & Pengingat Telegram',
             action: () => openApp('habit'),
@@ -3324,7 +3324,7 @@ body.dark,
   <div id="app-mount-root"></div>
 
   <script>
-    window.__SHEDAP_BUILD_VER__ = "9c3e6149";
+    window.__SHEDAP_BUILD_VER__ = "70d40284";
     // Inisialisasi Telegram WebApp
     const tg = window.Telegram?.WebApp;
     if (tg) {
@@ -3693,7 +3693,7 @@ body.dark,
       converter: {
         screenId: 'screen-converter',
         bundle: 'converter',
-        title: 'Shedap Convert - Universal File Transcoder',
+        title: 'Konversi - Universal File Transcoder',
         bg: '#fafafa',
         color: '#09090b',
         onOpen: () => {
@@ -3704,14 +3704,14 @@ body.dark,
       kompress: {
         screenId: 'screen-kompress',
         bundle: 'compressor',
-        title: 'Shedap Kompress - Smart Media Resizer & Compressor',
+        title: 'Kompresi - Smart Media Resizer & Compressor',
         bg: '#fafafa',
         color: '#09090b',
       },
       english: {
         screenId: 'screen-english',
         bundle: 'english',
-        title: 'Shedap English - Duolingo 99% Edition',
+        title: 'Inggris - Duolingo 99% Edition',
         extraScripts: ['https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie.min.js'],
         getTheme: () => {
           const isDuoDark = (typeof isDuoDarkModeActive === 'function') ? isDuoDarkModeActive() : (localStorage.getItem('duo_theme') === 'dark');
@@ -3724,7 +3724,7 @@ body.dark,
       downloader: {
         screenId: 'screen-downloader',
         bundle: 'downloader',
-        title: 'SHEDAPDOWNLOADER - Universal Media & Video Downloader',
+        title: 'Downloader - Universal Media & Video Downloader',
         bg: '#06070A',
         color: '#F4F4F5',
         onOpen: () => {
@@ -3734,7 +3734,7 @@ body.dark,
       transcribe: {
         screenId: 'screen-transcribe',
         bundle: 'transcribe',
-        title: 'Shedap Transkrip — Editorial Audio Studio',
+        title: 'Transkrip — Editorial Audio Studio',
         bg: '#0E1015',
         color: '#FFFFFF',
         onOpen: () => {
@@ -3744,7 +3744,7 @@ body.dark,
       shedapbackground: {
         screenId: 'screen-shedapbackground',
         bundle: 'shedapbackground',
-        title: 'SHEDAPBACKGROUND — AI Background Remover Studio',
+        title: 'Hapus Background — AI Background Remover Studio',
         bg: '#FFFFFF',
         color: '#111827',
         onOpen: () => {
@@ -3754,7 +3754,7 @@ body.dark,
       dompet: {
         screenId: 'screen-dompet',
         bundle: 'dompet',
-        title: 'ShedapDompet — Catatan Keuangan & Split Bill',
+        title: 'Dompet — Catatan Keuangan & Split Bill',
         bg: '#F5F6F8',
         color: '#0F172A',
         onOpen: () => {
@@ -3764,7 +3764,7 @@ body.dark,
       qr: {
         screenId: 'screen-qr',
         bundle: 'qr',
-        title: 'ShedapQR — Atelier & Pemindai Optik',
+        title: 'QR Code — Atelier & Pemindai Optik',
         bg: '#EFECE6',
         color: '#171614',
         onOpen: () => {
@@ -3774,7 +3774,7 @@ body.dark,
       pdf: {
         screenId: 'screen-pdf',
         bundle: 'pdf',
-        title: 'ShedapPDF — Bordeaux Atelier',
+        title: 'PDF — Bordeaux Atelier',
         bg: '#160C10',
         color: '#F9F2F4',
         onOpen: () => {
@@ -3784,7 +3784,7 @@ body.dark,
       pasfoto: {
         screenId: 'screen-pasfoto',
         bundle: 'pasfoto',
-        title: 'ShedapPasFoto — Atelier Optik 300 DPI',
+        title: 'Pas Foto — Atelier Optik 300 DPI',
         bg: '#E6E8EC',
         color: '#111317',
         onOpen: () => {
@@ -3794,7 +3794,7 @@ body.dark,
       habit: {
         screenId: 'screen-habit',
         bundle: 'habit',
-        title: 'ShedapHabit — Ritual Harian & Pengingat Telegram',
+        title: 'Habit — Ritual Harian & Pengingat Telegram',
         bg: '#F9F6EE',
         color: '#26231C',
         onOpen: () => {

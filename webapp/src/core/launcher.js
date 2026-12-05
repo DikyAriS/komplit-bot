@@ -366,7 +366,7 @@
       converter: {
         screenId: 'screen-converter',
         bundle: 'converter',
-        title: 'Shedap Convert - Universal File Transcoder',
+        title: 'Konversi - Universal File Transcoder',
         bg: '#fafafa',
         color: '#09090b',
         onOpen: () => {
@@ -377,14 +377,14 @@
       kompress: {
         screenId: 'screen-kompress',
         bundle: 'compressor',
-        title: 'Shedap Kompress - Smart Media Resizer & Compressor',
+        title: 'Kompresi - Smart Media Resizer & Compressor',
         bg: '#fafafa',
         color: '#09090b',
       },
       english: {
         screenId: 'screen-english',
         bundle: 'english',
-        title: 'Shedap English - Duolingo 99% Edition',
+        title: 'Inggris - Duolingo 99% Edition',
         extraScripts: ['https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie.min.js'],
         getTheme: () => {
           const isDuoDark = (typeof isDuoDarkModeActive === 'function') ? isDuoDarkModeActive() : (localStorage.getItem('duo_theme') === 'dark');
@@ -397,7 +397,7 @@
       downloader: {
         screenId: 'screen-downloader',
         bundle: 'downloader',
-        title: 'SHEDAPDOWNLOADER - Universal Media & Video Downloader',
+        title: 'Downloader - Universal Media & Video Downloader',
         bg: '#06070A',
         color: '#F4F4F5',
         onOpen: () => {
@@ -407,7 +407,7 @@
       transcribe: {
         screenId: 'screen-transcribe',
         bundle: 'transcribe',
-        title: 'Shedap Transkrip — Editorial Audio Studio',
+        title: 'Transkrip — Editorial Audio Studio',
         bg: '#0E1015',
         color: '#FFFFFF',
         onOpen: () => {
@@ -417,7 +417,7 @@
       shedapbackground: {
         screenId: 'screen-shedapbackground',
         bundle: 'shedapbackground',
-        title: 'SHEDAPBACKGROUND — AI Background Remover Studio',
+        title: 'Hapus Background — AI Background Remover Studio',
         bg: '#FFFFFF',
         color: '#111827',
         onOpen: () => {
@@ -427,7 +427,7 @@
       dompet: {
         screenId: 'screen-dompet',
         bundle: 'dompet',
-        title: 'ShedapDompet — Catatan Keuangan & Split Bill',
+        title: 'Dompet — Catatan Keuangan & Split Bill',
         bg: '#F5F6F8',
         color: '#0F172A',
         onOpen: () => {
@@ -437,7 +437,7 @@
       qr: {
         screenId: 'screen-qr',
         bundle: 'qr',
-        title: 'ShedapQR — Atelier & Pemindai Optik',
+        title: 'QR Code — Atelier & Pemindai Optik',
         bg: '#EFECE6',
         color: '#171614',
         onOpen: () => {
@@ -447,7 +447,7 @@
       pdf: {
         screenId: 'screen-pdf',
         bundle: 'pdf',
-        title: 'ShedapPDF — Bordeaux Atelier',
+        title: 'PDF — Bordeaux Atelier',
         bg: '#160C10',
         color: '#F9F2F4',
         onOpen: () => {
@@ -457,7 +457,7 @@
       pasfoto: {
         screenId: 'screen-pasfoto',
         bundle: 'pasfoto',
-        title: 'ShedapPasFoto — Atelier Optik 300 DPI',
+        title: 'Pas Foto — Atelier Optik 300 DPI',
         bg: '#E6E8EC',
         color: '#111317',
         onOpen: () => {
@@ -467,7 +467,7 @@
       habit: {
         screenId: 'screen-habit',
         bundle: 'habit',
-        title: 'ShedapHabit — Ritual Harian & Pengingat Telegram',
+        title: 'Habit — Ritual Harian & Pengingat Telegram',
         bg: '#F9F6EE',
         color: '#26231C',
         onOpen: () => {
