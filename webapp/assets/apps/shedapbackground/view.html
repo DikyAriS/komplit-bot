@@ -1,0 +1,886 @@
+  <!-- ============================================================================== -->
+  <!-- SCREEN: SHEDAPBACKGROUND (EXACT PHOTOROOM REPLICA STUDIO)                      -->
+  <!-- ============================================================================== -->
+  <div id="screen-shedapbackground" class="w-full flex-1 flex flex-col items-center justify-start min-h-[100dvh] pb-16 hidden text-neutral-900 font-sans antialiased relative select-none bg-white">
+
+    <!-- Scoped Custom Styling for SHEDAPBACKGROUND (Photoroom Exact Theme) -->
+    <style>
+      #screen-shedapbackground {
+        background-color: #FFFFFF !important;
+        color: #111827 !important;
+        min-height: 100dvh;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        overflow-x: hidden;
+      }
+
+      /* Photoroom Light Checkerboard Transparency Grid */
+      .pr-checkerboard {
+        background-color: #FFFFFF;
+        background-image: 
+          linear-gradient(45deg, #F0F2F5 25%, transparent 25%), 
+          linear-gradient(-45deg, #F0F2F5 25%, transparent 25%), 
+          linear-gradient(45deg, transparent 75%, #F0F2F5 75%), 
+          linear-gradient(-45deg, transparent 75%, #F0F2F5 75%);
+        background-size: 16px 16px;
+        background-position: 0 0, 0 8px, 8px -8px, -8px 0px;
+      }
+
+      /* Main Dropzone & Workspace Card (Persis Photoroom) */
+      .pr-dropzone-card {
+        border: 1.5px solid #E5E7EB;
+        border-radius: 28px;
+        box-shadow: 0 16px 40px -8px rgba(0, 0, 0, 0.07), 0 4px 16px -2px rgba(0, 0, 0, 0.03);
+        transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .pr-dropzone-card:hover, .pr-dropzone-card.sdb-dragover {
+        border-color: #4D44F7 !important;
+        box-shadow: 0 20px 48px -6px rgba(77, 68, 247, 0.16) !important;
+      }
+
+      /* Primary Vibrant Photoroom Blurple Upload Button */
+      .pr-btn-primary {
+        background-color: #4D44F7;
+        color: #FFFFFF;
+        border-radius: 14px;
+        font-weight: 600;
+        transition: all 0.15s ease;
+        box-shadow: 0 6px 20px rgba(77, 68, 247, 0.32);
+      }
+
+      .pr-btn-primary:hover {
+        background-color: #3E35EA;
+        box-shadow: 0 8px 24px rgba(77, 68, 247, 0.42);
+      }
+
+      .pr-btn-primary:active {
+        transform: scale(0.97);
+      }
+
+      /* Toolbar Action Buttons (5 Tombol Vertikal Persis potoroom-0.png) */
+      .pr-btn-action-primary {
+        background-color: #4D44F7 !important;
+        color: #FFFFFF !important;
+        border-radius: 16px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        flex: 1;
+        min-width: 0;
+        height: 68px;
+        transition: all 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+        box-shadow: 0 4px 14px rgba(77, 68, 247, 0.28);
+        cursor: pointer;
+        user-select: none;
+      }
+
+      .pr-btn-action-primary:hover {
+        background-color: #3E35EA !important;
+        box-shadow: 0 6px 18px rgba(77, 68, 247, 0.38);
+      }
+
+      .pr-btn-action-primary:active {
+        transform: scale(0.97);
+      }
+
+      .pr-btn-action-secondary {
+        background-color: #ECEFF2 !important;
+        color: #111827 !important;
+        border-radius: 16px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        flex: 1;
+        min-width: 0;
+        height: 68px;
+        transition: all 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+        cursor: pointer;
+        user-select: none;
+      }
+
+      .pr-btn-action-secondary:hover {
+        background-color: #E2E6EA !important;
+      }
+
+      .pr-btn-action-secondary:active {
+        transform: scale(0.97);
+      }
+
+      @media (max-width: 640px) {
+        .pr-btn-action-primary, .pr-btn-action-secondary {
+          height: 60px;
+          border-radius: 14px;
+          padding: 4px 1px;
+        }
+      }
+
+      /* Color Swatches (Persis potoroom-0.png) */
+      .pr-swatch-circle {
+        width: 38px;
+        height: 38px;
+        border-radius: 9999px;
+        cursor: pointer;
+        transition: all 0.15s ease;
+        flex-shrink: 0;
+        position: relative;
+      }
+
+      .pr-swatch-circle:hover {
+        transform: scale(1.08);
+      }
+
+      .pr-swatch-active {
+        box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 4.5px #111827 !important;
+        transform: scale(1.05);
+      }
+
+      .pr-swatch-rainbow {
+        background: conic-gradient(from 180deg at 50% 50%, #FF0000 0deg, #FF9900 60deg, #FFFF00 120deg, #00FF00 180deg, #00FFFF 240deg, #0000FF 300deg, #FF00FF 360deg);
+      }
+
+      /* Segmented Toggle (Sebelum | Sesudah) */
+      .pr-toggle-container {
+        background-color: #ECEFF2;
+        border-radius: 9999px;
+        padding: 3px;
+        display: inline-flex;
+        align-items: center;
+        gap: 2px;
+      }
+
+      .pr-toggle-btn {
+        padding: 6px 16px;
+        border-radius: 9999px;
+        font-size: 13px;
+        font-weight: 500;
+        color: #4B5563;
+        transition: all 0.15s ease;
+        cursor: pointer;
+        user-select: none;
+      }
+
+      .pr-toggle-btn:hover {
+        color: #111827;
+      }
+
+      .pr-toggle-btn.pr-toggle-active {
+        background-color: #FFFFFF !important;
+        color: #111827 !important;
+        font-weight: 600;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+      }
+
+      /* Interactive Split Slider */
+      .pr-slider-divider {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        background-color: #FFFFFF;
+        box-shadow: 0 0 8px rgba(0, 0, 0, 0.35);
+        cursor: ew-resize;
+        z-index: 30;
+      }
+
+      .pr-slider-handle {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 28px;
+        height: 28px;
+        background-color: #FFFFFF;
+        color: #1F2937;
+        border-radius: 9999px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+        cursor: ew-resize;
+      }
+    </style>
+
+    <!-- Back Button to Dashboard (Clean top-left placement) -->
+    <button 
+      type="button" 
+      onclick="goHome()"
+      class="absolute left-4 top-4 sm:left-6 sm:top-6 flex items-center justify-center w-9 h-9 rounded-full bg-neutral-100 hover:bg-neutral-200 active:scale-95 transition-all text-neutral-700 shadow-xs z-30"
+      title="Kembali ke Dashboard">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/>
+      </svg>
+    </button>
+
+    <!-- 1. HERO TITLE SECTION (PERSIS GAMBAR POTOROOM.PNG & POTOROOM-0.PNG) -->
+    <div class="w-full max-w-3xl px-4 text-center pt-8 sm:pt-10 pb-3">
+      <!-- Title with Photoroom Striped Eraser Icon -->
+      <div class="flex items-center justify-center space-x-3 mb-2.5">
+        <svg class="w-9 h-9 sm:w-11 sm:h-11 text-neutral-900 shrink-0" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="6" y="8" width="32" height="28" rx="7" stroke="currentColor" stroke-width="3.5"/>
+          <line x1="2" y1="22" x2="42" y2="22" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="11" y1="36" x2="25" y2="22" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+          <line x1="18" y1="36" x2="32" y2="22" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+          <line x1="25" y1="36" x2="39" y2="22" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <h1 class="text-2xl sm:text-[38px] font-bold tracking-tight text-neutral-900 leading-tight">
+          Penghapus Latar Belakang
+        </h1>
+      </div>
+
+      <!-- Subtitle Description (Teks persis Photoroom) -->
+      <p class="text-xs sm:text-[14px] text-neutral-500 max-w-2xl mx-auto leading-relaxed">
+        Hapus latar belakang gambar secara gratis dan ganti dengan latar belakang lain sesuai dengan pilihan Anda. Tambahkan beragam grafik atau elemen seperti stiker, teks, bentuk, atau pernak-pernik dekoratif lainnya untuk meningkatkan kualitas tampilan foto Anda.
+      </p>
+    </div>
+
+    <!-- 2. STAGE AREA (CONTAINER DENGAN FLOATING CARDS PERSIS POTOROOM.PNG & POTOROOM-0.PNG) -->
+    <div class="w-full max-w-4xl px-4 relative flex items-center justify-center my-2 sm:my-3">
+
+      <!-- Left Floating Showcase Card (Earrings sample - persis potoroom.png) -->
+      <div onclick="sdb.loadSample('earrings')" class="hidden xl:block absolute -left-28 top-14 w-52 z-10 cursor-pointer pr-floating-card hover:scale-105 active:scale-95 transition-all shadow-md rounded-2xl bg-white/70 backdrop-blur-xs p-1 border border-neutral-200/80" title="Klik untuk mencoba contoh anting">
+        <img id="sdb-sample-img-earrings" src="/assets/apps/shedapbackground/sample_earrings.png" loading="lazy" class="w-full h-full object-contain" alt="Earrings Sample">
+      </div>
+
+      <!-- Right Floating Showcase Card (Sneakers sample - persis potoroom.png) -->
+      <div onclick="sdb.loadSample('sneakers')" class="hidden xl:block absolute -right-28 top-8 w-56 z-10 cursor-pointer pr-floating-card hover:scale-105 active:scale-95 transition-all shadow-md rounded-2xl bg-white/70 backdrop-blur-xs p-1 border border-neutral-200/80" title="Klik untuk mencoba contoh sepatu">
+        <img id="sdb-sample-img-sneakers" src="/assets/apps/shedapbackground/sample_sneakers.png" loading="lazy" class="w-full h-full object-contain" alt="Sneakers Sample">
+      </div>
+
+      <!-- ========================================================================= -->
+      <!-- STATE 1: UPLOAD DROPZONE CARD (PERSIS GAMBAR POTOROOM.PNG)                -->
+      <!-- ========================================================================= -->
+      <div 
+        id="sdb-section-upload" 
+        class="w-full max-w-3xl h-[300px] sm:h-[370px] pr-dropzone-card pr-checkerboard flex flex-col items-center justify-center p-6 text-center cursor-pointer relative overflow-hidden group select-none z-20"
+        onclick="document.getElementById('sdb-file-input').click()">
+        
+        <input 
+          type="file" 
+          id="sdb-file-input" 
+          accept=".jpg,.jpeg,.png,.webp,.bmp,image/jpeg,image/png,image/webp,image/bmp" 
+          class="hidden" 
+          onchange="sdb.handleFileInputChange(event)">
+
+        <!-- Photoroom Vibrant Blue/Purple Primary Button -->
+        <button 
+          type="button" 
+          onclick="document.getElementById('sdb-file-input').click(); event.stopPropagation();"
+          class="px-7 py-3.5 sm:px-8 sm:py-4 rounded-[14px] bg-[#4D44F7] hover:bg-[#3E35EA] active:scale-95 text-white font-bold text-sm sm:text-base shadow-lg shadow-[#4D44F7]/25 flex items-center space-x-2.5 transition-all">
+          <div class="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/>
+            </svg>
+          </div>
+          <span>Mulai dengan sebuah foto</span>
+        </button>
+
+        <!-- Subtext below button (Persis potoroom.png) -->
+        <p class="text-neutral-900 font-semibold text-sm sm:text-[15px] mt-4 tracking-tight">
+          Atau letakkan gambar di sini
+        </p>
+        <div class="flex items-center gap-2 mt-2 text-xs text-neutral-500 z-10" onclick="event.stopPropagation();">
+          <span>Atau coba contoh:</span>
+          <button type="button" onclick="sdb.loadSample('earrings'); event.stopPropagation();" class="text-[#4D44F7] font-semibold hover:underline cursor-pointer">Anting</button>
+          <span>•</span>
+          <button type="button" onclick="sdb.loadSample('sneakers'); event.stopPropagation();" class="text-[#4D44F7] font-semibold hover:underline cursor-pointer">Sepatu</button>
+        </div>
+
+      </div>
+
+      <!-- ========================================================================= -->
+      <!-- STATE 2: RESULT WORKSPACE (PERSIS GAMBAR POTOROOM-0.PNG)                  -->
+      <!-- ========================================================================= -->
+      <div id="sdb-section-workspace" class="hidden w-full max-w-3xl flex flex-col space-y-3 z-20">
+
+        <!-- Top Controls Row (Swatches di Kiri, Toggle di Kanan - Persis potoroom-0.png) -->
+        <div class="w-full flex items-center justify-between px-1">
+          
+          <!-- Left Side: Circle Swatches (Transparan, Putih, Rainbow Color Wheel) -->
+          <div class="flex items-center space-x-3">
+            
+            <!-- Circle 1: Transparan (Checkerboard dengan black ring saat aktif) -->
+            <button 
+              type="button" 
+              id="sdb-swatch-transparent"
+              onclick="sdb.setBgMode('transparent')"
+              class="pr-swatch-circle pr-checkerboard pr-swatch-active"
+              title="Latar Transparan">
+            </button>
+
+            <!-- Circle 2: Putih Solid -->
+            <button 
+              type="button" 
+              id="sdb-swatch-white"
+              onclick="sdb.setBgMode('white')"
+              class="pr-swatch-circle bg-white border border-neutral-300"
+              title="Latar Putih Solid">
+            </button>
+
+            <!-- Circle 3: Conic Rainbow Gradient (Color Picker) -->
+            <div class="relative w-[38px] h-[38px]">
+              <button 
+                type="button" 
+                id="sdb-swatch-custom"
+                class="pr-swatch-circle pr-swatch-rainbow w-full h-full"
+                title="Pilih Warna Kustom">
+              </button>
+              <input 
+                type="color" 
+                id="sdb-color-picker" 
+                value="#FFFFFF"
+                class="absolute inset-0 opacity-0 cursor-pointer w-full h-full"
+                onclick="sdb.applyCustomColor(this.value)"
+                oninput="sdb.applyCustomColor(this.value)"
+                onchange="sdb.applyCustomColor(this.value)">
+            </div>
+
+          </div>
+
+          <!-- Right Side: Segmented Toggle (Sebelum | Sesudah) -->
+          <div class="pr-toggle-container">
+            <button 
+              type="button" 
+              id="sdb-toggle-sebelum"
+              onclick="sdb.setViewToggle('sebelum')"
+              class="pr-toggle-btn">
+              Sebelum
+            </button>
+            <button 
+              type="button" 
+              id="sdb-toggle-sesudah"
+              onclick="sdb.setViewToggle('sesudah')"
+              class="pr-toggle-btn pr-toggle-active">
+              Sesudah
+            </button>
+          </div>
+
+        </div>
+
+        <!-- Main Image Display Card with Close Button (✕) on top-right -->
+        <div 
+          id="sdb-workspace-card"
+          class="w-full h-[320px] sm:h-[400px] mx-auto rounded-[28px] border border-neutral-200 bg-white shadow-xl overflow-hidden relative flex items-center justify-center group select-none transition-all duration-300">
+          
+          <!-- Background Layer (Checkerboard, White, or Custom Color / Image) -->
+          <div id="sdb-canvas-bg" class="absolute inset-0 pr-checkerboard transition-colors duration-200"></div>
+
+          <!-- Custom Image Background Layer (if added via 'Tambahkan latar') -->
+          <img id="sdb-custom-bg-img" class="absolute inset-0 w-full h-full object-cover hidden pointer-events-none" alt="Custom BG">
+
+          <!-- Floating Indicator for Active Slider -->
+          <div 
+            id="sdb-slider-floating-badge" 
+            onclick="sdb.toggleSliderMode()"
+            class="absolute top-3.5 left-3.5 hidden z-30 flex items-center space-x-1.5 py-1 px-3 rounded-full bg-neutral-900/85 hover:bg-neutral-900 text-white text-[11px] font-semibold backdrop-blur-xs shadow-md cursor-pointer transition-all">
+            <span>↔ Slider Geser Aktif</span>
+            <span class="text-neutral-400 hover:text-white ml-1">✕</span>
+          </div>
+
+          <!-- Floating Indicator for Active Brush -->
+          <div 
+            id="sdb-brush-floating-badge" 
+            onclick="sdb.setBrushMode(null)"
+            class="absolute top-3.5 left-3.5 hidden z-30 flex items-center space-x-1.5 py-1 px-3 rounded-full bg-[#4D44F7] hover:bg-[#3E35EA] text-white text-[11px] font-semibold backdrop-blur-xs shadow-md cursor-pointer transition-all">
+            <span id="sdb-brush-floating-text">🖌️ Mode Kuas</span>
+            <span class="text-white/70 hover:text-white ml-1">✕ Selesai</span>
+          </div>
+
+          <!-- Top-Right Close Button (✕) - persis potoroom-0.png -->
+          <button 
+            type="button" 
+            onclick="sdb.resetWorkspace()"
+            class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-neutral-200/80 hover:bg-neutral-300 active:scale-90 text-neutral-800 flex items-center justify-center transition-all z-30 shadow-xs cursor-pointer"
+            title="Tutup / Ganti Foto">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+
+          <!-- Viewport for Image Display -->
+          <div id="sdb-image-viewport" class="relative w-full h-full flex items-center justify-center p-3 transition-transform duration-100">
+            
+            <!-- Original Image Layer (Ditampilkan saat mode 'Sebelum') -->
+            <img 
+              id="sdb-img-original" 
+              class="max-w-full max-h-[300px] sm:max-h-[370px] object-contain select-none pointer-events-none hidden" 
+              alt="Original">
+
+            <!-- Result Cutout Image Layer (Ditampilkan saat mode 'Sesudah') -->
+            <img 
+              id="sdb-img-result" 
+              class="max-w-full max-h-[300px] sm:max-h-[370px] object-contain select-none pointer-events-none transition-[filter] duration-150" 
+              alt="Result">
+
+            <!-- Interactive Brush Canvas Overlay (for manual touch-up erase / restore) -->
+            <canvas 
+              id="sdb-brush-canvas" 
+              class="absolute inset-0 w-full h-full hidden z-20 cursor-crosshair select-none" 
+              style="touch-action: none;"></canvas>
+
+            <!-- Interactive Before/After Split Slider (Zero-Distortion with Dynamic Clip-Path) -->
+            <div id="sdb-slider-wrapper" class="absolute inset-0 hidden select-none flex items-center justify-center overflow-hidden" style="touch-action: none;">
+              <div class="relative w-full h-full flex items-center justify-center overflow-hidden">
+                <!-- Underneath: Original Image Layer -->
+                <div class="absolute inset-0 flex items-center justify-center pointer-events-none p-3">
+                  <img id="sdb-slider-img-orig" class="max-w-full max-h-[300px] sm:max-h-[370px] object-contain select-none" alt="Original">
+                </div>
+                
+                <!-- On top: Cutout + Background Layer (masked via clip-path) -->
+                <div id="sdb-slider-clip" class="absolute inset-0 pointer-events-none overflow-hidden" style="clip-path: inset(0 50% 0 0);">
+                  <div id="sdb-slider-clip-bg" class="absolute inset-0 pr-checkerboard"></div>
+                  <img id="sdb-slider-clip-custom-bg" class="absolute inset-0 w-full h-full object-cover hidden" alt="BG">
+                  <div class="absolute inset-0 flex items-center justify-center p-3">
+                    <img id="sdb-slider-img-cutout" class="max-w-full max-h-[300px] sm:max-h-[370px] object-contain select-none" alt="Cutout">
+                  </div>
+                </div>
+
+                <!-- Draggable Divider Line & Handle -->
+                <div id="sdb-slider-divider" class="pr-slider-divider" style="left: 50%;">
+                  <div class="pr-slider-handle">
+                    <svg class="w-3.5 h-3.5 text-neutral-800" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M8 9l-4 3 4 3m8-6l4 3-4 3"/>
+                    </svg>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Loading Spinner Overlay saat memproses AI -->
+          <div id="sdb-loading-overlay" class="absolute inset-0 bg-white/90 backdrop-blur-xs hidden flex flex-col items-center justify-center z-40 transition-opacity">
+            <div class="w-9 h-9 border-3 border-[#4D44F7] border-t-transparent rounded-full animate-spin mb-3"></div>
+            <span class="text-sm font-semibold text-neutral-900 tracking-tight">Menghapus latar belakang...</span>
+            <span id="sdb-loading-model-name" class="text-xs text-neutral-500 mt-1">Mengekstrak objek utama dengan presisi AI</span>
+          </div>
+
+        </div>
+
+        <!-- Bottom Action Bar (5 Tombol Vertikal Persis potoroom-0.png) -->
+        <div class="w-full flex items-center justify-between gap-2 sm:gap-3 pt-1">
+          
+          <!-- 1. Edit secara gratis (Primary Blurple) -->
+          <button 
+            type="button" 
+            id="sdb-btn-edit-free"
+            onclick="sdb.toggleDrawer('edit-free')"
+            class="pr-btn-action-primary"
+            title="Edit filter warna & bayangan objek">
+            <svg id="sdb-icon-edit-free" class="w-5 h-5 mb-1 text-white shrink-0 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/>
+            </svg>
+            <span class="text-[11px] sm:text-xs font-semibold leading-tight text-center">Edit secara gratis</span>
+          </button>
+
+          <!-- 2. Edit potongan (Scissors icon) -->
+          <button 
+            type="button" 
+            id="sdb-btn-edit-cutout"
+            onclick="sdb.toggleDrawer('cutout')"
+            class="pr-btn-action-secondary"
+            title="Edit potongan & ketajaman AI">
+            <svg id="sdb-icon-edit-cutout" class="w-5 h-5 mb-1 text-neutral-900 shrink-0 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.121 14.121L19 19m-7-7l7-7m-7 7l-2.879 2.879a3 3 0 11-4.242-4.242 3 3 0 014.242 0L12 12zm0 0l-2.879-2.879a3 3 0 10-4.242 4.242 3 3 0 004.242 0L12 12z"/>
+            </svg>
+            <span class="text-[11px] sm:text-xs font-semibold leading-tight text-center">Edit potongan</span>
+          </button>
+
+          <!-- 3. Ubah ukuran (Dashed crop frame with picture inside) -->
+          <button 
+            type="button" 
+            id="sdb-btn-resize"
+            onclick="sdb.toggleDrawer('resize')"
+            class="pr-btn-action-secondary"
+            title="Ubah rasio kanvas & zoom">
+            <svg id="sdb-icon-resize" class="w-5 h-5 mb-1 text-neutral-900 shrink-0 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" stroke-dasharray="2 2" d="M4 7V4h3m10 0h3v3M4 17v3h3m10 0h3v-3"/>
+              <rect x="7" y="7" width="10" height="10" rx="1.5" stroke-width="1.8"/>
+              <circle cx="10" cy="10" r="1" fill="currentColor"/>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M7 15l3-3 2 2 3-3 2 2"/>
+            </svg>
+            <span id="sdb-zoom-label" class="text-[11px] sm:text-xs font-semibold leading-tight text-center">Ubah ukuran</span>
+          </button>
+
+          <!-- 4. Tambahkan latar (Isometric layers with sparkle) -->
+          <button 
+            type="button" 
+            id="sdb-btn-add-bg"
+            onclick="sdb.toggleDrawer('bg')"
+            class="pr-btn-action-secondary"
+            title="Tambahkan latar belakang gambar / warna">
+            <svg id="sdb-icon-add-bg" class="w-5 h-5 mb-1 text-neutral-900 shrink-0 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+            </svg>
+            <span class="text-[11px] sm:text-xs font-semibold leading-tight text-center">Tambahkan latar</span>
+          </button>
+
+          <!-- 5. Unduh (Download tray icon) -->
+          <button 
+            type="button" 
+            id="sdb-btn-download"
+            onclick="sdb.downloadResult()"
+            class="pr-btn-action-secondary"
+            title="Unduh hasil potongan">
+            <svg id="sdb-icon-download" class="w-5 h-5 mb-1 text-neutral-900 shrink-0 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+            </svg>
+            <span id="sdb-download-btn-text" class="text-[11px] sm:text-xs font-semibold leading-tight text-center">Unduh</span>
+          </button>
+
+        </div>
+
+        <!-- ===================================================================== -->
+        <!-- DRAWER 1: EDIT SECARA GRATIS (BAYANGAN & WARNA)                       -->
+        <!-- ===================================================================== -->
+        <div id="sdb-drawer-edit-free" class="hidden w-full p-4 rounded-2xl bg-neutral-50 border border-neutral-200 mt-2 transition-all shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-bold text-neutral-800 uppercase tracking-wider flex items-center space-x-1.5">
+              <span>✏️ Efek Visual & Bayangan Objek</span>
+            </span>
+            <button type="button" onclick="sdb.closeAllDrawers()" class="text-neutral-400 hover:text-neutral-700 text-xs font-semibold cursor-pointer">✕ Tutup</button>
+          </div>
+
+          <!-- Efek Bayangan Objek -->
+          <div class="mb-3.5">
+            <div class="text-[11px] font-semibold text-neutral-600 mb-1.5">Efek Bayangan (Drop Shadow):</div>
+            <div class="grid grid-cols-4 gap-2">
+              <button type="button" id="sdb-btn-shadow-none" onclick="sdb.setShadowEffect('none')" class="py-1.5 px-2 rounded-lg bg-[#4D44F7] text-white font-semibold text-xs transition-all shadow-xs">Tanpa Bayangan</button>
+              <button type="button" id="sdb-btn-shadow-soft" onclick="sdb.setShadowEffect('soft')" class="py-1.5 px-2 rounded-lg bg-neutral-100 hover:bg-neutral-200 text-neutral-800 font-medium text-xs transition-all">Lembut</button>
+              <button type="button" id="sdb-btn-shadow-hard" onclick="sdb.setShadowEffect('hard')" class="py-1.5 px-2 rounded-lg bg-neutral-100 hover:bg-neutral-200 text-neutral-800 font-medium text-xs transition-all">3D Tegas</button>
+              <button type="button" id="sdb-btn-shadow-glow" onclick="sdb.setShadowEffect('glow')" class="py-1.5 px-2 rounded-lg bg-neutral-100 hover:bg-neutral-200 text-neutral-800 font-medium text-xs transition-all">Glow</button>
+            </div>
+          </div>
+
+          <!-- Penyesuaian Warna -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-neutral-200 text-xs">
+            <div>
+              <div class="flex justify-between text-[11px] text-neutral-600 mb-1">
+                <span>Kecerahan:</span>
+                <span id="sdb-val-brightness" class="font-mono">100%</span>
+              </div>
+              <input type="range" id="sdb-range-brightness" min="50" max="150" value="100" class="w-full accent-[#4D44F7] cursor-pointer" oninput="sdb.setFilterAdjustment('brightness', this.value)">
+            </div>
+            <div>
+              <div class="flex justify-between text-[11px] text-neutral-600 mb-1">
+                <span>Kontras:</span>
+                <span id="sdb-val-contrast" class="font-mono">100%</span>
+              </div>
+              <input type="range" id="sdb-range-contrast" min="50" max="150" value="100" class="w-full accent-[#4D44F7] cursor-pointer" oninput="sdb.setFilterAdjustment('contrast', this.value)">
+            </div>
+            <div>
+              <div class="flex justify-between text-[11px] text-neutral-600 mb-1">
+                <span>Saturasi:</span>
+                <span id="sdb-val-saturation" class="font-mono">100%</span>
+              </div>
+              <input type="range" id="sdb-range-saturation" min="0" max="200" value="100" class="w-full accent-[#4D44F7] cursor-pointer" oninput="sdb.setFilterAdjustment('saturation', this.value)">
+            </div>
+          </div>
+
+          <div class="flex justify-end pt-3 mt-2 border-t border-neutral-200">
+            <button type="button" onclick="sdb.resetAdjustments()" class="text-xs text-neutral-500 hover:text-neutral-800 font-medium cursor-pointer">↺ Reset Semua Efek</button>
+          </div>
+        </div>
+
+        <!-- ===================================================================== -->
+        <!-- DRAWER 2: EDIT POTONGAN (AI MODEL, SLIDER & KUAS MANUAL)              -->
+        <!-- ===================================================================== -->
+        <div id="sdb-drawer-cutout" class="hidden w-full p-4 rounded-2xl bg-neutral-50 border border-neutral-200 mt-2 transition-all shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-bold text-neutral-800 uppercase tracking-wider flex items-center space-x-1.5">
+              <span>✂️ Pengaturan Potongan & Model AI</span>
+            </span>
+            <button type="button" onclick="sdb.closeAllDrawers()" class="text-neutral-400 hover:text-neutral-700 text-xs font-semibold cursor-pointer">✕ Tutup</button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs mb-3">
+            <!-- Switch Model AI -->
+            <div class="p-3 rounded-xl bg-white border border-neutral-200 shadow-2xs">
+              <span class="font-bold text-neutral-800 block mb-1">Pilihan Engine Segmentasi:</span>
+              <p class="text-[11px] text-neutral-500 mb-2">Pilih tingkat akurasi model neural network.</p>
+              <div class="flex space-x-2">
+                <button 
+                  type="button" 
+                  id="sdb-btn-model-u2netp"
+                  onclick="sdb.selectModel('u2netp')"
+                  class="flex-1 py-1.5 px-2 rounded-lg bg-[#4D44F7] text-white font-semibold border border-[#4D44F7] shadow-xs cursor-pointer text-xs">
+                  ⚡ Fast (u2netp)
+                </button>
+                <button 
+                  type="button" 
+                  id="sdb-btn-model-u2net"
+                  onclick="sdb.selectModel('u2net')"
+                  class="flex-1 py-1.5 px-2 rounded-lg bg-white text-neutral-600 font-medium border border-neutral-200 hover:border-neutral-400 cursor-pointer text-xs">
+                  🎯 High-Precision (u2net)
+                </button>
+              </div>
+            </div>
+
+            <!-- Toggle Interactive Slider -->
+            <div class="p-3 rounded-xl bg-white border border-neutral-200 shadow-2xs flex flex-col justify-between">
+              <div>
+                <span class="font-bold text-neutral-800 block mb-1">Slider Bandingkan Interaktif:</span>
+                <p class="text-[11px] text-neutral-500 mb-2">Geser pemisah untuk melihat tepi potongan langsung.</p>
+              </div>
+              <button 
+                type="button" 
+                id="sdb-btn-toggle-slider"
+                onclick="sdb.toggleSliderMode()"
+                class="w-full py-1.5 px-3 rounded-lg bg-[#4D44F7] hover:bg-[#3E35EA] text-white font-semibold transition-all cursor-pointer text-xs shadow-xs">
+                Aktifkan Slider Geser
+              </button>
+            </div>
+          </div>
+
+          <!-- Kuas Sentuh Manual: Hapus & Pulihkan -->
+          <div class="p-3 rounded-xl bg-white border border-neutral-200 shadow-2xs text-xs">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="font-bold text-neutral-800 flex items-center gap-1.5">
+                <span>🖌️ Kuas Edit Tepi Potongan (Manual Touch-Up)</span>
+              </span>
+              <span id="sdb-brush-status-pill" class="text-[10px] font-semibold py-0.5 px-2 rounded-full bg-neutral-100 text-neutral-600">Nonaktif</span>
+            </div>
+            <p class="text-[11px] text-neutral-500 mb-2.5">
+              Sapukan kursor atau sentuhan jari langsung pada gambar untuk menghapus noda atau memulihkan objek terpotong.
+            </p>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-2.5">
+              <button 
+                type="button" 
+                id="sdb-btn-brush-erase"
+                onclick="sdb.setBrushMode('erase')"
+                class="py-2 px-2 rounded-lg bg-neutral-100 hover:bg-neutral-200 text-neutral-800 font-semibold text-xs flex items-center justify-center gap-1.5 transition-all cursor-pointer border border-neutral-200">
+                <span>🧹 Kuas Hapus</span>
+              </button>
+              <button 
+                type="button" 
+                id="sdb-btn-brush-restore"
+                onclick="sdb.setBrushMode('restore')"
+                class="py-2 px-2 rounded-lg bg-neutral-100 hover:bg-neutral-200 text-neutral-800 font-semibold text-xs flex items-center justify-center gap-1.5 transition-all cursor-pointer border border-neutral-200">
+                <span>✨ Kuas Pulihkan</span>
+              </button>
+              <button 
+                type="button" 
+                id="sdb-btn-brush-undo"
+                onclick="sdb.undoBrushEdit()"
+                disabled
+                class="py-2 px-2 rounded-lg bg-neutral-100 opacity-40 cursor-not-allowed text-neutral-700 font-medium text-xs flex items-center justify-center gap-1 transition-all border border-neutral-200"
+                title="Urungkan goresan terakhir (Ctrl+Z)">
+                <span>↺ Urung</span>
+              </button>
+              <button 
+                type="button" 
+                id="sdb-btn-brush-off"
+                onclick="sdb.setBrushMode(null)"
+                class="py-2 px-2 rounded-lg bg-neutral-100 hover:bg-neutral-200 text-neutral-700 font-medium text-xs flex items-center justify-center gap-1 transition-all cursor-pointer border border-neutral-200">
+                <span>✓ Selesai</span>
+              </button>
+            </div>
+
+            <!-- Brush Size Slider -->
+            <div class="pt-2 border-t border-neutral-100">
+              <div class="flex justify-between text-[11px] text-neutral-600 mb-1">
+                <span>Ukuran Kuas:</span>
+                <span id="sdb-val-brush-size" class="font-mono font-semibold text-neutral-800">28px</span>
+              </div>
+              <input 
+                type="range" 
+                id="sdb-range-brush-size" 
+                min="8" 
+                max="100" 
+                value="28" 
+                class="w-full accent-[#4D44F7] cursor-pointer" 
+                oninput="sdb.setBrushSize(this.value)">
+            </div>
+
+            <div class="flex items-center justify-between pt-2 mt-2 border-t border-neutral-100">
+              <span class="text-[10px] text-neutral-400">Pintasan: Ctrl+Z untuk Urung</span>
+              <button 
+                type="button" 
+                onclick="sdb.revertToAiCutout()" 
+                class="text-[11px] text-neutral-500 hover:text-neutral-900 font-medium cursor-pointer">
+                ↺ Kembalikan Potongan AI Asli
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===================================================================== -->
+        <!-- DRAWER 3: UBAH UKURAN (RASIO ASPEK & ZOOM)                            -->
+        <!-- ===================================================================== -->
+        <div id="sdb-drawer-resize" class="hidden w-full p-4 rounded-2xl bg-neutral-50 border border-neutral-200 mt-2 transition-all shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-bold text-neutral-800 uppercase tracking-wider flex items-center space-x-1.5">
+              <span>🖼️ Rasio Aspek Kanvas & Zoom</span>
+            </span>
+            <button type="button" onclick="sdb.closeAllDrawers()" class="text-neutral-400 hover:text-neutral-700 text-xs font-semibold cursor-pointer">✕ Tutup</button>
+          </div>
+
+          <!-- Pilihan Rasio Aspek -->
+          <div class="mb-3">
+            <div class="text-[11px] font-semibold text-neutral-600 mb-1.5">Preset Rasio Kanvas:</div>
+            <div class="grid grid-cols-5 gap-1.5 text-xs">
+              <button type="button" id="sdb-btn-aspect-original" onclick="sdb.setAspectRatio('original')" class="py-1.5 px-2 rounded-lg bg-[#4D44F7] text-white font-semibold text-[11px] transition-all shadow-xs">Asli</button>
+              <button type="button" id="sdb-btn-aspect-1-1" onclick="sdb.setAspectRatio('1:1')" class="py-1.5 px-2 rounded-lg bg-neutral-100 hover:bg-neutral-200 text-neutral-800 font-medium text-[11px] transition-all">1:1 Feed</button>
+              <button type="button" id="sdb-btn-aspect-4-5" onclick="sdb.setAspectRatio('4:5')" class="py-1.5 px-2 rounded-lg bg-neutral-100 hover:bg-neutral-200 text-neutral-800 font-medium text-[11px] transition-all">4:5 Post</button>
+              <button type="button" id="sdb-btn-aspect-9-16" onclick="sdb.setAspectRatio('9:16')" class="py-1.5 px-2 rounded-lg bg-neutral-100 hover:bg-neutral-200 text-neutral-800 font-medium text-[11px] transition-all">9:16 Story</button>
+              <button type="button" id="sdb-btn-aspect-16-9" onclick="sdb.setAspectRatio('16:9')" class="py-1.5 px-2 rounded-lg bg-neutral-100 hover:bg-neutral-200 text-neutral-800 font-medium text-[11px] transition-all">16:9 Banner</button>
+            </div>
+          </div>
+
+          <!-- Slider Zoom Objek -->
+          <div class="pt-2 border-t border-neutral-200 text-xs">
+            <div class="flex justify-between text-[11px] text-neutral-600 mb-1">
+              <span>Skala Objek (Zoom):</span>
+              <span id="sdb-val-zoom" class="font-mono">100%</span>
+            </div>
+            <input type="range" id="sdb-range-zoom" min="50" max="200" value="100" class="w-full accent-[#4D44F7] cursor-pointer" oninput="sdb.setZoomLevel(this.value / 100)">
+            
+            <div class="flex space-x-2 mt-2">
+              <button type="button" onclick="sdb.setZoomLevel(0.8)" class="py-1 px-2.5 rounded-md bg-neutral-200 hover:bg-neutral-300 text-[11px] font-medium">80%</button>
+              <button type="button" onclick="sdb.setZoomLevel(1.0)" class="py-1 px-2.5 rounded-md bg-neutral-200 hover:bg-neutral-300 text-[11px] font-medium">Fit 100%</button>
+              <button type="button" onclick="sdb.setZoomLevel(1.25)" class="py-1 px-2.5 rounded-md bg-neutral-200 hover:bg-neutral-300 text-[11px] font-medium">125%</button>
+              <button type="button" onclick="sdb.setZoomLevel(1.5)" class="py-1 px-2.5 rounded-md bg-neutral-200 hover:bg-neutral-300 text-[11px] font-medium">150%</button>
+            </div>
+          </div>
+
+          <div class="flex justify-end pt-2 mt-2 border-t border-neutral-200">
+            <button type="button" onclick="sdb.resetZoomAndAspect()" class="text-xs text-neutral-500 hover:text-neutral-800 font-medium cursor-pointer">↺ Kembalikan Rasio & Zoom</button>
+          </div>
+        </div>
+
+        <!-- ===================================================================== -->
+        <!-- DRAWER 4: TAMBAHKAN LATAR (WARNA SOLID, GRADASI, GAMBAR SENDIRI)      -->
+        <!-- ===================================================================== -->
+        <div id="sdb-drawer-bg" class="hidden w-full p-4 rounded-2xl bg-neutral-50 border border-neutral-200 mt-2 transition-all shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-bold text-neutral-800 uppercase tracking-wider flex items-center space-x-1.5">
+              <span>📚 Pilihan Latar Belakang Studio</span>
+            </span>
+            <button type="button" onclick="sdb.closeAllDrawers()" class="text-neutral-400 hover:text-neutral-700 text-xs font-semibold cursor-pointer">✕ Tutup</button>
+          </div>
+
+          <!-- Solid Color Swatches -->
+          <div class="text-[11px] text-neutral-600 font-semibold mb-1.5">Warna Solid:</div>
+          <div class="flex items-center space-x-2.5 mb-3 overflow-x-auto pb-1" id="sdb-swatches-solid-container">
+            <button type="button" onclick="sdb.applySolidSwatch('transparent', this)" class="sdb-swatch-item w-7 h-7 rounded-full pr-checkerboard border border-neutral-300 shrink-0 cursor-pointer shadow-2xs hover:scale-110 transition-transform" title="Transparan"></button>
+            <button type="button" onclick="sdb.applySolidSwatch('#FFFFFF', this)" class="sdb-swatch-item w-7 h-7 rounded-full bg-white border border-neutral-300 shrink-0 cursor-pointer shadow-2xs hover:scale-110 transition-transform" title="Putih"></button>
+            <button type="button" onclick="sdb.applySolidSwatch('#000000', this)" class="sdb-swatch-item w-7 h-7 rounded-full bg-black shrink-0 cursor-pointer shadow-2xs hover:scale-110 transition-transform" title="Hitam"></button>
+            <button type="button" onclick="sdb.applySolidSwatch('#4D44F7', this)" class="sdb-swatch-item w-7 h-7 rounded-full bg-[#4D44F7] shrink-0 cursor-pointer shadow-2xs hover:scale-110 transition-transform" title="Photoroom Blurple"></button>
+            <button type="button" onclick="sdb.applySolidSwatch('#10B981', this)" class="sdb-swatch-item w-7 h-7 rounded-full bg-emerald-500 shrink-0 cursor-pointer shadow-2xs hover:scale-110 transition-transform" title="Emerald"></button>
+            <button type="button" onclick="sdb.applySolidSwatch('#F59E0B', this)" class="sdb-swatch-item w-7 h-7 rounded-full bg-amber-500 shrink-0 cursor-pointer shadow-2xs hover:scale-110 transition-transform" title="Amber"></button>
+            <button type="button" onclick="sdb.applySolidSwatch('#EF4444', this)" class="sdb-swatch-item w-7 h-7 rounded-full bg-rose-500 shrink-0 cursor-pointer shadow-2xs hover:scale-110 transition-transform" title="Rose"></button>
+            <button type="button" onclick="sdb.applySolidSwatch('#8B5CF6', this)" class="sdb-swatch-item w-7 h-7 rounded-full bg-purple-500 shrink-0 cursor-pointer shadow-2xs hover:scale-110 transition-transform" title="Purple"></button>
+            <button type="button" onclick="sdb.applySolidSwatch('#F3F4F6', this)" class="sdb-swatch-item w-7 h-7 rounded-full bg-neutral-100 border border-neutral-200 shrink-0 cursor-pointer shadow-2xs hover:scale-110 transition-transform" title="Soft Grey"></button>
+            <button type="button" onclick="sdb.applySolidSwatch('#0F172A', this)" class="sdb-swatch-item w-7 h-7 rounded-full bg-slate-900 shrink-0 cursor-pointer shadow-2xs hover:scale-110 transition-transform" title="Dark Slate"></button>
+          </div>
+
+          <!-- Gradasi Studio Preset -->
+          <div class="text-[11px] text-neutral-600 font-semibold mb-1.5 pt-2 border-t border-neutral-200">Gradasi Studio Cantik:</div>
+          <div class="flex items-center space-x-2.5 mb-3 overflow-x-auto pb-1" id="sdb-swatches-grad-container">
+            <button type="button" onclick="sdb.applyGradientSwatch('linear-gradient(135deg, #F97316 0%, #EC4899 100%)', this)" class="sdb-grad-item w-8 h-8 rounded-xl shrink-0 cursor-pointer shadow-xs hover:scale-110 transition-transform" style="background: linear-gradient(135deg, #F97316 0%, #EC4899 100%);" title="Sunset Warm"></button>
+            <button type="button" onclick="sdb.applyGradientSwatch('linear-gradient(135deg, #06B6D4 0%, #3B82F6 100%)', this)" class="sdb-grad-item w-8 h-8 rounded-xl shrink-0 cursor-pointer shadow-xs hover:scale-110 transition-transform" style="background: linear-gradient(135deg, #06B6D4 0%, #3B82F6 100%);" title="Ocean Breeze"></button>
+            <button type="button" onclick="sdb.applyGradientSwatch('linear-gradient(135deg, #10B981 0%, #3B82F6 100%)', this)" class="sdb-grad-item w-8 h-8 rounded-xl shrink-0 cursor-pointer shadow-xs hover:scale-110 transition-transform" style="background: linear-gradient(135deg, #10B981 0%, #3B82F6 100%);" title="Aurora Mint"></button>
+            <button type="button" onclick="sdb.applyGradientSwatch('linear-gradient(135deg, #FDE68A 0%, #F472B6 100%)', this)" class="sdb-grad-item w-8 h-8 rounded-xl shrink-0 cursor-pointer shadow-xs hover:scale-110 transition-transform" style="background: linear-gradient(135deg, #FDE68A 0%, #F472B6 100%);" title="Pastel Dream"></button>
+            <button type="button" onclick="sdb.applyGradientSwatch('radial-gradient(circle, #374151 0%, #111827 100%)', this)" class="sdb-grad-item w-8 h-8 rounded-xl shrink-0 cursor-pointer shadow-xs hover:scale-110 transition-transform" style="background: radial-gradient(circle, #374151 0%, #111827 100%);" title="Dark Studio"></button>
+          </div>
+
+          <!-- Unggah Gambar Latar Sendiri -->
+          <div class="pt-2 border-t border-neutral-200 flex items-center justify-between">
+            <span class="text-[11px] text-neutral-600">Gunakan foto latar dari perangkat:</span>
+            <div class="flex space-x-2">
+              <button 
+                type="button" 
+                onclick="document.getElementById('sdb-bg-file-input').click()"
+                class="px-3 py-1.5 rounded-lg bg-[#4D44F7] hover:bg-[#3E35EA] text-white text-xs font-semibold transition-all cursor-pointer shadow-xs">
+                Pilih Foto Latar
+              </button>
+              <button 
+                type="button" 
+                onclick="sdb.removeBgImage()"
+                class="px-2.5 py-1.5 rounded-lg bg-neutral-200 hover:bg-neutral-300 text-neutral-700 text-xs font-medium transition-all cursor-pointer">
+                Hapus
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hidden Background Image File Input for "Tambahkan Latar" -->
+        <input 
+          type="file" 
+          id="sdb-bg-file-input" 
+          accept="image/*" 
+          class="hidden" 
+          onchange="sdb.handleBgImageSelect(event)">
+
+        <!-- Format Selector Pill under toolbar -->
+        <div class="flex items-center justify-center space-x-2 text-[11px] text-neutral-500 pt-1">
+          <span>Format Unduhan:</span>
+          <div class="bg-neutral-100 p-0.5 rounded-lg flex items-center space-x-1 border border-neutral-200">
+            <button type="button" id="sdb-fmt-png" onclick="sdb.setExportFormat('PNG')" class="px-2.5 py-1 rounded-md font-semibold bg-white text-neutral-900 shadow-xs cursor-pointer">PNG</button>
+            <button type="button" id="sdb-fmt-jpg" onclick="sdb.setExportFormat('JPG')" class="px-2.5 py-1 rounded-md text-neutral-600 hover:text-neutral-900 cursor-pointer">JPG</button>
+            <button type="button" id="sdb-fmt-webp" onclick="sdb.setExportFormat('WEBP')" class="px-2.5 py-1 rounded-md text-neutral-600 hover:text-neutral-900 cursor-pointer">WEBP</button>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Hidden Offscreen Canvas for Full Resolution Compositing -->
+    <canvas id="sdb-offscreen-canvas" class="hidden"></canvas>
+
+    <!-- Floating Toast Notification Component (SHEDAPBACKGROUND Premium Studio Toast) -->
+    <div 
+      id="sdb-toast" 
+      class="fixed bottom-6 left-1/2 transform -translate-x-1/2 w-[92%] max-w-md p-3.5 sm:p-4 rounded-2xl bg-white/95 backdrop-blur-md border border-[#4D44F7]/30 text-neutral-900 shadow-[0_16px_36px_-6px_rgba(77,68,247,0.32),0_4px_12px_rgba(0,0,0,0.08)] opacity-0 pointer-events-none translate-y-4 scale-95 transition-all duration-300 z-50 flex items-center justify-between gap-3 select-none">
+      
+      <div class="flex items-center gap-3 min-w-0">
+        <!-- Icon Badge (Themed Blurple Gradient) -->
+        <div id="sdb-toast-icon-box" class="w-10 h-10 rounded-xl bg-gradient-to-tr from-[#4D44F7] to-[#7B73F9] text-white flex items-center justify-center shrink-0 shadow-md shadow-[#4D44F7]/30">
+          <svg id="sdb-toast-icon-svg" class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
+          </svg>
+          <span id="sdb-toast-icon" class="hidden">✅</span>
+        </div>
+
+        <!-- Text Details -->
+        <div class="min-w-0">
+          <p id="sdb-toast-title" class="text-xs sm:text-sm font-bold text-neutral-900 tracking-tight leading-tight">
+            Berhasil Disimpan
+          </p>
+          <p id="sdb-toast-text" class="text-[11px] sm:text-xs text-neutral-500 truncate mt-0.5 leading-snug">
+            Tersimpan di penyimpanan lokal perangkat
+          </p>
+        </div>
+      </div>
+
+      <!-- Action Button inside Toast (Unduh Manual / Buka) & Close Button -->
+      <div class="flex items-center gap-1.5 shrink-0">
+        <a 
+          id="sdb-toast-btn-action" 
+          href="#" 
+          download 
+          rel="noopener noreferrer"
+          class="hidden px-3 py-1.5 rounded-lg bg-[#4D44F7] hover:bg-[#3E35EA] active:scale-95 text-white text-xs font-semibold shadow-sm transition-all flex items-center gap-1 cursor-pointer">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+          </svg>
+          <span id="sdb-toast-btn-label">Unduh</span>
+        </a>
+
+        <!-- Close Button -->
+        <button 
+          type="button" 
+          onclick="sdb.hideToast()" 
+          class="w-7 h-7 rounded-full bg-neutral-100 hover:bg-neutral-200 text-neutral-500 hover:text-neutral-800 flex items-center justify-center transition-all cursor-pointer"
+          title="Tutup">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+    </div>
+
+  </div>

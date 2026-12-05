@@ -25,3 +25,6 @@ backups/
 *.bak
 *.bak_*
 *.redesign_backup
+
+# Node dependencies
+node_modules/

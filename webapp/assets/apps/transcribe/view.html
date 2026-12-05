@@ -1,0 +1,936 @@
+  <!-- ============================================================================== -->
+  <!-- SCREEN: SHEDAP TRANSKRIP (IDENTICAL TO TRANSCRIBE-0 & TRANSCRIBE-1 REFERENCE)    -->
+  <!-- ============================================================================== -->
+  <div id="screen-transcribe" class="w-full max-w-2xl mx-auto flex-1 flex flex-col justify-start space-y-6 p-4 sm:p-6 min-h-[100dvh] pb-28 hidden text-slate-800 font-sans antialiased relative select-none">
+
+    <!-- Scoped Clean SaaS Light Theme Styling matching transkrip-0.png & transkrip-1.png -->
+    <style>
+      #screen-transcribe {
+        background-color: #F8FAFC !important;
+        background-image: 
+          radial-gradient(circle at 50% -10%, rgba(99, 102, 241, 0.12) 0%, transparent 65%),
+          radial-gradient(circle at 10% 70%, rgba(14, 165, 233, 0.05) 0%, transparent 40%),
+          radial-gradient(circle at 90% 70%, rgba(139, 92, 246, 0.05) 0%, transparent 40%);
+        color: #0F172A;
+      }
+
+      .tr-ref-card {
+        background: #FFFFFF;
+        border: 1px solid rgba(226, 232, 240, 0.9);
+        border-radius: 1.5rem;
+        box-shadow: 0 16px 45px -12px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.02);
+      }
+
+      .tr-dropzone-ref {
+        border: 1.5px dashed #A5B4FC;
+        background: #FFFFFF;
+        border-radius: 1rem;
+        transition: all 0.2s ease;
+      }
+      .tr-dropzone-ref:hover, .tr-dropzone-active {
+        border-color: #4F46E5 !important;
+        background-color: rgba(99, 102, 241, 0.04) !important;
+      }
+
+      .tr-mode-card {
+        border: 1.5px solid #F1F5F9;
+        background: #F8FAFC;
+        border-radius: 0.875rem;
+        transition: all 0.2s ease;
+        cursor: pointer;
+      }
+      .tr-mode-card:hover {
+        border-color: #CBD5E1;
+        background: #FFFFFF;
+      }
+      .tr-mode-card-active {
+        border-color: #6366F1 !important;
+        background: #FFFFFF !important;
+        box-shadow: 0 4px 14px -3px rgba(99, 102, 241, 0.15) !important;
+      }
+
+      /* Animated Waveform Bars */
+      @keyframes trWavePulseLight {
+        0%, 100% { height: 6px; transform: scaleY(0.6); }
+        50% { height: 26px; transform: scaleY(1); }
+      }
+      .tr-wave-bar-light {
+        width: 3.5px;
+        border-radius: 9999px;
+        background: linear-gradient(180deg, #6366F1 0%, #4F46E5 100%);
+        animation: trWavePulseLight 1.1s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+      }
+      .tr-wave-bar-light:nth-child(2)  { animation-delay: 0.07s; height: 10px; }
+      .tr-wave-bar-light:nth-child(3)  { animation-delay: 0.14s; height: 16px; }
+      .tr-wave-bar-light:nth-child(4)  { animation-delay: 0.21s; height: 24px; }
+      .tr-wave-bar-light:nth-child(5)  { animation-delay: 0.28s; height: 18px; }
+      .tr-wave-bar-light:nth-child(6)  { animation-delay: 0.35s; height: 26px; }
+      .tr-wave-bar-light:nth-child(7)  { animation-delay: 0.42s; height: 14px; }
+      .tr-wave-bar-light:nth-child(8)  { animation-delay: 0.49s; height: 22px; }
+      .tr-wave-bar-light:nth-child(9)  { animation-delay: 0.56s; height: 28px; }
+      .tr-wave-bar-light:nth-child(10) { animation-delay: 0.63s; height: 18px; }
+      .tr-wave-bar-light:nth-child(11) { animation-delay: 0.70s; height: 24px; }
+      .tr-wave-bar-light:nth-child(12) { animation-delay: 0.77s; height: 12px; }
+      .tr-wave-bar-light:nth-child(13) { animation-delay: 0.84s; height: 20px; }
+      .tr-wave-bar-light:nth-child(14) { animation-delay: 0.91s; height: 15px; }
+      .tr-wave-bar-light:nth-child(15) { animation-delay: 0.98s; height: 9px;  }
+      .tr-wave-bar-light:nth-child(16) { animation-delay: 1.05s; height: 5px;  }
+
+      /* Active Segment Synchronized Highlight */
+      .tr-segment-active {
+        background: rgba(99, 102, 241, 0.08) !important;
+        border-color: #6366F1 !important;
+        box-shadow: 0 2px 8px rgba(99, 102, 241, 0.1) !important;
+      }
+
+      /* Search highlight mark */
+      .tr-highlight {
+        background: #FDE68A;
+        color: #78350F;
+        padding: 1px 4px;
+        border-radius: 4px;
+        font-weight: 600;
+      }
+
+      /* Custom High-Precision Scrollbar */
+      .tr-scrollbar-light::-webkit-scrollbar {
+        width: 6px;
+      }
+      .tr-scrollbar-light::-webkit-scrollbar-track {
+        background: #F1F5F9;
+        border-radius: 8px;
+      }
+      .tr-scrollbar-light::-webkit-scrollbar-thumb {
+        background: #CBD5E1;
+        border-radius: 8px;
+      }
+      .tr-scrollbar-light::-webkit-scrollbar-thumb:hover {
+        background: #94A3B8;
+      }
+
+      /* Range slider styling */
+      input[type="range"].tr-scrubber-light {
+        -webkit-appearance: none;
+        appearance: none;
+        background: #E2E8F0;
+        border-radius: 9999px;
+        outline: none;
+      }
+      input[type="range"].tr-scrubber-light::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 13px;
+        height: 13px;
+        border-radius: 50%;
+        background: #4F46E5;
+        cursor: pointer;
+        box-shadow: 0 1px 4px rgba(79, 70, 229, 0.4);
+      }
+      input[type="range"].tr-scrubber-light::-webkit-slider-thumb:hover {
+        transform: scale(1.2);
+      }
+    </style>
+
+    <!-- 1. TOP NAVBAR: Clean Header with Transcribe Branding matching transkrip-0.png -->
+    <header class="flex items-center justify-between py-2 shrink-0 border-b border-slate-200/60 pb-3">
+      <!-- Left: Logo & Brand Name -->
+      <div class="flex items-center gap-2.5">
+        <div class="flex items-center gap-1">
+          <span class="w-1.5 h-5 rounded-full bg-indigo-600 inline-block"></span>
+          <span class="w-1.5 h-6 rounded-full bg-indigo-600 inline-block"></span>
+          <span class="w-1.5 h-3.5 rounded-full bg-indigo-600 inline-block"></span>
+        </div>
+        <span class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 font-sans">
+          Transcribe
+        </span>
+      </div>
+
+      <!-- Center Links (Hidden on small mobile) -->
+      <nav class="hidden md:flex items-center gap-6 text-xs font-medium text-slate-600">
+        <span onclick="trShowInfoModal('how')" class="hover:text-slate-900 cursor-pointer transition-colors">Bagaimana cara kerjanya</span>
+        <span onclick="trShowInfoModal('pricing')" class="hover:text-slate-900 cursor-pointer transition-colors">Harga</span>
+        <span onclick="trShowInfoModal('faq')" class="hover:text-slate-900 cursor-pointer transition-colors">FAQ</span>
+      </nav>
+
+      <!-- Right Action: Beranda -->
+      <div class="flex items-center gap-2">
+        <button 
+          type="button" 
+          onclick="trHaptic('medium'); goHome()" 
+          class="px-3.5 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold text-slate-700 bg-white hover:bg-slate-50 active:scale-95 transition-all shadow-xs flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m15 18-6-6 6-6"/>
+          </svg>
+          <span>Beranda</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 2. HERO SECTION: Main Headline & Subtitle matching transkrip-0.png -->
+    <div class="text-center pt-2 pb-1 space-y-2">
+      <h1 class="text-2xl sm:text-3xl md:text-[34px] font-bold text-slate-900 tracking-tight leading-snug">
+        Transkripsikan rekaman audio dan video Anda secara online.
+      </h1>
+      <p class="text-xs sm:text-sm text-slate-500 font-normal">
+        Transkripsikan dengan akurat hanya dalam beberapa detik.
+      </p>
+    </div>
+
+    <!-- 3. SEGMENTED TAB SWITCHER: File lokal vs Berkas daring -->
+    <div class="flex justify-center">
+      <div class="inline-flex p-1 rounded-xl bg-slate-200/70 border border-slate-300/40 shadow-inner">
+        <!-- Tab 1: File lokal -->
+        <button 
+          type="button" 
+          id="tr-tab-file-btn"
+          onclick="trHaptic('light'); trSwitchTab('file')"
+          class="flex items-center gap-2 py-2 px-4 rounded-lg text-xs font-semibold transition-all duration-200 bg-white text-indigo-600 shadow-sm border border-slate-200/80">
+          <svg class="w-4 h-4 text-indigo-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/>
+            <path d="M12 12v9"/>
+            <path d="m16 16-4-4-4 4"/>
+          </svg>
+          <span>File lokal</span>
+        </button>
+
+        <!-- Tab 2: Berkas daring -->
+        <button 
+          type="button" 
+          id="tr-tab-url-btn"
+          onclick="trHaptic('light'); trSwitchTab('url')"
+          class="flex items-center gap-2 py-2 px-4 rounded-lg text-xs font-semibold transition-all duration-200 text-slate-600 hover:text-slate-900">
+          <svg class="w-4 h-4 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+          </svg>
+          <span>Berkas daring</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 4. MAIN FORM CARD matching transkrip-0.png & transkrip-1.png -->
+    <div class="tr-ref-card p-5 sm:p-7 space-y-5">
+      
+      <!-- ========================================== -->
+      <!-- TAB 1 CONTENT: File lokal (transkrip-0.png) -->
+      <!-- ========================================== -->
+      <div id="tr-tab-file-content" class="space-y-3">
+        <!-- Hidden real file input -->
+        <input 
+          type="file" 
+          id="tr-file-input" 
+          accept="audio/*,video/*,.mp3,.wav,.m4a,.ogg,.flac,.aac,.opus,.webm,.wma,.m4b,.oga,.mp4,.mkv,.mov,.avi,.flv,.3gp,.m4v,.ts,.mpeg,.mpg" 
+          class="hidden" 
+          onclick="this.value=null;"
+          onchange="trHandleFileSelect(event)"
+        />
+
+        <!-- Dropzone Area -->
+        <div 
+          id="tr-dropzone" 
+          onclick="document.getElementById('tr-file-input').click()"
+          class="tr-dropzone-ref p-6 sm:p-7 flex items-center justify-center gap-3 cursor-pointer group">
+          
+          <!-- Cloud Upload Circle Icon -->
+          <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-indigo-600 to-indigo-500 flex items-center justify-center text-white shadow-sm shrink-0 group-hover:scale-105 transition-transform">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/>
+              <path d="M12 12v9"/>
+              <path d="m16 16-4-4-4 4"/>
+            </svg>
+          </div>
+
+          <span class="text-xs sm:text-sm font-medium text-slate-600 group-hover:text-slate-900 transition-colors">
+            Klik untuk memuat atau seret dan lepas
+          </span>
+        </div>
+
+        <!-- Selected File Preview Badge -->
+        <div id="tr-selected-file-card" class="hidden rounded-xl p-3 bg-slate-50 border border-slate-200 flex items-center justify-between">
+          <div class="flex items-center space-x-3 min-w-0 flex-1">
+            <div id="tr-file-ext-badge" class="w-9 h-9 rounded-lg bg-indigo-100 text-indigo-700 font-mono font-bold text-xs uppercase flex items-center justify-center shrink-0">
+              AUD
+            </div>
+            <div class="min-w-0 flex-1">
+              <p id="tr-file-name" class="text-xs font-bold text-slate-800 truncate">rekaman_audio.mp3</p>
+              <p id="tr-file-size" class="text-[11px] text-slate-500 mt-0.5">0.0 MB • Siap Transkrip</p>
+            </div>
+          </div>
+          <button 
+            type="button" 
+            onclick="trHaptic('light'); trRemoveSelectedFile()" 
+            class="p-1.5 rounded-lg text-slate-400 hover:text-red-500 hover:bg-slate-200/60 transition-all ml-2"
+            title="Hapus berkas">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"/>
+              <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- ============================================ -->
+      <!-- TAB 2 CONTENT: Berkas daring (transkrip-1.png) -->
+      <!-- ============================================ -->
+      <div id="tr-tab-url-content" class="space-y-3.5 hidden">
+        <!-- Platform Icons Row matching transkrip-1.png (Fully Interactive) -->
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <!-- YouTube -->
+          <button 
+            type="button" 
+            id="tr-plat-youtube"
+            onclick="trSelectPlatformPreset('youtube')"
+            class="w-7 h-7 rounded-lg flex items-center justify-center transition-all hover:bg-slate-100 active:scale-95 text-red-600 p-1 border border-transparent"
+            title="Preset YouTube">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+              <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+            </svg>
+          </button>
+          <!-- Dropbox -->
+          <button 
+            type="button" 
+            id="tr-plat-dropbox"
+            onclick="trSelectPlatformPreset('dropbox')"
+            class="w-7 h-7 rounded-lg flex items-center justify-center transition-all hover:bg-slate-100 active:scale-95 text-blue-600 p-1 border border-transparent"
+            title="Preset Dropbox">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+              <path d="M6 2L0 6l6 4-6 4 6 4 6-4-6-4 6-4zm12 0l-6 4 6 4-6 4 6 4 6-4-6-4 6-4zM6 18l6 4 6-4-6-4z"/>
+            </svg>
+          </button>
+          <!-- Google Drive -->
+          <button 
+            type="button" 
+            id="tr-plat-drive"
+            onclick="trSelectPlatformPreset('drive')"
+            class="w-7 h-7 rounded-lg flex items-center justify-center transition-all hover:bg-slate-100 active:scale-95 text-emerald-500 p-1 border border-transparent"
+            title="Preset Google Drive">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+              <path d="M7.71 3.5L1.15 15l3.43 6 6.55-11.5M9.73 15L13.16 21h10.28l-3.43-6M22.29 13.5L15.73 2H8.86l6.56 11.5"/>
+            </svg>
+          </button>
+          <!-- Facebook -->
+          <button 
+            type="button" 
+            id="tr-plat-facebook"
+            onclick="trSelectPlatformPreset('facebook')"
+            class="w-7 h-7 rounded-lg flex items-center justify-center transition-all hover:bg-slate-100 active:scale-95 text-blue-600 p-1 border border-transparent"
+            title="Preset Facebook">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+              <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+            </svg>
+          </button>
+          <!-- Vimeo -->
+          <button 
+            type="button" 
+            id="tr-plat-vimeo"
+            onclick="trSelectPlatformPreset('vimeo')"
+            class="w-7 h-7 rounded-lg flex items-center justify-center transition-all hover:bg-slate-100 active:scale-95 text-sky-500 p-1 border border-transparent"
+            title="Preset Vimeo">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+              <path d="M23.977 6.416c-.105 2.338-1.739 5.543-4.894 9.609-3.268 4.247-6.026 6.37-8.29 6.37-1.409 0-2.578-1.294-3.553-3.881L4.85 9.94C4.168 7.37 3.393 6.085 2.525 6.085c-.179 0-.814.375-1.905 1.127L0 6.136c1.173-1.035 2.337-2.07 3.49-3.104 1.583-1.378 2.763-2.11 3.542-2.195 1.834-.18 2.964.99 3.39 3.513l1.831 10.825c.42 2.012.98 3.018 1.678 3.018.544 0 1.343-.755 2.396-2.266 1.053-1.51 1.62-2.673 1.7-3.489.176-1.503-.435-2.256-1.834-2.256-.653 0-1.32.148-2.001.444.887-2.905 2.639-4.322 5.257-4.25 1.953.056 2.873 1.285 2.759 3.687z"/>
+            </svg>
+          </button>
+          <!-- Twitter/X -->
+          <button 
+            type="button" 
+            id="tr-plat-x"
+            onclick="trSelectPlatformPreset('x')"
+            class="w-7 h-7 rounded-lg flex items-center justify-center transition-all hover:bg-slate-100 active:scale-95 text-slate-800 p-1 border border-transparent"
+            title="Preset 𝕏">
+            <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+            </svg>
+          </button>
+          <!-- Link Icon -->
+          <button 
+            type="button" 
+            id="tr-plat-direct"
+            onclick="trSelectPlatformPreset('direct')"
+            class="w-7 h-7 rounded-lg flex items-center justify-center transition-all hover:bg-slate-100 active:scale-95 text-slate-500 p-1 border border-transparent"
+            title="Preset Tautan Langsung">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Description Text -->
+        <p class="text-xs sm:text-[13px] text-slate-700 leading-relaxed font-normal">
+          Unggah rekaman Anda dengan menempelkan URL dari platform tempat rekaman tersebut dihosting.
+        </p>
+
+        <!-- Link Input Field Box -->
+        <div class="space-y-1.5">
+          <label for="tr-url-input" class="text-xs sm:text-[13px] font-medium text-slate-700">Link</label>
+          <div class="border border-indigo-400 focus-within:ring-2 focus-within:ring-indigo-300 rounded-xl px-3 py-2 flex items-center gap-2.5 bg-white shadow-xs">
+            <!-- Icon -->
+            <div id="tr-url-icon" class="w-5 h-5 flex items-center justify-center text-slate-400 shrink-0">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+              </svg>
+            </div>
+
+            <input 
+              type="url" 
+              id="tr-url-input" 
+              placeholder="https://www.youtube.com/watch?v=..." 
+              oninput="trDetectUrlPlatform(this.value); trCheckCanSubmit()"
+              onkeydown="if(event.key==='Enter'){event.preventDefault();trStartTranscription();}"
+              class="w-full bg-transparent border-none outline-none text-xs sm:text-sm text-slate-900 placeholder-slate-400 font-sans tracking-normal"
+            />
+
+            <!-- Tombol Hapus / Clear (X) -->
+            <button 
+              type="button" 
+              id="tr-url-clear-btn" 
+              onclick="trClearUrlInput()" 
+              class="hidden p-1 text-slate-400 hover:text-rose-500 rounded-md hover:bg-slate-100 active:scale-90 transition-all shrink-0 cursor-pointer"
+              title="Hapus tautan">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+
+            <!-- Impor Button matching transkrip-1.png (Multi-functional: Auto-Paste / Submit) -->
+            <button 
+              type="button" 
+              id="tr-import-btn"
+              onclick="trHandleImportClick(event)" 
+              class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-xs font-medium text-slate-700 shrink-0 transition-colors shadow-xs"
+              title="Tempel dari papan klip atau impor tautan">
+              Impor
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================== -->
+      <!-- 5. BAHASA SELECT DROPDOWN matching screenshots -->
+      <!-- ============================================== -->
+      <div class="space-y-1.5">
+        <label for="tr-lang-select" class="text-xs sm:text-[13px] font-medium text-slate-800">
+          Bahasa
+        </label>
+        <div class="relative">
+          <select 
+            id="tr-lang-select" 
+            class="w-full appearance-none bg-white text-slate-800 text-xs sm:text-sm font-normal rounded-xl px-4 py-2.5 pr-10 border border-slate-200 focus:outline-none focus:border-indigo-500 cursor-pointer shadow-xs">
+            <option value="id">🇮🇩 Indonesia</option>
+            <option value="auto">🌐 Deteksi Otomatis (Auto)</option>
+            <option value="jw">🇮🇩 Basa Jawa (Jawa)</option>
+            <option value="su">🇮🇩 Basa Sunda (Sunda)</option>
+            <option value="en">🇬🇧 English</option>
+            <option value="ja">🇯🇵 日本語 (Jepang)</option>
+            <option value="ko">🇰🇷 한국어 (Korea)</option>
+            <option value="ar">🇸🇦 العربية (Arab)</option>
+            <option value="zh">🇨🇳 中文 (Mandarin)</option>
+            <option value="es">🇪🇸 Español (Spanyol)</option>
+            <option value="fr">🇫🇷 Français (Prancis)</option>
+            <option value="de">🇩🇪 Deutsch (Jerman)</option>
+            <option value="ru">🇷🇺 Русский (Rusia)</option>
+            <option value="pt">🇵🇹 Português (Portugis)</option>
+            <option value="ms">🇲🇾 Bahasa Melayu</option>
+          </select>
+          <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3.5 text-slate-500">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m6 9 6 6 6-6"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- ======================================================= -->
+      <!-- 6. MODE TRANSKRIPSI (3 CARDS) matching screenshots     -->
+      <!-- ======================================================= -->
+      <div class="space-y-1.5">
+        <label class="text-xs sm:text-[13px] font-medium text-slate-800">
+          Mode transkripsi
+        </label>
+        <div class="grid grid-cols-3 gap-2.5">
+          
+          <!-- Mode 1: Cepat (Active by default in screenshots) -->
+          <div 
+            id="tr-mode-fast"
+            onclick="trSelectMode('cepat')"
+            class="tr-mode-card tr-mode-card-active p-3 sm:p-3.5 flex flex-col items-center justify-center text-center">
+            <div class="w-7 h-7 rounded-full bg-indigo-500/15 text-indigo-600 flex items-center justify-center mb-1.5">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+              </svg>
+            </div>
+            <span class="text-xs sm:text-sm font-semibold text-indigo-600">Cepat</span>
+            <span class="text-[10px] sm:text-[11px] text-slate-400 mt-0.5">(Kurang tepat)</span>
+          </div>
+
+          <!-- Mode 2: Seimbang -->
+          <div 
+            id="tr-mode-balanced"
+            onclick="trSelectMode('seimbang')"
+            class="tr-mode-card p-3 sm:p-3.5 flex flex-col items-center justify-center text-center">
+            <div class="w-7 h-7 rounded-full bg-slate-200/70 text-slate-600 flex items-center justify-center mb-1.5">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5" fill="none"/>
+                <path d="M12 2a10 10 0 0 0 0 20 5 5 0 0 0 0-10 5 5 0 0 1 0-10z"/>
+              </svg>
+            </div>
+            <span class="text-xs sm:text-sm font-semibold text-slate-700">Seimbang</span>
+            <span class="text-[10px] sm:text-[11px] text-slate-400 mt-0.5">(Kecepatan dan akurasi)</span>
+          </div>
+
+          <!-- Mode 3: Tepat -->
+          <div 
+            id="tr-mode-accurate"
+            onclick="trSelectMode('tepat')"
+            class="tr-mode-card p-3 sm:p-3.5 flex flex-col items-center justify-center text-center">
+            <div class="w-7 h-7 rounded-full bg-slate-200/70 text-slate-600 flex items-center justify-center mb-1.5">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/>
+                <circle cx="12" cy="12" r="6"/>
+                <circle cx="12" cy="12" r="2" fill="currentColor"/>
+              </svg>
+            </div>
+            <span class="text-xs sm:text-sm font-semibold text-slate-700">Tepat</span>
+            <span class="text-[10px] sm:text-[11px] text-slate-400 mt-0.5">(Akurasi tertinggi)</span>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ======================================================== -->
+      <!-- 7. OPSI LANJUTAN (ACCORDION) matching transkrip-0.png    -->
+      <!-- ======================================================== -->
+      <div class="space-y-3 pt-1">
+        <button 
+          type="button" 
+          onclick="trToggleAdvancedOptions()"
+          class="flex items-center gap-1.5 text-xs sm:text-[13px] font-semibold text-indigo-600 hover:text-indigo-700 transition-colors">
+          <span>Opsi Lanjutan</span>
+          <svg id="tr-advanced-chevron" class="w-3.5 h-3.5 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m18 15-6-6-6 6"/>
+          </svg>
+        </button>
+
+        <div id="tr-advanced-container" class="space-y-3.5 pt-1">
+          <!-- Hidden fallback for timecode binding -->
+          <input type="checkbox" id="tr-timecode-toggle" checked class="hidden" />
+
+          <!-- Checkbox 1: Mengenali pembicara (Smart Speaker Diarization) -->
+          <label class="flex items-start gap-3 cursor-pointer group">
+            <input 
+              type="checkbox" 
+              id="tr-opt-diarize" 
+              checked 
+              class="w-4 h-4 mt-0.5 rounded text-indigo-600 border-slate-300 focus:ring-indigo-500 cursor-pointer"
+            />
+            <div class="space-y-0.5">
+              <span class="text-xs sm:text-[13px] font-medium text-slate-800 group-hover:text-slate-900 block">
+                Mengenali pembicara
+              </span>
+              <p class="text-[11px] text-slate-500 leading-normal">
+                Secara otomatis memberi tag pada transkrip dengan nama setiap orang yang terlibat.
+              </p>
+            </div>
+          </label>
+
+          <!-- Checkbox 2: Transkripsikan ke bahasa lain (Whisper Translate Mode) -->
+          <label class="flex items-start gap-3 cursor-pointer group">
+            <input 
+              type="checkbox" 
+              id="tr-opt-translate" 
+              class="w-4 h-4 mt-0.5 rounded text-indigo-600 border-slate-300 focus:ring-indigo-500 cursor-pointer"
+            />
+            <div class="space-y-0.5">
+              <span class="text-xs sm:text-[13px] font-medium text-slate-800 group-hover:text-slate-900 block">
+                Transkripsikan ke bahasa lain
+              </span>
+              <p class="text-[11px] text-slate-500 leading-normal">
+                Transkripsikan bahasa audio asli langsung ke bahasa target pilihan Anda.
+              </p>
+            </div>
+          </label>
+
+          <!-- Checkbox 3: Pulihkan audio (FFmpeg Adaptive Noise Filter & Loudnorm) -->
+          <label class="flex items-start gap-3 cursor-pointer group">
+            <input 
+              type="checkbox" 
+              id="tr-opt-enhance" 
+              class="w-4 h-4 mt-0.5 rounded text-indigo-600 border-slate-300 focus:ring-indigo-500 cursor-pointer"
+            />
+            <div class="space-y-0.5">
+              <span class="text-xs sm:text-[13px] font-medium text-slate-800 group-hover:text-slate-900 block">
+                Pulihkan audio
+              </span>
+              <p class="text-[11px] text-slate-500 leading-normal">
+                Menghilangkan kebisingan latar belakang dan meningkatkan kejernihan suara. Gunakan hanya pada rekaman berkualitas rendah.
+              </p>
+            </div>
+          </label>
+        </div>
+      </div>
+
+      <!-- ======================================================== -->
+      <!-- 8. BOTTOM ACTION BUTTON: "Menuliskan" matching screenshots -->
+      <!-- ======================================================== -->
+      <div class="pt-2">
+        <button 
+          type="button" 
+          id="tr-start-btn" 
+          onclick="trHaptic('medium'); trStartTranscription()"
+          class="w-full py-3 px-6 rounded-xl font-medium text-sm text-slate-400 bg-slate-200/80 cursor-not-allowed transition-all duration-200 flex items-center justify-center gap-2">
+          <span id="tr-start-btn-text">Menuliskan</span>
+        </button>
+      </div>
+
+    </div>
+
+    <!-- 9. PROCESSING TELEMETRY CARD (while Whisper is working) -->
+    <div id="tr-progress-card" class="hidden tr-ref-card p-6 space-y-4 text-center">
+      
+      <!-- Multi-Band Audio Waveform Visualizer -->
+      <div class="flex items-center justify-center gap-1.5 h-10 px-4">
+        <div class="tr-wave-bar-light"></div>
+        <div class="tr-wave-bar-light"></div>
+        <div class="tr-wave-bar-light"></div>
+        <div class="tr-wave-bar-light"></div>
+        <div class="tr-wave-bar-light"></div>
+        <div class="tr-wave-bar-light"></div>
+        <div class="tr-wave-bar-light"></div>
+        <div class="tr-wave-bar-light"></div>
+        <div class="tr-wave-bar-light"></div>
+        <div class="tr-wave-bar-light"></div>
+        <div class="tr-wave-bar-light"></div>
+        <div class="tr-wave-bar-light"></div>
+        <div class="tr-wave-bar-light"></div>
+        <div class="tr-wave-bar-light"></div>
+        <div class="tr-wave-bar-light"></div>
+        <div class="tr-wave-bar-light"></div>
+      </div>
+
+      <div>
+        <p id="tr-progress-status" class="text-sm font-bold text-slate-900 tracking-tight">
+          Mengunduh audio...
+        </p>
+      </div>
+
+      <!-- Progress bar -->
+      <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden border border-slate-200 p-0.5">
+        <div id="tr-progress-bar" class="h-full bg-indigo-600 rounded-full transition-all duration-300 w-1/4"></div>
+      </div>
+
+      <div class="flex items-center justify-center pt-1">
+        <p id="tr-progress-substatus" class="text-xs text-slate-500 font-mono">
+          Engine Whisper int8 sedang memproses...
+        </p>
+      </div>
+    </div>
+
+    <!-- 10. RESULT CARD & SYNCHRONIZED AUDIO PLAYER -->
+    <div id="tr-result-card" class="hidden tr-ref-card p-5 sm:p-6 space-y-4 text-slate-800">
+      
+      <!-- Result Header Badges -->
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+        <div>
+          <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+            <span>Hasil Transkrip</span>
+            <span class="relative flex h-2 w-2">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+            </span>
+          </h3>
+          <p id="tr-res-media-title" class="text-[11px] text-slate-500 truncate max-w-[220px]">Naskah teks terdeteksi</p>
+        </div>
+
+        <div class="flex items-center gap-1.5 font-mono text-[10.5px]">
+          <span id="tr-res-mode-badge" class="px-2 py-0.5 rounded-lg bg-indigo-50 text-indigo-700 border border-indigo-200 font-bold">
+            ⚡ Cepat
+          </span>
+          <span id="tr-res-lang-badge" class="px-2 py-0.5 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold">
+            ID (99%)
+          </span>
+          <span id="tr-res-duration-badge" class="px-2 py-0.5 rounded-lg bg-slate-100 text-slate-700 border border-slate-200">
+            ⏱️ 00:00
+          </span>
+          <span id="tr-res-words-badge" class="px-2 py-0.5 rounded-lg bg-slate-100 text-slate-700 border border-slate-200">
+            📝 0 Kata
+          </span>
+        </div>
+      </div>
+
+      <!-- Integrated Synchronized Audio Player Bar -->
+      <div id="tr-player-container" class="rounded-xl p-3 bg-slate-50 border border-slate-200 space-y-2">
+        <audio id="tr-audio-player" class="hidden" preload="metadata"></audio>
+        
+        <div class="flex items-center justify-between gap-3">
+          <!-- Play / Pause & Skip Controls -->
+          <div class="flex items-center gap-2">
+            <!-- Rewind 5s -->
+            <button 
+              type="button" 
+              onclick="trSeekRelative(-5)"
+              class="w-7 h-7 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 active:scale-95 text-slate-700 flex items-center justify-center transition-all text-[11px] font-semibold"
+              title="Mundur 5 detik">
+              -5s
+            </button>
+
+            <!-- Main Play/Pause Button -->
+            <button 
+              type="button" 
+              id="tr-play-pause-btn"
+              onclick="trToggleAudioPlay()"
+              class="w-9 h-9 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white flex items-center justify-center active:scale-95 transition-all shadow-md shadow-indigo-500/20">
+              <svg id="tr-play-icon" class="w-4 h-4 ml-0.5 fill-current" viewBox="0 0 24 24">
+                <polygon points="5 3 19 12 5 21 5 3"/>
+              </svg>
+              <svg id="tr-pause-icon" class="w-4 h-4 hidden fill-current" viewBox="0 0 24 24">
+                <rect x="6" y="4" width="4" height="16"/>
+                <rect x="14" y="4" width="4" height="16"/>
+              </svg>
+            </button>
+
+            <!-- Forward 5s -->
+            <button 
+              type="button" 
+              onclick="trSeekRelative(5)"
+              class="w-7 h-7 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 active:scale-95 text-slate-700 flex items-center justify-center transition-all text-[11px] font-semibold"
+              title="Maju 5 detik">
+              +5s
+            </button>
+          </div>
+
+          <!-- Time Readout -->
+          <div class="flex items-center gap-1 font-mono text-[11px] text-slate-600">
+            <span id="tr-current-time" class="text-indigo-600 font-bold">00:00</span>
+            <span>/</span>
+            <span id="tr-total-duration">00:00</span>
+          </div>
+
+          <!-- Speed Switcher -->
+          <button 
+            type="button" 
+            id="tr-speed-btn"
+            onclick="trCyclePlaybackSpeed()"
+            class="px-2 py-1 rounded-md bg-white border border-slate-200 hover:bg-slate-100 active:scale-95 font-mono text-[11px] text-indigo-600 font-bold transition-all"
+            title="Kecepatan Pemutaran">
+            1.0x
+          </button>
+        </div>
+
+        <!-- Scrubber Range Slider -->
+        <div class="flex items-center w-full">
+          <input 
+            type="range" 
+            id="tr-player-progress" 
+            min="0" 
+            max="100" 
+            value="0" 
+            step="0.1"
+            oninput="trOnScrub(this.value)"
+            class="tr-scrubber-light w-full h-1.5 cursor-pointer"
+          />
+        </div>
+      </div>
+
+      <!-- View Mode Selector -->
+      <div class="flex items-center justify-between">
+        <div class="grid grid-cols-2 p-1 rounded-xl bg-slate-100 border border-slate-200 text-[11.5px] font-semibold w-full sm:w-auto shadow-inner">
+          <button 
+            type="button" 
+            id="tr-view-clean-btn"
+            onclick="trHaptic('light'); trSwitchResultView('clean')"
+            class="py-1.5 px-3.5 rounded-lg bg-white text-indigo-600 shadow-xs transition-all font-semibold">
+            Paragraf Bersih
+          </button>
+          <button 
+            type="button" 
+            id="tr-view-timecode-btn"
+            onclick="trHaptic('light'); trSwitchResultView('timecode')"
+            class="py-1.5 px-3.5 rounded-lg text-slate-600 hover:text-slate-900 transition-all font-medium">
+            Segmen Dialog (Sinkron)
+          </button>
+        </div>
+      </div>
+
+      <!-- Search Inside Transcript -->
+      <div class="relative w-full">
+        <div class="rounded-xl px-3.5 py-2 flex items-center gap-2.5 bg-slate-50 border border-slate-200 focus-within:border-indigo-500 focus-within:ring-2 focus-within:ring-indigo-100 transition-all">
+          <svg class="w-3.5 h-3.5 text-slate-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input 
+            type="text" 
+            id="tr-search-input" 
+            placeholder="Cari kata di dalam transkrip..." 
+            oninput="trFilterTranscript(this.value)"
+            onkeydown="if(event.key==='Escape'){event.preventDefault();trClearSearch();}"
+            class="w-full bg-transparent border-none outline-none text-xs sm:text-sm text-slate-800 placeholder-slate-400 font-sans tracking-normal"
+          />
+          <button 
+            type="button" 
+            id="tr-search-clear-btn" 
+            onclick="trHaptic('light'); trClearSearch()" 
+            class="hidden p-1 text-slate-400 hover:text-slate-700 shrink-0 transition-colors" 
+            title="Hapus pencarian">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"/>
+              <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </button>
+          <span id="tr-search-count" class="hidden text-[10px] font-mono text-amber-700 shrink-0 font-bold px-2 py-0.5 rounded-md bg-amber-100 border border-amber-300">
+            0 cocok
+          </span>
+        </div>
+      </div>
+
+      <!-- Transcript Text Reader Panel -->
+      <div class="space-y-1">
+        <div class="tr-scrollbar-light rounded-xl p-4 max-h-[380px] overflow-y-auto select-text bg-slate-50/70 border border-slate-200">
+          <!-- Mode 1: Paragraf Bersih (Directly Editable) -->
+          <div 
+            id="tr-result-clean-text" 
+            contenteditable="true" 
+            spellcheck="false" 
+            oninput="trOnEditCleanText(this.innerText)"
+            class="text-xs sm:text-[13.5px] leading-relaxed text-slate-800 whitespace-pre-wrap font-sans selection:bg-indigo-100 selection:text-indigo-900 focus:outline-none focus:bg-white focus:ring-1 focus:ring-indigo-300 rounded-lg p-1 transition-all">
+          </div>
+
+          <!-- Mode 2: Segmen Ber-Timecode (Interactive Dialogue) -->
+          <div id="tr-result-segments-container" class="space-y-2 hidden">
+          </div>
+        </div>
+        <p class="text-[10px] text-slate-400 text-right pr-1">
+          ✏️ Teks dapat diedit langsung sebelum disalin atau diunduh
+        </p>
+      </div>
+
+      <!-- Action: Salin Teks Utama -->
+      <button 
+        type="button" 
+        id="tr-copy-btn" 
+        onclick="trHaptic('medium'); trCopyTranscriptText()"
+        class="w-full py-2.5 px-4 rounded-xl font-bold text-xs tracking-wide bg-slate-900 hover:bg-slate-800 active:scale-[0.98] text-white border border-slate-800 transition-all flex items-center justify-center gap-2 shadow-xs">
+        <svg class="w-4 h-4 text-indigo-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+        </svg>
+        <span id="tr-copy-btn-text">Salin Teks Paragraf</span>
+      </button>
+
+      <!-- Action: Export Multi-Format Deck (7 Format Resmi) -->
+      <div class="space-y-2.5 pt-3 border-t border-slate-200">
+        <div class="flex items-center justify-between">
+          <p class="text-[11px] font-semibold text-slate-700">Unduh Format Hasil Transkripsi:</p>
+          <span class="text-[10px] font-mono text-slate-400">7 FORMAT RESMI</span>
+        </div>
+        
+        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2">
+          
+          <!-- 1. .TXT -->
+          <button 
+            type="button" 
+            onclick="trHaptic('light'); trDownloadFormat('txt')"
+            class="flex flex-col items-center justify-center p-2 rounded-xl bg-white hover:bg-slate-50 active:scale-95 border border-slate-200 hover:border-slate-300 transition-all shadow-xs group"
+            title="Teks transkrip biasa tanpa format khusus.">
+            <span class="text-xs font-mono font-bold text-slate-700 group-hover:text-slate-900">.TXT</span>
+            <span class="text-[9px] text-slate-500 mt-0.5 font-medium">Teks Biasa</span>
+          </button>
+
+          <!-- 2. .DOCX -->
+          <button 
+            type="button" 
+            onclick="trHaptic('light'); trDownloadFormat('docx')"
+            class="flex flex-col items-center justify-center p-2 rounded-xl bg-white hover:bg-blue-50/60 active:scale-95 border border-slate-200 hover:border-blue-300 transition-all shadow-xs group"
+            title="Dokumen Microsoft Word, bisa diedit dan dirapikan.">
+            <span class="text-xs font-mono font-bold text-blue-600 group-hover:text-blue-700">.DOCX</span>
+            <span class="text-[9px] text-slate-500 mt-0.5 font-medium">MS Word</span>
+          </button>
+
+          <!-- 3. .PDF -->
+          <button 
+            type="button" 
+            onclick="trHaptic('light'); trDownloadFormat('pdf')"
+            class="flex flex-col items-center justify-center p-2 rounded-xl bg-white hover:bg-rose-50/60 active:scale-95 border border-slate-200 hover:border-rose-300 transition-all shadow-xs group"
+            title="Dokumen transkrip siap dibaca atau dicetak.">
+            <span class="text-xs font-mono font-bold text-rose-600 group-hover:text-rose-700">.PDF</span>
+            <span class="text-[9px] text-slate-500 mt-0.5 font-medium">Siap Cetak</span>
+          </button>
+
+          <!-- 4. .SRT -->
+          <button 
+            type="button" 
+            onclick="trHaptic('light'); trDownloadFormat('srt')"
+            class="flex flex-col items-center justify-center p-2 rounded-xl bg-white hover:bg-indigo-50/60 active:scale-95 border border-slate-200 hover:border-indigo-300 transition-all shadow-xs group"
+            title="Subtitle dengan timestamp untuk setiap kalimat.">
+            <span class="text-xs font-mono font-bold text-indigo-600 group-hover:text-indigo-700">.SRT</span>
+            <span class="text-[9px] text-slate-500 mt-0.5 font-medium">Subtitle</span>
+          </button>
+
+          <!-- 5. .VTT -->
+          <button 
+            type="button" 
+            onclick="trHaptic('light'); trDownloadFormat('vtt')"
+            class="flex flex-col items-center justify-center p-2 rounded-xl bg-white hover:bg-teal-50/60 active:scale-95 border border-slate-200 hover:border-teal-300 transition-all shadow-xs group"
+            title="Subtitle untuk pemutar video atau web.">
+            <span class="text-xs font-mono font-bold text-teal-600 group-hover:text-teal-700">.VTT</span>
+            <span class="text-[9px] text-slate-500 mt-0.5 font-medium">WebVTT</span>
+          </button>
+
+          <!-- 6. .JSON -->
+          <button 
+            type="button" 
+            onclick="trHaptic('light'); trDownloadFormat('json')"
+            class="flex flex-col items-center justify-center p-2 rounded-xl bg-white hover:bg-amber-50/60 active:scale-95 border border-slate-200 hover:border-amber-300 transition-all shadow-xs group"
+            title="Data transkrip terstruktur, termasuk timestamp dan informasi pembicara.">
+            <span class="text-xs font-mono font-bold text-amber-600 group-hover:text-amber-700">.JSON</span>
+            <span class="text-[9px] text-slate-500 mt-0.5 font-medium">Data Timed</span>
+          </button>
+
+          <!-- 7. .CSV -->
+          <button 
+            type="button" 
+            onclick="trHaptic('light'); trDownloadFormat('csv')"
+            class="flex flex-col items-center justify-center p-2 rounded-xl bg-white hover:bg-emerald-50/60 active:scale-95 border border-slate-200 hover:border-emerald-300 transition-all shadow-xs group"
+            title="Transkrip dalam bentuk tabel, misalnya waktu, pembicara, dan teks.">
+            <span class="text-xs font-mono font-bold text-emerald-600 group-hover:text-emerald-700">.CSV</span>
+            <span class="text-[9px] text-slate-500 mt-0.5 font-medium">Tabel Excel</span>
+          </button>
+
+        </div>
+      </div>
+
+      <!-- Reset Button -->
+      <div class="pt-1 text-center">
+        <button 
+          type="button" 
+          onclick="trHaptic('light'); trResetSession()"
+          class="inline-flex items-center gap-1.5 text-xs text-slate-500 hover:text-slate-800 underline underline-offset-4 transition-colors">
+          <span>↺ Transkripsi Berkas / Tautan Lain</span>
+        </button>
+      </div>
+
+    </div>
+
+    <!-- 11. INFO & FAQ MODAL -->
+    <div id="tr-info-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-xs transition-opacity">
+      <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4 animate-in fade-in zoom-in-95 duration-150">
+        <div class="flex items-center justify-between pb-2 border-b border-slate-100">
+          <h3 id="tr-modal-title" class="text-sm font-bold text-slate-900">Tentang Transcribe</h3>
+          <button type="button" onclick="trCloseInfoModal()" class="p-1 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"/>
+              <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </button>
+        </div>
+        <div id="tr-modal-body" class="text-xs text-slate-600 leading-relaxed space-y-2.5 max-h-[60vh] overflow-y-auto">
+        </div>
+        <button type="button" onclick="trCloseInfoModal()" class="w-full py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-semibold hover:bg-indigo-700 transition-colors shadow-sm">
+          Tutup
+        </button>
+      </div>
+    </div>
+
+  </div>

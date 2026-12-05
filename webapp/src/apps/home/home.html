@@ -1044,11 +1044,11 @@
           }
         };
 
-        window.launchDownloaderWithUrl = function(rawUrl) {
+        window.launchDownloaderWithUrl = async function(rawUrl) {
           hapticFeedback('medium');
           const url = decodeURIComponent(rawUrl);
           clearAppSearch();
-          openApp('downloader');
+          await openApp('downloader');
           setTimeout(() => {
             const input = document.getElementById('dl-url-input');
             if (input) {
@@ -1058,11 +1058,11 @@
           }, 150);
         };
 
-        window.launchMusicSearch = function(rawQuery) {
+        window.launchMusicSearch = async function(rawQuery) {
           hapticFeedback('medium');
           const query = decodeURIComponent(rawQuery);
           clearAppSearch();
-          openApp('music');
+          await openApp('music');
           setTimeout(() => {
             if (typeof switchMusicTab === 'function') switchMusicTab('search');
             const input = document.getElementById('spotify-search-input');

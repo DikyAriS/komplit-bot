@@ -30,7 +30,7 @@ DOWNLOAD_DIR.mkdir(parents=True, exist_ok=True)
 WEBAPP_DIR = BASE_DIR / "webapp"
 
 # Inisialisasi Flask & CORS
-app = Flask(__name__, static_folder=str(WEBAPP_DIR), static_url_path="")
+app = Flask(__name__, static_folder=None)
 CORS(app, resources={r"/*": {"origins": "*"}})
 
 _COMPRESSIBLE_MIMETYPES = (
@@ -165,16 +165,75 @@ def serve_index():
     return resp
 
 
+_TEXT_STATIC_MIMES = {
+    ".html": "text/html; charset=utf-8",
+    ".js": "application/javascript; charset=utf-8",
+    ".css": "text/css; charset=utf-8",
+    ".json": "application/json; charset=utf-8",
+    ".svg": "image/svg+xml",
+}
+_STATIC_CACHE_LOCK = threading.Lock()
+_STATIC_CACHE = {}
+
+
+def _get_cached_static(rel_path: str, target: Path):
+    """Cache raw + pre-gzipped bytes and ETag for text static assets."""
+    stat = target.stat()
+    key = (stat.st_mtime_ns, stat.st_size)
+    with _STATIC_CACHE_LOCK:
+        entry = _STATIC_CACHE.get(rel_path)
+        if entry and entry["key"] == key:
+            return entry["raw"], entry["gz"], entry["etag"]
+
+        raw_bytes = target.read_bytes()
+        gz_bytes = gzip.compress(raw_bytes, compresslevel=6) if len(raw_bytes) >= 1024 else raw_bytes
+        etag = f'W/"{stat.st_mtime_ns:x}-{stat.st_size:x}"'
+        _STATIC_CACHE[rel_path] = {
+            "key": key,
+            "raw": raw_bytes,
+            "gz": gz_bytes,
+            "etag": etag,
+        }
+        return raw_bytes, gz_bytes, etag
+
+
 @app.route("/<path:path>", methods=["GET"])
 def serve_static(path):
-    """Menyajikan aset statis tambahan dari folder webapp dengan proteksi path traversal."""
+    """Menyajikan aset statis tambahan dari folder webapp dengan proteksi path traversal, Gzip & ETag."""
     target = WEBAPP_DIR / path
     if is_within_dir(WEBAPP_DIR, target) and target.exists() and target.is_file():
-        resp = make_response(send_from_directory(str(WEBAPP_DIR), path))
         if path in ("service-worker.js", "manifest.json"):
-            resp.headers["Cache-Control"] = "no-cache"
+            cache_ctrl = "no-cache"
+        elif request.args.get("v"):
+            cache_ctrl = "public, max-age=31536000, immutable"
         else:
-            resp.headers["Cache-Control"] = "public, max-age=3600"
+            cache_ctrl = "public, max-age=3600"
+
+        ext = target.suffix.lower()
+        mime = _TEXT_STATIC_MIMES.get(ext)
+        if mime:
+            raw_bytes, gz_bytes, etag = _get_cached_static(path, target)
+            if_none_match = request.headers.get("If-None-Match", "")
+            if if_none_match == "*" or etag in if_none_match:
+                resp = make_response("", 304)
+                resp.headers["ETag"] = etag
+                resp.headers["Cache-Control"] = cache_ctrl
+                return resp
+
+            accepts_gzip = "gzip" in request.headers.get("Accept-Encoding", "").lower() and len(gz_bytes) < len(raw_bytes)
+            payload = gz_bytes if accepts_gzip else raw_bytes
+            resp = Response(payload, status=200, mimetype=mime.split(";")[0])
+            resp.headers["Content-Type"] = mime
+            resp.headers["ETag"] = etag
+            resp.headers["Cache-Control"] = cache_ctrl
+            resp.headers["Content-Length"] = str(len(payload))
+            if accepts_gzip:
+                resp.headers["Content-Encoding"] = "gzip"
+                resp.vary.add("Accept-Encoding")
+            return resp
+
+        resp = make_response(send_from_directory(str(WEBAPP_DIR), path))
+        resp.headers["Cache-Control"] = cache_ctrl
         return resp
     return serve_index()
 

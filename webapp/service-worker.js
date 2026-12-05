@@ -1,26 +1,24 @@
 /**
- * Shedap English - Instant Cache Service Worker (PWA)
- * Enables 100% offline access, sub-100ms loading, and instant asset caching.
+ * ShedapBot - Instant Cache Service Worker (PWA)
+ * Enables fast shell loading and static asset caching without intercepting /api/ calls.
  */
 
-const CACHE_NAME = 'shedap-english-pwa-v1';
+const CACHE_NAME = 'shedap-pwa-v2';
 
 // Essential static shell assets to pre-cache
 const PRECACHE_ASSETS = [
   '/',
   '/index.html',
   '/manifest.json',
+  '/assets/tailwind.min.css',
   'https://telegram.org/js/telegram-web-app.js',
-  'https://cdn.tailwindcss.com',
-  'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap',
-  'https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie.min.js'
+  'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap'
 ];
 
 // Install Event: pre-cache application shell
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
-      // Use map with catch to ensure SW installs even if an external font is unreachable
       return Promise.allSettled(
         PRECACHE_ASSETS.map((url) =>
           cache.add(new Request(url, { mode: 'cors' })).catch((err) => {
@@ -73,12 +71,16 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 2. Static Resources (CDNs, fonts, CSS, scripts, local assets): Cache-First
+  // 2. Static Resources (same-origin static files, fonts, telegram SDK): Cache-First
+  const isSameOriginStatic = (
+    url.origin === self.location.origin &&
+    !url.pathname.startsWith('/api/') &&
+    !url.pathname.startsWith('/file/')
+  );
   const isStaticAsset = (
-    url.origin === self.location.origin ||
+    isSameOriginStatic ||
     url.hostname.includes('fonts.googleapis.com') ||
     url.hostname.includes('fonts.gstatic.com') ||
-    url.hostname.includes('tailwindcss.com') ||
     url.hostname.includes('telegram.org') ||
     url.hostname.includes('cdnjs.cloudflare.com')
   );
@@ -87,7 +89,6 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       caches.match(req).then((cachedRes) => {
         if (cachedRes) {
-          // Stale-while-revalidate in background
           fetch(req).then((networkRes) => {
             if (networkRes && networkRes.status === 200) {
               caches.open(CACHE_NAME).then((cache) => cache.put(req, networkRes));
@@ -96,7 +97,6 @@ self.addEventListener('fetch', (event) => {
           return cachedRes;
         }
 
-        // Not in cache: fetch and cache it
         return fetch(req).then((networkRes) => {
           if (networkRes && networkRes.status === 200) {
             const resClone = networkRes.clone();
@@ -104,7 +104,6 @@ self.addEventListener('fetch', (event) => {
           }
           return networkRes;
         }).catch((err) => {
-          // If offline and requesting an image or audio, return graceful empty
           console.debug('[SW] Offline asset fetch failed:', req.url);
           throw err;
         });
@@ -113,7 +112,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 3. Dynamic API requests: Network with cache fallback if applicable
+  // 3. Dynamic API & media requests: Network with cache fallback if applicable
   event.respondWith(
     fetch(req).catch(() => {
       return caches.match(req);
@@ -133,4 +132,3 @@ self.addEventListener('sync', (event) => {
     );
   }
 });
-

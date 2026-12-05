@@ -303,8 +303,228 @@
       }, duration);
     };
 
-    // ==================== 1. OS LAUNCHER STATE MANAGEMENT ====================
+    // ==================== 1. SHARED CORE HELPERS & APP REGISTRY ====================
+    function hapticFeedback(style) {
+      if (window.Telegram?.WebApp?.HapticFeedback) {
+        try {
+          if (style === 'success' || style === 'error' || style === 'warning') {
+            window.Telegram.WebApp.HapticFeedback.notificationOccurred(style);
+            return;
+          }
+          if (style === 'light') window.Telegram.WebApp.HapticFeedback.impactOccurred('light');
+          else if (style === 'medium') window.Telegram.WebApp.HapticFeedback.impactOccurred('medium');
+          else if (style === 'heavy') window.Telegram.WebApp.HapticFeedback.impactOccurred('heavy');
+          else if (style === 'rigid') window.Telegram.WebApp.HapticFeedback.impactOccurred('rigid');
+          else if (style === 'soft') window.Telegram.WebApp.HapticFeedback.impactOccurred('soft');
+          else if (style === 'selection') window.Telegram.WebApp.HapticFeedback.selectionChanged();
+        } catch (e) {}
+      } else if (navigator.vibrate) {
+        try {
+          if (style === 'success') navigator.vibrate([40, 60, 40]);
+          else if (style === 'error') navigator.vibrate([120]);
+          else if (style === 'heavy') navigator.vibrate(50);
+          else if (style === 'medium') navigator.vibrate(30);
+          else if (style === 'light' || style === 'selection') navigator.vibrate(15);
+        } catch (e) {}
+      }
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    window.hapticFeedback = hapticFeedback;
+    window.escapeHtml = escapeHtml;
+
     let currentActiveApp = 'home';
+    let _navSeq = 0;
+    const _appLoadPromises = {};
+    const _loadedExternalScripts = {};
+
+    const APP_REGISTRY = {
+      music: {
+        screenId: 'screen-music',
+        bundle: 'music',
+        title: 'Spotify - Pemutar Web: Musik untuk semua orang',
+        spotifyMode: true,
+        bg: '#121212',
+        color: '#ffffff',
+        onOpen: () => {
+          if (typeof musicInitApp === 'function') musicInitApp();
+          if (typeof switchMusicTab === 'function') switchMusicTab((typeof activeMusicTab !== 'undefined' && activeMusicTab) || 'home');
+          if (typeof currentPlaylist !== 'undefined' && currentPlaylist.length === 0 && typeof loadCuratedCategory === 'function') {
+            loadCuratedCategory('top_indo', false);
+          }
+        },
+      },
+      converter: {
+        screenId: 'screen-converter',
+        bundle: 'converter',
+        title: 'Shedap Convert - Universal File Transcoder',
+        bg: '#fafafa',
+        color: '#09090b',
+        onOpen: () => {
+          if (typeof renderFormatChips === 'function') renderFormatChips();
+          if (typeof updateFlowIndicator === 'function') updateFlowIndicator();
+        },
+      },
+      kompress: {
+        screenId: 'screen-kompress',
+        bundle: 'compressor',
+        title: 'Shedap Kompress - Smart Media Resizer & Compressor',
+        bg: '#fafafa',
+        color: '#09090b',
+      },
+      english: {
+        screenId: 'screen-english',
+        bundle: 'english',
+        title: 'Shedap English - Duolingo 99% Edition',
+        extraScripts: ['https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie.min.js'],
+        getTheme: () => {
+          const isDuoDark = (typeof isDuoDarkModeActive === 'function') ? isDuoDarkModeActive() : (localStorage.getItem('duo_theme') === 'dark');
+          return { bg: isDuoDark ? '#131F24' : '#FFFFFF', color: isDuoDark ? '#FFFFFF' : '#4B4B4B' };
+        },
+        onOpen: () => {
+          if (typeof initEnglishApp === 'function') initEnglishApp();
+        },
+      },
+      downloader: {
+        screenId: 'screen-downloader',
+        bundle: 'downloader',
+        title: 'SHEDAPDOWNLOADER - Universal Media & Video Downloader',
+        bg: '#06070A',
+        color: '#F4F4F5',
+        onOpen: () => {
+          if (typeof initDownloaderApp === 'function') initDownloaderApp();
+        },
+      },
+      transcribe: {
+        screenId: 'screen-transcribe',
+        bundle: 'transcribe',
+        title: 'Shedap Transkrip — Editorial Audio Studio',
+        bg: '#0E1015',
+        color: '#FFFFFF',
+        onOpen: () => {
+          if (typeof trInitApp === 'function') trInitApp();
+        },
+      },
+      shedapbackground: {
+        screenId: 'screen-shedapbackground',
+        bundle: 'shedapbackground',
+        title: 'SHEDAPBACKGROUND — AI Background Remover Studio',
+        bg: '#FFFFFF',
+        color: '#111827',
+        onOpen: () => {
+          if (typeof sdbInitApp === 'function') sdbInitApp();
+        },
+      },
+      dompet: {
+        screenId: 'screen-dompet',
+        bundle: 'dompet',
+        title: 'ShedapDompet — Catatan Keuangan & Split Bill',
+        bg: '#F5F6F8',
+        color: '#0F172A',
+        onOpen: () => {
+          if (typeof dmInitApp === 'function') dmInitApp();
+        },
+      },
+      qr: {
+        screenId: 'screen-qr',
+        bundle: 'qr',
+        title: 'ShedapQR — Atelier & Pemindai Optik',
+        bg: '#EFECE6',
+        color: '#171614',
+        onOpen: () => {
+          if (typeof qrInitApp === 'function') qrInitApp();
+        },
+      },
+      pdf: {
+        screenId: 'screen-pdf',
+        bundle: 'pdf',
+        title: 'ShedapPDF — Bordeaux Atelier',
+        bg: '#160C10',
+        color: '#F9F2F4',
+        onOpen: () => {
+          if (typeof pdfInitApp === 'function') pdfInitApp();
+        },
+      },
+      pasfoto: {
+        screenId: 'screen-pasfoto',
+        bundle: 'pasfoto',
+        title: 'ShedapPasFoto — Atelier Optik 300 DPI',
+        bg: '#E6E8EC',
+        color: '#111317',
+        onOpen: () => {
+          if (typeof pasfotoInitApp === 'function') pasfotoInitApp();
+        },
+      },
+      habit: {
+        screenId: 'screen-habit',
+        bundle: 'habit',
+        title: 'ShedapHabit — Ritual Harian & Pengingat Telegram',
+        bg: '#F9F6EE',
+        color: '#26231C',
+        onOpen: () => {
+          if (typeof habitInitApp === 'function') habitInitApp();
+        },
+      },
+    };
+    window.APP_REGISTRY = APP_REGISTRY;
+
+    function loadExternalScript(url) {
+      if (_loadedExternalScripts[url]) return _loadedExternalScripts[url];
+      _loadedExternalScripts[url] = new Promise((resolve) => {
+        const s = document.createElement('script');
+        s.src = url;
+        s.async = true;
+        s.onload = () => resolve(true);
+        s.onerror = () => resolve(false);
+        document.head.appendChild(s);
+      });
+      return _loadedExternalScripts[url];
+    }
+
+    function ensureAppLoaded(appName) {
+      const cfg = APP_REGISTRY[appName];
+      if (!cfg) return Promise.reject(new Error(`Unknown app: ${appName}`));
+      if (_appLoadPromises[appName]) return _appLoadPromises[appName];
+
+      const ver = window.__SHEDAP_BUILD_VER__ || '1';
+      const base = `/assets/apps/${cfg.bundle}`;
+
+      _appLoadPromises[appName] = (async () => {
+        if (!document.getElementById(cfg.screenId)) {
+          const res = await fetch(`${base}/view.html?v=${encodeURIComponent(ver)}`);
+          if (!res.ok) throw new Error(`HTTP ${res.status} loading ${cfg.bundle}/view.html`);
+          const html = await res.text();
+          const mountRoot = document.getElementById('app-mount-root') || document.body;
+          mountRoot.insertAdjacentHTML('beforeend', html);
+        }
+
+        if (Array.isArray(cfg.extraScripts) && cfg.extraScripts.length > 0) {
+          await Promise.all(cfg.extraScripts.map(loadExternalScript));
+        }
+
+        await new Promise((resolve, reject) => {
+          const s = document.createElement('script');
+          s.src = `${base}/app.js?v=${encodeURIComponent(ver)}`;
+          s.onload = () => resolve();
+          s.onerror = () => reject(new Error(`Failed to load ${cfg.bundle}/app.js`));
+          document.head.appendChild(s);
+        });
+      })().catch((err) => {
+        delete _appLoadPromises[appName];
+        throw err;
+      });
+
+      return _appLoadPromises[appName];
+    }
 
     function syncTelegramBackButton(show) {
       if (!tg?.BackButton) return;
@@ -341,12 +561,12 @@
         const xpEl = document.getElementById('home-insight-xp-text');
         if (streakEl) streakEl.innerText = `${streak} Hari`;
         if (xpEl) xpEl.innerText = `${xp} XP`;
-      } catch(e) {}
+      } catch (e) {}
     }
 
-    function quickPlayMusic() {
+    async function quickPlayMusic() {
       hapticFeedback('light');
-      openApp('music');
+      await openApp('music');
       setTimeout(() => {
         if (typeof audioPlayer !== 'undefined' && audioPlayer) {
           if (audioPlayer.paused) {
@@ -367,9 +587,9 @@
       }, 120);
     }
 
-    function quickStartEnglishLesson() {
+    async function quickStartEnglishLesson() {
       hapticFeedback('light');
-      openApp('english');
+      await openApp('english');
       setTimeout(() => {
         const activeWrapper = document.getElementById('duo-active-path-node');
         if (activeWrapper) {
@@ -386,9 +606,9 @@
       }, 220);
     }
 
-    function quickConvertToPdf() {
+    async function quickConvertToPdf() {
       hapticFeedback('light');
-      openApp('converter');
+      await openApp('converter');
       setTimeout(() => {
         if (typeof selectCategory === 'function') selectCategory('doc');
         if (typeof setTargetFormat === 'function') setTargetFormat('pdf', false);
@@ -407,383 +627,95 @@
     window.openApp = openApp;
     window.goHome = goHome;
 
-    function openApp(appName) {
+    function _applyTheme(bg, color, spotifyMode) {
+      document.body.classList.toggle('spotify-mode', !!spotifyMode);
+      document.body.style.backgroundColor = bg;
+      document.body.style.color = color;
+      if (tg) {
+        if (tg.setHeaderColor) tg.setHeaderColor(bg);
+        if (tg.setBackgroundColor) tg.setBackgroundColor(bg);
+      }
+    }
+
+    function _hideAllScreens(exceptScreenId) {
+      const screenHome = document.getElementById('screen-home');
+      if (screenHome) screenHome.classList.toggle('hidden', exceptScreenId !== 'screen-home');
+      Object.values(APP_REGISTRY).forEach((entry) => {
+        const el = document.getElementById(entry.screenId);
+        if (el) el.classList.toggle('hidden', entry.screenId !== exceptScreenId);
+      });
+    }
+
+    async function openApp(appName) {
       window.scrollTo(0, 0);
       hapticFeedback('light');
       if (appName === 'home') {
         goHome();
         return;
       }
-      syncTelegramBackButton(true);
 
-      const screenHome = document.getElementById('screen-home');
-      const screenMusic = document.getElementById('screen-music');
-      const screenConv = document.getElementById('screen-converter');
-      const screenEng = document.getElementById('screen-english');
-      const screenKomp = document.getElementById('screen-kompress');
-      const screenDown = document.getElementById('screen-downloader');
-      const screenTrans = document.getElementById('screen-transcribe');
-      const screenSdb = document.getElementById('screen-shedapbackground');
-      const screenDompet = document.getElementById('screen-dompet');
-      const screenQr = document.getElementById('screen-qr');
-      const screenPdf = document.getElementById('screen-pdf');
-      const screenPasfoto = document.getElementById('screen-pasfoto');
-      const screenHabit = document.getElementById('screen-habit');
+      const cfg = APP_REGISTRY[appName];
+      if (!cfg) {
+        goHome();
+        return;
+      }
+
+      const mySeq = ++_navSeq;
+      syncTelegramBackButton(true);
 
       if (appName !== 'qr' && window.ShedapQR && window.ShedapQR.stopCamera) {
         window.ShedapQR.stopCamera();
       }
 
-      if (appName === 'music') {
-        currentActiveApp = 'music';
-        document.title = 'Spotify - Pemutar Web: Musik untuk semua orang';
-        document.body.classList.add('spotify-mode');
-        document.body.style.backgroundColor = '#121212';
-        document.body.style.color = '#ffffff';
-        if (tg) {
-          if (tg.setHeaderColor) tg.setHeaderColor('#121212');
-          if (tg.setBackgroundColor) tg.setBackgroundColor('#121212');
+      const slowTimer = setTimeout(() => {
+        if (mySeq === _navSeq) {
+          showToast('Memuat modul...', '⏳', 2000);
         }
-        if (screenHome) screenHome.classList.add('hidden');
-        if (screenConv) screenConv.classList.add('hidden');
-        if (screenEng) screenEng.classList.add('hidden');
-        if (screenKomp) screenKomp.classList.add('hidden');
-        if (screenDown) screenDown.classList.add('hidden');
-        if (screenTrans) screenTrans.classList.add('hidden');
-        if (screenSdb) screenSdb.classList.add('hidden');
-        if (screenDompet) screenDompet.classList.add('hidden');
-        if (screenQr) screenQr.classList.add('hidden');
-        if (screenPdf) screenPdf.classList.add('hidden');
-        if (screenPasfoto) screenPasfoto.classList.add('hidden');
-        if (screenHabit) screenHabit.classList.add('hidden');
-        if (screenMusic) screenMusic.classList.remove('hidden');
+      }, 300);
 
-        switchMusicTab(activeMusicTab || 'home');
+      try {
+        await ensureAppLoaded(appName);
+      } catch (err) {
+        clearTimeout(slowTimer);
+        console.error(`[Launcher] Gagal memuat ${appName}:`, err);
+        showToast('Gagal memuat aplikasi. Coba lagi.', '❌', 3200);
+        if (mySeq === _navSeq) goHome();
+        return;
+      }
+      clearTimeout(slowTimer);
 
-        if (currentPlaylist.length === 0) {
-          loadCuratedCategory('top_indo', false);
-        }
-      } else if (appName === 'converter') {
-        currentActiveApp = 'converter';
-        document.title = 'Shedap Convert - Universal File Transcoder';
-        document.body.classList.remove('spotify-mode');
-        document.body.style.backgroundColor = '#fafafa';
-        document.body.style.color = '#09090b';
-        if (tg) {
-          if (tg.setHeaderColor) tg.setHeaderColor('#fafafa');
-          if (tg.setBackgroundColor) tg.setBackgroundColor('#fafafa');
-        }
-        if (screenHome) screenHome.classList.add('hidden');
-        if (screenMusic) screenMusic.classList.add('hidden');
-        if (screenEng) screenEng.classList.add('hidden');
-        if (screenKomp) screenKomp.classList.add('hidden');
-        if (screenDown) screenDown.classList.add('hidden');
-        if (screenTrans) screenTrans.classList.add('hidden');
-        if (screenSdb) screenSdb.classList.add('hidden');
-        if (screenDompet) screenDompet.classList.add('hidden');
-        if (screenQr) screenQr.classList.add('hidden');
-        if (screenPdf) screenPdf.classList.add('hidden');
-        if (screenPasfoto) screenPasfoto.classList.add('hidden');
-        if (screenHabit) screenHabit.classList.add('hidden');
-        if (screenConv) screenConv.classList.remove('hidden');
-        renderFormatChips();
-        if (typeof updateFlowIndicator === 'function') updateFlowIndicator();
-      } else if (appName === 'kompress') {
-        currentActiveApp = 'kompress';
-        document.title = 'Shedap Kompress - Smart Media Resizer & Compressor';
-        document.body.classList.remove('spotify-mode');
-        document.body.style.backgroundColor = '#fafafa';
-        document.body.style.color = '#09090b';
-        if (tg) {
-          if (tg.setHeaderColor) tg.setHeaderColor('#fafafa');
-          if (tg.setBackgroundColor) tg.setBackgroundColor('#fafafa');
-        }
-        if (screenHome) screenHome.classList.add('hidden');
-        if (screenMusic) screenMusic.classList.add('hidden');
-        if (screenConv) screenConv.classList.add('hidden');
-        if (screenEng) screenEng.classList.add('hidden');
-        if (screenDown) screenDown.classList.add('hidden');
-        if (screenTrans) screenTrans.classList.add('hidden');
-        if (screenSdb) screenSdb.classList.add('hidden');
-        if (screenDompet) screenDompet.classList.add('hidden');
-        if (screenQr) screenQr.classList.add('hidden');
-        if (screenPdf) screenPdf.classList.add('hidden');
-        if (screenPasfoto) screenPasfoto.classList.add('hidden');
-        if (screenHabit) screenHabit.classList.add('hidden');
-        if (screenKomp) screenKomp.classList.remove('hidden');
-      } else if (appName === 'english') {
-        currentActiveApp = 'english';
-        document.title = 'Shedap English - Duolingo 99% Edition';
-        document.body.classList.remove('spotify-mode');
-        const isDuoDark = (typeof isDuoDarkModeActive === 'function') ? isDuoDarkModeActive() : (localStorage.getItem('duo_theme') === 'dark');
-        const duoBg = isDuoDark ? '#131F24' : '#FFFFFF';
-        const duoText = isDuoDark ? '#FFFFFF' : '#4B4B4B';
-        document.body.style.backgroundColor = duoBg;
-        document.body.style.color = duoText;
-        if (tg) {
-          if (tg.setHeaderColor) tg.setHeaderColor(duoBg);
-          if (tg.setBackgroundColor) tg.setBackgroundColor(duoBg);
-        }
-        if (screenHome) screenHome.classList.add('hidden');
-        if (screenMusic) screenMusic.classList.add('hidden');
-        if (screenConv) screenConv.classList.add('hidden');
-        if (screenKomp) screenKomp.classList.add('hidden');
-        if (screenDown) screenDown.classList.add('hidden');
-        if (screenTrans) screenTrans.classList.add('hidden');
-        if (screenSdb) screenSdb.classList.add('hidden');
-        if (screenDompet) screenDompet.classList.add('hidden');
-        if (screenQr) screenQr.classList.add('hidden');
-        if (screenPdf) screenPdf.classList.add('hidden');
-        if (screenPasfoto) screenPasfoto.classList.add('hidden');
-        if (screenHabit) screenHabit.classList.add('hidden');
-        if (screenEng) screenEng.classList.remove('hidden');
-        if (typeof initEnglishApp === 'function') initEnglishApp();
-      } else if (appName === 'downloader') {
-        currentActiveApp = 'downloader';
-        document.title = 'SHEDAPDOWNLOADER - Universal Media & Video Downloader';
-        document.body.classList.remove('spotify-mode');
-        document.body.style.backgroundColor = '#06070A';
-        document.body.style.color = '#F4F4F5';
-        if (tg) {
-          if (tg.setHeaderColor) tg.setHeaderColor('#06070A');
-          if (tg.setBackgroundColor) tg.setBackgroundColor('#06070A');
-        }
-        if (screenHome) screenHome.classList.add('hidden');
-        if (screenMusic) screenMusic.classList.add('hidden');
-        if (screenConv) screenConv.classList.add('hidden');
-        if (screenEng) screenEng.classList.add('hidden');
-        if (screenKomp) screenKomp.classList.add('hidden');
-        if (screenTrans) screenTrans.classList.add('hidden');
-        if (screenSdb) screenSdb.classList.add('hidden');
-        if (screenDompet) screenDompet.classList.add('hidden');
-        if (screenQr) screenQr.classList.add('hidden');
-        if (screenPdf) screenPdf.classList.add('hidden');
-        if (screenPasfoto) screenPasfoto.classList.add('hidden');
-        if (screenHabit) screenHabit.classList.add('hidden');
-        if (screenDown) screenDown.classList.remove('hidden');
-        if (typeof initDownloaderApp === 'function') initDownloaderApp();
-      } else if (appName === 'transcribe') {
-        currentActiveApp = 'transcribe';
-        document.title = 'Shedap Transkrip — Editorial Audio Studio';
-        document.body.classList.remove('spotify-mode');
-        document.body.style.backgroundColor = '#0E1015';
-        document.body.style.color = '#FFFFFF';
-        if (tg) {
-          if (tg.setHeaderColor) tg.setHeaderColor('#0E1015');
-          if (tg.setBackgroundColor) tg.setBackgroundColor('#0E1015');
-        }
-        if (screenHome) screenHome.classList.add('hidden');
-        if (screenMusic) screenMusic.classList.add('hidden');
-        if (screenConv) screenConv.classList.add('hidden');
-        if (screenEng) screenEng.classList.add('hidden');
-        if (screenKomp) screenKomp.classList.add('hidden');
-        if (screenDown) screenDown.classList.add('hidden');
-        if (screenTrans) screenTrans.classList.remove('hidden');
-        if (screenSdb) screenSdb.classList.add('hidden');
-        if (screenDompet) screenDompet.classList.add('hidden');
-        if (screenQr) screenQr.classList.add('hidden');
-        if (screenPdf) screenPdf.classList.add('hidden');
-        if (screenPasfoto) screenPasfoto.classList.add('hidden');
-        if (screenHabit) screenHabit.classList.add('hidden');
-        if (typeof trInitApp === 'function') trInitApp();
-      } else if (appName === 'shedapbackground') {
-        currentActiveApp = 'shedapbackground';
-        document.title = 'SHEDAPBACKGROUND — AI Background Remover Studio';
-        document.body.classList.remove('spotify-mode');
-        document.body.style.backgroundColor = '#FFFFFF';
-        document.body.style.color = '#111827';
-        if (tg) {
-          if (tg.setHeaderColor) tg.setHeaderColor('#FFFFFF');
-          if (tg.setBackgroundColor) tg.setBackgroundColor('#FFFFFF');
-        }
-        if (screenHome) screenHome.classList.add('hidden');
-        if (screenMusic) screenMusic.classList.add('hidden');
-        if (screenConv) screenConv.classList.add('hidden');
-        if (screenEng) screenEng.classList.add('hidden');
-        if (screenKomp) screenKomp.classList.add('hidden');
-        if (screenDown) screenDown.classList.add('hidden');
-        if (screenTrans) screenTrans.classList.add('hidden');
-        if (screenSdb) screenSdb.classList.remove('hidden');
-        if (screenDompet) screenDompet.classList.add('hidden');
-        if (screenQr) screenQr.classList.add('hidden');
-        if (screenPdf) screenPdf.classList.add('hidden');
-        if (screenPasfoto) screenPasfoto.classList.add('hidden');
-        if (screenHabit) screenHabit.classList.add('hidden');
-        if (typeof sdbInitApp === 'function') sdbInitApp();
-      } else if (appName === 'dompet') {
-        currentActiveApp = 'dompet';
-        document.title = 'ShedapDompet — Catatan Keuangan & Split Bill';
-        document.body.classList.remove('spotify-mode');
-        document.body.style.backgroundColor = '#F5F6F8';
-        document.body.style.color = '#0F172A';
-        if (tg) {
-          if (tg.setHeaderColor) tg.setHeaderColor('#F5F6F8');
-          if (tg.setBackgroundColor) tg.setBackgroundColor('#F5F6F8');
-        }
-        if (screenHome) screenHome.classList.add('hidden');
-        if (screenMusic) screenMusic.classList.add('hidden');
-        if (screenConv) screenConv.classList.add('hidden');
-        if (screenEng) screenEng.classList.add('hidden');
-        if (screenKomp) screenKomp.classList.add('hidden');
-        if (screenDown) screenDown.classList.add('hidden');
-        if (screenTrans) screenTrans.classList.add('hidden');
-        if (screenSdb) screenSdb.classList.add('hidden');
-        if (screenDompet) screenDompet.classList.remove('hidden');
-        if (screenQr) screenQr.classList.add('hidden');
-        if (screenPdf) screenPdf.classList.add('hidden');
-        if (screenPasfoto) screenPasfoto.classList.add('hidden');
-        if (screenHabit) screenHabit.classList.add('hidden');
-        if (typeof dmInitApp === 'function') dmInitApp();
-      } else if (appName === 'qr') {
-        currentActiveApp = 'qr';
-        document.title = 'ShedapQR — Atelier & Pemindai Optik';
-        document.body.classList.remove('spotify-mode');
-        document.body.style.backgroundColor = '#EFECE6';
-        document.body.style.color = '#171614';
-        if (tg) {
-          if (tg.setHeaderColor) tg.setHeaderColor('#EFECE6');
-          if (tg.setBackgroundColor) tg.setBackgroundColor('#EFECE6');
-        }
-        if (screenHome) screenHome.classList.add('hidden');
-        if (screenMusic) screenMusic.classList.add('hidden');
-        if (screenConv) screenConv.classList.add('hidden');
-        if (screenEng) screenEng.classList.add('hidden');
-        if (screenKomp) screenKomp.classList.add('hidden');
-        if (screenDown) screenDown.classList.add('hidden');
-        if (screenTrans) screenTrans.classList.add('hidden');
-        if (screenSdb) screenSdb.classList.add('hidden');
-        if (screenDompet) screenDompet.classList.add('hidden');
-        if (screenQr) screenQr.classList.remove('hidden');
-        if (screenPdf) screenPdf.classList.add('hidden');
-        if (screenPasfoto) screenPasfoto.classList.add('hidden');
-        if (screenHabit) screenHabit.classList.add('hidden');
-        if (typeof qrInitApp === 'function') qrInitApp();
-      } else if (appName === 'pdf') {
-        currentActiveApp = 'pdf';
-        document.title = 'ShedapPDF — Bordeaux Atelier';
-        document.body.classList.remove('spotify-mode');
-        document.body.style.backgroundColor = '#160C10';
-        document.body.style.color = '#F9F2F4';
-        if (tg) {
-          if (tg.setHeaderColor) tg.setHeaderColor('#160C10');
-          if (tg.setBackgroundColor) tg.setBackgroundColor('#160C10');
-        }
-        if (screenHome) screenHome.classList.add('hidden');
-        if (screenMusic) screenMusic.classList.add('hidden');
-        if (screenConv) screenConv.classList.add('hidden');
-        if (screenEng) screenEng.classList.add('hidden');
-        if (screenKomp) screenKomp.classList.add('hidden');
-        if (screenDown) screenDown.classList.add('hidden');
-        if (screenTrans) screenTrans.classList.add('hidden');
-        if (screenSdb) screenSdb.classList.add('hidden');
-        if (screenDompet) screenDompet.classList.add('hidden');
-        if (screenQr) screenQr.classList.add('hidden');
-        if (screenPdf) screenPdf.classList.remove('hidden');
-        if (screenPasfoto) screenPasfoto.classList.add('hidden');
-        if (screenHabit) screenHabit.classList.add('hidden');
-        if (typeof pdfInitApp === 'function') pdfInitApp();
-      } else if (appName === 'pasfoto') {
-        currentActiveApp = 'pasfoto';
-        document.title = 'ShedapPasFoto — Atelier Optik 300 DPI';
-        document.body.classList.remove('spotify-mode');
-        document.body.style.backgroundColor = '#E6E8EC';
-        document.body.style.color = '#111317';
-        if (tg) {
-          if (tg.setHeaderColor) tg.setHeaderColor('#E6E8EC');
-          if (tg.setBackgroundColor) tg.setBackgroundColor('#E6E8EC');
-        }
-        if (screenHome) screenHome.classList.add('hidden');
-        if (screenMusic) screenMusic.classList.add('hidden');
-        if (screenConv) screenConv.classList.add('hidden');
-        if (screenEng) screenEng.classList.add('hidden');
-        if (screenKomp) screenKomp.classList.add('hidden');
-        if (screenDown) screenDown.classList.add('hidden');
-        if (screenTrans) screenTrans.classList.add('hidden');
-        if (screenSdb) screenSdb.classList.add('hidden');
-        if (screenDompet) screenDompet.classList.add('hidden');
-        if (screenQr) screenQr.classList.add('hidden');
-        if (screenPdf) screenPdf.classList.add('hidden');
-        if (screenPasfoto) screenPasfoto.classList.remove('hidden');
-        if (screenHabit) screenHabit.classList.add('hidden');
-        if (typeof pasfotoInitApp === 'function') pasfotoInitApp();
-      } else if (appName === 'habit') {
-        currentActiveApp = 'habit';
-        document.title = 'ShedapHabit — Ritual Harian & Pengingat Telegram';
-        document.body.classList.remove('spotify-mode');
-        document.body.style.backgroundColor = '#F9F6EE';
-        document.body.style.color = '#26231C';
-        if (tg) {
-          if (tg.setHeaderColor) tg.setHeaderColor('#F9F6EE');
-          if (tg.setBackgroundColor) tg.setBackgroundColor('#F9F6EE');
-        }
-        if (screenHome) screenHome.classList.add('hidden');
-        if (screenMusic) screenMusic.classList.add('hidden');
-        if (screenConv) screenConv.classList.add('hidden');
-        if (screenEng) screenEng.classList.add('hidden');
-        if (screenKomp) screenKomp.classList.add('hidden');
-        if (screenDown) screenDown.classList.add('hidden');
-        if (screenTrans) screenTrans.classList.add('hidden');
-        if (screenSdb) screenSdb.classList.add('hidden');
-        if (screenDompet) screenDompet.classList.add('hidden');
-        if (screenQr) screenQr.classList.add('hidden');
-        if (screenPdf) screenPdf.classList.add('hidden');
-        if (screenPasfoto) screenPasfoto.classList.add('hidden');
-        if (screenHabit) screenHabit.classList.remove('hidden');
-        if (typeof habitInitApp === 'function') habitInitApp();
+      if (mySeq !== _navSeq) return;
+
+      currentActiveApp = appName;
+      document.title = cfg.title;
+      const theme = typeof cfg.getTheme === 'function' ? cfg.getTheme() : { bg: cfg.bg, color: cfg.color };
+      _applyTheme(theme.bg, theme.color, cfg.spotifyMode);
+
+      _hideAllScreens(cfg.screenId);
+      if (typeof cfg.onOpen === 'function') {
+        cfg.onOpen();
       }
 
       updateHomeMiniBar();
     }
 
     function goHome() {
+      _navSeq++;
       window.scrollTo(0, 0);
       hapticFeedback('medium');
       currentActiveApp = 'home';
       document.title = 'ShedapBot — Universal Mini App';
-      document.body.classList.remove('spotify-mode');
-      document.body.style.backgroundColor = '#0B0D12';
-      document.body.style.color = '#FFFFFF';
-      if (tg) {
-        if (tg.setHeaderColor) tg.setHeaderColor('#0B0D12');
-        if (tg.setBackgroundColor) tg.setBackgroundColor('#0B0D12');
-      }
+      _applyTheme('#0B0D12', '#FFFFFF', false);
       syncTelegramBackButton(false);
-
-      const screenHome = document.getElementById('screen-home');
-      const screenMusic = document.getElementById('screen-music');
-      const screenConv = document.getElementById('screen-converter');
-      const screenKomp = document.getElementById('screen-kompress');
-      const screenEng = document.getElementById('screen-english');
-      const screenDown = document.getElementById('screen-downloader');
-      const screenTrans = document.getElementById('screen-transcribe');
-      const screenSdb = document.getElementById('screen-shedapbackground');
-      const screenDompet = document.getElementById('screen-dompet');
-      const screenQr = document.getElementById('screen-qr');
-      const screenPdf = document.getElementById('screen-pdf');
-      const screenPasfoto = document.getElementById('screen-pasfoto');
-      const screenHabit = document.getElementById('screen-habit');
 
       if (window.ShedapQR && window.ShedapQR.stopCamera) {
         window.ShedapQR.stopCamera();
       }
-
-      if (screenMusic) screenMusic.classList.add('hidden');
-      if (screenConv) screenConv.classList.add('hidden');
-      if (screenKomp) screenKomp.classList.add('hidden');
-      if (screenEng) screenEng.classList.add('hidden');
-      if (screenDown) screenDown.classList.add('hidden');
-      if (screenTrans) screenTrans.classList.add('hidden');
-      if (screenSdb) screenSdb.classList.add('hidden');
-      if (screenDompet) screenDompet.classList.add('hidden');
-      if (screenQr) screenQr.classList.add('hidden');
-      if (screenPdf) screenPdf.classList.add('hidden');
-      if (screenPasfoto) screenPasfoto.classList.add('hidden');
-      if (screenHabit) screenHabit.classList.add('hidden');
       if (typeof DuoLeaderboard !== 'undefined' && DuoLeaderboard.stopLiveSync) {
         DuoLeaderboard.stopLiveSync();
       }
-      if (screenHome) screenHome.classList.remove('hidden');
 
+      _hideAllScreens('screen-home');
       updateHomeMiniBar();
       updateHomeInsight();
     }
@@ -791,6 +723,11 @@
     function updateHomeMiniBar() {
       const miniBar = document.getElementById('home-mini-player');
       if (!miniBar) return;
+
+      if (typeof audioPlayer === 'undefined' || typeof currentPlaylist === 'undefined' || typeof currentIndex === 'undefined') {
+        miniBar.classList.add('hidden');
+        return;
+      }
 
       const isPlaying = audioPlayer && !audioPlayer.paused;
       const currentTrack = currentPlaylist[currentIndex];

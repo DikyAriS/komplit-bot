@@ -1,0 +1,511 @@
+  <!-- ============================================================================== -->
+  <!-- SCREEN: SHEDAPDOWNLOADER (UNIVERSAL SOCIAL MEDIA DOWNLOADER)                   -->
+  <!-- ============================================================================== -->
+  <div id="screen-downloader" class="w-full max-w-md mx-auto flex-1 flex flex-col justify-start space-y-4 p-3.5 sm:p-4 min-h-[100dvh] pb-24 hidden text-slate-100 font-sans antialiased relative select-none">
+
+    <!-- Scoped Micro-Styles & Brand Shadows for Social Media Hub -->
+    <style>
+      #screen-downloader {
+        background-color: #0A0D14;
+        background-image: 
+          radial-gradient(circle at 10% 0%, rgba(254, 44, 85, 0.10) 0%, transparent 40%),
+          radial-gradient(circle at 90% 10%, rgba(37, 244, 238, 0.08) 0%, transparent 40%),
+          radial-gradient(circle at 50% 30%, rgba(131, 58, 180, 0.08) 0%, transparent 50%),
+          radial-gradient(circle at 50% 100%, rgba(255, 0, 0, 0.06) 0%, transparent 50%);
+      }
+
+      .sosmed-card {
+        background: #111522;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        box-shadow: 0 12px 36px -10px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      }
+
+      .sosmed-well {
+        background: #080A10;
+        border: 1px solid rgba(255, 255, 255, 0.07);
+        box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.6);
+      }
+
+      /* TikTok Authentic Glow */
+      .tiktok-pill {
+        background: rgba(0, 0, 0, 0.7);
+        border: 1px solid rgba(0, 242, 254, 0.35);
+        color: #00F2FE;
+        box-shadow: 0 0 10px rgba(0, 242, 254, 0.15);
+      }
+
+      /* Instagram Authentic Sunset Gradient */
+      .ig-pill {
+        background: linear-gradient(135deg, rgba(131,58,180,0.2) 0%, rgba(253,29,29,0.2) 50%, rgba(252,176,69,0.2) 100%);
+        border: 1px solid rgba(253, 29, 29, 0.4);
+        color: #FF5C8A;
+      }
+
+      /* YouTube Red Glow */
+      .yt-pill {
+        background: rgba(255, 0, 0, 0.12);
+        border: 1px solid rgba(255, 0, 0, 0.35);
+        color: #FF4D4D;
+      }
+
+      /* Primary Sosmed Action Gradient */
+      .sosmed-btn-primary {
+        background: linear-gradient(135deg, #FF0055 0%, #7928CA 50%, #0070F3 100%);
+        box-shadow: 0 4px 20px rgba(255, 0, 85, 0.3);
+      }
+      .sosmed-btn-primary:hover {
+        filter: brightness(1.1);
+      }
+    </style>
+
+    <!-- 1. TOP HEADER BAR -->
+    <header class="relative z-20 flex items-center justify-between pb-1 pt-1">
+      <!-- Back to OS Home Button -->
+      <button 
+        type="button"
+        onclick="goHome()" 
+        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-white/10 bg-white/[0.04] hover:bg-white/[0.08] text-slate-300 hover:text-white text-xs font-semibold transition-all active:scale-95 cursor-pointer">
+        <svg class="w-3.5 h-3.5 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 12H5M12 19l-7-7 7-7"/>
+        </svg>
+        <span>Beranda</span>
+      </button>
+
+      <!-- Clean & Balanced Sosmed Downloader Brand Pill -->
+      <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/[0.04] border border-white/10 shadow-xs">
+        <svg class="w-3.5 h-3.5 text-pink-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        <span class="text-xs font-semibold text-slate-200 tracking-tight">Sosmed Downloader</span>
+      </div>
+    </header>
+
+    <!-- 2. MAIN CAPTURE CARD: SOCIAL MEDIA INGESTION DOCK -->
+    <section class="relative z-10 sosmed-card rounded-2xl p-4 sm:p-5 space-y-4">
+      <!-- App Headline with Brand Identity -->
+      <div class="flex items-center justify-between">
+        <div class="flex items-center space-x-3">
+          <!-- Icon Logo with Sosmed Glitch Accent -->
+          <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-[#FE2C55] via-[#833AB4] to-[#25F4EE] p-[1.5px] shadow-lg shadow-pink-950/40 flex items-center justify-center shrink-0">
+            <div class="w-full h-full bg-[#0D111A] rounded-[14px] flex items-center justify-center">
+              <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+            </div>
+          </div>
+          <div>
+            <h1 class="text-sm font-black tracking-tight text-white leading-tight">
+              SHEDAP DOWNLOADER
+            </h1>
+            <p class="text-[11px] text-slate-400 font-medium">Download Video & Musik Tanpa Watermark</p>
+          </div>
+        </div>
+
+        <!-- Dynamic Platform Identification Badge (Aktif otomatis saat link terisi) -->
+        <span id="dl-platform-badge" class="hidden text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-lg shadow-xs transition-all duration-200"></span>
+      </div>
+
+      <!-- VISUAL SOSMED HUB: Supported Platform Showcase with Authentic Logos -->
+      <div class="space-y-1.5">
+        <div class="text-[10.5px] text-slate-400 font-semibold px-0.5">
+          <span>Pilih / Tempel Link Dari Sosmed:</span>
+        </div>
+        
+        <div class="grid grid-cols-3 gap-1.5">
+          <!-- TikTok Card -->
+          <div class="flex items-center gap-2 p-2 rounded-xl tiktok-pill">
+            <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24">
+              <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64c.298-.002.595.042.88.13V9.4a6.33 6.33 0 0 0-1-.08A6.34 6.34 0 0 0 3 15.66a6.34 6.34 0 0 0 10.86 4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-.04-4.52z"/>
+            </svg>
+            <div class="min-w-0">
+              <p class="text-[10.5px] font-black text-white leading-tight">TikTok</p>
+              <p class="text-[8.5px] text-cyan-300 font-medium leading-none truncate">No Watermark</p>
+            </div>
+          </div>
+
+          <!-- Instagram Reels Card -->
+          <div class="flex items-center gap-2 p-2 rounded-xl ig-pill">
+            <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+            </svg>
+            <div class="min-w-0">
+              <p class="text-[10.5px] font-black text-white leading-tight">Reels / IG</p>
+              <p class="text-[8.5px] text-pink-300 font-medium leading-none truncate">Full HD 1080p</p>
+            </div>
+          </div>
+
+          <!-- YouTube Shorts / HD Card -->
+          <div class="flex items-center gap-2 p-2 rounded-xl yt-pill">
+            <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24">
+              <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+            </svg>
+            <div class="min-w-0">
+              <p class="text-[10.5px] font-black text-white leading-tight">YouTube</p>
+              <p class="text-[8.5px] text-red-300 font-medium leading-none truncate">Shorts & HD</p>
+            </div>
+          </div>
+
+          <!-- X / Twitter -->
+          <div class="flex items-center gap-2 p-2 rounded-xl bg-white/[0.04] border border-white/10">
+            <svg class="w-3.5 h-3.5 fill-white shrink-0" viewBox="0 0 24 24">
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+            </svg>
+            <div class="min-w-0">
+              <p class="text-[10.5px] font-black text-white leading-tight">X / Twitter</p>
+              <p class="text-[8.5px] text-slate-400 font-medium leading-none truncate">Video & GIF</p>
+            </div>
+          </div>
+
+          <!-- Facebook Video & Reels -->
+          <div class="flex items-center gap-2 p-2 rounded-xl bg-blue-600/10 border border-blue-500/30">
+            <svg class="w-4 h-4 fill-[#1877F2] shrink-0" viewBox="0 0 24 24">
+              <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+            </svg>
+            <div class="min-w-0">
+              <p class="text-[10.5px] font-black text-white leading-tight">Facebook</p>
+              <p class="text-[8.5px] text-blue-300 font-medium leading-none truncate">Reels & Video</p>
+            </div>
+          </div>
+
+          <!-- SoundCloud Audio -->
+          <div class="flex items-center gap-2 p-2 rounded-xl bg-orange-500/10 border border-orange-500/30">
+            <svg class="w-4 h-4 fill-[#FF5500] shrink-0" viewBox="0 0 24 24">
+              <path d="M11.56 8.87V17h9.19a3.25 3.25 0 0 0 .69-6.43 4.88 4.88 0 0 0-4.76-3.82 4.96 4.96 0 0 0-1.57.25 5.56 5.56 0 0 0-3.55 1.87zm-1.74.84c-.2-.08-.43-.13-.67-.15v7.44h.67V9.71zm-1.71.69c-.21 0-.41.03-.61.08v6.52h.61v-6.6zm-1.72.63a2.3 2.3 0 0 0-.61.27v5.1h.61v-5.37zm-1.71.84c-.22.18-.42.39-.59.62v3.91h.59v-4.53zm-1.71 1.25a3.42 3.42 0 0 0-.5.66v2.62h.5v-3.28zm-1.71 1.05a2.53 2.53 0 0 0-.32.61v1.62h.32v-2.23zm-1.26 1.43v.8h.3v-.8h-.3z"/>
+            </svg>
+            <div class="min-w-0">
+              <p class="text-[10.5px] font-black text-white leading-tight">SoundCloud</p>
+              <p class="text-[8.5px] text-orange-300 font-medium leading-none truncate">MP3 320 kbps</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- URL Input Dock -->
+      <div class="relative flex items-center z-10 group">
+        <!-- Sosmed Link Icon -->
+        <div class="absolute left-3.5 text-slate-500 group-focus-within:text-pink-400 transition-colors pointer-events-none flex items-center">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+          </svg>
+        </div>
+
+        <!-- Master URL Text Field -->
+        <input 
+          type="text" 
+          id="dl-url-input" 
+          placeholder="Tempel tautan TikTok, Reels, YouTube, X, FB..."
+          autocomplete="off"
+          autocorrect="off"
+          autocapitalize="off"
+          spellcheck="false"
+          class="w-full text-xs sm:text-[13px] sosmed-well rounded-xl pl-10 pr-24 py-3 text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-pink-500/70 focus:ring-1 focus:ring-pink-500/40 transition-all font-medium selection:bg-pink-500 selection:text-white"
+          oninput="handleDlUrlInput(this.value)"
+          onkeydown="if(event.key==='Enter') inspectMediaUrl()"
+        />
+
+        <!-- Action Inside Input (Clear & Paste) -->
+        <div class="absolute right-1.5 flex items-center space-x-1">
+          <button 
+            type="button" 
+            id="dl-clear-btn"
+            onclick="clearDlInput()" 
+            class="hidden p-1.5 text-slate-400 hover:text-rose-400 text-xs rounded-lg hover:bg-white/10 active:scale-90 transition-all cursor-pointer"
+            title="Hapus">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"/>
+              <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </button>
+          
+          <button 
+            type="button" 
+            onclick="pasteFromClipboard()" 
+            class="inline-flex items-center gap-1 px-2.5 py-1.5 text-[11px] font-bold bg-white/[0.08] hover:bg-white/[0.14] border border-white/10 text-white rounded-lg active:scale-95 transition-all shadow-sm cursor-pointer">
+            <svg class="w-3.5 h-3.5 text-pink-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="8" y="2" width="8" height="4" rx="1" ry="1"/>
+              <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
+            </svg>
+            <span>Tempel</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Action Button: Inspect & Prepare Download -->
+      <button 
+        type="button"
+        id="dl-inspect-btn"
+        onclick="inspectMediaUrl()" 
+        class="w-full py-3 px-4 rounded-xl sosmed-btn-primary hover:brightness-110 active:scale-[0.98] text-white font-extrabold text-xs tracking-wide transition-all flex items-center justify-center space-x-2 cursor-pointer z-10 relative">
+        <svg id="dl-inspect-icon" class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"/>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <span id="dl-inspect-text">Periksa Tautan</span>
+      </button>
+
+
+    </section>
+
+    <!-- 3. PREVIEW & FORMAT SELECTION CARD (STAGE 02) -->
+    <section id="dl-preview-card" class="hidden relative z-10 sosmed-card rounded-2xl p-4 sm:p-5 space-y-4 border-pink-500/30">
+      <!-- Header Status -->
+      <div class="flex items-center justify-between pb-2.5 border-b border-white/[0.08]">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span class="text-xs font-bold text-white">Video Ditemukan & Siap Diunduh</span>
+        </div>
+        <span id="dl-media-platform-tag" class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-md border border-pink-500/30 bg-pink-500/10 text-pink-300 tracking-wider">
+          SOSMED
+        </span>
+      </div>
+
+      <!-- Media Thumbnail & Metadata in Reels/Post Style -->
+      <div class="flex gap-3.5 items-center p-3 rounded-xl sosmed-well">
+        <!-- 9:16 / Square Responsive Framing with Duration Badge -->
+        <div class="relative w-20 h-20 rounded-lg bg-black border border-white/10 shrink-0 overflow-hidden flex items-center justify-center">
+          <div class="absolute inset-0 flex items-center justify-center text-slate-600 text-lg pointer-events-none">🎬</div>
+          <img id="dl-media-thumb" src="" alt="Thumbnail" class="w-full h-full object-cover transition-opacity duration-200 relative z-10" onerror="this.style.opacity='0'" onload="this.style.opacity='1'">
+          <span id="dl-media-duration" class="absolute bottom-1 right-1 px-1 py-0.5 rounded bg-black/90 text-[9px] font-mono font-bold text-white z-20 border border-white/10">
+            00:00
+          </span>
+        </div>
+        
+        <div class="flex-1 min-w-0 space-y-1">
+          <h2 id="dl-media-title" class="text-xs font-bold text-white line-clamp-2 leading-snug">
+            Judul Video
+          </h2>
+          <p id="dl-media-author" class="text-[11px] font-medium text-pink-300 truncate">
+            @kreator
+          </p>
+          <div class="pt-0.5 flex items-center gap-1.5 flex-wrap">
+            <span class="inline-flex items-center gap-1 text-[9.5px] font-semibold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/30">
+              <svg class="w-2.5 h-2.5 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+              <span>Tanpa Watermark</span>
+            </span>
+            <span class="text-[9.5px] text-slate-400 font-mono">Format MP4 Asli</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Format Dual Switcher (Video MP4 vs Audio MP3) -->
+      <div class="space-y-3">
+        <div class="flex rounded-xl bg-black/60 p-1 border border-white/10">
+          <button 
+            type="button"
+            id="dl-tab-video"
+            onclick="switchDlTab('mp4')" 
+            class="flex-1 py-2 text-xs font-bold rounded-lg transition-all flex items-center justify-center gap-2 bg-gradient-to-r from-pink-500 to-purple-600 text-white shadow-md cursor-pointer">
+            <svg class="w-3.5 h-3.5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/>
+              <line x1="7" y1="2" x2="7" y2="22"/>
+              <line x1="17" y1="2" x2="17" y2="22"/>
+              <line x1="2" y1="12" x2="22" y2="12"/>
+            </svg>
+            <span>Video (MP4)</span>
+          </button>
+          
+          <button 
+            type="button"
+            id="dl-tab-audio"
+            onclick="switchDlTab('mp3')" 
+            class="flex-1 py-2 text-xs font-semibold rounded-lg transition-all flex items-center justify-center gap-2 text-slate-400 hover:text-white hover:bg-white/[0.04] cursor-pointer">
+            <svg class="w-3.5 h-3.5 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 18V5l12-2v13"/>
+              <circle cx="6" cy="18" r="3"/>
+              <circle cx="18" cy="16" r="3"/>
+            </svg>
+            <span>Audio (MP3)</span>
+          </button>
+        </div>
+
+        <!-- Video Resolutions Grid -->
+        <div id="dl-video-options" class="space-y-2">
+          <div class="flex items-center justify-between text-[11px] font-semibold text-slate-400 px-0.5">
+            <span>Pilihan Kualitas Video:</span>
+            <span class="text-[10px] text-pink-400 font-mono">MP4 HD + AAC</span>
+          </div>
+          <div id="dl-video-grid" class="grid grid-cols-2 gap-2">
+            <!-- Rendered dynamically by JS -->
+          </div>
+        </div>
+
+        <!-- Audio Qualities Grid -->
+        <div id="dl-audio-options" class="hidden space-y-2">
+          <div class="flex items-center justify-between text-[11px] font-semibold text-slate-400 px-0.5">
+            <span>Pilihan Bitrate Musik / Sound:</span>
+            <span class="text-[10px] text-purple-400 font-mono">Format MP3 Universal</span>
+          </div>
+          <div id="dl-audio-grid" class="grid grid-cols-2 gap-2">
+            <!-- Rendered dynamically by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Master Download Button -->
+      <button 
+        type="button"
+        id="dl-start-btn"
+        onclick="executeMediaDownload()" 
+        class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-pink-500 via-rose-500 to-purple-600 hover:brightness-110 active:scale-[0.98] text-white font-extrabold text-xs tracking-wide transition-all shadow-lg shadow-pink-950/40 flex items-center justify-center space-x-2 cursor-pointer">
+        <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        <span id="dl-start-btn-text">Unduh Video MP4 (KUALITAS ASLI)</span>
+      </button>
+    </section>
+
+    <!-- 4. REALTIME DOWNLOAD PROGRESS CARD -->
+    <section id="dl-progress-card" class="hidden relative z-10 sosmed-card rounded-2xl p-4 sm:p-5 border-pink-500/30 space-y-3.5">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <svg class="w-3.5 h-3.5 text-pink-400 animate-spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
+          </svg>
+          <span id="dl-progress-title" class="text-xs font-bold text-white">Mengunduh video sosmed...</span>
+        </div>
+        <span id="dl-progress-percent" class="text-sm font-mono font-bold text-pink-400">
+          0%
+        </span>
+      </div>
+
+      <!-- Clean Progress Bar -->
+      <div class="w-full h-2.5 sosmed-well rounded-full overflow-hidden p-0.5">
+        <div id="dl-progress-bar" class="h-full bg-gradient-to-r from-pink-500 to-purple-600 rounded-full transition-all duration-200 ease-out shadow-[0_0_10px_rgba(255,0,85,0.6)]" style="width: 0%"></div>
+      </div>
+
+      <!-- Live Speed & ETA -->
+      <div class="flex items-center justify-between text-[11px] font-mono text-slate-400">
+        <span id="dl-progress-msg" class="truncate max-w-[190px]">Menghubungkan ke server sosmed...</span>
+        <div class="flex items-center space-x-2 shrink-0">
+          <span id="dl-progress-speed" class="text-pink-300 font-bold"></span>
+          <span id="dl-progress-eta" class="text-slate-500"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. DOWNLOAD COMPLETED & RESULT CARD -->
+    <section id="dl-result-card" class="hidden relative z-10 sosmed-card rounded-2xl p-4 sm:p-5 border-emerald-500/30 space-y-4">
+      <!-- Success Header -->
+      <div class="flex items-center justify-between pb-2.5 border-b border-white/[0.08]">
+        <div class="flex items-center space-x-2 text-emerald-400">
+          <div class="w-6 h-6 rounded-lg bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center">
+            <svg class="w-3.5 h-3.5 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+          </div>
+          <span class="text-xs font-bold text-white">Video Berhasil Diunduh!</span>
+        </div>
+        <span id="dl-result-badge" class="text-[10px] font-mono font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 px-2 py-0.5 rounded-md">
+          MP4
+        </span>
+      </div>
+
+      <!-- File Details -->
+      <div class="p-3 rounded-xl sosmed-well space-y-1">
+        <p id="dl-result-title" class="text-xs font-bold text-white line-clamp-1 leading-snug">
+          Judul Berkas
+        </p>
+        <div class="flex items-center justify-between text-[11px] font-mono text-slate-400">
+          <span id="dl-result-size" class="text-emerald-300 font-semibold">Ukuran: 0 MB</span>
+          <span id="dl-result-duration">Durasi: 00:00</span>
+        </div>
+      </div>
+
+      <!-- In-App Player with Video Frame -->
+      <div id="dl-player-container" class="space-y-2">
+        <span class="text-[11px] font-semibold text-slate-400 px-0.5 flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5 text-pink-400" viewBox="0 0 24 24" fill="currentColor">
+            <polygon points="5 3 19 12 5 21 5 3"/>
+          </svg>
+          <span>Pratinjau Video / Audio:</span>
+        </span>
+        <!-- Video Player -->
+        <video 
+          id="dl-preview-video" 
+          controls 
+          playsinline 
+          webkit-playsinline
+          preload="metadata"
+          class="hidden w-full rounded-xl bg-black aspect-video max-h-64 object-contain border border-white/10 shadow-lg">
+        </video>
+        <!-- Audio Player -->
+        <audio 
+          id="dl-preview-audio" 
+          controls 
+          preload="metadata"
+          class="hidden w-full rounded-lg pt-1">
+        </audio>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="grid grid-cols-2 gap-2.5 pt-1">
+        <button 
+          type="button"
+          id="dl-download-link" 
+          onclick="triggerDlFileDownload()" 
+          class="py-3 px-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:brightness-110 active:scale-95 text-white font-bold text-xs text-center transition-all shadow-lg shadow-emerald-950/40 flex items-center justify-center space-x-1.5 cursor-pointer">
+          <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          <span>Simpan ke Galeri</span>
+        </button>
+
+        <button 
+          type="button"
+          onclick="copyDlResultUrl()" 
+          class="py-3 px-3 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] active:scale-95 border border-white/10 text-white font-semibold text-xs transition-all flex items-center justify-center space-x-1.5 cursor-pointer">
+          <svg class="w-3.5 h-3.5 text-slate-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+          </svg>
+          <span id="dl-copy-link-text">Salin Tautan</span>
+        </button>
+      </div>
+
+      <!-- Reset & Next Ingestion Action -->
+      <button 
+        type="button"
+        onclick="resetDlForNextMedia()" 
+        class="w-full py-2.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] active:scale-98 text-slate-300 font-medium text-xs transition-all text-center border border-white/10 cursor-pointer">
+        + Unduh Video / Audio Sosmed Lain
+      </button>
+    </section>
+
+    <!-- 6. LOCAL DOWNLOAD HISTORY CARD -->
+    <section id="dl-history-card" class="relative z-10 sosmed-card rounded-2xl p-4 sm:p-5 space-y-3">
+      <div class="flex items-center justify-between pb-2.5 border-b border-white/[0.08]">
+        <span class="text-xs font-bold text-white flex items-center gap-2">
+          <svg class="w-4 h-4 text-pink-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <polyline points="12 6 12 12 16 14"/>
+          </svg>
+          <span>Riwayat Unduhan Sosmed</span>
+        </span>
+        <button 
+          type="button"
+          onclick="clearDlHistory()" 
+          id="dl-clear-history-btn"
+          class="text-[11px] font-semibold text-slate-500 hover:text-rose-400 active:scale-95 transition-colors cursor-pointer">
+          Hapus Semua
+        </button>
+      </div>
+
+      <div id="dl-history-list" class="space-y-2 max-h-60 overflow-y-auto no-scrollbar pr-0.5">
+        <!-- Rendered dynamically by JS -->
+        <p class="text-[11px] text-slate-500 text-center py-5">Belum ada riwayat unduhan.</p>
+      </div>
+    </section>
+
+  </div> <!-- /#screen-downloader -->

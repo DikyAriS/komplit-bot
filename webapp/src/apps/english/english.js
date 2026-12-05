@@ -8876,4 +8876,5 @@
   // Start tracking & viewport handlers immediately
   initDuoVisualViewportKeyboardHandler();
   initDuoEyeTracking();
+})();
 

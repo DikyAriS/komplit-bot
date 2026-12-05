@@ -170,45 +170,6 @@
       }
     }
 
-    function hapticFeedback(style) {
-      if (window.Telegram?.WebApp?.HapticFeedback) {
-        try {
-          if (style === 'success' || style === 'error' || style === 'warning') {
-            window.Telegram.WebApp.HapticFeedback.notificationOccurred(style);
-            return;
-          }
-          if (style === 'light') window.Telegram.WebApp.HapticFeedback.impactOccurred('light');
-          else if (style === 'medium') window.Telegram.WebApp.HapticFeedback.impactOccurred('medium');
-          else if (style === 'heavy') window.Telegram.WebApp.HapticFeedback.impactOccurred('heavy');
-          else if (style === 'rigid') window.Telegram.WebApp.HapticFeedback.impactOccurred('rigid');
-          else if (style === 'soft') window.Telegram.WebApp.HapticFeedback.impactOccurred('soft');
-          else if (style === 'selection') window.Telegram.WebApp.HapticFeedback.selectionChanged();
-        } catch (e) {}
-      } else if (navigator.vibrate) {
-        try {
-          if (style === 'success') {
-            // Double-beat ceria (40ms on, 60ms pause, 40ms on)
-            navigator.vibrate([40, 60, 40]);
-          } else if (style === 'error') {
-            // Heavy thud lambat (120ms thud)
-            navigator.vibrate([120]);
-          } else if (style === 'heavy') {
-            navigator.vibrate(50);
-          } else if (style === 'medium') {
-            navigator.vibrate(30);
-          } else if (style === 'light' || style === 'selection') {
-            navigator.vibrate(15);
-          }
-        } catch (e) {}
-      }
-    }
-
-    function showToast(text, icon = '', duration = 3000, subtext = '') {
-      if (typeof window.showToast === 'function') {
-        window.showToast(text, icon, duration, subtext);
-        return;
-      }
-    }
 
     // ==================== 4. AUDIO PLAYBACK & STREAM PROXY ====================
     async function playSong(index) {
@@ -2608,12 +2569,28 @@
       }
     }
 
-    function escapeHtml(str) {
-      if (!str) return '';
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#039;');
-    }
+    let _musicAppInitialized = false;
+    window.musicInitApp = function () {
+      if (_musicAppInitialized) return;
+      _musicAppInitialized = true;
+      try {
+        const u = window.Telegram?.WebApp?.initDataUnsafe?.user;
+        if (u) {
+          const initial = (u.first_name || 'S').charAt(0).toUpperCase();
+          const avatarEl = document.getElementById('header-avatar-initial');
+          if (avatarEl) avatarEl.innerText = initial;
+          const modalAvatar = document.getElementById('account-modal-avatar');
+          if (modalAvatar) modalAvatar.innerText = initial;
+          const modalUser = document.getElementById('account-modal-user');
+          if (modalUser) modalUser.innerText = `${u.first_name} ${u.last_name || ''}`.trim();
+        }
+      } catch (e) {}
+      if (typeof initAudioEvents === 'function') initAudioEvents();
+      if (typeof initTouchGestures === 'function') initTouchGestures();
+      if (typeof updateGreeting === 'function') updateGreeting();
+      if (typeof renderQuickMix === 'function') renderQuickMix();
+      if (typeof renderPopularArtists === 'function') renderPopularArtists();
+      if (typeof renderCuratedPlaylists === 'function') renderCuratedPlaylists();
+      if (typeof renderHomeRecents === 'function') renderHomeRecents();
+      if (typeof fetchOfflineSongs === 'function') fetchOfflineSongs();
+    };

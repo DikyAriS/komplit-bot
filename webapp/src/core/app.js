@@ -1,4 +1,3 @@
-})();
     // ==================== 16. TOUCH GESTURES & KEYBOARD SHORTCUTS ====================
     function initTouchGestures() {
       // Swipe down to dismiss modals (Now Playing, Lyrics, Queue)
@@ -29,9 +28,9 @@
         }, { passive: true });
       }
 
-      attachSwipeDownDismiss('now-playing-modal', closeNowPlayingModal, true);
-      attachSwipeDownDismiss('lyrics-sheet', closeLyricsSheet, true);
-      attachSwipeDownDismiss('queue-modal', closeQueueModal, true);
+      if (typeof closeNowPlayingModal === 'function') attachSwipeDownDismiss('now-playing-modal', closeNowPlayingModal, true);
+      if (typeof closeLyricsSheet === 'function') attachSwipeDownDismiss('lyrics-sheet', closeLyricsSheet, true);
+      if (typeof closeQueueModal === 'function') attachSwipeDownDismiss('queue-modal', closeQueueModal, true);
 
       // Horizontal swipe to skip songs on album cover & mini player
       function attachHorizontalSwipe(elemId) {
@@ -56,9 +55,9 @@
 
           if (Math.abs(dx) > 50 && Math.abs(dx) > dy * 1.3) {
             if (dx < 0) {
-              playNext();
+              if (typeof playNext === 'function') playNext();
             } else {
-              playPrev();
+              if (typeof playPrev === 'function') playPrev();
             }
           }
         }, { passive: true });
@@ -69,17 +68,8 @@
     }
 
     // ==================== 16. INITIALIZATION & ROUTING ====================
-    window.addEventListener('DOMContentLoaded', () => {
-      initAudioEvents();
-      initTouchGestures();
-      updateGreeting();
-      renderQuickMix();
-      renderPopularArtists();
-      renderCuratedPlaylists();
-      renderHomeRecents();
-      renderFormatChips();
+    window.addEventListener('DOMContentLoaded', async () => {
       updateHomeMiniBar();
-      fetchOfflineSongs();
 
       // Deep-link routing (?app=music, ?app=converter, ?app=kompress, ?app=home, or default to Home Launcher)
       try {
@@ -88,32 +78,14 @@
         const startParam = window.Telegram?.WebApp?.initDataUnsafe?.start_param;
         const appToOpen = target || startParam;
 
-        if (appToOpen === 'music') {
-          openApp('music');
-          const trackParam = urlParams.get('track') || urlParams.get('id');
-          if (trackParam && typeof loadAndPlayTrackById === 'function') {
-            loadAndPlayTrackById(trackParam);
+        if (appToOpen && window.APP_REGISTRY && window.APP_REGISTRY[appToOpen]) {
+          await openApp(appToOpen);
+          if (appToOpen === 'music') {
+            const trackParam = urlParams.get('track') || urlParams.get('id');
+            if (trackParam && typeof loadAndPlayTrackById === 'function') {
+              loadAndPlayTrackById(trackParam);
+            }
           }
-        } else if (appToOpen === 'converter') {
-          openApp('converter');
-        } else if (appToOpen === 'kompress') {
-          openApp('kompress');
-        } else if (appToOpen === 'english') {
-          openApp('english');
-        } else if (appToOpen === 'downloader') {
-          openApp('downloader');
-        } else if (appToOpen === 'transcribe') {
-          openApp('transcribe');
-        } else if (appToOpen === 'dompet') {
-          openApp('dompet');
-        } else if (appToOpen === 'qr') {
-          openApp('qr');
-        } else if (appToOpen === 'pdf') {
-          openApp('pdf');
-        } else if (appToOpen === 'pasfoto') {
-          openApp('pasfoto');
-        } else if (appToOpen === 'habit') {
-          openApp('habit');
         } else {
           goHome();
         }
@@ -125,48 +97,55 @@
 
     window.addEventListener('keydown', (e) => {
       if (['INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
+      const hasAudio = typeof audioPlayer !== 'undefined' && audioPlayer;
 
       if (e.code === 'Space') {
-        e.preventDefault();
-        togglePlayPause();
+        if (typeof togglePlayPause === 'function') {
+          e.preventDefault();
+          togglePlayPause();
+        }
       } else if (e.code === 'ArrowRight') {
-        if (audioPlayer && audioPlayer.src) {
+        if (hasAudio && audioPlayer.src) {
           e.preventDefault();
           audioPlayer.currentTime = Math.min(audioPlayer.duration || 9999, audioPlayer.currentTime + 5);
           hapticFeedback('selection');
         }
       } else if (e.code === 'ArrowLeft') {
-        if (audioPlayer && audioPlayer.src) {
+        if (hasAudio && audioPlayer.src) {
           e.preventDefault();
           audioPlayer.currentTime = Math.max(0, audioPlayer.currentTime - 5);
           hapticFeedback('selection');
         }
       } else if (e.code === 'ArrowUp') {
-        if (audioPlayer) {
+        if (hasAudio) {
           e.preventDefault();
           audioPlayer.volume = Math.min(1.0, Math.round((audioPlayer.volume + 0.1) * 10) / 10);
-          showToast(`Volume: ${Math.round(audioPlayer.volume * 100)}%`, "🔊");
+          showToast(`Volume: ${Math.round(audioPlayer.volume * 100)}%`, '🔊');
         }
       } else if (e.code === 'ArrowDown') {
-        if (audioPlayer) {
+        if (hasAudio) {
           e.preventDefault();
           audioPlayer.volume = Math.max(0.0, Math.round((audioPlayer.volume - 0.1) * 10) / 10);
-          showToast(`Volume: ${Math.round(audioPlayer.volume * 100)}%`, audioPlayer.volume === 0 ? "🔇" : "🔉");
+          showToast(`Volume: ${Math.round(audioPlayer.volume * 100)}%`, audioPlayer.volume === 0 ? '🔇' : '🔉');
         }
       } else if (e.code === 'KeyJ' || e.code === 'KeyN') {
-        e.preventDefault();
-        playNext();
+        if (typeof playNext === 'function') {
+          e.preventDefault();
+          playNext();
+        }
       } else if (e.code === 'KeyK' || e.code === 'KeyP') {
-        e.preventDefault();
-        playPrev();
+        if (typeof playPrev === 'function') {
+          e.preventDefault();
+          playPrev();
+        }
       } else if (e.code === 'KeyM') {
-        if (audioPlayer) {
+        if (hasAudio) {
           audioPlayer.muted = !audioPlayer.muted;
-          showToast(audioPlayer.muted ? "Audio Dibisukan" : "Audio Bersuara", audioPlayer.muted ? "🔇" : "🔊");
+          showToast(audioPlayer.muted ? 'Audio Dibisukan' : 'Audio Bersuara', audioPlayer.muted ? '🔇' : '🔊');
         }
       } else if (e.code === 'KeyL') {
         const lyricsSheet = document.getElementById('lyrics-sheet');
-        if (lyricsSheet) {
+        if (lyricsSheet && typeof openLyricsSheet === 'function' && typeof closeLyricsSheet === 'function') {
           if (lyricsSheet.classList.contains('translate-y-full')) {
             openLyricsSheet();
           } else {
@@ -174,33 +153,32 @@
           }
         }
       } else if (e.code === 'Escape') {
-        // Modal dismiss chain in priority order
         const trackMenu = document.getElementById('track-menu-modal');
-        if (trackMenu && !trackMenu.classList.contains('hidden')) {
+        if (trackMenu && !trackMenu.classList.contains('hidden') && typeof closeTrackMenu === 'function') {
           closeTrackMenu(); return;
         }
         const lyricsSheet = document.getElementById('lyrics-sheet');
-        if (lyricsSheet && !lyricsSheet.classList.contains('translate-y-full')) {
+        if (lyricsSheet && !lyricsSheet.classList.contains('translate-y-full') && typeof closeLyricsSheet === 'function') {
           closeLyricsSheet(); return;
         }
         const queueModal = document.getElementById('queue-modal');
-        if (queueModal && !queueModal.classList.contains('translate-y-full')) {
+        if (queueModal && !queueModal.classList.contains('translate-y-full') && typeof closeQueueModal === 'function') {
           closeQueueModal(); return;
         }
         const accountModal = document.getElementById('spotify-account-modal');
-        if (accountModal && !accountModal.classList.contains('hidden')) {
+        if (accountModal && !accountModal.classList.contains('hidden') && typeof closeAccountModal === 'function') {
           closeAccountModal(); return;
         }
         const createPlModal = document.getElementById('create-playlist-modal');
-        if (createPlModal && !createPlModal.classList.contains('hidden')) {
+        if (createPlModal && !createPlModal.classList.contains('hidden') && typeof closeCreatePlaylistModal === 'function') {
           closeCreatePlaylistModal(); return;
         }
         const selectPlModal = document.getElementById('select-playlist-modal');
-        if (selectPlModal && !selectPlModal.classList.contains('hidden')) {
+        if (selectPlModal && !selectPlModal.classList.contains('hidden') && typeof closeSelectPlaylistModal === 'function') {
           closeSelectPlaylistModal(); return;
         }
         const nowPlayingModal = document.getElementById('now-playing-modal');
-        if (nowPlayingModal && !nowPlayingModal.classList.contains('translate-y-full')) {
+        if (nowPlayingModal && !nowPlayingModal.classList.contains('translate-y-full') && typeof closeNowPlayingModal === 'function') {
           closeNowPlayingModal(); return;
         }
       }
